@@ -43,8 +43,8 @@ echo "pre-push: dart format check..." >&2
 dart format --output=none --set-exit-if-changed lib/ test/ ||
   fail "files above need formatting: run 'make format'."
 
-echo "pre-push: flutter analyze..." >&2
-flutter analyze --no-pub ||
+echo "pre-push: make analyze..." >&2
+make analyze ||
   fail "flutter analyze found issues: see the issues above."
 
 if [ "$to_main" = 1 ]; then

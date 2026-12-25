@@ -233,7 +233,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get introAvailableContracts => 'متاح للعقود';
 
   @override
-  String get contactPdfSize => 'PDF، ‏22 ك.ب';
+  String get contactPdfSize => 'PDF، ‏227 ك.ب';
 
   @override
   String get footerRightsReserved => '© 2026 عبدالله الحياري';

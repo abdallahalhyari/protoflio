@@ -514,7 +514,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactPdfSize.
   ///
   /// In en, this message translates to:
-  /// **'PDF, 22 KB'**
+  /// **'PDF, 227 KB'**
   String get contactPdfSize;
 
   /// No description provided for @footerRightsReserved.
