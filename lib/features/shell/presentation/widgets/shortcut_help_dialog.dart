@@ -45,14 +45,35 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
                       child: Text(
                         l10n.keyboardHintTitle,
                         style: TextStyle(
-                          fontSize: AppTypography.lead,
-                          fontWeight: FontWeight.w700,
+                          fontFamily: AppTypography.headingFamily(
+                            rtl: Directionality.of(ctx) == TextDirection.rtl,
+                          ),
+                          fontSize: Directionality.of(ctx) == TextDirection.rtl
+                              ? AppTypography.lead + 2
+                              : 24,
+                          fontWeight:
+                              Directionality.of(ctx) == TextDirection.rtl
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                          letterSpacing:
+                              Directionality.of(ctx) == TextDirection.rtl
+                                  ? 0
+                                  : -0.35,
+                          height: 1.15,
                           color: ctx.onSurface,
                         ),
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, size: 20),
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
+                      style: IconButton.styleFrom(
+                        backgroundColor: ctx.tonalSurface,
+                        shape: const CircleBorder(),
+                        side: BorderSide(color: ctx.glassBorder),
+                      ),
+                      icon: Icon(Icons.close_rounded,
+                          size: 18, color: ctx.onSurface),
                       tooltip: l10n.closeTooltip,
                       onPressed: () {
                         SoundService.instance.playClick();

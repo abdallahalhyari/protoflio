@@ -29,11 +29,11 @@ class OutcomeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 24,
-              height: 2.5,
+              width: 28,
+              height: 2,
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
               decoration: BoxDecoration(
-                color: context.sequenceLine,
+                color: context.accentText,
                 borderRadius: BorderRadius.circular(AppRadius.hairline),
               ),
             ),
@@ -46,10 +46,12 @@ class OutcomeCard extends StatelessWidget {
                 // an Arabic line the sign would jump to the wrong end.
                 textDirection: TextDirection.ltr,
                 style: TextStyle(
-                  fontSize: AppTypography.display,
-                  fontWeight: FontWeight.w700,
+                  fontFamily: AppTypography.editorialFont,
+                  fontSize: AppTypography.studyTitle - 2,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.8,
                   color: context.onSurface,
-                  height: 1.1,
+                  height: 1.05,
                 ),
               ),
             ),
@@ -139,12 +141,26 @@ class OutcomeNotes extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(top: 4, end: 12),
+                  Container(
+                    width: 22,
+                    height: 22,
+                    margin: const EdgeInsetsDirectional.only(top: 2, end: 12),
+                    decoration: BoxDecoration(
+                      color: context.accentText.withValues(
+                        alpha: context.isDarkMode ? 0.14 : 0.10,
+                      ),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: context.accentText.withValues(
+                          alpha: context.isDarkMode ? 0.30 : 0.24,
+                        ),
+                      ),
+                    ),
+                    alignment: Alignment.center,
                     child: Icon(
                       Icons.check_rounded,
-                      size: 16,
-                      color: context.sequenceLine,
+                      size: 13,
+                      color: context.accentText,
                     ),
                   ),
                   Expanded(

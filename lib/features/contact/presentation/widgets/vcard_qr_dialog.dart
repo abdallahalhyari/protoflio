@@ -38,6 +38,7 @@ END:VCARD''';
     final theme = Theme.of(context);
     final accent = theme.colorScheme.primary;
     final l10n = AppLocalizations.of(context)!;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -78,15 +79,19 @@ END:VCARD''';
                       children: [
                         Text(
                           l10n.vcardDialogTitle,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
+                          style: TextStyle(
+                            fontFamily: AppTypography.headingFamily(rtl: rtl),
+                            fontSize: rtl ? AppTypography.lead + 2 : 24,
+                            fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                            letterSpacing: rtl ? 0 : -0.35,
+                            height: 1.12,
                             color: context.onSurface,
                           ),
                         ),
                         Text(
                           l10n.vcardScanHint,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: context.onSurface.withValues(alpha: 0.65),
+                            color: context.mutedText,
                           ),
                         ),
                       ],
@@ -94,20 +99,30 @@ END:VCARD''';
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, size: 20),
+                    constraints:
+                        const BoxConstraints(minWidth: 44, minHeight: 44),
+                    style: IconButton.styleFrom(
+                      backgroundColor: context.tonalSurface,
+                      shape: const CircleBorder(),
+                      side: BorderSide(color: context.glassBorder),
+                    ),
+                    icon: Icon(Icons.close_rounded,
+                        size: 18, color: context.onSurface),
                     tooltip: l10n.closeTooltip,
                   ),
                 ],
               ),
               const SizedBox(height: 20),
 
-              // Crisp White QR Card
+              // Crisp White QR Card with champagne-gold hairline frame
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(AppRadius.card),
-                  border: Border.all(color: AppColors.ink200),
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.55),
+                  ),
                   boxShadow: AppElevation.subtle(false),
                 ),
                 child: QrImageView(
@@ -141,8 +156,12 @@ END:VCARD''';
                   children: [
                     Text(
                       'Abdallah Alhyari',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
+                      style: TextStyle(
+                        fontFamily: AppTypography.editorialFont,
+                        fontSize: AppTypography.title + 2,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: -0.3,
+                        height: 1.15,
                         color: context.onSurface,
                       ),
                     ),
@@ -180,7 +199,10 @@ END:VCARD''';
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: const StadiumBorder(),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control),
+                        ),
                       ),
                       icon: const Icon(Icons.copy_rounded, size: 16),
                       label: Text(l10n.vcardCopyText),
@@ -195,7 +217,10 @@ END:VCARD''';
                       },
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: const StadiumBorder(),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control),
+                        ),
                       ),
                       icon: const Icon(Icons.check_rounded, size: 16),
                       label: Text(l10n.done),

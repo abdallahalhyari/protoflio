@@ -50,9 +50,10 @@ class CredentialsBentoCard extends StatelessWidget {
                 );
 
                 final accentMark = context.sequenceLine;
+                final rtl = Directionality.of(context) == TextDirection.rtl;
 
                 Widget subhead(String text) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 14),
                       child: Semantics(
                         header: true,
                         child: Row(
@@ -60,21 +61,26 @@ class CredentialsBentoCard extends StatelessWidget {
                           children: [
                             Container(
                               width: 3,
-                              height: 15,
+                              height: 18,
                               decoration: BoxDecoration(
-                                color: accentMark,
+                                color: context.accentText,
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.xxs),
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 10),
                             Flexible(
                               child: Text(
                                 text,
                                 style: TextStyle(
+                                  fontFamily:
+                                      AppTypography.headingFamily(rtl: rtl),
                                   color: context.onSurface,
-                                  fontSize: AppTypography.lead,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: rtl ? AppTypography.title : 26,
+                                  fontWeight:
+                                      rtl ? FontWeight.w500 : FontWeight.w400,
+                                  letterSpacing: rtl ? 0 : -0.35,
+                                  height: 1.12,
                                 ),
                               ),
                             ),
@@ -104,8 +110,8 @@ class CredentialsBentoCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            width: 28,
-                            height: 28,
+                            width: 30,
+                            height: 30,
                             margin: const EdgeInsetsDirectional.only(
                                 top: 1, end: 12),
                             decoration: BoxDecoration(
@@ -113,6 +119,11 @@ class CredentialsBentoCard extends StatelessWidget {
                                 alpha: context.isDarkMode ? 0.14 : 0.10,
                               ),
                               shape: BoxShape.circle,
+                              border: Border.all(
+                                color: iconColor.withValues(
+                                  alpha: context.isDarkMode ? 0.28 : 0.22,
+                                ),
+                              ),
                             ),
                             alignment: Alignment.center,
                             child: Icon(icon, size: 15, color: iconColor),

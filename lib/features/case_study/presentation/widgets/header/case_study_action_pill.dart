@@ -89,7 +89,7 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
                 onTapUp: (_) => setState(() => _pressed = false),
                 onTapCancel: () => setState(() => _pressed = false),
                 onTap: _handleTap,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.control),
                 onFocusChange: (focused) => setState(() => _hovered = focused),
                 child: ExcludeSemantics(
                   child: AnimatedContainer(
@@ -105,7 +105,7 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
                           : (isDark
                               ? Colors.white.withValues(alpha: AppAlpha.whisper)
                               : AppColors.ink100),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                       border: Border.all(
                         color: _hovered
                             ? primary.withValues(alpha: isDark ? 0.85 : 0.75)

@@ -122,6 +122,7 @@ class QuickProfileCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final accent = context.adaptiveAccentText(scheme.primary);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
 
     final repo = context.read<ExperienceRepository>();
     final experiences = repo.getExperiences();
@@ -141,9 +142,12 @@ class QuickProfileCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.quickProfileTitle,
-                  style: const TextStyle(
-                    fontSize: AppTypography.title,
-                    fontWeight: FontWeight.w900,
+                  style: TextStyle(
+                    fontFamily: AppTypography.headingFamily(rtl: rtl),
+                    fontSize: rtl ? AppTypography.title : 28,
+                    fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                    letterSpacing: rtl ? 0 : -0.4,
+                    height: 1.1,
                   ),
                 ),
               ),
@@ -153,7 +157,14 @@ class QuickProfileCard extends StatelessWidget {
               ),
               IconButton(
                 tooltip: l10n.closeTooltip,
-                icon: const Icon(Icons.close_rounded, size: 20),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                style: IconButton.styleFrom(
+                  backgroundColor: context.tonalSurface,
+                  shape: const CircleBorder(),
+                  side: BorderSide(color: context.glassBorder),
+                ),
+                icon: Icon(Icons.close_rounded,
+                    size: 18, color: context.onSurface),
                 onPressed: () => Navigator.of(context).maybePop(),
               ),
             ],
@@ -227,7 +238,7 @@ class _Fact extends StatelessWidget {
               fontSize: AppTypography.label,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.6,
-              color: context.sequenceLine,
+              color: context.accentText,
             ),
           ),
           const SizedBox(height: 3),

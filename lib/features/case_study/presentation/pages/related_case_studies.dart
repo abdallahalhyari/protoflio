@@ -170,9 +170,13 @@ class _RelatedCardState extends State<_RelatedCard> {
                             Text(
                               widget.data.title,
                               style: TextStyle(
-                                fontFamily: AppTypography.displayFont,
-                                fontSize: AppTypography.lead + 1,
-                                fontWeight: FontWeight.w700,
+                                fontFamily:
+                                    AppTypography.headingFamily(rtl: isRtl),
+                                fontSize: isRtl ? AppTypography.lead + 1 : 22,
+                                fontWeight:
+                                    isRtl ? FontWeight.w600 : FontWeight.w400,
+                                letterSpacing: isRtl ? 0 : -0.3,
+                                height: 1.15,
                                 color: scheme.onSurface,
                               ),
                             ),

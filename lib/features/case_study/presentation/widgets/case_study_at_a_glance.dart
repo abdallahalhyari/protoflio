@@ -144,10 +144,13 @@ class _Step extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
               index,
@@ -155,7 +158,7 @@ class _Step extends StatelessWidget {
                 fontFamily: AppTypography.monoFont,
                 fontSize: AppTypography.label,
                 fontWeight: FontWeight.w700,
-                color: context.sequenceLine,
+                color: context.accentText,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
@@ -164,8 +167,11 @@ class _Step extends StatelessWidget {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: AppTypography.label + 1,
-                  fontWeight: FontWeight.w700,
+                  fontFamily: AppTypography.headingFamily(rtl: rtl),
+                  fontSize: rtl ? AppTypography.lead + 1 : 22,
+                  fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                  letterSpacing: rtl ? 0 : -0.3,
+                  height: 1.15,
                   color: context.onSurface,
                 ),
               ),

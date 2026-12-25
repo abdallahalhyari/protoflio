@@ -91,12 +91,12 @@ class _CompanionFloatingChapterDockState
                   constraints:
                       BoxConstraints(maxWidth: math.max(0.0, screenWidth - 24)),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                     boxShadow: context.dockShadows,
                   ),
                   child: ConditionalBlur(
                     sigma: 20,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
@@ -104,7 +104,7 @@ class _CompanionFloatingChapterDockState
                       ),
                       decoration: BoxDecoration(
                         color: context.dockSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        borderRadius: BorderRadius.circular(AppRadius.control),
                         border: Border.all(
                           color: context.dockBorder,
                         ),

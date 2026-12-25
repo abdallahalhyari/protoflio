@@ -128,7 +128,9 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
         ),
-        shape: const StadiumBorder(),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
       ),
     );
 
@@ -187,7 +189,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
                 for (final (stage, num, label, _, _, _) in _stages)
                   InkWell(
                     onTap: () => _select(stage),
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                     child: AnimatedContainer(
                       duration: reduce ? Duration.zero : AppMotion.snap,
                       curve: AppMotion.easeOutSnappy,
@@ -197,14 +199,14 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
                       ),
                       decoration: BoxDecoration(
                         color: stage == _stage
-                            ? context.sequenceLine.withValues(
-                                alpha: isDark ? 0.18 : 0.12,
+                            ? context.accentText.withValues(
+                                alpha: isDark ? 0.16 : 0.10,
                               )
                             : context.tonalSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        borderRadius: BorderRadius.circular(AppRadius.control),
                         border: Border.all(
                           color: stage == _stage
-                              ? context.sequenceLine.withValues(alpha: 0.50)
+                              ? context.accentText.withValues(alpha: 0.45)
                               : context.divider,
                         ),
                       ),
@@ -218,7 +220,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
                               fontSize: AppTypography.label,
                               fontWeight: FontWeight.w700,
                               color: stage == _stage
-                                  ? context.sequenceLine
+                                  ? context.accentText
                                   : context.mutedText,
                             ),
                           ),

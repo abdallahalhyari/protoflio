@@ -11,6 +11,7 @@ class SheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: Row(
@@ -21,9 +22,12 @@ class SheetHeader extends StatelessWidget {
             child: Text(
               AppLocalizations.of(context)!.uiPortfolioSections,
               style: TextStyle(
+                fontFamily: AppTypography.headingFamily(rtl: rtl),
                 color: context.onSurface,
-                fontSize: AppTypography.lead,
-                fontWeight: FontWeight.w700,
+                fontSize: rtl ? AppTypography.lead + 2 : 26,
+                fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                letterSpacing: rtl ? 0 : -0.35,
+                height: 1.12,
               ),
             ),
           ),
