@@ -87,6 +87,7 @@ class SkillList extends StatelessWidget {
                       child: Text(
                         '${entry.value.length}',
                         style: TextStyle(
+                          fontFamily: AppTypography.monoFont,
                           fontSize: AppTypography.label,
                           fontWeight: FontWeight.w600,
                           color: context.mutedText,
@@ -151,84 +152,91 @@ class _SkillRowState extends State<_SkillRow> {
       onExit: (_) {
         if (_hovered) setState(() => _hovered = false);
       },
-      child: AnimatedContainer(
-        duration: reduce ? Duration.zero : AppMotion.snap,
-        curve: AppMotion.easeOutSnappy,
+      child: Container(
         decoration: BoxDecoration(
-          color: _hovered ? context.tonalSurface : Colors.transparent,
           border: Border(bottom: BorderSide(color: context.divider)),
         ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: 4,
-        ),
-        child: DetailDisclosure(
-          primary: true,
-          label: skill.name,
-          subtitle: tagPreview,
-          leading: ExcludeSemantics(
-            child: Icon(
-              skill.icon,
-              size: 18,
-              color: context.sequenceLine,
-            ),
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: AnimatedContainer(
+          duration: reduce ? Duration.zero : AppMotion.snap,
+          curve: AppMotion.easeOutSnappy,
+          decoration: BoxDecoration(
+            color: _hovered ? context.tonalSurface : Colors.transparent,
+            borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
-          children: [
-            const SizedBox(height: AppSpacing.xs),
-            Container(
-              padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(color: context.sequenceLine, width: 2),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: 2,
+          ),
+          child: DetailDisclosure(
+            primary: true,
+            label: skill.name,
+            subtitle: tagPreview,
+            leading: ExcludeSemantics(
+              child: Icon(
+                skill.icon,
+                size: 18,
+                color: context.sequenceLine,
+              ),
+            ),
+            children: [
+              const SizedBox(height: AppSpacing.xs),
+              Container(
+                padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+                decoration: BoxDecoration(
+                  border: BorderDirectional(
+                    start: BorderSide(color: context.sequenceLine, width: 2),
+                  ),
+                ),
+                child: Text(
+                  ltrContent(context, skill.provenIn),
+                  style: TextStyle(
+                    color: context.onSurface,
+                    fontSize: AppTypography.body,
+                    fontWeight: FontWeight.w600,
+                    height: 1.4,
+                  ),
                 ),
               ),
-              child: Text(
-                ltrContent(context, skill.provenIn),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                ltrContent(context, skill.description),
                 style: TextStyle(
-                  color: context.onSurface,
                   fontSize: AppTypography.body,
-                  fontWeight: FontWeight.w600,
-                  height: 1.4,
+                  height: 1.55,
+                  color: context.mutedText,
                 ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              ltrContent(context, skill.description),
-              style: TextStyle(
-                fontSize: AppTypography.body,
-                height: 1.55,
-                color: context.mutedText,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.smd),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final tag in skill.tags)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.tonalSurface,
-                      borderRadius: BorderRadius.circular(AppRadius.chip),
-                    ),
-                    child: Text(
-                      tag,
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(
-                        fontSize: AppTypography.label,
-                        fontWeight: FontWeight.w500,
-                        color: context.mutedText,
+              const SizedBox(height: AppSpacing.smd),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final tag in skill.tags)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.tonalSurface,
+                        borderRadius: BorderRadius.circular(AppRadius.chip),
+                        border: Border.all(color: context.divider),
+                      ),
+                      child: Text(
+                        tag,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w500,
+                          color: context.mutedText,
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

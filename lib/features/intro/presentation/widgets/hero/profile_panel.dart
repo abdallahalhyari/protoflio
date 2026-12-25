@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -5,6 +6,7 @@ import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// The portrait sits over the nested copper turns of a contactless card.
 class ProfilePanel extends StatelessWidget {
@@ -16,36 +18,44 @@ class ProfilePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    final radius = BorderRadius.circular(isWide ? 28 : 18);
+    final radiusValue = isWide ? 28.0 : 18.0;
+    final radius = BorderRadius.circular(radiusValue);
+    final cardFace = Container(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: AppElevation.floating(isDark),
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.18)
+              : AppColors.ink900.withValues(alpha: 0.10),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: SpecularSpotlight(
+        borderRadius: radiusValue,
+        tint: Colors.white,
+        radius: 300,
+        intensity: isDark ? 0.16 : 0.22,
+        child: CustomPaint(
+          painter: const _Antenna(),
+          child: RetryingAssetImage(
+            'assets/my_image.webp',
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+            filterQuality: FilterQuality.high,
+            semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
+          ),
+        ),
+      ),
+    );
     final photo = PortraitReveal(
       animation: reveal,
       child: AspectRatio(
         aspectRatio: isWide ? 1.05 : 0.88,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            boxShadow: AppElevation.floating(isDark),
-          ),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.16)
-                  : AppColors.ink900.withValues(alpha: 0.10),
-            ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: CustomPaint(
-            painter: const _Antenna(),
-            child: RetryingAssetImage(
-              'assets/my_image.webp',
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              filterQuality: FilterQuality.high,
-              semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
-            ),
-          ),
-        ),
+        child: isWide ? _CredentialTilt(child: cardFace) : cardFace,
       ),
     );
     if (!isWide) return photo;
@@ -60,6 +70,68 @@ class ProfilePanel extends StatelessWidget {
           ProfileFacts(reveal: reveal),
         ],
       ),
+    );
+  }
+}
+
+/// Subtle physical card tilt on desktop mouse hover (<= 2.2 degrees), giving
+/// the contactless credential portrait tactile depth without hurting reading
+/// stillness. Disabled under [AppMedia.reduceMotion].
+class _CredentialTilt extends StatefulWidget {
+  const _CredentialTilt({required this.child});
+  final Widget child;
+
+  @override
+  State<_CredentialTilt> createState() => _CredentialTiltState();
+}
+
+class _CredentialTiltState extends State<_CredentialTilt> {
+  Offset _normalized = Offset.zero;
+
+  void _onHover(PointerEvent event, Size size) {
+    if (event.kind != PointerDeviceKind.mouse || size.isEmpty) return;
+    final dx = ((event.localPosition.dx / size.width) * 2 - 1).clamp(-1.0, 1.0);
+    final dy =
+        ((event.localPosition.dy / size.height) * 2 - 1).clamp(-1.0, 1.0);
+    setState(() => _normalized = Offset(dx, dy));
+  }
+
+  void _onExit(PointerEvent _) {
+    if (_normalized != Offset.zero) {
+      setState(() => _normalized = Offset.zero);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (AppMedia.reduceMotion(context)) return widget.child;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = constraints.biggest;
+        return MouseRegion(
+          onHover: (e) => _onHover(e, size),
+          onExit: _onExit,
+          child: TweenAnimationBuilder<Offset>(
+            tween: Tween<Offset>(end: _normalized),
+            duration:
+                _normalized == Offset.zero ? AppMotion.entry : AppMotion.xs,
+            curve: AppMotion.easeOutSnappy,
+            builder: (context, offset, child) {
+              const maxTilt = 0.036; // ~2.1 degrees
+              final matrix = Matrix4.identity()
+                ..setEntry(3, 2, 0.0012)
+                ..rotateX(-offset.dy * maxTilt)
+                ..rotateY(offset.dx * maxTilt);
+              return Transform(
+                alignment: Alignment.center,
+                transform: matrix,
+                child: child,
+              );
+            },
+            child: widget.child,
+          ),
+        );
+      },
     );
   }
 }

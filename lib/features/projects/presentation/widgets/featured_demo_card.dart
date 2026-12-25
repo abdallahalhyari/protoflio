@@ -8,6 +8,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// A product preview, separate from the client case studies.
@@ -47,91 +48,95 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      child: Container(
-        key: const Key('featured_demo_jordan_erp'),
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          gradient: context.isDarkMode
-              ? const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColors.darkCardHover, AppColors.darkCard],
-                  stops: [0.0, 0.45],
-                )
-              : null,
-          borderRadius: BorderRadius.circular(AppRadius.container),
-          boxShadow: context.isDarkMode
-              ? AppElevation.floating(true)
-              : AppElevation.subtle(false),
-        ),
-        foregroundDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.container),
-          border: Border.all(color: context.glassBorder),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(inset),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
-                      style: TextStyle(
-                          color: context.sequenceLine,
-                          fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w600)),
-                  const SizedBox(height: AppSpacing.xs),
-                  Semantics(
-                      header: true,
-                      child: Text(loc.demoJordanErpTitle,
-                          style: TextStyle(
-                              color: context.onSurface,
-                              fontSize: AppTypography.heading,
-                              fontWeight: FontWeight.w800))),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(loc.demoJordanErpDesc,
-                      style: TextStyle(
-                          color: context.mutedText,
-                          fontSize: AppTypography.lead,
-                          height: 1.45)),
-                  const SizedBox(height: AppSpacing.md),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [
-                      FilledButton.icon(
-                        key: const Key('jordan_erp_launch_btn'),
-                        onPressed: () =>
-                            _openUrl(ProfileLinks.jordanErpDemo, 'live_demo'),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                        label: Text(loc.demoLaunchLive),
-                        style: FilledButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            backgroundColor: scheme.primary,
-                            foregroundColor: scheme.onPrimary,
-                            shape: shape),
-                      ),
-                      OutlinedButton.icon(
-                        key: const Key('jordan_erp_repo_btn'),
-                        onPressed: () =>
-                            _openUrl(ProfileLinks.jordanErpRepo, 'github_repo'),
-                        icon: const Icon(Icons.code_rounded, size: 18),
-                        label: Text(loc.demoSourceRepo),
-                        style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            foregroundColor: context.onSurface,
-                            side: BorderSide(color: context.glassBorderStrong),
-                            shape: shape),
-                      ),
-                    ],
-                  ),
-                ],
+      child: SpecularSpotlight(
+        tint: context.sequenceLine,
+        child: Container(
+          key: const Key('featured_demo_jordan_erp'),
+          decoration: BoxDecoration(
+            color: context.cardGlass,
+            gradient: context.isDarkMode
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.darkCardHover, AppColors.darkCard],
+                    stops: [0.0, 0.45],
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(AppRadius.container),
+            boxShadow: context.isDarkMode
+                ? AppElevation.floating(true)
+                : AppElevation.subtle(false),
+          ),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadius.container),
+            border: Border.all(color: context.glassBorder),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: EdgeInsets.all(inset),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
+                        style: TextStyle(
+                            color: context.sequenceLine,
+                            fontSize: AppTypography.body,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: AppSpacing.xs),
+                    Semantics(
+                        header: true,
+                        child: Text(loc.demoJordanErpTitle,
+                            style: TextStyle(
+                                color: context.onSurface,
+                                fontSize: AppTypography.heading,
+                                fontWeight: FontWeight.w800))),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(loc.demoJordanErpDesc,
+                        style: TextStyle(
+                            color: context.mutedText,
+                            fontSize: AppTypography.lead,
+                            height: 1.45)),
+                    const SizedBox(height: AppSpacing.md),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
+                      children: [
+                        FilledButton.icon(
+                          key: const Key('jordan_erp_launch_btn'),
+                          onPressed: () =>
+                              _openUrl(ProfileLinks.jordanErpDemo, 'live_demo'),
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                          label: Text(loc.demoLaunchLive),
+                          style: FilledButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                              backgroundColor: scheme.primary,
+                              foregroundColor: scheme.onPrimary,
+                              shape: shape),
+                        ),
+                        OutlinedButton.icon(
+                          key: const Key('jordan_erp_repo_btn'),
+                          onPressed: () => _openUrl(
+                              ProfileLinks.jordanErpRepo, 'github_repo'),
+                          icon: const Icon(Icons.code_rounded, size: 18),
+                          label: Text(loc.demoSourceRepo),
+                          style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                              foregroundColor: context.onSurface,
+                              side:
+                                  BorderSide(color: context.glassBorderStrong),
+                              shape: shape),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            _DashboardPreview(key: ValueKey(loc.localeName), inset: inset),
-          ],
+              _DashboardPreview(key: ValueKey(loc.localeName), inset: inset),
+            ],
+          ),
         ),
       ),
     );

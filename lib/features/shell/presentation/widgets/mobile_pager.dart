@@ -51,11 +51,10 @@ class _MobilePagerContent extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         decoration: BoxDecoration(
-          color: isDark
-              ? AppColors.darkSurface
-              : Theme.of(context).colorScheme.surface,
+          color: context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(color: context.glassBorder),
+          boxShadow: AppElevation.floating(isDark),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -115,6 +114,7 @@ class _MobilePagerContent extends StatelessWidget {
                       ),
                       maxLines: 1,
                       style: TextStyle(
+                        fontFamily: AppTypography.monoFont,
                         fontSize: AppTypography.label,
                         fontWeight: FontWeight.w800,
                         color: Theme.of(context).colorScheme.primary,

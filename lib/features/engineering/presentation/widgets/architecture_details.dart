@@ -37,9 +37,10 @@ class ArchitectureDetails extends StatelessWidget {
           Text(
             topic.category,
             style: TextStyle(
+              fontFamily: AppTypography.monoFont,
               fontSize: AppTypography.label,
               fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
+              letterSpacing: 0.8,
               color: context.sequenceLine,
             ),
           ),
@@ -75,8 +76,9 @@ class ArchitectureDetails extends StatelessWidget {
               ),
               // Wraps rather than overflows at large text sizes.
               child: Wrap(
-                spacing: AppSpacing.smd,
-                runSpacing: 2,
+                spacing: AppSpacing.sm,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     l10n.archUsedAtLabel,
@@ -85,12 +87,23 @@ class ArchitectureDetails extends StatelessWidget {
                       color: context.mutedText,
                     ),
                   ),
-                  Text(
-                    topic.usedAt,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w600,
-                      color: context.onSurface,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.tonalSurface,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(color: context.glassBorder),
+                    ),
+                    child: Text(
+                      topic.usedAt,
+                      style: TextStyle(
+                        fontSize: AppTypography.caption,
+                        fontWeight: FontWeight.w600,
+                        color: context.onSurface,
+                      ),
                     ),
                   ),
                 ],

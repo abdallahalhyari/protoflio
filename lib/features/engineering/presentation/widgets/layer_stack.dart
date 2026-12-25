@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -32,60 +33,64 @@ class LayerStack extends StatelessWidget {
           '${l10n.engTiers(steps.length)}',
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          decoration: BoxDecoration(
-            color: context.cardGlass,
-            gradient: context.isDarkMode
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.darkCardHover, AppColors.darkCard],
-                    stops: [0.0, 0.45],
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-            boxShadow: context.isDarkMode
-                ? AppElevation.floating(true)
-                : AppElevation.subtle(false),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 3,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: line,
-                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+        child: SpecularSpotlight(
+          borderRadius: AppRadius.card,
+          tint: line,
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: context.cardGlass,
+              gradient: context.isDarkMode
+                  ? const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.darkCardHover, AppColors.darkCard],
+                      stops: [0.0, 0.45],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              border: Border.all(color: context.glassBorder),
+              boxShadow: context.isDarkMode
+                  ? AppElevation.floating(true)
+                  : AppElevation.subtle(false),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 3,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        color: line,
+                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    l10n.engTiers(steps.length),
-                    style: TextStyle(
-                      fontFamily: AppTypography.monoFont,
-                      fontSize: AppTypography.label,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.6,
-                      color: context.mutedText,
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.engTiers(steps.length),
+                      style: TextStyle(
+                        fontFamily: AppTypography.monoFont,
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.6,
+                        color: context.mutedText,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              for (var i = 0; i < steps.length; i++)
-                _LayerRow(
-                  index: i + 1,
-                  step: steps[i],
-                  line: line,
-                  isFirst: i == 0,
-                  isLast: i == steps.length - 1,
+                  ],
                 ),
-            ],
+                const SizedBox(height: AppSpacing.sm),
+                for (var i = 0; i < steps.length; i++)
+                  _LayerRow(
+                    index: i + 1,
+                    step: steps[i],
+                    line: line,
+                    isFirst: i == 0,
+                    isLast: i == steps.length - 1,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

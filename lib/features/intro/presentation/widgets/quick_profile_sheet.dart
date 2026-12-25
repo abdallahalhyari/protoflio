@@ -11,6 +11,7 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/intro/presentation/widgets/quick_profile_actions.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
+import 'package:profile/shared/widgets/pulsing_dot.dart';
 
 const String _kEmail = ProfileLinks.email;
 const String _kLinkedIn = ProfileLinks.linkedIn;
@@ -53,7 +54,8 @@ Future<void> showQuickProfile(
       backgroundColor: ctx.modalSurface,
       insetPadding: const EdgeInsets.all(AppSpacing.lg),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.container),
+        side: BorderSide(color: ctx.glassBorder),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -145,6 +147,10 @@ class QuickProfileCard extends StatelessWidget {
                   ),
                 ),
               ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+                child: PulsingDot(color: context.statusPositive),
+              ),
               IconButton(
                 tooltip: l10n.closeTooltip,
                 icon: const Icon(Icons.close_rounded, size: 20),
@@ -217,10 +223,11 @@ class _Fact extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
+              fontFamily: AppTypography.monoFont,
               fontSize: AppTypography.label,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.2,
-              color: context.mutedText,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.6,
+              color: context.sequenceLine,
             ),
           ),
           const SizedBox(height: 3),
