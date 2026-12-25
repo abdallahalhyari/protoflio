@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
@@ -40,11 +41,14 @@ class CompanionChapterPill extends StatefulWidget {
 
 class _CompanionChapterPillState extends State<CompanionChapterPill> {
   bool _hovered = false;
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
     final isActive = widget.isActive;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final activeTone = isDark ? AppColors.tealLight : AppColors.tealDeep;
 
     final label =
         widget.isCompact ? widget.chapter.shortLabel : widget.chapter.label;
@@ -59,58 +63,43 @@ class _CompanionChapterPillState extends State<CompanionChapterPill> {
         waitDuration: AppMotion.tooltipWait,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
+          onEnter: (e) {
+            if (e.kind == PointerDeviceKind.mouse) {
+              setState(() => _hovered = true);
+            }
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
           child: GestureDetector(
             key: Key('case_study_chapter_${widget.chapter.id}'),
+            onTapDown: (_) => setState(() => _pressed = true),
+            onTapUp: (_) => setState(() => _pressed = false),
+            onTapCancel: () => setState(() => _pressed = false),
             onTap: widget.onTap,
             behavior: HitTestBehavior.opaque,
             child: AnimatedScale(
-              scale: _hovered ? 1.05 : 1.0,
-              duration: AppMotion.snap,
+              scale: !reduceMotion && _pressed ? 0.96 : 1.0,
+              duration: reduceMotion
+                  ? Duration.zero
+                  : (_pressed ? AppMotion.micro : AppMotion.snap),
+              curve: AppMotion.easeOutSnappy,
               child: AnimatedContainer(
-                duration: AppMotion.snap,
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
                 padding: EdgeInsets.symmetric(
-                  horizontal: widget.isCompact ? 8 : 10,
-                  vertical: 5,
+                  horizontal: widget.isCompact ? 9 : 11,
+                  vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  gradient: isActive
-                      ? LinearGradient(
-                          colors: [
-                            AppColors.teal
-                                .withValues(alpha: isDark ? 0.26 : 0.18),
-                            AppColors.teal
-                                .withValues(alpha: isDark ? 0.20 : 0.12),
-                          ],
-                        )
-                      : null,
                   color: isActive
-                      ? null
+                      ? activeTone.withValues(alpha: isDark ? 0.18 : 0.12)
                       : (_hovered
                           ? (isDark
-                              ? Colors.white.withValues(alpha: 0.1)
-                              : AppColors.ink200)
+                              ? Colors.white.withValues(alpha: 0.08)
+                              : AppColors.ink100)
                           : Colors.transparent),
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  border: Border.all(
-                    color: isActive
-                        ? AppColors.teal
-                        : (_hovered
-                            ? (isDark ? Colors.white30 : AppColors.ink400)
-                            : Colors.transparent),
-                    width: isActive ? 1.3 : 1.0,
-                  ),
-                  boxShadow: isActive
-                      ? [
-                          BoxShadow(
-                            color: AppColors.teal
-                                .withValues(alpha: isDark ? 0.35 : 0.2),
-                            blurRadius: 8,
-                            spreadRadius: 0.5,
-                          ),
-                        ]
-                      : null,
+                  borderRadius: BorderRadius.circular(AppRadius.smd),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -119,9 +108,9 @@ class _CompanionChapterPillState extends State<CompanionChapterPill> {
                       Container(
                         width: 5,
                         height: 5,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.teal,
+                          color: activeTone,
                         ),
                       ),
                       const SizedBox(width: 5),
@@ -131,14 +120,12 @@ class _CompanionChapterPillState extends State<CompanionChapterPill> {
                       style: TextStyle(
                         fontSize: AppTypography.label,
                         fontWeight:
-                            isActive ? FontWeight.w900 : FontWeight.w700,
+                            isActive ? FontWeight.w700 : FontWeight.w600,
                         color: isActive
-                            ? (isDark
-                                ? AppColors.tealLight
-                                : AppColors.tealDeep)
+                            ? activeTone
                             : (_hovered
-                                ? (context.onSurface)
-                                : (context.mutedText)),
+                                ? context.onSurface
+                                : context.mutedText),
                       ),
                     ),
                   ],
@@ -170,10 +157,13 @@ class CompanionBackToTopPill extends StatefulWidget {
 
 class _CompanionBackToTopPillState extends State<CompanionBackToTopPill> {
   bool _hovered = false;
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final accent = isDark ? AppColors.goldSoft : AppColors.goldDeep;
 
     return Semantics(
       button: true,
@@ -183,58 +173,56 @@ class _CompanionBackToTopPillState extends State<CompanionBackToTopPill> {
         waitDuration: AppMotion.tooltipWait,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
+          onEnter: (e) {
+            if (e.kind == PointerDeviceKind.mouse) {
+              setState(() => _hovered = true);
+            }
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
           child: GestureDetector(
             key: const Key('case_study_back_to_top'),
+            onTapDown: (_) => setState(() => _pressed = true),
+            onTapUp: (_) => setState(() => _pressed = false),
+            onTapCancel: () => setState(() => _pressed = false),
             onTap: widget.onTap,
             behavior: HitTestBehavior.opaque,
             child: AnimatedScale(
-              scale: _hovered ? 1.06 : 1.0,
-              duration: AppMotion.snap,
+              scale: !reduceMotion && _pressed ? 0.95 : 1.0,
+              duration: reduceMotion
+                  ? Duration.zero
+                  : (_pressed ? AppMotion.micro : AppMotion.snap),
+              curve: AppMotion.easeOutSnappy,
               child: AnimatedContainer(
-                duration: AppMotion.snap,
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
                 padding: EdgeInsets.symmetric(
-                  horizontal: widget.isCompact ? 7 : 9,
-                  vertical: 5,
+                  horizontal: widget.isCompact ? 8 : 10,
+                  vertical: 6,
                 ),
                 decoration: BoxDecoration(
                   color: _hovered
-                      ? (isDark
-                          ? AppColors.teal.withValues(alpha: 0.22)
-                          : AppColors.teal.withValues(alpha: 0.14))
+                      ? accent.withValues(alpha: isDark ? 0.16 : 0.10)
                       : (isDark
                           ? Colors.white.withValues(alpha: AppAlpha.whisper)
                           : AppColors.ink100),
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  border: Border.all(
-                    color: _hovered
-                        ? AppColors.teal
-                        : (isDark
-                            ? Colors.white.withValues(alpha: 0.18)
-                            : AppColors.ink300),
-                    width: _hovered ? 1.3 : 1.0,
-                  ),
-                  boxShadow: _hovered
-                      ? [
-                          BoxShadow(
-                            color: AppColors.teal
-                                .withValues(alpha: isDark ? 0.35 : 0.2),
-                            blurRadius: 10,
-                            spreadRadius: 0.5,
-                          ),
-                        ]
-                      : null,
+                  borderRadius: BorderRadius.circular(AppRadius.smd),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.arrow_upward_rounded,
-                      size: 13,
-                      color: _hovered
-                          ? (isDark ? Colors.white : AppColors.tealDeep)
-                          : (context.mutedText),
+                    AnimatedSlide(
+                      offset: !reduceMotion && _hovered
+                          ? const Offset(0, -0.15)
+                          : Offset.zero,
+                      duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      child: Icon(
+                        Icons.arrow_upward_rounded,
+                        size: 13,
+                        color: _hovered ? accent : context.mutedText,
+                      ),
                     ),
                     if (!widget.isCompact) ...[
                       const SizedBox(width: 4),
@@ -242,10 +230,8 @@ class _CompanionBackToTopPillState extends State<CompanionBackToTopPill> {
                         AppLocalizations.of(context)!.studyTop,
                         style: TextStyle(
                           fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w900,
-                          color: _hovered
-                              ? (isDark ? Colors.white : AppColors.tealDeep)
-                              : (context.mutedText),
+                          fontWeight: FontWeight.w700,
+                          color: _hovered ? accent : context.mutedText,
                         ),
                       ),
                     ],

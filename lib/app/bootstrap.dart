@@ -18,6 +18,7 @@ import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens/colors.dart';
+import 'package:profile/core/theme/tokens/motion.dart';
 
 const _themePrefsKey = ThemeBloc.prefsKey;
 const _localePrefsKey = LocaleBloc.prefsKey;
@@ -241,15 +242,15 @@ class _StartupLoadingScreenState extends State<_StartupLoadingScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 500),
+      duration: AppMotion.entry,
     );
     _fade = CurvedAnimation(
       parent: _controller,
-      curve: Curves.easeOutCubic,
+      curve: AppMotion.easeOutSnappy,
     );
     _scale = CurvedAnimation(
       parent: _controller,
-      curve: Curves.easeOutBack,
+      curve: AppMotion.spring,
     );
     _controller.forward();
   }

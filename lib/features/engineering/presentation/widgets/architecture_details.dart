@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/config/profile_links.dart';
+import 'package:profile/core/services/analytics_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 /// The written half of an architecture, beside its layer stack: what it
 /// is, why it was chosen, what it costs, its safeguards and where it ran.
-/// No box: type carries the hierarchy.
 class ArchitectureDetails extends StatelessWidget {
   final ArchitectureTopic topic;
 
@@ -23,73 +26,140 @@ class ArchitectureDetails extends StatelessWidget {
       height: 1.6,
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            architectureTopicLabel(l10n, topic.title),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            topic.category,
             style: TextStyle(
-              fontSize: AppTypography.heading,
+              fontSize: AppTypography.label,
               fontWeight: FontWeight.w700,
-              height: 1.2,
-              color: context.onSurface,
+              letterSpacing: 0.3,
+              color: context.sequenceLine,
             ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        _English(Text(
-          topic.summary,
-          style: TextStyle(
-            fontSize: AppTypography.lead,
-            height: 1.55,
-            color: context.mutedText,
-          ),
-        )),
-        const SizedBox(height: AppSpacing.lg),
-        _Subhead(l10n.uiArchRationale),
-        _English(Text(topic.whyChosen, style: body)),
-        const SizedBox(height: AppSpacing.lg),
-        _Subhead(l10n.archCostLabel),
-        _English(Text(topic.cost, style: body)),
-        const SizedBox(height: AppSpacing.lg),
-        _Subhead(l10n.uiKeySafeguards),
-        for (final item in topic.technicalHighlights)
-          _English(_Safeguard(text: item, style: body)),
-        const SizedBox(height: AppSpacing.md),
-        MergeSemantics(
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.only(top: AppSpacing.smd),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: context.divider)),
+          const SizedBox(height: AppSpacing.xs),
+          Semantics(
+            header: true,
+            child: Text(
+              architectureTopicLabel(l10n, topic.title),
+              style: TextStyle(
+                fontSize: AppTypography.heading,
+                fontWeight: FontWeight.w700,
+                height: 1.2,
+                color: context.onSurface,
+              ),
             ),
-            // Wraps rather than overflows at large text sizes.
-            child: Wrap(
-              spacing: AppSpacing.smd,
-              runSpacing: 2,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          _English(Text(
+            topic.summary,
+            style: TextStyle(
+              fontSize: AppTypography.lead,
+              height: 1.55,
+              color: context.mutedText,
+            ),
+          )),
+          const SizedBox(height: AppSpacing.md),
+          MergeSemantics(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.only(top: AppSpacing.smd),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: context.divider)),
+              ),
+              // Wraps rather than overflows at large text sizes.
+              child: Wrap(
+                spacing: AppSpacing.smd,
+                runSpacing: 2,
+                children: [
+                  Text(
+                    l10n.archUsedAtLabel,
+                    style: TextStyle(
+                      fontSize: AppTypography.body,
+                      color: context.mutedText,
+                    ),
+                  ),
+                  Text(
+                    topic.usedAt,
+                    style: TextStyle(
+                      fontSize: AppTypography.body,
+                      fontWeight: FontWeight.w600,
+                      color: context.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (topic.technicalHighlights.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsetsDirectional.only(
+                start: AppSpacing.md,
+                top: 2,
+                bottom: 2,
+              ),
+              decoration: BoxDecoration(
+                border: BorderDirectional(
+                  start: BorderSide(color: context.sequenceLine, width: 2),
+                ),
+              ),
+              child: _English(
+                Text(
+                  topic.technicalHighlights.first,
+                  style: TextStyle(
+                    fontSize: AppTypography.body,
+                    height: 1.5,
+                    color: context.onSurface.withValues(alpha: 0.9),
+                  ),
+                ),
+              ),
+            ),
+          ],
+          DetailDisclosure(
+              label: l10n.engineeringDetails,
+              trailingBadge: '${topic.technicalHighlights.length}',
               children: [
-                Text(
-                  l10n.archUsedAtLabel,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    color: context.mutedText,
-                  ),
+                _Subhead(l10n.uiArchRationale),
+                _English(Text(topic.whyChosen, style: body)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  child: Divider(height: 1, color: context.divider),
                 ),
-                Text(
-                  topic.usedAt,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    fontWeight: FontWeight.w600,
-                    color: context.onSurface,
-                  ),
+                _Subhead(l10n.archCostLabel),
+                _English(Text(topic.cost, style: body)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  child: Divider(height: 1, color: context.divider),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ],
+                _Subhead(l10n.uiKeySafeguards),
+                for (final item in topic.technicalHighlights)
+                  _English(_Safeguard(text: item, style: body)),
+                if (topic.id == 'offline_first')
+                  TextButton.icon(
+                    onPressed: () {
+                      Analytics.event('cta_code_sample',
+                          params: {'sample': 'currency_cache'});
+                      launchUrl(Uri.parse(ProfileLinks.currencyCache),
+                          mode: LaunchMode.externalApplication);
+                    },
+                    icon: const Icon(Icons.code_rounded, size: 20),
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.accentText,
+                      minimumSize: const Size(0, 48),
+                    ),
+                    label: Text(l10n.currencyCacheSample),
+                  ),
+              ]),
+        ],
+      ),
     );
   }
 }
@@ -121,9 +191,10 @@ class _Subhead extends StatelessWidget {
         child: Text(
           text,
           style: TextStyle(
-            color: context.onSurface,
-            fontSize: AppTypography.body,
-            fontWeight: FontWeight.w600,
+            color: context.sequenceLine,
+            fontSize: AppTypography.label + 1,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.2,
           ),
         ),
       ),
@@ -131,8 +202,7 @@ class _Subhead extends StatelessWidget {
   }
 }
 
-/// One safeguard, marked with a short teal rule — the diagram's spine
-/// colour, since each safeguard is a property of those tiers.
+/// One safeguard, marked with a machined tonal check badge.
 class _Safeguard extends StatelessWidget {
   const _Safeguard({required this.text, required this.style});
 
@@ -141,16 +211,16 @@ class _Safeguard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rule = context.isDarkMode ? AppColors.tealLight : AppColors.teal;
+    final rule = context.sequenceLine;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsetsDirectional.only(top: 11, end: 10),
-            child: Container(width: 8, height: 1.5, color: rule),
+            padding: const EdgeInsetsDirectional.only(top: 3, end: 10),
+            child: Icon(Icons.check_rounded, size: 15, color: rule),
           ),
           Expanded(child: Text(text, style: style)),
         ],

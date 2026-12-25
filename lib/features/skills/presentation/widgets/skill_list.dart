@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -5,11 +6,10 @@ import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 
-/// Skills as a spec sheet grouped by area. Each entry states the skill,
-/// where it was used, what it covered and the tools involved, all on the
-/// page: the evidence is the claim, so there is no self-rated level and
-/// nothing to expand.
+/// Skill names grouped by domain, with scannable inline tag previews and
+/// full project evidence on demand.
 class SkillList extends StatelessWidget {
   const SkillList({
     super.key,
@@ -50,53 +50,69 @@ class SkillList extends StatelessWidget {
       children: [
         for (final entry in groups.entries) ...[
           if (showHeadings)
-            Padding(
+            Container(
               key: groupKeys[entry.key],
-              // Groups are separated by a full step; the first sits right
-              // under the search.
               padding: EdgeInsets.only(
                 top: entry.key == groups.keys.first ? 0 : AppSpacing.xl,
-                bottom: AppSpacing.xs,
+                bottom: AppSpacing.sm,
+              ),
+              margin: const EdgeInsets.only(bottom: AppSpacing.xs),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: context.divider)),
               ),
               child: Semantics(
                 header: true,
-                child: Text(
-                  skillCategoryLabel(l10n, entry.key),
-                  style: TextStyle(
-                    fontSize: AppTypography.title,
-                    fontWeight: FontWeight.w600,
-                    color: context.onSurface,
-                  ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 3,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: context.sequenceLine,
+                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        skillCategoryLabel(l10n, entry.key),
+                        style: TextStyle(
+                          fontSize: AppTypography.title,
+                          fontWeight: FontWeight.w700,
+                          color: context.onSurface,
+                        ),
+                      ),
+                    ),
+                    ExcludeSemantics(
+                      child: Text(
+                        '${entry.value.length}',
+                        style: TextStyle(
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w600,
+                          color: context.mutedText,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           LayoutBuilder(builder: (context, c) {
-            final skillsInGroup = entry.value;
-            // Two columns where a line still holds ~60 characters.
-            if (!(isDesktop && c.maxWidth >= 760)) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final s in skillsInGroup) _SkillEntry(skill: s),
-                ],
-              );
-            }
-            // Pairs, so each row's top rules line up across the columns.
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            if (c.maxWidth < 60) return const SizedBox.shrink();
+            final split = isDesktop &&
+                c.maxWidth >= 680 &&
+                MediaQuery.textScalerOf(context).scale(16) <= 22;
+            final width = split ? (c.maxWidth - AppSpacing.xl) / 2 : c.maxWidth;
+            return Wrap(
+              spacing: AppSpacing.xl,
+              runSpacing: 0,
               children: [
-                for (var i = 0; i < skillsInGroup.length; i += 2)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: _SkillEntry(skill: skillsInGroup[i])),
-                      const SizedBox(width: AppSpacing.xl),
-                      Expanded(
-                        child: i + 1 < skillsInGroup.length
-                            ? _SkillEntry(skill: skillsInGroup[i + 1])
-                            : const SizedBox.shrink(),
-                      ),
-                    ],
+                for (final skill in entry.value)
+                  SizedBox(
+                    key: ValueKey(skill.name),
+                    width: width,
+                    child: _SkillRow(skill: skill),
                   ),
               ],
             );
@@ -107,69 +123,101 @@ class SkillList extends StatelessWidget {
   }
 }
 
-class _SkillEntry extends StatelessWidget {
-  const _SkillEntry({required this.skill});
+class _SkillRow extends StatefulWidget {
+  const _SkillRow({required this.skill});
 
   final Skill skill;
 
   @override
-  Widget build(BuildContext context) {
-    final s = skill;
+  State<_SkillRow> createState() => _SkillRowState();
+}
 
-    return Container(
-      padding: const EdgeInsets.only(
-        top: AppSpacing.md,
-        bottom: AppSpacing.md,
-      ),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: context.divider)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            s.name,
-            style: TextStyle(
-              fontSize: AppTypography.lead,
-              fontWeight: FontWeight.w600,
-              height: 1.3,
-              color: context.onSurface,
+class _SkillRowState extends State<_SkillRow> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final skill = widget.skill;
+    final reduce = AppMedia.reduceMotion(context);
+    final tagPreview =
+        skill.tags.isNotEmpty ? skill.tags.take(3).join(' · ') : null;
+
+    return MouseRegion(
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) {
+          setState(() => _hovered = true);
+        }
+      },
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
+      },
+      child: AnimatedContainer(
+        duration: reduce ? Duration.zero : AppMotion.snap,
+        curve: AppMotion.easeOutSnappy,
+        decoration: BoxDecoration(
+          color: _hovered ? context.tonalSurface : Colors.transparent,
+          border: Border(bottom: BorderSide(color: context.divider)),
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: 4,
+        ),
+        child: DetailDisclosure(
+          primary: true,
+          label: skill.name,
+          subtitle: tagPreview,
+          leading: ExcludeSemantics(
+            child: Icon(
+              skill.icon,
+              size: 18,
+              color: context.sequenceLine,
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            ltrContent(context, s.provenIn),
-            style: TextStyle(
-              fontSize: AppTypography.label + 1,
-              height: 1.4,
-              color: context.mutedText,
+          children: [
+            const SizedBox(height: AppSpacing.xs),
+            Container(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+              decoration: BoxDecoration(
+                border: BorderDirectional(
+                  start: BorderSide(color: context.sequenceLine, width: 2),
+                ),
+              ),
+              child: Text(
+                ltrContent(context, skill.provenIn),
+                style: TextStyle(
+                  color: context.onSurface,
+                  fontSize: AppTypography.body,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            ltrContent(context, s.description),
-            style: TextStyle(
-              fontSize: AppTypography.body,
-              height: 1.55,
-              color: context.onSurface.withValues(alpha: 0.88),
-            ),
-          ),
-          if (s.tags.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
+            Text(
+              ltrContent(context, skill.description),
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 1.55,
+                color: context.mutedText,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.smd),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final t in s.tags)
+                for (final tag in skill.tags)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                      border: Border.all(color: context.divider),
+                      color: context.tonalSurface,
+                      borderRadius: BorderRadius.circular(AppRadius.chip),
                     ),
                     child: Text(
-                      t,
+                      tag,
                       textDirection: TextDirection.ltr,
                       style: TextStyle(
                         fontSize: AppTypography.label,
@@ -181,7 +229,7 @@ class _SkillEntry extends StatelessWidget {
               ],
             ),
           ],
-        ],
+        ),
       ),
     );
   }

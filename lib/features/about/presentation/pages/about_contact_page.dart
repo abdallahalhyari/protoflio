@@ -17,11 +17,10 @@ import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
+import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// About & contact: the reverse of the site's credential. One sheet with the
-/// ways to reach the holder first, then who they are, then the card's
-/// machine-readable zone.
+/// Contact actions and a short profile, split into sections on phones.
 class AboutContactPage extends StatefulWidget {
   final bool isContinuousMobile;
   final int? initialTab;
@@ -40,6 +39,11 @@ class _AboutContactPageState extends State<AboutContactPage>
     with AutomaticKeepAliveClientMixin, ActivePageFocusMixin {
   final FocusNode _focusNode = FocusNode(debugLabel: 'AboutContactFocus');
 
+  Timer? _copyReset;
+  bool _copied = false;
+  bool _copying = false;
+  bool _animateCheck = false;
+
   @override
   FocusNode get pageFocusNode => _focusNode;
 
@@ -48,43 +52,67 @@ class _AboutContactPageState extends State<AboutContactPage>
 
   @override
   void dispose() {
+    _copyReset?.cancel();
     _focusNode.dispose();
     super.dispose();
   }
 
   Future<void> _open(String url) async {
     SoundService.instance.playClick();
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final uri = Uri.parse(url);
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (opened || uri.scheme != 'mailto') return;
+    } on PlatformException {
+      if (uri.scheme != 'mailto') rethrow;
+    }
+    if (!mounted) return;
+    AppToast.showGlass(context,
+        status: ToastStatus.warn,
+        message: AppLocalizations.of(context)!.contactMailFailure);
   }
 
   Future<void> _openMail() async {
-    SoundService.instance.playClick();
     Analytics.ctaEmail();
     final mailUri = mailtoUri(
       ProfileLinks.email,
       subject: '[Inquiry] Senior Mobile Engineering - Abdallah Alhyari',
     );
-    await launchUrl(mailUri, mode: LaunchMode.externalApplication);
+    await _open(mailUri.toString());
   }
 
-  Future<void> _copyEmail(BuildContext context) async {
-    const value = ProfileLinks.email;
+  Future<void> _copyEmail() async {
+    if (_copying) return;
+    _copying = true;
+    final keyboard = HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
     SoundService.instance.playClick();
-    await Clipboard.setData(const ClipboardData(text: value));
-    if (!context.mounted) return;
-
-    final l10n = AppLocalizations.of(context);
-    unawaited(
-      SemanticsService.sendAnnouncement(
-        View.of(context),
-        l10n?.copiedToClipboard(value) ?? 'Copied $value to clipboard',
-        Directionality.of(context),
-      ),
-    );
-    AppToast.showGlass(
-      context,
-      message: l10n?.emailCopied(value) ?? 'Copied: $value',
-    );
+    try {
+      await Clipboard.setData(const ClipboardData(text: ProfileLinks.email));
+    } on PlatformException {
+      if (!mounted) return;
+      _copyReset?.cancel();
+      setState(() => _copied = false);
+      AppToast.showGlass(context,
+          status: ToastStatus.warn,
+          message: AppLocalizations.of(context)!.contactCopyFailed);
+      return;
+    } finally {
+      _copying = false;
+    }
+    if (!mounted) return;
+    _copyReset?.cancel();
+    if (!_copied) {
+      setState(() {
+        _copied = true;
+        _animateCheck = !keyboard && !AppMedia.reduceMotion(context);
+      });
+    }
+    _copyReset = Timer(AppMotion.toast, () => setState(() => _copied = false));
+    unawaited(SemanticsService.sendAnnouncement(
+      View.of(context),
+      AppLocalizations.of(context)!.copiedToClipboard(ProfileLinks.email),
+      Directionality.of(context),
+    ));
   }
 
   @override
@@ -121,18 +149,24 @@ class _AboutContactPageState extends State<AboutContactPage>
                 title: part == CredentialSheetPart.full
                     ? aboutAndContactLabel(l10n)
                     : l10n.aboutTitle,
-                subtitle: l10n.aboutHeaderSubtitle,
                 isDesktop: isDesktop,
               ),
               const SizedBox(height: AppSpacing.sectionContent),
             ],
-            CredentialSheet(
-              part: part,
-              isDesktop: isDesktop,
-              onSendEmail: () => unawaited(_openMail()),
-              onCopyEmail: () => unawaited(_copyEmail(context)),
-              onOpenUrl: (url) => unawaited(_open(url)),
-              onOpenCv: () => unawaited(CvService.open(context)),
+            StaggeredEntrance(
+              isVisible:
+                  widget.isContinuousMobile || PageActivity.isActiveOf(context),
+              delayMs: 50,
+              child: CredentialSheet(
+                part: part,
+                isDesktop: isDesktop,
+                onSendEmail: () => unawaited(_openMail()),
+                onCopyEmail: _copyEmail,
+                copied: _copied,
+                animateCheck: _animateCheck,
+                onOpenUrl: (url) => unawaited(_open(url)),
+                onOpenCv: () => unawaited(CvService.open(context)),
+              ),
             ),
             const SizedBox(height: AppSpacing.xxl),
           ],

@@ -17,7 +17,6 @@ class EngineeringHeader extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     return SectionMasthead(
       title: loc.navEngineering,
-      subtitle: loc.sectionSubtitleEngineering,
       isDesktop: isDesktop,
     );
   }

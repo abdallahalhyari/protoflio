@@ -1,1 +1,50 @@
-[{"role":"Senior mobile engineer","company":"NatHealth","period":"11/2024 – Present","highlights":["Led NFC integration for secure smart-card authentication; designed the NFCCardReader interface supporting multiple card technologies.","Built token-lifecycle security framework: two-step JWT issuance, secure storage, GUID-based device binding.","Established client-side error-handling protocols with exponential-backoff retries and standardized failure guidelines.","Implemented offline-first submission policy via WorkManager for background sync, status polling, and token refresh."],"websiteUrl":"https://www.nathealth.net","linkedinUrl":"https://www.linkedin.com/company/nathealth"},{"role":"Flutter developer","company":"ESKADENIA Software","period":"12/2022 – 11/2024","highlights":["Rebuilt and restructured Flutter apps for performance and maintainability; introduced modular architecture.","Applied profiling and optimization; led thorough testing before release.","Collaborated with stakeholders, delivered features on schedule."],"websiteUrl":"https://www.eskadenia.com","linkedinUrl":"https://www.linkedin.com/company/eskadenia-software"},{"role":"Mobile developer","company":"Solutions Now IT","period":"11/2021 – 12/2022","highlights":["Established reusable Flutter design principles and template libraries.","Documented design patterns for reuse across iterations.","Integrated RESTful web services; designed data structures for dynamic datasets."],"websiteUrl":"https://itsolutions-now.com","linkedinUrl":"https://www.linkedin.com/company/solutionsnowit"},{"role":"Mobile developer","company":"Future Advanced Internet Solutions","period":"07/2021 – 11/2021","highlights":["Coordinated backend–frontend integration for an M-Commerce app and a fitness & media-streaming app.","Diagnosed and resolved issues through data analysis."],"websiteUrl":"http://www.fuais.com/","linkedinUrl":"https://www.linkedin.com/company/futureadvnced"}]
+[
+  {
+    "role": "Senior mobile engineer",
+    "company": "NatHealth",
+    "period": "11/2024 – Present",
+    "highlights": [
+      "Led ISO-7816 NFC integration (NFCCardReader) for E-Health Gate across diagnosis, lab, radiology, pharmacy, and claims workflows.",
+      "Architected NatRing's BLE smart-ring & live ECG pipeline with TelemetryBloc and batched SQLCipher ingestion (ADR-0001).",
+      "Unified feature screens onto CI-enforced AppScreen templates (ADR-0003), an ordered modular DI graph, and BLoC/Cubit boundaries.",
+      "Built device-bound two-step JWT security and WorkManager background sync with exponential-backoff retries."
+    ],
+    "websiteUrl": "https://www.nathealth.net",
+    "linkedinUrl": "https://www.linkedin.com/company/nathealth"
+  },
+  {
+    "role": "Flutter developer",
+    "company": "ESKADENIA Software",
+    "period": "12/2022 – 11/2024",
+    "highlights": [
+      "Rebuilt and restructured Flutter apps for performance and maintainability; introduced modular architecture.",
+      "Applied profiling and optimization; led thorough testing before release.",
+      "Collaborated with stakeholders, delivered features on schedule."
+    ],
+    "websiteUrl": "https://www.eskadenia.com",
+    "linkedinUrl": "https://www.linkedin.com/company/eskadenia-software"
+  },
+  {
+    "role": "Mobile developer",
+    "company": "Solutions Now IT",
+    "period": "11/2021 – 12/2022",
+    "highlights": [
+      "Established reusable Flutter design principles and template libraries.",
+      "Documented design patterns for reuse across iterations.",
+      "Integrated RESTful web services; designed data structures for dynamic datasets."
+    ],
+    "websiteUrl": "https://itsolutions-now.com",
+    "linkedinUrl": "https://www.linkedin.com/company/solutionsnowit"
+  },
+  {
+    "role": "Mobile developer",
+    "company": "Future Advanced Internet Solutions",
+    "period": "07/2021 – 11/2021",
+    "highlights": [
+      "Coordinated backend–frontend integration for an M-Commerce app and a fitness & media-streaming app.",
+      "Diagnosed and resolved issues through data analysis."
+    ],
+    "websiteUrl": "http://www.fuais.com/",
+    "linkedinUrl": "https://www.linkedin.com/company/futureadvnced"
+  }
+]

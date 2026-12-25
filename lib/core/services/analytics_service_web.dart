@@ -1,4 +1,5 @@
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 
 /// Forwards to the global `gtag` function set up in `web/index.html`.
 /// The stub in the HTML queues calls made before `gtag.js` finishes
@@ -26,3 +27,23 @@ void reopenAnalyticsConsent() => _resetAnalyticsConsent();
 
 @JS('resetAnalyticsConsent')
 external void _resetAnalyticsConsent();
+
+// The existing consent controls live outside Flutter. Measure their actual
+// height, including wrapping and device insets, as the window changes.
+void Function() watchConsentInset(void Function(double) update) {
+  final event = 'portfolio-consent-resize'.toJS;
+  void measure() {
+    final document = globalContext['document'] as JSObject;
+    final banner = document.callMethod<JSObject?>(
+        'getElementById'.toJS, 'consent-banner'.toJS);
+    update((banner?['offsetHeight'] as JSNumber?)?.toDartDouble ?? 0);
+  }
+
+  final listener = ((JSAny? _) => measure()).toJS;
+  globalContext.callMethod<JSAny?>('addEventListener'.toJS, event, listener);
+  measure();
+  return () {
+    globalContext.callMethod<JSAny?>(
+        'removeEventListener'.toJS, event, listener);
+  };
+}

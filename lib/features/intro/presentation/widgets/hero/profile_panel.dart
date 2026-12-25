@@ -6,143 +6,111 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
-/// Beside the cover's statement: who you'd be hiring. A portrait, then the
-/// four facts a recruiter screens for first: role, experience, where I'm
-/// based, and where I've worked. Plain facts, no demo.
+/// The portrait sits over the nested copper turns of a contactless card.
 class ProfilePanel extends StatelessWidget {
+  const ProfilePanel({super.key, required this.isWide, required this.reveal});
+
   final bool isWide;
   final Animation<double> reveal;
 
-  const ProfilePanel({
-    super.key,
-    required this.isWide,
-    required this.reveal,
-  });
-
-  /// The photo's own proportions (544 × 650), so nothing is cropped.
-  static const double _photoAspect = 544 / 650;
-
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final view = MediaQuery.sizeOf(context);
-    // Short laptops get a smaller photo so the cover fits without scrolling.
-    final photoWidth = isWide ? (view.height < 860 ? 196.0 : 236.0) : 148.0;
-
-    final facts = [
-      (l10n.cardFieldRole, l10n.cardRole),
-      (
-        l10n.aboutExperienceLabel,
-        l10n.aboutExperienceValue(CareerFacts.yearsOfExperience()),
-      ),
-      (l10n.heroFactBasedLabel, l10n.cardBase),
-      (l10n.coverWorkedAtLabel, l10n.coverWorkedAtValue),
-    ];
-
-    final photo = Container(
-      width: photoWidth,
-      height: photoWidth / _photoAspect,
-      decoration: BoxDecoration(
-        // The studio backdrop is white; on ink it reads as a print.
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(color: context.glassBorderStrong),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: RetryingAssetImage(
-        'assets/my_image.webp',
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
-        filterQuality: FilterQuality.high,
-        cacheWidth: (photoWidth * 2).round(),
-        semanticLabel: l10n.semanticPortrait,
+    final photo = PortraitReveal(
+      animation: reveal,
+      child: AspectRatio(
+        aspectRatio: isWide ? 1.05 : 0.88,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(isWide ? 28 : 18),
+          child: CustomPaint(
+            painter: const _Antenna(),
+            child: RetryingAssetImage(
+              'assets/my_image.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              filterQuality: FilterQuality.high,
+              semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
+            ),
+          ),
+        ),
       ),
     );
-
-    return HeroStep(
-      animation: reveal,
-      begin: 0.3,
-      end: 1.0,
-      rise: 0.06,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            photo,
-            const SizedBox(height: AppSpacing.lg),
-            for (var i = 0; i < facts.length; i++)
-              _FactRow(
-                label: facts[i].$1,
-                value: facts[i].$2,
-                isFirst: i == 0,
-              ),
-          ],
-        ),
+    if (!isWide) return photo;
+    return SizedBox(
+      width: (MediaQuery.sizeOf(context).height * 0.58).clamp(340.0, 544.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          photo,
+          const SizedBox(height: AppSpacing.md),
+          ProfileFacts(reveal: reveal),
+        ],
       ),
     );
   }
 }
 
-/// One fact: a muted label in its own column, the value beside it, a rule
-/// between rows. Stacks on narrow screens or large text.
-class _FactRow extends StatelessWidget {
-  const _FactRow({
-    required this.label,
-    required this.value,
-    required this.isFirst,
-  });
-
-  final String label;
-  final String value;
-  final bool isFirst;
-
-  static const double _labelColumn = 104;
+class ProfileFacts extends StatelessWidget {
+  const ProfileFacts({super.key, required this.reveal});
+  final Animation<double> reveal;
 
   @override
   Widget build(BuildContext context) {
-    final labelText = Text(
-      label,
-      style: TextStyle(
-        fontSize: AppTypography.body,
-        height: 1.45,
-        color: context.mutedText,
-      ),
-    );
-    final valueText = Text(
-      value,
-      style: TextStyle(
-        fontSize: AppTypography.body,
-        fontWeight: FontWeight.w600,
-        height: 1.45,
-        color: context.onSurface,
-      ),
-    );
-
-    return MergeSemantics(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm + 2),
-        decoration: BoxDecoration(
-          border:
-              isFirst ? null : Border(top: BorderSide(color: context.divider)),
-        ),
-        child: LayoutBuilder(
-          builder: (context, c) => c.maxWidth >= 300
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(width: _labelColumn, child: labelText),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(child: valueText),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [labelText, valueText],
-                ),
-        ),
+    final l = AppLocalizations.of(context)!;
+    return HeroStep(
+      animation: reveal,
+      begin: 0.46,
+      end: 0.94,
+      rise: 0.12,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.smd,
+        runSpacing: AppSpacing.xs,
+        children: [
+          Text(l.aboutExperienceValue(CareerFacts.yearsOfExperience()),
+              style: TextStyle(
+                  fontSize: AppTypography.body,
+                  fontWeight: FontWeight.w600,
+                  color: context.onSurface)),
+          Text(l.coverBrno,
+              style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 1.45,
+                  color: context.mutedText)),
+        ],
       ),
     );
   }
+}
+
+class _Antenna extends CustomPainter {
+  const _Antenna();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = Offset.zero & size;
+    canvas.drawRect(bounds, Paint()..color = AppColors.portraitStock);
+    final unit = size.shortestSide;
+    final trace = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = unit * 0.007
+      ..color = AppColors.portraitTrace;
+    canvas.translate(size.width * 0.53, size.height * 0.58);
+    canvas.rotate(-0.42);
+    final coil = Rect.fromCenter(
+        center: Offset.zero,
+        width: size.width * 1.32,
+        height: size.height * 0.92);
+    for (var i = 0; i < 6; i++) {
+      final inset = unit * i * 0.035;
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              coil.deflate(inset), Radius.circular(unit * 0.24 - inset)),
+          trace);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Antenna oldDelegate) => false;
 }

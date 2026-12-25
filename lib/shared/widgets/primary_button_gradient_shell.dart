@@ -4,7 +4,6 @@ import 'package:profile/core/theme/tokens.dart';
 class PrimaryButtonGradientShell extends StatelessWidget {
   const PrimaryButtonGradientShell({
     super.key,
-    required this.containerKey,
     required this.base,
     required this.scheme,
     required this.hover,
@@ -15,7 +14,6 @@ class PrimaryButtonGradientShell extends StatelessWidget {
     required this.child,
   });
 
-  final Key containerKey;
   final Color base;
   final ColorScheme scheme;
   final bool hover;
@@ -35,13 +33,12 @@ class PrimaryButtonGradientShell extends StatelessWidget {
             ? Color.lerp(base, Colors.black, 0.14)!
             : base;
     return AnimatedContainer(
-      key: containerKey,
-      duration: AppMotion.xs,
+      duration: reduceMotion || isFocused ? Duration.zero : AppMotion.xs,
       curve: Curves.easeOut,
       decoration: BoxDecoration(
         color: fill,
         borderRadius:
-            BorderRadius.circular(isPill ? AppRadius.pill : AppRadius.sm),
+            BorderRadius.circular(isPill ? AppRadius.pill : AppRadius.smd),
         border: Border.all(
           color: isFocused ? scheme.onSurface : fill,
           width: 2,

@@ -30,6 +30,34 @@ class AppLocalizationsCs extends AppLocalizations {
   String get navContact => 'Kontakt';
 
   @override
+  String get coverBrno => 'V Brně osobně od února 2027';
+
+  @override
+  String get roleDetails => 'Podrobnosti o pozici';
+
+  @override
+  String get engineeringDetails => 'Technické podrobnosti';
+
+  @override
+  String get contactMore => 'Další možnosti spojení';
+
+  @override
+  String get roleNatHealth =>
+      'Vedl jsem NFC nároky (E-Health Gate) a BLE telemetrii pro NatRing.';
+
+  @override
+  String get roleEskadenia =>
+      'Refaktoroval jsem nemocniční a univerzitní Flutter aplikace do modulárního MVVM.';
+
+  @override
+  String get roleSolutions =>
+      'Vytvořil jsem sdílený design systém ve Flutteru a akcelerované video příběhy.';
+
+  @override
+  String get roleFais =>
+      'Zvýšil jsem podíl dokončených nákupů a vyřešil problémy se streamováním.';
+
+  @override
   String get navResume => 'Životopis';
 
   @override
@@ -52,6 +80,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get contactCopyAddressBtn => 'Kopírovat adresu';
+
+  @override
+  String get contactCopied => 'Zkopírováno';
+
+  @override
+  String get contactCopyFailed =>
+      'Kopírování se nezdařilo. Vyberte e-mailovou adresu a zkopírujte ji ručně.';
 
   @override
   String get skillsEmptyTitle =>
@@ -171,7 +206,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get viewMyWork => 'Zobrazit práci';
+  String get viewMyWork => 'Prohlédnout projekty';
 
   @override
   String get downloadResume => 'Stáhnout životopis';
@@ -184,17 +219,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'Senior mobilní vývojář. Stavím aplikace ve Flutteru a nativním Androidu, které fungují i offline, pracují s hardwarem zařízení a chrání data uživatelů.';
+      'Vyvíjím bezpečné mobilní systémy pro chytré NFC karty a BLE nositelná zařízení.';
 
   @override
   String get introAvailability =>
-      'Nyní k dispozici pro práci na dálku a zakázky. On-site v Brně od února 2027.';
+      'Sídlím v Ammánu. Mohu ihned pracovat na dálku i na zakázku.';
 
   @override
   String get introEmailMe => 'Napište mi';
 
   @override
-  String get introRoleLine => 'Senior mobilní vývojář';
+  String get introRoleLine => 'Seniorní vývojář pro Flutter a Android';
 
   @override
   String get introWorkEligibility => 'Stěhování do Brna v únoru 2027';
@@ -276,7 +311,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get introTechStack =>
-      'Flutter, Android, iOS, architektura, offline-first, NFC, bezpečnost, real-time systémy';
+      'Flutter, Android (Kotlin), iOS, Clean Architecture, BLoC a GoRouter, offline-first SQLCipher, NFC APDU, BLE a EKG telemetrie, zabezpečení JWT, CI pojistky design systému';
 
   @override
   String get introBasedIn => 'Lokace';
@@ -369,7 +404,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Kritická zdravotnická platforma s NFC kartami pro digitální péči, pojistné nároky a dodržování předpisů.';
+      'Kritická zdravotnická sada: BLE biometrická telemetrie chytrého prstenu (Ring App), NFC čipové karty (E-Health Gate) a soulad s předpisy.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -392,22 +427,55 @@ class AppLocalizationsCs extends AppLocalizations {
       'Udržení 60 snímků za sekundu ve složitých datově náročných nemocničních a univerzitních procesech.';
 
   @override
-  String get projectOutcomeFais =>
-      'Vyšší dokončenost nákupů a méně nedokončených transakcí.';
+  String get projectOutcomeFais => 'Více zákazníků dokončilo nákup.';
 
   @override
-  String get contactHeaderTitle => 'Máte těžký mobilní problém?';
+  String get contactTemplates => 'Návrhy e-mailů';
+
+  @override
+  String get contactRoleDraft => 'Nabídka práce';
+
+  @override
+  String get contactAuditDraft => 'Revize architektury';
+
+  @override
+  String get contactAppDraft => 'Vývoj aplikace';
+
+  @override
+  String get contactAdviceDraft => 'Technická konzultace';
+
+  @override
+  String get contactMailFailure =>
+      'E-mailovou aplikaci se nepodařilo otevřít. Zkopírujte si adresu.';
+
+  @override
+  String get workImplementation => 'Technické řešení';
+
+  @override
+  String get projectOutcomeSolutions =>
+      'Věrnostní i video aplikace byly spuštěny včas.';
+
+  @override
+  String get workSwipe => 'Další projekty zobrazíte přejetím nahoru';
+
+  @override
+  String workPosition(int current, int total) {
+    return 'Projekt $current z $total';
+  }
+
+  @override
+  String get contactHeaderTitle => 'Napište mi';
 
   @override
   String get contactHeaderSubtitle =>
-      'Pošlete mi ho. Přijímám revize mobilní architektury a zakázky a od února 2027 hledám seniorní mobilní roli v Brně. Nejrychleji odpovídám na e-mail.';
+      'Hledáte seniorního mobilního vývojáře nebo plánujete projekt? Napište mi přímo nebo si před odesláním upravte návrh e-mailu.';
 
   @override
   String get skillsHeaderTitle => 'Dovednosti';
 
   @override
   String get skillsHeaderSubtitle =>
-      'S čím pracuji a kde jsem to použil. Vyhledejte nástroj nebo filtrujte podle oblasti.';
+      'S čím pracuji a kde jsem to použil — uspořádáno od mobilních platforem po protokoly a obory.';
 
   @override
   String get sectionSubtitleEngineering =>
@@ -595,40 +663,97 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyRoleFlutterDev => 'Flutter vývojář';
 
   @override
+  String get currencyCacheSample =>
+      'Ukázka na GitHubu · Ukládání měn do SQLite';
+
+  @override
+  String get claimDemoTitle => 'Ukázka offline žádosti';
+
+  @override
+  String get claimOnline => 'Připojeno';
+
+  @override
+  String get claimOffline => 'Bez připojení';
+
+  @override
+  String get claimReady => 'Vzorová žádost je připravena';
+
+  @override
+  String get claimDisconnected => 'Ordinace ztratila připojení.';
+
+  @override
+  String get claimQueued => 'Uloženo v telefonu. Čeká na synchronizaci.';
+
+  @override
+  String get claimSynced => 'Žádost odeslána. Fronta je prázdná.';
+
+  @override
+  String get claimDrop => 'Simulovat výpadek';
+
+  @override
+  String get claimSubmit => 'Odeslat žádost';
+
+  @override
+  String get claimRestore => 'Obnovit připojení';
+
+  @override
+  String get claimReset => 'Zkusit znovu';
+
+  @override
+  String get crashHeading => 'O 35 % nižší míra pádů aplikace';
+
+  @override
+  String get crashBasis =>
+      'Relativní míra pádů během směn v nemocnici. Výchozí hodnota = 100.';
+
+  @override
+  String get crashBefore => 'Před úpravou';
+
+  @override
+  String get crashAfter => 'Po úpravě';
+
+  @override
+  String get aboutRecommendation =>
+      '„Jeho práce je vždy na špičkové úrovni a vítá zpětnou vazbu i návrhy na zlepšení.“';
+
+  @override
+  String get aboutRecommendationSource => 'Doporučení na LinkedInu · překlad';
+
+  @override
   String get studyNatIntro =>
-      'Kritická zdravotnická platforma s NFC čipovými kartami pro největšího správce zdravotního pojištění (TPA) v Jordánsku. Ring App, E-Health Gate a Compliance System — tři koordinovaní klienti na společné architektuře.';
+      'Tři aplikace pro největšího správce zdravotního pojištění v Jordánsku řeší žádosti přes NFC, data z chytrého prstenu a dodržování předpisů.';
 
   @override
   String get studyNatChallenge =>
-      'Papírové nároky zpomalovaly proplácení a vystavovaly největšího jordánského správce zdravotního pojištění podvodům; mnoho klinik navíc mělo nespolehlivé připojení.';
+      'Papírové nároky zpomalovaly proplácení a vystavovaly největšího jordánského správce zdravotního pojištění podvodům, zatímco nepřetržitý tok BLE hrozil kolizemi zápisu v SQLite.';
 
   @override
   String get studyNatBuilt =>
-      'Sadu tří aplikací s NFC čipovými kartami: nativní most APDU v Kotlinu, offline-first synchronizaci přes WorkManager a JWT tokeny vázané na hardware.';
+      'Sadu zdravotnických aplikací: nativní Kotlin ISO-7816 APDU NFC most pro E-Health Gate, BLE telemetrickou pipeline NatRing s TelemetryBloc a živým EKG s dávkovým zápisem do SQLCipher (ADR-0001) a CI hlídanými šablonami AppScreen (ADR-0003), plus synchronizaci na pozadí přes WorkManager a hardwarově vázané JWT.';
 
   @override
   String get studyNatResult =>
-      'Ověření karty za méně než sekundu, nároky, které přežijí výpadky připojení, nula bezpečnostních incidentů a tři klienti na jedné architektuře.';
+      'Okamžité bezkontaktní ověření karty, sjednocené obrazovky NatRing pod CI kontrolami, hardwarové zabezpečení a koordinovaní klienti na jedné architektuře.';
 
   @override
   String get studyNatOutcome1 =>
-      'bezkontaktní ověření karty, od vlajkových po levné telefony';
+      'Okamžité bezkontaktní ověření čipové karty od vlajkových po levné telefony.';
 
   @override
   String get studyNatOutcome2 =>
-      'spolehlivá offline dávková synchronizace při výpadcích připojení';
+      'Sjednocené obrazovky NatRing na CI hlídaných šablonách AppScreen.';
 
   @override
   String get studyNatOutcome3 =>
-      'bezpečnostních incidentů díky tokenům vázaným na hardware';
+      'Ochrana klinických a biometrických toků pomocí hardwarově vázaných JWT.';
 
   @override
   String get studyNatOutcome4 =>
-      'koordinovaní klienti na společné architektuře';
+      'Koordinovaní zdravotničtí klienti nasazení na jedné sdílené architektuře.';
 
   @override
   String get studyEskIntro =>
-      'Výkonná podniková mobilní architektura pro nemocniční informační systémy (HIS) a vzdělávací platformy v regionu MENA. Přestavba monolitického kódu na oddělené, testovatelné balíčky funkcí bez jakéhokoli výpadku provozu.';
+      'Nemocniční a univerzitní aplikace jsem přepracoval modul po modulu při plném provozu produkčních platforem.';
 
   @override
   String get studyEskChallenge =>
@@ -640,19 +765,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      '60 FPS na rozsáhlých tabulkách, o 35 % méně pádů a čtyři nasazené podnikové platformy.';
+      'Plynulé vykreslování rozsáhlých tabulek, vyšší stabilita při dlouhých směnách a nasazené modulární podnikové platformy.';
 
   @override
   String get studyEskOutcome1 =>
-      'stabilní snímková frekvence na rozsáhlých nemocničních tabulkách a grafech';
+      'Plynulé vykreslování rozsáhlých nemocničních tabulek a zdravotních grafů.';
 
   @override
   String get studyEskOutcome2 =>
-      'snížení míry pádů aplikace během mnohahodinových klinických směn';
+      'Vyšší stabilita klientské aplikace během mnohahodinových klinických směn.';
 
   @override
   String get studyEskOutcome4 =>
-      'nasazené podnikové platformy (HIS, klinika, univerzita, škola)';
+      'Nasazené podnikové platformy pro HIS, kliniky, univerzity a školy.';
 
   @override
   String get studySolIntro =>
@@ -660,7 +785,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studySolChallenge =>
-      'Dvě spotřebitelské aplikace (věrnostní odměny a pomíjivé video příběhy) v napjatých termínech, s kamerovým zpracováním, které na různých zařízeních Android unikalo paměť a deformovalo obraz.';
+      'Spotřebitelské aplikace (věrnostní odměny a pomíjivé video příběhy) v napjatých termínech, s kamerovým zpracováním, které na různých zařízeních Android unikalo paměť a deformovalo obraz.';
 
   @override
   String get studySolBuilt =>
@@ -668,22 +793,23 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'Obě aplikace vyšly včas s hodnocením 4,7+ v obchodech, o 40 % rychlejším dodáváním funkcí a bez ztracených snímků v karuselu příběhů.';
+      'Obě aplikace vyšly včas se silným přijetím v obchodech, rychlejším dodáváním funkcí díky sdílenému design systému a plynulým přehráváním příběhů.';
 
   @override
-  String get studySolOutcome1 => 'průměrné hodnocení v App Store a Google Play';
+  String get studySolOutcome1 =>
+      'Silné uživatelské přijetí v App Store i Google Play.';
 
   @override
   String get studySolOutcome2 =>
-      'rychlejší dodávání dalších funkcí díky sdílené knihovně komponent';
+      'Rychlejší dodávání dalších funkcí díky sdílené knihovně komponent.';
 
   @override
   String get studySolOutcome3 =>
-      'ztracených snímků při posouvání karuselu příběhů';
+      'Plynulé posouvání karuselu příběhů bez zadrhávání.';
 
   @override
   String get studySolOutcome4 =>
-      'produkční spotřebitelské aplikace spuštěné současně a včas';
+      'Produkční spotřebitelské aplikace spuštěné společně a včas.';
 
   @override
   String get studyFaisIntro =>
@@ -751,21 +877,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get archTopicState => 'Reaktivní správa stavu (BLoC)';
 
   @override
+  String get archTopicTelemetry => 'BLE telemetrie a EKG';
+
+  @override
+  String get archTopicDesignSystem => 'Design systém a CI pojistky';
+
+  @override
   String get uiReadCaseStudy => 'Číst případovou studii';
 
   @override
-  String get projectNameNatHealth => 'Mobilní sada NatHealth';
+  String get projectNameNatHealth => 'NFC a nositelná elektronika';
 
   @override
-  String get projectNameEskadenia =>
-      'Podnikové systémy pro e-learning a zdravotnictví';
+  String get projectNameEskadenia => 'Aplikace pro nemocnice a školy';
 
   @override
-  String get projectNameSolutions =>
-      'Věrnostní program a aplikace s dočasnými příběhy';
+  String get projectNameSolutions => 'Věrnostní program a videa';
 
   @override
-  String get projectNameFais => 'Klienti pro m-commerce a streamování médií';
+  String get projectNameFais => 'Platby a streamování';
 
   @override
   String get uiPortfolioSections => 'Sekce portfolia';
@@ -821,22 +951,20 @@ class AppLocalizationsCs extends AppLocalizations {
   String get projectFigureValueNatHealth => '400 000+';
 
   @override
-  String get projectFigureLabelNatHealth =>
-      'pojištěnců v Jordánsku, Palestině a Iráku. Papírové nároky nahradily NFC karty.';
+  String get projectFigureLabelNatHealth => 'pojištěnců ve třech zemích';
 
   @override
   String get projectFigureValueEskadenia => '35 %';
 
   @override
-  String get projectFigureLabelEskadenia =>
-      'méně pádů a stabilních 60 FPS v hustých nemocničních tabulkách.';
+  String get projectFigureLabelEskadenia => 'méně pádů';
 
   @override
   String get projectFigureValueSolutions => '4,7+';
 
   @override
   String get projectFigureLabelSolutions =>
-      'hvězdičky v obchodě. Obě aplikace vydány včas.';
+      'průměrné hodnocení v obou obchodech';
 
   @override
   String get heroFactAvailableLabel => 'Dostupnost';
@@ -883,15 +1011,15 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'Papírové nároky, riziko podvodů a nespolehlivé připojení klinik zpomalovaly zpracování pojistných nároků.';
+      'Papírové formuláře a ruční ověřování zpomalovaly vyřizování žádostí a zvyšovaly riziko podvodů.';
 
   @override
   String get projectSystemNatHealth =>
-      'Kotlin NFC most ke čipovým kartám, JWT s vazbou na zařízení a offline-first fronta WorkManager.';
+      'Kotlin ISO-7816 NFC a JWT pro E-Health Gate; NatRing BLE + TelemetryBloc s 2s dávkovaným SQLCipher a WorkManager synchronizací.';
 
   @override
   String get projectRoleNatHealth =>
-      'Vedl jsem architekturu aplikace, nativní NFC integraci a zabezpečení.';
+      'Vedl jsem mobilní architekturu napříč E-Health Gate (NFC/JWT) a NatRing (BLE/BLoC telemetrie).';
 
   @override
   String get projectProblemEskadenia =>
@@ -936,7 +1064,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get aboutStoryShort =>
-      'V mobilním vývoji jsem začal v roce 2021. Od té doby se moje práce stále posouvá níž v zásobníku, od obrazovek k nativní, bezpečnostní a synchronizační vrstvě pod nimi. Nevadí mi převzít složitý starší systém a nechat ho modulární a testovatelný.';
+      'Od roku 2021 vyvíjím aplikace pro zdravotnictví, školství a obchod. Dnes se soustředím na hardwarové zabezpečení, NFC karty a BLE biometrickou telemetrii.';
 
   @override
   String projectCopyCaseStudyLink(String project) {
@@ -951,4 +1079,47 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get archUsedAtLabel => 'Použito v';
+
+  @override
+  String get demoPreviewEn => 'Náhled přehledu prodeje v angličtině';
+
+  @override
+  String get demoPreviewAr => 'Náhled přehledu prodeje v arabštině';
+
+  @override
+  String get demoDashboard => 'Přehled prodeje v aplikaci Mizan';
+
+  @override
+  String get demoLiveEyebrow => 'Ukázka ve Flutter Web';
+
+  @override
+  String get demoJordanErpTitle => 'Mizan ERP';
+
+  @override
+  String get demoJordanErpDesc =>
+      'Přepínejte role a prozkoumejte prodej, sklad a simulovanou fakturaci JoFotara u jordánského distributora.';
+
+  @override
+  String get demoLaunchLive => 'Spustit živou ukázku';
+
+  @override
+  String get demoSourceRepo => 'Repozitář GitHub';
+
+  @override
+  String get demoSimulatedNote => 'Ukázková data';
+
+  @override
+  String get workPrevProject => 'Předchozí projekt';
+
+  @override
+  String get workNextProject => 'Další projekt';
+
+  @override
+  String get workLiveDemoBadge => 'ŽIVĚ';
+
+  @override
+  String get workHeaderSubtitle => 'Čtyři případové studie a živá ukázka';
+
+  @override
+  String get studyDiscussProject => 'Probrat podobný projekt';
 }

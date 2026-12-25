@@ -274,6 +274,10 @@ class _Masthead extends StatelessWidget {
             height: isDesktop ? 180 : 130,
             width: double.infinity,
             decoration: BoxDecoration(
+              color: AppColors.darkNight,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+            ),
+            foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.card),
               border: Border.all(
                 color: scheme.primary.withValues(alpha: 0.3),
@@ -284,6 +288,7 @@ class _Masthead extends StatelessWidget {
               child: RetryingAssetImage(
                 'assets/images/projects/fais.webp',
                 fit: BoxFit.cover,
+                cacheWidth: 1200,
                 excludeFromSemantics: true,
               ),
             ),

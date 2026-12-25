@@ -1,7 +1,7 @@
 /// Typography. One family (Readex Pro, Latin + Arabic + Czech) carries
 /// everything; weight and size do the work a display face used to.
 ///
-/// Seven steps, nothing below 12px. Clamp at call site when responsive.
+/// Nothing below 12px. Clamp at call site when responsive.
 class AppTypography {
   AppTypography._();
 
@@ -13,15 +13,14 @@ class AppTypography {
   /// line, APDU bytes) — never for ordinary labels.
   static const String monoFont = 'ShareTechMono';
 
-  /// Tenada, kept for the cover alone: the outlined ABDALLAH wordmark and
-  /// the ALHYARI subline of the original intro. Nowhere else.
-  static const String wordmarkFont = 'Tenada';
-
   static const double label = 12; // meta, chips, captions
+  static const double caption = 13;
   static const double body = 14;
+  static const double listTitle = 15;
   static const double lead = 16; // intro paragraphs, card titles
   static const double title = 20;
   static const double heading = 28;
+  static const double projectTitle = 32;
   static const double display = 40; // section titles
   static const double hero = 64; // cover statement
   // Credential card design units. The card is scaled as one object, so

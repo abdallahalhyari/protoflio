@@ -1,0 +1,199 @@
+import 'package:flutter/material.dart';
+import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
+import 'package:profile/core/theme/tokens.dart';
+
+enum _TelemetryStage { stream, mapper, batch, bloc }
+
+/// Interactive walkthrough of NatRing's BLE telemetry ingestion pipeline
+/// (ADR-0001 single-writer 2s SQLCipher batching + ADR-0004 unified TelemetryBloc).
+class NatRingTelemetryDemo extends StatefulWidget {
+  const NatRingTelemetryDemo({super.key});
+
+  @override
+  State<NatRingTelemetryDemo> createState() => _NatRingTelemetryDemoState();
+}
+
+class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
+  _TelemetryStage _stage = _TelemetryStage.stream;
+
+  static const _stages = [
+    (
+      _TelemetryStage.stream,
+      '01',
+      'BLE Burst',
+      Icons.bluetooth_connected_rounded,
+      'NatRing streams raw HR, SpO2, HRV, and 30s ECG frames over BLE GATT notifications.',
+      'Step 1: Parse packets',
+    ),
+    (
+      _TelemetryStage.mapper,
+      '02',
+      'TelemetryMapper',
+      Icons.tune_rounded,
+      'Typed metric processors validate packet checksums and normalize BleEventDto frames off the UI thread.',
+      'Step 2: Buffer 2s batch',
+    ),
+    (
+      _TelemetryStage.batch,
+      '03',
+      '2s SQLCipher Batch',
+      Icons.storage_rounded,
+      'VitalsIngestionService flushes buffered vitals in one atomic AES-256 SQLCipher write (ADR-0001), eliminating dual-write locks.',
+      'Step 3: Emit to TelemetryBloc',
+    ),
+    (
+      _TelemetryStage.bloc,
+      '04',
+      'Live 30s ECG UI',
+      Icons.monitor_heart_rounded,
+      'Unified TelemetryBloc (ADR-0004) pushes scoped BlocSelector updates to live ECG waveforms and FHIR/PDF exports.',
+      'Replay pipeline',
+    ),
+  ];
+
+  void _advance() {
+    SoundService.instance.playClick();
+    final nextIndex = (_stage.index + 1) % _stages.length;
+    if (nextIndex == 1) {
+      Analytics.event('case_study_demo_start',
+          params: {'study': 'nathealth_natring'});
+    } else if (nextIndex == _stages.length - 1) {
+      Analytics.event('case_study_demo_complete',
+          params: {'study': 'nathealth_natring'});
+    }
+    setState(() => _stage = _TelemetryStage.values[nextIndex]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = AppMedia.reduceMotion(context);
+    final scheme = Theme.of(context).colorScheme;
+    final (_, indexLabel, title, icon, detail, nextAction) =
+        _stages[_stage.index];
+    final progress = (_stage.index + 1) / _stages.length;
+
+    final header = Row(
+      children: [
+        Icon(icon, size: 17, color: context.sequenceLine),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text(
+            'Interactive trace · $indexLabel / 04 · $title',
+            style: TextStyle(
+              fontSize: AppTypography.body,
+              fontWeight: FontWeight.w700,
+              color: context.onSurface,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ],
+    );
+
+    final actionButton = FilledButton.icon(
+      key: const Key('natring_demo_step_btn'),
+      onPressed: _advance,
+      icon: Icon(
+        _stage == _TelemetryStage.bloc
+            ? Icons.replay_rounded
+            : Icons.play_arrow_rounded,
+        size: 16,
+      ),
+      label: Text(nextAction),
+      style: FilledButton.styleFrom(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        minimumSize: const Size(0, 44),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+      ),
+    );
+
+    return Container(
+      key: const Key('natring_telemetry_demo'),
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: context.cardGlass,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(color: context.glassBorderStrong),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final inline = constraints.maxWidth >= 560 &&
+                  MediaQuery.textScalerOf(context).scale(14) <= 18;
+              if (inline) {
+                return Row(
+                  children: [
+                    Expanded(child: header),
+                    const SizedBox(width: AppSpacing.sm),
+                    actionButton,
+                  ],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  header,
+                  const SizedBox(height: AppSpacing.sm),
+                  actionButton,
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.xs),
+            child: ColoredBox(
+              color: context.glassBorder,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: progress),
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                builder: (_, factor, bar) => FractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: factor,
+                  child: bar,
+                ),
+                child: ColoredBox(
+                  color: context.sequenceLine,
+                  child: const SizedBox(height: 4),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Semantics(
+            liveRegion: true,
+            child: AnimatedSwitcher(
+              duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+              switchInCurve: AppMotion.easeOutSnappy,
+              switchOutCurve: AppMotion.easeOutSnappy,
+              child: Align(
+                key: ValueKey<_TelemetryStage>(_stage),
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  detail,
+                  style: TextStyle(
+                    fontSize: AppTypography.body,
+                    height: 1.5,
+                    color: context.mutedText,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

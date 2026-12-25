@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -142,6 +139,54 @@ abstract class AppLocalizations {
   /// **'Contact'**
   String get navContact;
 
+  /// No description provided for @coverBrno.
+  ///
+  /// In en, this message translates to:
+  /// **'On-site in Brno from February 2027'**
+  String get coverBrno;
+
+  /// No description provided for @roleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Role details'**
+  String get roleDetails;
+
+  /// No description provided for @engineeringDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get engineeringDetails;
+
+  /// No description provided for @contactMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to connect'**
+  String get contactMore;
+
+  /// No description provided for @roleNatHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Led ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing BLE telemetry.'**
+  String get roleNatHealth;
+
+  /// No description provided for @roleEskadenia.
+  ///
+  /// In en, this message translates to:
+  /// **'Refactored hospital and university Flutter apps into modular MVVM packages.'**
+  String get roleEskadenia;
+
+  /// No description provided for @roleSolutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Built a reusable Flutter design system and hardware-accelerated video stories.'**
+  String get roleSolutions;
+
+  /// No description provided for @roleFais.
+  ///
+  /// In en, this message translates to:
+  /// **'Improved checkout completion and resolved streaming issues.'**
+  String get roleFais;
+
   /// No description provided for @navResume.
   ///
   /// In en, this message translates to:
@@ -189,6 +234,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy address'**
   String get contactCopyAddressBtn;
+
+  /// No description provided for @contactCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get contactCopied;
+
+  /// No description provided for @contactCopyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t copy. Select the email address and copy it manually.'**
+  String get contactCopyFailed;
 
   /// No description provided for @skillsEmptyTitle.
   ///
@@ -397,7 +454,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewMyWork.
   ///
   /// In en, this message translates to:
-  /// **'View my work'**
+  /// **'View work'**
   String get viewMyWork;
 
   /// No description provided for @downloadResume.
@@ -421,19 +478,19 @@ abstract class AppLocalizations {
   /// No description provided for @introSummary.
   ///
   /// In en, this message translates to:
-  /// **'Senior mobile engineer. I build Flutter and native Android apps that keep working offline, work with the device hardware and keep user data secure.'**
+  /// **'I build secure mobile systems for NFC smart cards and BLE wearables.'**
   String get introSummary;
 
   /// No description provided for @introAvailability.
   ///
   /// In en, this message translates to:
-  /// **'Available now for remote and contract work. On-site in Brno from February 2027.'**
+  /// **'Based in Amman. Available now for remote and contract work.'**
   String get introAvailability;
 
   /// No description provided for @introEmailMe.
   ///
   /// In en, this message translates to:
-  /// **'Email me'**
+  /// **'Start a conversation'**
   String get introEmailMe;
 
   /// Intro cover copy (the original design); introSeniorEngineer carries the site-wide wording.
@@ -589,7 +646,7 @@ abstract class AppLocalizations {
   /// No description provided for @introTechStack.
   ///
   /// In en, this message translates to:
-  /// **'Flutter, Android, iOS, architecture, offline-first, NFC, security, real-time systems'**
+  /// **'Flutter, Android (Kotlin), iOS, Clean Architecture, BLoC & GoRouter, offline-first SQLCipher, NFC APDU, BLE & ECG telemetry, JWT security, CI design-system guardrails'**
   String get introTechStack;
 
   /// No description provided for @introBasedIn.
@@ -751,7 +808,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTaglineNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Mission-critical NFC smart-card healthcare platform for mobile care, digital claims, and regulatory compliance.'**
+  /// **'Mission-critical healthcare suite: NatRing BLE smart-ring biometric telemetry (TelemetryBloc), E-Health Gate NFC smart-card claims, and regulatory compliance.'**
   String get projectTaglineNatHealth;
 
   /// No description provided for @projectTaglineEskadenia.
@@ -781,25 +838,85 @@ abstract class AppLocalizations {
   /// No description provided for @projectOutcomeEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Sustained 60fps across complex, data-heavy hospital and university workflows.'**
+  /// **'Smooth rendering and stronger stability across dense hospital and university workflows.'**
   String get projectOutcomeEskadenia;
 
   /// No description provided for @projectOutcomeFais.
   ///
   /// In en, this message translates to:
-  /// **'Improved checkout completion and reduced abandoned transactions.'**
+  /// **'More shoppers completed checkout.'**
   String get projectOutcomeFais;
+
+  /// No description provided for @contactTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Email drafts'**
+  String get contactTemplates;
+
+  /// No description provided for @contactRoleDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Job opportunity'**
+  String get contactRoleDraft;
+
+  /// No description provided for @contactAuditDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture review'**
+  String get contactAuditDraft;
+
+  /// No description provided for @contactAppDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'App development'**
+  String get contactAppDraft;
+
+  /// No description provided for @contactAdviceDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical advice'**
+  String get contactAdviceDraft;
+
+  /// No description provided for @contactMailFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open your email app. Copy the address instead.'**
+  String get contactMailFailure;
+
+  /// No description provided for @workImplementation.
+  ///
+  /// In en, this message translates to:
+  /// **'How I built it'**
+  String get workImplementation;
+
+  /// No description provided for @projectOutcomeSolutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Launched both the loyalty and video apps on schedule.'**
+  String get projectOutcomeSolutions;
+
+  /// No description provided for @workSwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for more projects'**
+  String get workSwipe;
+
+  /// No description provided for @workPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Project {current} of {total}'**
+  String workPosition(int current, int total);
 
   /// No description provided for @contactHeaderTitle.
   ///
   /// In en, this message translates to:
-  /// **'Have a difficult mobile problem?'**
+  /// **'Start a conversation'**
   String get contactHeaderTitle;
 
   /// No description provided for @contactHeaderSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Send it over. I take on mobile architecture reviews and contract work now, and I am looking for a senior mobile role in Brno from February 2027. Email gets the fastest reply.'**
+  /// **'Hiring for a senior mobile role or planning a project? Write directly or choose an email draft to edit before sending.'**
   String get contactHeaderSubtitle;
 
   /// No description provided for @skillsHeaderTitle.
@@ -811,7 +928,7 @@ abstract class AppLocalizations {
   /// No description provided for @skillsHeaderSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'What I work with and where I used it. Search a tool or filter by area.'**
+  /// **'What I work with and where I used it — organized from mobile platforms down to protocols and domains.'**
   String get skillsHeaderSubtitle;
 
   /// No description provided for @sectionSubtitleEngineering.
@@ -1144,58 +1261,166 @@ abstract class AppLocalizations {
   /// **'Flutter developer'**
   String get studyRoleFlutterDev;
 
+  /// No description provided for @currencyCacheSample.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sample · Caching currencies in SQLite'**
+  String get currencyCacheSample;
+
+  /// No description provided for @claimDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline claim demo'**
+  String get claimDemoTitle;
+
+  /// No description provided for @claimOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get claimOnline;
+
+  /// No description provided for @claimOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get claimOffline;
+
+  /// No description provided for @claimReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample claim ready'**
+  String get claimReady;
+
+  /// No description provided for @claimDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'The clinic lost its connection.'**
+  String get claimDisconnected;
+
+  /// No description provided for @claimQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the phone. Waiting to sync.'**
+  String get claimQueued;
+
+  /// No description provided for @claimSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim synced. Queue empty.'**
+  String get claimSynced;
+
+  /// No description provided for @claimDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate outage'**
+  String get claimDrop;
+
+  /// No description provided for @claimSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit claim'**
+  String get claimSubmit;
+
+  /// No description provided for @claimRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get claimRestore;
+
+  /// No description provided for @claimReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get claimReset;
+
+  /// No description provided for @crashHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'35% lower crash rate'**
+  String get crashHeading;
+
+  /// No description provided for @crashBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative crash rate during clinical shifts. Baseline = 100.'**
+  String get crashBasis;
+
+  /// No description provided for @crashBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get crashBefore;
+
+  /// No description provided for @crashAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get crashAfter;
+
+  /// No description provided for @aboutRecommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'“his work is always on top, and he welcomes any feedback and improvement.”'**
+  String get aboutRecommendation;
+
+  /// No description provided for @aboutRecommendationSource.
+  ///
+  /// In en, this message translates to:
+  /// **'LinkedIn recommendation'**
+  String get aboutRecommendationSource;
+
   /// No description provided for @studyNatIntro.
   ///
   /// In en, this message translates to:
-  /// **'Mission-critical NFC smart-card healthcare platform serving Jordan\'s largest health-insurance TPA. Ring App, E-Health Gate, and Compliance System — shipped as three coordinated clients on a shared architecture.'**
+  /// **'Three apps for Jordan’s largest health insurance administrator handle NFC claims, smart-ring readings and compliance.'**
   String get studyNatIntro;
 
   /// No description provided for @studyNatChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, and many clinics had unreliable connectivity.'**
+  /// **'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, while continuous wearable streams risked local database contention.'**
   String get studyNatChallenge;
 
   /// No description provided for @studyNatBuilt.
   ///
   /// In en, this message translates to:
-  /// **'A three-app NFC smart-card suite: a native Kotlin APDU bridge, an offline-first WorkManager sync pipeline, and hardware-bound JWT tokens.'**
+  /// **'A multi-app healthcare suite: a native Kotlin ISO-7816 APDU NFC bridge for E-Health Gate, NatRing\'s BLE smart-ring telemetry & live ECG TelemetryBloc pipeline with batched SQLCipher ingestion (ADR-0001) and CI-enforced AppScreen templates (ADR-0003), plus WorkManager background sync and hardware-bound JWTs.'**
   String get studyNatBuilt;
 
   /// No description provided for @studyNatResult.
   ///
   /// In en, this message translates to:
-  /// **'Card verification in under a second, claims that survive connectivity drops, zero security breaches, and three clients shipped on one architecture.'**
+  /// **'Instant contactless card verification, unified NatRing screens under CI guardrails, hardware-bound security, and coordinated clients on one architecture.'**
   String get studyNatResult;
 
   /// No description provided for @studyNatOutcome1.
   ///
   /// In en, this message translates to:
-  /// **'contactless card verification, flagship to budget handsets'**
+  /// **'Instant contactless smart-card verification from flagship to budget handsets.'**
   String get studyNatOutcome1;
 
   /// No description provided for @studyNatOutcome2.
   ///
   /// In en, this message translates to:
-  /// **'reliable offline batch sync during connectivity drops'**
+  /// **'Unified NatRing feature screens onto CI-enforced AppScreen templates.'**
   String get studyNatOutcome2;
 
   /// No description provided for @studyNatOutcome3.
   ///
   /// In en, this message translates to:
-  /// **'security breaches under hardware-bound token lifecycle'**
+  /// **'Protected clinical and biometric flows under a hardware-bound JWT lifecycle.'**
   String get studyNatOutcome3;
 
   /// No description provided for @studyNatOutcome4.
   ///
   /// In en, this message translates to:
-  /// **'coordinated clients shipped on the shared architecture'**
+  /// **'Coordinated healthcare clients shipped on one shared modular architecture.'**
   String get studyNatOutcome4;
 
   /// No description provided for @studyEskIntro.
   ///
   /// In en, this message translates to:
-  /// **'High-performance enterprise mobile architecture powering Hospital Information Systems (HIS) and Education platforms across the MENA region. Rebuilt legacy monolithic codebases into decoupled, testable feature packages with zero operational downtime.'**
+  /// **'I rebuilt hospital and university apps module by module, keeping production platforms running throughout the rollout.'**
   String get studyEskIntro;
 
   /// No description provided for @studyEskChallenge.
@@ -1213,25 +1438,25 @@ abstract class AppLocalizations {
   /// No description provided for @studyEskResult.
   ///
   /// In en, this message translates to:
-  /// **'60 FPS on dense data tables, 35% fewer crashes, and four enterprise platforms deployed.'**
+  /// **'Smooth rendering on dense clinical tables, stronger stability across long ward shifts, and modular enterprise platforms deployed.'**
   String get studyEskResult;
 
   /// No description provided for @studyEskOutcome1.
   ///
   /// In en, this message translates to:
-  /// **'sustained frame rate on dense hospital data tables and medical charts'**
+  /// **'Smooth frame pacing on dense hospital data tables and medical charts.'**
   String get studyEskOutcome1;
 
   /// No description provided for @studyEskOutcome2.
   ///
   /// In en, this message translates to:
-  /// **'reduction in client-side crash rate across multi-hour clinical shifts'**
+  /// **'Higher client-side stability across multi-hour clinical shifts.'**
   String get studyEskOutcome2;
 
   /// No description provided for @studyEskOutcome4.
   ///
   /// In en, this message translates to:
-  /// **'enterprise platforms deployed (HIS, Clinic, University, School)'**
+  /// **'Enterprise platforms deployed across HIS, Clinic, University, and School workflows.'**
   String get studyEskOutcome4;
 
   /// No description provided for @studySolIntro.
@@ -1243,7 +1468,7 @@ abstract class AppLocalizations {
   /// No description provided for @studySolChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Two consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.'**
+  /// **'Consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.'**
   String get studySolChallenge;
 
   /// No description provided for @studySolBuilt.
@@ -1255,31 +1480,31 @@ abstract class AppLocalizations {
   /// No description provided for @studySolResult.
   ///
   /// In en, this message translates to:
-  /// **'Both apps launched on schedule with a 4.7+ store rating, 40% faster feature turnaround, and zero dropped frames in the story carousel.'**
+  /// **'Both apps launched on schedule with strong store reception, faster feature turnaround via a shared design system, and smooth story playback.'**
   String get studySolResult;
 
   /// No description provided for @studySolOutcome1.
   ///
   /// In en, this message translates to:
-  /// **'average star rating across iOS App Store and Google Play'**
+  /// **'Strong user reception across both iOS App Store and Google Play.'**
   String get studySolOutcome1;
 
   /// No description provided for @studySolOutcome2.
   ///
   /// In en, this message translates to:
-  /// **'reduction in subsequent feature turnaround time via shared component library'**
+  /// **'Faster subsequent feature delivery through the shared component library.'**
   String get studySolOutcome2;
 
   /// No description provided for @studySolOutcome3.
   ///
   /// In en, this message translates to:
-  /// **'dropped frames during horizontal story carousel gesture navigation'**
+  /// **'Smooth horizontal story carousel navigation without frame stutter.'**
   String get studySolOutcome3;
 
   /// No description provided for @studySolOutcome4.
   ///
   /// In en, this message translates to:
-  /// **'production consumer applications launched simultaneously on schedule'**
+  /// **'Production consumer applications launched together on schedule.'**
   String get studySolOutcome4;
 
   /// No description provided for @studyFaisIntro.
@@ -1396,6 +1621,18 @@ abstract class AppLocalizations {
   /// **'State management (BLoC)'**
   String get archTopicState;
 
+  /// No description provided for @archTopicTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE telemetry & ECG'**
+  String get archTopicTelemetry;
+
+  /// No description provided for @archTopicDesignSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Design system & guardrails'**
+  String get archTopicDesignSystem;
+
   /// No description provided for @uiReadCaseStudy.
   ///
   /// In en, this message translates to:
@@ -1405,25 +1642,25 @@ abstract class AppLocalizations {
   /// No description provided for @projectNameNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'NatHealth Mobile Suite'**
+  /// **'NFC claims and wearables'**
   String get projectNameNatHealth;
 
   /// No description provided for @projectNameEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'E-Learning & Healthcare Enterprise Suite'**
+  /// **'Hospital and university apps'**
   String get projectNameEskadenia;
 
   /// No description provided for @projectNameSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Loyalty Rewards & Ephemeral Social Media Apps'**
+  /// **'Loyalty and video stories'**
   String get projectNameSolutions;
 
   /// No description provided for @projectNameFais.
   ///
   /// In en, this message translates to:
-  /// **'M-Commerce & Media-Streaming Clients'**
+  /// **'Checkout and streaming'**
   String get projectNameFais;
 
   /// No description provided for @uiPortfolioSections.
@@ -1531,7 +1768,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectFigureLabelNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'beneficiaries served across Jordan, Palestine and Iraq. Paper claims replaced by NFC cards.'**
+  /// **'beneficiaries across three countries'**
   String get projectFigureLabelNatHealth;
 
   /// No description provided for @projectFigureValueEskadenia.
@@ -1543,7 +1780,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectFigureLabelEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'fewer crashes, with a steady 60 FPS on dense hospital data tables.'**
+  /// **'fewer crashes'**
   String get projectFigureLabelEskadenia;
 
   /// No description provided for @projectFigureValueSolutions.
@@ -1555,7 +1792,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectFigureLabelSolutions.
   ///
   /// In en, this message translates to:
-  /// **'star store rating. Both apps shipped on time.'**
+  /// **'average rating across both app stores'**
   String get projectFigureLabelSolutions;
 
   /// No description provided for @heroFactAvailableLabel.
@@ -1639,19 +1876,19 @@ abstract class AppLocalizations {
   /// No description provided for @projectProblemNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Paper claims, fraud risk and unreliable clinic connectivity slowed insurance claim processing.'**
+  /// **'Paper forms and manual verification slowed claims processing and invited fraud.'**
   String get projectProblemNatHealth;
 
   /// No description provided for @projectSystemNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Kotlin NFC bridge to smart cards, JWT with device binding, and an offline-first WorkManager queue.'**
+  /// **'Kotlin ISO-7816 NFC & JWT for E-Health Gate; NatRing BLE + TelemetryBloc with 2s-batched SQLCipher and WorkManager sync.'**
   String get projectSystemNatHealth;
 
   /// No description provided for @projectRoleNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Led mobile architecture, native NFC integration and security.'**
+  /// **'Led mobile architecture across E-Health Gate (NFC/JWT) and NatRing (BLE/BLoC telemetry).'**
   String get projectRoleNatHealth;
 
   /// No description provided for @projectProblemEskadenia.
@@ -1717,7 +1954,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutStoryShort.
   ///
   /// In en, this message translates to:
-  /// **'I started in mobile in 2021. Since then my work has moved steadily down the stack, from screens to the native, security and sync layers underneath. I am comfortable inheriting a complicated legacy system and leaving it modular and testable.'**
+  /// **'Since 2021, I’ve built mobile apps for healthcare, education and commerce. Today I focus on hardware-bound security, NFC smart-card claims, and BLE biometric telemetry.'**
   String get aboutStoryShort;
 
   /// No description provided for @projectCopyCaseStudyLink.
@@ -1743,6 +1980,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Used at'**
   String get archUsedAtLabel;
+
+  /// No description provided for @demoPreviewEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the sales dashboard in English'**
+  String get demoPreviewEn;
+
+  /// No description provided for @demoPreviewAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the sales dashboard in Arabic'**
+  String get demoPreviewAr;
+
+  /// No description provided for @demoDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan sales dashboard'**
+  String get demoDashboard;
+
+  /// No description provided for @demoLiveEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Web demo'**
+  String get demoLiveEyebrow;
+
+  /// No description provided for @demoJordanErpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan ERP'**
+  String get demoJordanErpTitle;
+
+  /// No description provided for @demoJordanErpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch roles to explore sales, inventory and simulated JoFotara invoicing for a distributor in Jordan.'**
+  String get demoJordanErpDesc;
+
+  /// No description provided for @demoLaunchLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch live demo'**
+  String get demoLaunchLive;
+
+  /// No description provided for @demoSourceRepo.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub repository'**
+  String get demoSourceRepo;
+
+  /// No description provided for @demoSimulatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get demoSimulatedNote;
+
+  /// No description provided for @workPrevProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous project'**
+  String get workPrevProject;
+
+  /// No description provided for @workNextProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Next project'**
+  String get workNextProject;
+
+  /// No description provided for @workLiveDemoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get workLiveDemoBadge;
+
+  /// No description provided for @workHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Four case studies and a live demo'**
+  String get workHeaderSubtitle;
+
+  /// No description provided for @studyDiscussProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss a similar project'**
+  String get studyDiscussProject;
 }
 
 class _AppLocalizationsDelegate

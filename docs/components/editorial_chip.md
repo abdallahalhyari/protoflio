@@ -7,7 +7,7 @@ Consolidates ~40 hand-rolled `Container(padding, decoration, Row(icon, text))` c
 ## Import
 
 ```dart
-import 'package:profile/module/home/widget/editorial_chip.dart';
+import 'package:profile/shared/widgets/editorial_chip.dart';
 ```
 
 ## Tones (semantic color slots)
@@ -26,8 +26,9 @@ import 'package:profile/module/home/widget/editorial_chip.dart';
 | Variant | Fill | Border | Foreground |
 |---|---|---|---|
 | `filled` (default) | tint × 0.18/0.14 | tint × 0.5/0.4 | tint |
-| `outline` | transparent | tint × 0.6/0.5 | tint |
-| `glass` | white × 0.05/0.85 | white × 0.12 / slate200 | white / slate900 |
+| `outline` (neutral, static) | `context.tonalSurface` | none | `context.mutedText` |
+| `outline` (interactive / toned) | transparent | tint × 0.6/0.5 | tint |
+| `glass` | `context.cardGlass` | `context.divider` | `context.onSurface` |
 
 ## Props
 

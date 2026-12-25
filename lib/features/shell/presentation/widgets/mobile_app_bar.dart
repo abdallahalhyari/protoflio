@@ -35,7 +35,6 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
     final tight = AppBreakpoints.isCompact(context) ||
         MediaQuery.textScalerOf(context).scale(1) > 1.15;
     final ultraTight = MediaQuery.sizeOf(context).width < 360;
-    final primary = Theme.of(context).colorScheme.primary;
 
     return RepaintBoundary(
       child: ConditionalBlur(
@@ -50,17 +49,8 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
           decoration: BoxDecoration(
             color: context.glassSurface,
             border: Border(
-              bottom: BorderSide(
-                color: primary.withValues(alpha: isDark ? 0.28 : 0.16),
-              ),
+              bottom: BorderSide(color: context.divider),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: isDark ? AppColors.shadowMedium : AppColors.shadowSoft,
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: Row(
             children: [

@@ -57,6 +57,7 @@ class Analytics {
     }
   }
 
+  static void ctaStartConversation() => event('cta_start_conversation');
   static void ctaEmail() => event('cta_email');
   static void ctaCvDownload() => event('cta_cv_download');
   static void ctaResume() => event('cta_resume');

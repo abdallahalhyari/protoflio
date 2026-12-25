@@ -14,6 +14,10 @@ String architectureTopicLabel(AppLocalizations l10n, String title) {
       return l10n.archTopicKeystore;
     case 'Reactive State Management (BLoC)':
       return l10n.archTopicState;
+    case 'BLE Smart-Ring Telemetry & ECG Pipeline':
+      return l10n.archTopicTelemetry;
+    case 'Design-System Governance & Guardrails':
+      return l10n.archTopicDesignSystem;
     default:
       return title;
   }

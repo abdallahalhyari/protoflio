@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
@@ -5,6 +6,7 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
 
 /// Bottom-of-page navigation: shows the three sibling case studies with
 /// tap-to-navigate cards. Encourages recruiters to keep reading after
@@ -22,9 +24,9 @@ class RelatedCaseStudies extends StatelessWidget {
   /// The stack each study is about. Titles are the Work cards' own,
   /// translated, so a project goes by one name everywhere.
   static const Map<String, String> _subtitles = {
-    'nathealth': 'ISO-7816 APDU, WorkManager, JWT Keystore',
-    'eskadenia': 'MVVM refactor, 60fps, -35% crashes',
-    'solutions': 'Design system, Camera pipeline, AWS S3',
+    'nathealth': 'ISO-7816 APDU, NatRing BLE, JWT Keystore',
+    'eskadenia': 'Modular MVVM refactor, HIS & LMS clients',
+    'solutions': 'Shared design system, Camera pipeline, AWS S3',
     'fais': 'Checkout funnel, Idempotent APIs, Media',
   };
 
@@ -89,78 +91,101 @@ class _RelatedCard extends StatefulWidget {
 
 class _RelatedCardState extends State<_RelatedCard> {
   bool _hovered = false;
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final isDark = context.isDarkMode;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     // A button named by its title and subtitle, reachable by keyboard (it
     // was a bare GestureDetector); focus lights it up like hover.
     return Semantics(
       button: true,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: () => CaseStudyRouter.replace(context, widget.slug),
-            onFocusChange: (focused) => setState(() => _hovered = focused),
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            child: AnimatedContainer(
-              duration: AppMotion.cardHover,
-              curve: AppMotion.emphasizedDecel,
-              padding: const EdgeInsets.all(AppSpacing.md),
-              decoration: BoxDecoration(
-                color: _hovered
-                    ? scheme.primary.withValues(alpha: isDark ? 0.10 : 0.08)
-                    : (isDark
-                        ? Colors.white.withValues(alpha: 0.03)
-                        : Colors.white.withValues(alpha: 0.7)),
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                border: Border.all(
-                  color: scheme.primary.withValues(
-                      alpha: _hovered ? 0.55 : (isDark ? 0.15 : 0.2)),
-                  width: _hovered ? 1.5 : 1,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: AnimatedScale(
+          scale: _pressed && !reduceMotion ? 0.985 : 1.0,
+          duration: reduceMotion
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
+          curve: AppMotion.easeOutSnappy,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTapDown: (_) => setState(() => _pressed = true),
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              onTap: () => CaseStudyRouter.replace(context, widget.slug),
+              onFocusChange: (focused) => setState(() => _hovered = focused),
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              child: AnimatedContainer(
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                padding: const EdgeInsets.all(AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: _hovered
+                      ? scheme.primary.withValues(alpha: isDark ? 0.10 : 0.08)
+                      : (isDark
+                          ? Colors.white.withValues(alpha: 0.03)
+                          : Colors.white.withValues(alpha: 0.7)),
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  // Constant width avoids border jitter on hover.
+                  border: Border.all(
+                    color: scheme.primary.withValues(
+                        alpha: _hovered ? 0.6 : (isDark ? 0.18 : 0.22)),
+                    width: 1.5,
+                  ),
                 ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.data.title,
-                          style: TextStyle(
-                            fontFamily: AppTypography.displayFont,
-                            fontSize: AppTypography.lead + 2,
-                            fontWeight: FontWeight.w900,
-                            color: scheme.onSurface,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.data.title,
+                            style: TextStyle(
+                              fontFamily: AppTypography.displayFont,
+                              fontSize: AppTypography.lead + 2,
+                              fontWeight: FontWeight.w900,
+                              color: scheme.onSurface,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          widget.data.subtitle,
-                          style: TextStyle(
-                            fontSize: AppTypography.body,
-                            color: scheme.onSurface.withValues(alpha: 0.7),
+                          const SizedBox(height: 3),
+                          Text(
+                            widget.data.subtitle,
+                            style: TextStyle(
+                              fontSize: AppTypography.body,
+                              color: scheme.onSurface.withValues(alpha: 0.7),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  AnimatedRotation(
-                    turns: _hovered ? 0 : -0.02,
-                    duration: AppMotion.cardHover,
-                    child: Icon(
-                      Icons.arrow_forward_rounded,
-                      color: scheme.primary,
-                      size: 20,
+                    AnimatedSlide(
+                      offset: _hovered && !reduceMotion
+                          ? Offset(isRtl ? -0.18 : 0.18, 0)
+                          : Offset.zero,
+                      duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      child: DirIcon(
+                        Icons.arrow_forward_rounded,
+                        color: scheme.primary,
+                        size: 20,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

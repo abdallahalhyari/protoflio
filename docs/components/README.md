@@ -1,28 +1,29 @@
 # Component library
 
-Living documentation for high-frequency portfolio widgets. Each file follows the same shape: purpose → variants → props → states → tokens → a11y → do/don't → example.
+Living documentation for high-frequency portfolio widgets and the design system. Each file follows the same shape: purpose → variants → props → states → tokens → a11y → do/don't → example.
 
-## Documented components
+## Design system & documented components
 
-| Component | File | Kind |
+| Component | Description | Kind |
 |---|---|---|
-| [PrimaryButton](primary_button.md) | Hero CTA with gradient + parallax + haptics | Action |
-| [EditorialChip](editorial_chip.md) | Pill-shaped meta / status label | Data |
-| [HolographicCardPhysics](holographic_physics.md) | 3D tilt wrapper for cards | Effect |
-| [PageBackground](page_background.md) | Ambient stage — orbs + grid + vignette | Layout |
-| [PulsingDot](pulsing_dot.md) | 14×14 status pip | Feedback |
+| [Design System](design_system.md) | `AppPalette` ThemeExtension, `AppElevation`, `SurfaceTone`, M3 component themes | Foundation |
+| [PrimaryButton](primary_button.md) | Hero CTA with tactile press + magnetic pull + haptics | Action |
+| [EditorialChip](editorial_chip.md) | Pill-shaped meta / stack / status label | Data |
+| [PageBackground](page_background.md) | Ambient architectural stage — zenith glow + fading micro-dot grid | Layout |
+| [PulsingDot](pulsing_dot.md) | 14×14 live availability status pip (reduced-motion aware) | Feedback |
 
 ## Tokens
 
-See `lib/theme/tokens.dart` for:
+See `lib/core/theme/tokens.dart` for:
 
-- `AppSpacing` — 4pt scale (`xs`-`xxl`)
-- `AppRadius` — tier + intent radius scale
+- `AppSpacing` — 4pt scale (`xs`-`xxl`) + `sectionControls` / `sectionContent` rhythm
+- `AppRadius` — tier + intent radius scale (`pill`, `card`, `container`, `chip`)
 - `AppMotion` — durations + M3 easing
-- `AppColors` — brand seed, accents, slates, glows, hats, shadows
-- `AppTypography` — Tenada display + 6 size steps + editorial micro-sizes
+- `AppColors` — issuer-ink ramp, contact-plate gold, guilloche teal, signal red, WCAG helpers
+- `AppElevation` — ink-tinted shadow scale (`none`, `subtle`, `floating`, `lifted`, `modal`, `sheet`)
+- `AppTypography` — Readex Pro 7-step scale + Tenada cover wordmark + Share Tech Mono MRZ
 
-Prefer intent-named tokens (`AppMotion.cardHover`, `AppRadius.chip`) over numeric tiers when one fits — they encode design decisions and are easier to migrate.
+Prefer semantic getters on `SurfaceTone` (`context.tonalSurface`, `context.accentText`, `context.sequenceLine`, `context.guillocheRule`) and intent-named tokens (`AppMotion.cardHover`, `AppRadius.pill`) over inline `isDark ?` checks.
 
 ## When to add a new component doc
 

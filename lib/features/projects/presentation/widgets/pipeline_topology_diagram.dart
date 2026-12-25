@@ -34,7 +34,7 @@ class PipelineTopologyDiagram extends StatelessWidget {
       'NatHealth' => const [
           'NFC APDU',
           'Keystore JWT',
-          'Offline SQLite',
+          'SQLCipher DB',
           'WorkManager',
           'HTTPS TPA',
         ],

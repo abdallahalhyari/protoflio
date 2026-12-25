@@ -19,13 +19,24 @@ class OutcomeCard extends StatelessWidget {
       label:
           AppLocalizations.of(context)!.studyOutcomeSemantics(headline, body),
       child: Container(
-        padding: const EdgeInsets.only(top: AppSpacing.smd),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: context.divider)),
+          color: context.cardGlass,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: context.glassBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              width: 24,
+              height: 2.5,
+              margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+              decoration: BoxDecoration(
+                color: context.sequenceLine,
+                borderRadius: BorderRadius.circular(AppRadius.hairline),
+              ),
+            ),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
@@ -107,25 +118,50 @@ class OutcomeNotes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final item in items)
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.smd),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: context.divider)),
-            ),
-            child: Text(
-              item,
-              style: TextStyle(
-                fontSize: AppTypography.lead,
-                height: 1.5,
-                color: context.onSurface,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: context.divider),
+          bottom: BorderSide(color: context.divider),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < items.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+              decoration: i == 0
+                  ? null
+                  : BoxDecoration(
+                      border: Border(top: BorderSide(color: context.divider)),
+                    ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 4, end: 12),
+                    child: Icon(
+                      Icons.check_rounded,
+                      size: 16,
+                      color: context.sequenceLine,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      items[i],
+                      style: TextStyle(
+                        fontSize: AppTypography.lead,
+                        height: 1.5,
+                        color: context.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

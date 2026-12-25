@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/app_palette.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/theme/components/button_theme.dart';
 import 'package:profile/core/theme/components/input_theme.dart';
@@ -91,40 +92,61 @@ class AppTheme {
 
     final textTheme = AppTextTheme.build(scheme, isDark);
     final buttonStyle = AppButtonTheme.style(scheme);
-
-    final cardGlassColor = isDark
-        ? AppColors.darkCard.withValues(alpha: 0.88)
-        : AppColors.cardStock;
-
-    final dividerColor =
-        isDark ? Colors.white.withValues(alpha: 0.12) : AppColors.ink300;
-    final glassBorderColor =
-        isDark ? Colors.white.withValues(alpha: 0.14) : AppColors.ink300;
+    final palette = isDark ? AppPalette.dark : AppPalette.light;
 
     return ThemeData(
       useMaterial3: true,
       fontFamily: AppTypography.bodyFont,
       colorScheme: scheme,
+      extensions: [palette],
       scaffoldBackgroundColor:
           isDark ? AppColors.darkSurface : dynamicLightSurface,
       focusColor: scheme.primary.withValues(alpha: 0.24),
       textTheme: textTheme,
 
+      // Text selection in contact-plate gold
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: scheme.primary,
+        selectionColor: scheme.primary.withValues(alpha: isDark ? 0.28 : 0.20),
+        selectionHandleColor: scheme.primary,
+      ),
+
+      // Subtle modern scrollbars
+      scrollbarTheme: ScrollbarThemeData(
+        thickness: const WidgetStatePropertyAll(6),
+        radius: const Radius.circular(AppRadius.pill),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          final active = states.contains(WidgetState.hovered) ||
+              states.contains(WidgetState.dragged);
+          return palette.onSurface.withValues(
+            alpha: active ? (isDark ? 0.34 : 0.28) : (isDark ? 0.16 : 0.14),
+          );
+        }),
+      ),
+
       // Delegated to components
-      cardTheme: AppSurfaceTheme.card(cardGlassColor, glassBorderColor, isDark),
+      cardTheme:
+          AppSurfaceTheme.card(palette.cardSurface, palette.border, isDark),
       dialogTheme:
-          AppSurfaceTheme.dialog(cardGlassColor, glassBorderColor, isDark),
-      bottomSheetTheme: AppSurfaceTheme.bottomSheet(cardGlassColor, isDark),
+          AppSurfaceTheme.dialog(palette.modalSurface, palette.border, isDark),
+      bottomSheetTheme:
+          AppSurfaceTheme.bottomSheet(palette.modalSurface, isDark),
+      menuTheme:
+          AppSurfaceTheme.menu(palette.modalSurface, palette.border, isDark),
+      menuButtonTheme: AppSurfaceTheme.menuButton(palette, scheme),
       inputDecorationTheme: AppInputTheme.build(scheme, isDark),
-      chipTheme: AppSurfaceTheme.chip(textTheme, glassBorderColor, isDark),
-      tooltipTheme: AppSurfaceTheme.tooltip(isDark),
+      chipTheme: AppSurfaceTheme.chip(textTheme, palette),
+      tooltipTheme: AppSurfaceTheme.tooltip(palette, isDark),
 
       dividerTheme: DividerThemeData(
-        color: dividerColor,
+        color: palette.divider,
         thickness: 1,
         space: 1,
       ),
 
+      filledButtonTheme: FilledButtonThemeData(
+        style: AppButtonTheme.filledStyle(scheme),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(style: buttonStyle),
       textButtonTheme: TextButtonThemeData(style: buttonStyle),
       elevatedButtonTheme: ElevatedButtonThemeData(style: buttonStyle),
@@ -135,7 +157,7 @@ class AppTheme {
         backgroundColor: scheme.inverseSurface,
         contentTextStyle: TextStyle(color: scheme.onInverseSurface),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderRadius: BorderRadius.circular(AppRadius.control),
         ),
       ),
 

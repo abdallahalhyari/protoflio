@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/tokens.dart';
 
@@ -14,13 +15,18 @@ class _HoverScaleState extends State<HoverScale> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = AppMedia.reduceMotion(context);
     return MouseRegion(
-      onEnter: (_) => setState(() => _hovering = true),
-      onExit: (_) => setState(() => _hovering = false),
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) setState(() => _hovering = true);
+      },
+      onExit: (_) {
+        if (_hovering) setState(() => _hovering = false);
+      },
       child: AnimatedScale(
-        scale: _hovering ? 1.3 : 1.0,
-        duration: AppMotion.snap,
-        curve: Curves.easeOutCubic,
+        scale: _hovering && !reduceMotion ? 1.2 : 1.0,
+        duration: reduceMotion ? Duration.zero : AppMotion.snap,
+        curve: AppMotion.easeOutSnappy,
         child: widget.child,
       ),
     );

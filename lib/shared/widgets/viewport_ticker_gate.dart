@@ -17,9 +17,13 @@ class ViewportTickerGate extends StatefulWidget {
     required this.child,
     this.sampleThreshold = 48.0,
     this.margin = 120.0,
+    this.onFirstVisible,
   });
 
   final Widget child;
+
+  /// For one-shot entrances. Stop watching scroll once the callback fires.
+  final VoidCallback? onFirstVisible;
 
   /// Minimum scroll delta (px) between visibility recomputes.
   final double sampleThreshold;
@@ -35,12 +39,14 @@ class ViewportTickerGate extends StatefulWidget {
 
 class _ViewportTickerGateState extends State<ViewportTickerGate> {
   bool _visible = true;
+  bool _entered = false;
   double _lastSample = double.negativeInfinity;
   ScrollPosition? _position;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_entered) return;
     final newPos = Scrollable.maybeOf(context)?.position;
     if (newPos != _position) {
       _position?.removeListener(_onScroll);
@@ -65,7 +71,7 @@ class _ViewportTickerGateState extends State<ViewportTickerGate> {
   }
 
   void _reevaluate() {
-    if (!mounted) return;
+    if (!mounted || _entered) return;
     final box = context.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize || !box.attached) return;
     final top = box.localToGlobal(Offset.zero).dy;
@@ -73,6 +79,12 @@ class _ViewportTickerGateState extends State<ViewportTickerGate> {
     final screenHeight = MediaQuery.sizeOf(context).height;
     final next =
         bottom >= -widget.margin && top <= screenHeight + widget.margin;
+    if (next && widget.onFirstVisible != null) {
+      _entered = true;
+      _position?.removeListener(_onScroll);
+      _position = null;
+      widget.onFirstVisible!();
+    }
     if (next != _visible) {
       setState(() => _visible = next);
     }

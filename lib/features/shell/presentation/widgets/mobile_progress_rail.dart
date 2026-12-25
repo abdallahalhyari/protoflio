@@ -7,7 +7,7 @@ import 'package:profile/features/shell/presentation/controllers/home_controller.
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart'
     show TopNav;
 
-/// Vertical dot column pinned to the right edge on mobile. Each dot
+/// Vertical dot column pinned to the trailing edge on mobile. Each dot
 /// jumps to its section.
 class MobileProgressRail extends StatelessWidget {
   const MobileProgressRail({super.key});
@@ -16,6 +16,8 @@ class MobileProgressRail extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = HomeController.of(context);
     final pageCount = controller.pageCount;
+    final step = (MediaQuery.sizeOf(context).height / 16).clamp(24.0, 44.0);
+    final accent = Theme.of(context).colorScheme.primary;
     final labels = TopNav.getLabels(context);
 
     return ValueListenableBuilder<int>(
@@ -30,10 +32,10 @@ class MobileProgressRail extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Positioned(
+              PositionedDirectional(
                 top: 0,
                 bottom: 0,
-                right: _kEdgeInset,
+                end: _kEdgeInset,
                 child: Container(
                   width: _kPill,
                   decoration: BoxDecoration(
@@ -52,9 +54,7 @@ class MobileProgressRail extends StatelessWidget {
                       Semantics(
                         button: true,
                         selected: i == page,
-                        label: i < labels.length
-                            ? 'Go to ${labels[i]}'
-                            : 'Go to page ${i + 1}',
+                        label: i < labels.length ? labels[i] : '${i + 1}',
                         child: InkResponse(
                           radius: 14,
                           onTap: i == page
@@ -63,35 +63,18 @@ class MobileProgressRail extends StatelessWidget {
                                   SoundService.instance.playSelection();
                                   controller.scrollToMobileSection(i);
                                 },
-                          child: SizedBox.square(
-                            dimension: _kTarget,
+                          child: SizedBox(
+                            width: _kTarget,
+                            height: step,
                             child: Align(
                               alignment: _kDotAlignment,
                               child: _HoverScale(
-                                child: AnimatedContainer(
-                                  duration: AppMotion.sm,
-                                  curve: AppMotion.emphasized,
-                                  width: i == page ? 8 : 5,
-                                  height: i == page ? 8 : 5,
+                                child: Container(
+                                  width: 5,
+                                  height: 5,
                                   decoration: BoxDecoration(
-                                    color: i == page
-                                        ? Theme.of(context).colorScheme.primary
-                                        : context.railDot(Theme.of(context)
-                                            .colorScheme
-                                            .primary),
+                                    color: context.railDot(accent),
                                     shape: BoxShape.circle,
-                                    boxShadow: i == page
-                                        ? [
-                                            BoxShadow(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .primary
-                                                  .withValues(alpha: 0.7),
-                                              blurRadius: 6,
-                                              spreadRadius: 0.5,
-                                            ),
-                                          ]
-                                        : null,
                                   ),
                                 ),
                               ),
@@ -100,6 +83,32 @@ class MobileProgressRail extends StatelessWidget {
                         ),
                       ),
                   ],
+                ),
+              ),
+              // Slide the marker over stationary targets. A rapid section
+              // jump retargets from the current painted position.
+              PositionedDirectional(
+                top: 2,
+                end: _kEdgeInset,
+                width: _kPill,
+                height: step,
+                child: IgnorePointer(
+                  child: AnimatedSlide(
+                    offset: Offset(0, page.toDouble()),
+                    duration: AppMedia.reduceMotion(context)
+                        ? Duration.zero
+                        : AppMotion.cardHover,
+                    curve: AppMotion.emphasized,
+                    child: Center(
+                      child: Container(
+                        key: const Key('section-marker'),
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                            color: accent, shape: BoxShape.circle),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -115,8 +124,8 @@ const double _kPill = 13;
 const double _kEdgeInset = 2;
 
 /// Centres each dot on the edge-hugging pill rather than the tap target.
-const Alignment _kDotAlignment =
-    Alignment((_kTarget - _kEdgeInset - _kPill / 2) / _kTarget * 2 - 1, 0);
+const AlignmentDirectional _kDotAlignment = AlignmentDirectional(
+    (_kTarget - _kEdgeInset - _kPill / 2) / _kTarget * 2 - 1, 0);
 
 class _HoverScale extends StatefulWidget {
   final Widget child;
@@ -135,8 +144,8 @@ class _HoverScaleState extends State<_HoverScale> {
       onEnter: (_) => setState(() => _hovering = true),
       onExit: (_) => setState(() => _hovering = false),
       child: AnimatedScale(
-        scale: _hovering ? 1.3 : 1.0,
-        duration: AppMotion.sm,
+        scale: _hovering && !AppMedia.reduceMotion(context) ? 1.3 : 1.0,
+        duration: AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.sm,
         curve: _hovering ? AppMotion.spring : AppMotion.emphasized,
         child: widget.child,
       ),

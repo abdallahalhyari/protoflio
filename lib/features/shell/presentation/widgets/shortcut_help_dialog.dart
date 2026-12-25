@@ -2,29 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/portfolio_dialog.dart';
 
 /// Modal listing keyboard shortcuts (digits, arrows, Home/End, W/E/X/S/A/C, T, M, R, ?).
 /// Called from the toolbar's shortcuts button and the `?` key handler.
 Future<void> showShortcutHelpDialog(BuildContext context) {
   final l10n = AppLocalizations.of(context)!;
-  final scheme = Theme.of(context).colorScheme;
-  return showDialog<void>(
+  return showPortfolioDialog<void>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.55),
     builder: (ctx) {
       return Dialog(
-        // Opaque: the themed glass dialog let the page behind (headline,
-        // buttons) read straight through the shortcut list.
-        backgroundColor: Theme.of(ctx).brightness == Brightness.dark
-            ? AppColors.darkSurfaceElevated
-            : AppColors.lightSurface,
+        backgroundColor: ctx.modalSurface,
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
+          side: BorderSide(color: ctx.glassBorder),
         ),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380),
+          constraints: const BoxConstraints(maxWidth: 400),
           // Scrolls in a short window or at large text sizes instead of
           // overflowing the dialog.
           child: SingleChildScrollView(
@@ -35,15 +33,21 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.keyboard_alt_rounded,
-                        size: 22, color: scheme.primary),
+                    Icon(
+                      Icons.keyboard_alt_rounded,
+                      size: 20,
+                      color: ctx.isDarkMode
+                          ? AppColors.goldSoft
+                          : AppColors.goldDeep,
+                    ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
                         l10n.keyboardHintTitle,
-                        style: const TextStyle(
-                          fontSize: AppTypography.body + 1,
-                          fontWeight: FontWeight.w900,
+                        style: TextStyle(
+                          fontSize: AppTypography.lead,
+                          fontWeight: FontWeight.w700,
+                          color: ctx.onSurface,
                         ),
                       ),
                     ),
@@ -57,37 +61,36 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.smd),
+                const SizedBox(height: AppSpacing.sm),
+                Divider(height: 1, color: ctx.divider),
+                const SizedBox(height: AppSpacing.md),
                 _shortcutRow(
-                    scheme,
+                    ctx,
                     _keyText(
-                        scheme, AppBreakpoints.isDesktop(ctx) ? '1–6' : '1–7'),
+                        ctx, AppBreakpoints.isDesktop(ctx) ? '1–6' : '1–7'),
                     _withoutKey(l10n.keyboardHintDigits, '1–7')),
-                _shortcutRow(scheme, _keyText(scheme, 'W/X/E'),
-                    l10n.shortcutJumpPrimary),
-                _shortcutRow(scheme, _keyText(scheme, 'S/A/C'),
-                    l10n.shortcutJumpSecondary),
+                _shortcutRow(
+                    ctx, _keyText(ctx, 'W/X/E'), l10n.shortcutJumpPrimary),
+                _shortcutRow(
+                    ctx, _keyText(ctx, 'S/A/C'), l10n.shortcutJumpSecondary),
                 // Icons, not '↑ ↓': Roboto has no arrow glyphs, so the text pulled
                 // a 68 KB Noto Sans Symbols fallback font at runtime.
                 _shortcutRow(
-                    scheme,
-                    _keyIcons(scheme, const [
+                    ctx,
+                    _keyIcons(ctx, const [
                       Icons.arrow_upward_rounded,
                       Icons.arrow_downward_rounded,
                     ]),
                     _withoutKey(l10n.keyboardHintArrows, 'Up / Down arrows')),
-                _shortcutRow(
-                    scheme, _keyText(scheme, 'T'), l10n.shortcutToggleTheme),
-                _shortcutRow(
-                    scheme, _keyText(scheme, 'M'), l10n.shortcutToggleAudio),
-                _shortcutRow(
-                    scheme, _keyText(scheme, 'R'), l10n.shortcutViewCv),
-                _shortcutRow(scheme, _keyText(scheme, 'Home'),
+                _shortcutRow(ctx, _keyText(ctx, 'T'), l10n.shortcutToggleTheme),
+                _shortcutRow(ctx, _keyText(ctx, 'M'), l10n.shortcutToggleAudio),
+                _shortcutRow(ctx, _keyText(ctx, 'R'), l10n.shortcutViewCv),
+                _shortcutRow(ctx, _keyText(ctx, 'Home'),
                     _withoutKey(l10n.keyboardHintHome, 'Home')),
-                _shortcutRow(scheme, _keyText(scheme, 'End'),
+                _shortcutRow(ctx, _keyText(ctx, 'End'),
                     _withoutKey(l10n.keyboardHintEnd, 'End')),
-                _shortcutRow(
-                    scheme, _keyText(scheme, '?'), l10n.showHelpShortcut),
+                _shortcutRow(ctx, _keyText(ctx, '?'), l10n.showHelpShortcut,
+                    isLast: true),
               ],
             ),
           ),
@@ -109,37 +112,50 @@ String _withoutKey(String hint, String key) {
   return rest.isEmpty ? hint : rest;
 }
 
-Widget _keyText(ColorScheme scheme, String key) => Text(
+Widget _keyText(BuildContext ctx, String key) => Text(
       key,
       style: TextStyle(
-        color: scheme.primary,
+        color: ctx.onSurface,
         fontSize: AppTypography.label,
-        fontWeight: FontWeight.w900,
+        fontWeight: FontWeight.w700,
+        fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
 
-Widget _keyIcons(ColorScheme scheme, List<IconData> icons) => Row(
+Widget _keyIcons(BuildContext ctx, List<IconData> icons) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final icon in icons)
-          Icon(icon, size: AppTypography.label + 3, color: scheme.primary),
+          Icon(icon, size: AppTypography.label + 2, color: ctx.onSurface),
       ],
     );
 
-Widget _shortcutRow(ColorScheme scheme, Widget keyCap, String label) {
+Widget _shortcutRow(
+  BuildContext ctx,
+  Widget keyCap,
+  String label, {
+  bool isLast = false,
+}) {
+  final isDark = ctx.isDarkMode;
   return Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+    padding: EdgeInsets.only(bottom: isLast ? 0 : AppSpacing.sm),
     child: Row(
       children: [
         Container(
-          width: 56,
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          width: 60,
+          padding: const EdgeInsets.symmetric(vertical: 5),
           decoration: BoxDecoration(
-            color: scheme.primary.withValues(alpha: AppAlpha.hover),
-            borderRadius: BorderRadius.circular(AppRadius.chip),
-            border: Border.all(
-              color: scheme.primary.withValues(alpha: AppAlpha.border),
-            ),
+            color: isDark
+                ? Colors.white.withValues(alpha: AppAlpha.whisper)
+                : AppColors.paper,
+            borderRadius: BorderRadius.circular(AppRadius.xs),
+            border: Border.all(color: ctx.glassBorder),
+            boxShadow: [
+              BoxShadow(
+                color: ctx.glassBorderStrong,
+                offset: const Offset(0, 1.5),
+              ),
+            ],
           ),
           alignment: Alignment.center,
           child: keyCap,
@@ -149,9 +165,9 @@ Widget _shortcutRow(ColorScheme scheme, Widget keyCap, String label) {
           child: Text(
             label,
             style: TextStyle(
-              color: scheme.onSurface.withValues(alpha: 0.85),
+              color: ctx.mutedText,
               fontSize: AppTypography.body,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),

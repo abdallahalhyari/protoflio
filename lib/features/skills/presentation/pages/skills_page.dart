@@ -6,12 +6,13 @@ import 'package:profile/features/skills/presentation/bloc/skills_filter_bloc.dar
 import 'package:profile/features/skills/presentation/bloc/skills_filter_event.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_state.dart';
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
+import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_list.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_search_bar.dart';
 
 class SkillsPage extends StatelessWidget {
   final bool isContinuousMobile;
@@ -53,8 +54,6 @@ class _SkillsPageView extends StatefulWidget {
 
 class _SkillsPageViewState extends State<_SkillsPageView>
     with AutomaticKeepAliveClientMixin {
-  late final TextEditingController _searchController;
-
   @override
   bool get wantKeepAlive => true;
 
@@ -68,6 +67,7 @@ class _SkillsPageViewState extends State<_SkillsPageView>
 
   void _jumpTo(String group) {
     final ctx = _groupKeys[group]?.currentContext;
+    final reduced = AppMedia.reduceMotion(context);
     setState(() => _active = group);
     if (ctx == null) return;
     // Paged layouts scroll only the list: ensureVisible would also move the
@@ -78,8 +78,8 @@ class _SkillsPageViewState extends State<_SkillsPageView>
         ctx,
         // A little below the top, clear of the phone app bar.
         alignment: 0.1,
-        duration: AppMotion.md,
-        curve: AppMotion.emphasized,
+        duration: reduced ? Duration.zero : AppMotion.sm,
+        curve: AppMotion.easeOutSnappy,
       );
       return;
     }
@@ -92,10 +92,14 @@ class _SkillsPageViewState extends State<_SkillsPageView>
       0.0,
       _listController.position.maxScrollExtent,
     );
+    if (reduced) {
+      _listController.jumpTo(target);
+      return;
+    }
     _listController.animateTo(
       target,
-      duration: AppMotion.md,
-      curve: AppMotion.emphasized,
+      duration: AppMotion.sm,
+      curve: AppMotion.easeOutSnappy,
     );
   }
 
@@ -115,14 +119,7 @@ class _SkillsPageViewState extends State<_SkillsPageView>
   }
 
   @override
-  void initState() {
-    super.initState();
-    _searchController = TextEditingController();
-  }
-
-  @override
   void dispose() {
-    _searchController.dispose();
     _listController.dispose();
     super.dispose();
   }
@@ -142,15 +139,13 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                 key: const ValueKey('skills_empty'),
                 query: state.searchQuery,
                 onShowAll: () {
-                  _searchController.clear();
                   context
                       .read<SkillsFilterBloc>()
                       .add(const SkillsFilterReset());
                 },
               )
             : SkillList(
-                key: ValueKey(
-                    'skills_list_${selectedCategory}_${state.searchQuery}'),
+                key: ValueKey('skills_list_$selectedCategory'),
                 skills: displayedSkills,
                 isDesktop: isDesktop,
                 order: kSkillStackOrder,
@@ -187,37 +182,14 @@ class _SkillsPageViewState extends State<_SkillsPageView>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SkillsHeader(isDesktop: isDesktop),
-              const SizedBox(height: AppSpacing.sectionControls),
-              // Its own semantics node: merged into the page's container, the
-              // field's tap made the whole page announce as one control.
-              Semantics(
-                container: true,
-                child: SkillSearchBar(
-                  controller: _searchController,
-                  onChanged: (val) {
-                    context
-                        .read<SkillsFilterBloc>()
-                        .add(SkillSearchQueryChanged(val));
-                  },
-                  onClear: () {
-                    _searchController.clear();
-                    context
-                        .read<SkillsFilterBloc>()
-                        .add(const SkillSearchQueryChanged(''));
-                  },
-                  totalCount: context.read<SkillRepository>().getSkillCount(),
-                  filteredCount: displayedSkills.length,
-                  isDesktop: isDesktop,
-                ),
-              ),
               const SizedBox(height: AppSpacing.sectionContent),
               if (widget.isContinuousMobile) ...[
                 index,
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.lg),
                 content,
               ] else if (!railBeside) ...[
                 index,
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.lg),
                 Expanded(
                   child: SingleChildScrollView(
                     key: _listViewport,
@@ -231,10 +203,14 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: 220,
+                        width: 224,
                         child: SingleChildScrollView(
                           primary: false,
-                          child: index,
+                          child: StaggeredEntrance(
+                            isVisible: widget.isContinuousMobile ||
+                                PageActivity.isActiveOf(context),
+                            child: index,
+                          ),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xl),
@@ -247,7 +223,16 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                           child: SingleChildScrollView(
                             key: _listViewport,
                             controller: _listController,
-                            child: content,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: AppSpacing.lg),
+                              child: StaggeredEntrance(
+                                isVisible: widget.isContinuousMobile ||
+                                    PageActivity.isActiveOf(context),
+                                delayMs: 50,
+                                child: content,
+                              ),
+                            ),
                           ),
                         ),
                       ),

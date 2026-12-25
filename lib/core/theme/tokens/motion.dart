@@ -29,7 +29,10 @@ class AppMotion {
   static const Duration heroEntry =
       Duration(milliseconds: 260); // intro wordmark
   static const Duration pageTurn =
-      Duration(milliseconds: 720); // desktop page turn: scan-in + recede
+      Duration(milliseconds: 420); // desktop page turn: scan-in + recede
+  /// Brief opacity-only fade used for state swaps under reduced motion.
+  static const Duration reducedFade = Duration(milliseconds: 140);
+
   /// The cover reader: the card docks, the APDU exchange streams, 90 00
   /// lands and the iris opens onto the work. The site's one orchestrated
   /// motion.
@@ -37,16 +40,16 @@ class AppMotion {
 
   /// The cover's scripted entrance: availability, name rising line by
   /// line, role and pitch, actions, then the portrait. Plays once.
-  static const Duration coverEntrance = Duration(milliseconds: 1300);
+  static const Duration coverEntrance = Duration(milliseconds: 680);
 
   /// Idle bob of the floating card on the cover.
   static const Duration coverFloat = Duration(seconds: 6);
   static const Duration cardFlip =
       Duration(milliseconds: 400); // skill / hat card flip
   static const Duration sectionScroll =
-      Duration(milliseconds: 600); // mobile section jump
+      Duration(milliseconds: 480); // mobile section jump
   static const Duration entry =
-      Duration(milliseconds: 800); // page-entry stagger
+      Duration(milliseconds: 280); // page-entry stagger
   static const Duration ambient =
       Duration(milliseconds: 1400); // long-loop hint bounces
   static const Duration pulse =
@@ -66,8 +69,13 @@ class AppMotion {
   static const Duration typewriterCursorHold = Duration(milliseconds: 800);
 
   // Scroll reveal animation tokens
-  static const Duration scrollReveal = Duration(milliseconds: 600);
-  static const Duration scrollRevealStagger = Duration(milliseconds: 80);
+  static const Duration scrollReveal = Duration(milliseconds: 280);
+  static const Duration scrollRevealStagger = Duration(milliseconds: 50);
+
+  // Strong ease-out curve for crisp UI entrances and hover/press responses.
+  static const Cubic easeOutSnappy = Cubic(0.23, 1.0, 0.32, 1.0);
+  // Tactile drawer / modal sheet deceleration curve.
+  static const Cubic drawer = Cubic(0.32, 0.72, 0.0, 1.0);
 
   // Material 3 emphasized easing — snappier at the top, decelerates
   // gently. Use for state changes the user drove (tap, hover), so the

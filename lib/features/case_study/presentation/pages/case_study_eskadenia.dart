@@ -178,12 +178,11 @@ class EskadeniaCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyOutcomes),
           ),
           const SizedBox(height: AppSpacing.md),
-          OutcomeGrid(
-            isDesktop: isDesktop,
+          OutcomeNotes(
             items: [
-              ('60 FPS', l10n.studyEskOutcome1),
-              ('-35%', l10n.studyEskOutcome2),
-              ('4', l10n.studyEskOutcome4),
+              l10n.studyEskOutcome1,
+              l10n.studyEskOutcome2,
+              l10n.studyEskOutcome4,
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -274,9 +273,15 @@ class _Masthead extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.card),
           child: Container(
-            height: isDesktop ? 180 : 130,
+            height: isDesktop && MediaQuery.sizeOf(context).height >= 780
+                ? 180
+                : 130,
             width: double.infinity,
             decoration: BoxDecoration(
+              color: AppColors.darkNight,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+            ),
+            foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.card),
               border: Border.all(
                 color: scheme.primary.withValues(alpha: 0.3),
@@ -287,6 +292,7 @@ class _Masthead extends StatelessWidget {
               child: RetryingAssetImage(
                 'assets/images/projects/eskadenia.webp',
                 fit: BoxFit.cover,
+                cacheWidth: 1200,
                 excludeFromSemantics: true,
               ),
             ),
@@ -301,7 +307,7 @@ class _Masthead extends StatelessWidget {
             color: scheme.onSurface.withValues(alpha: 0.85),
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,

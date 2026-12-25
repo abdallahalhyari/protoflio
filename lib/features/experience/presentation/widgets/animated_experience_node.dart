@@ -43,13 +43,13 @@ class AnimatedExperienceNode extends StatelessWidget {
       ),
     );
 
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMedia.reduceMotion(context)) {
       return card;
     }
 
     return AnimatedOpacity(
-      duration: AppMotion.sectionScroll,
-      curve: AppMotion.emphasized,
+      duration: AppMotion.entry,
+      curve: AppMotion.easeOutSnappy,
       opacity: isVisible ? 1.0 : 0.0,
       child: card,
     );

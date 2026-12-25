@@ -6,6 +6,7 @@ import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
+import 'package:profile/shared/widgets/portfolio_dialog.dart';
 
 /// Interactive Recruiter vCard Modal. Renders an ultra-clean, high-precision
 /// scannable vCard QR code with sleek cards, clear metadata, and one-tap copy.
@@ -25,7 +26,7 @@ URL;TYPE=LinkedIn:${ProfileLinks.linkedIn}
 END:VCARD''';
 
   static Future<void> show(BuildContext context) {
-    return showDialog<void>(
+    return showPortfolioDialog<void>(
       context: context,
       builder: (_) => const VCardQrDialog(),
     );
@@ -48,16 +49,7 @@ END:VCARD''';
           color: isDark ? AppColors.darkSurfaceElevated : Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(color: context.glassBorder),
-          boxShadow: [
-            BoxShadow(
-              color: isDark
-                  ? accent.withValues(alpha: 0.15)
-                  : Colors.black.withValues(alpha: AppAlpha.hover),
-              blurRadius: 28,
-              spreadRadius: 2,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          boxShadow: AppElevation.modal(isDark),
         ),
         // Scrolls on short windows (a 600px-tall laptop) instead of
         // clipping the QR code and the buttons under it.

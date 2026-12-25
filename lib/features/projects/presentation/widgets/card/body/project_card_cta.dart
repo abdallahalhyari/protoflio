@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
 
 class ReadCaseStudyCta extends StatefulWidget {
   const ReadCaseStudyCta({
@@ -13,7 +13,8 @@ class ReadCaseStudyCta extends StatefulWidget {
     required this.isDesktop,
     required this.isDark,
     required this.onTap,
-    required this.onFocusChange,
+    this.onFocusChange,
+    this.solid = false,
   });
 
   final String projectName;
@@ -22,7 +23,11 @@ class ReadCaseStudyCta extends StatefulWidget {
   final bool isDesktop;
   final bool isDark;
   final VoidCallback onTap;
-  final ValueChanged<bool> onFocusChange;
+  final ValueChanged<bool>? onFocusChange;
+
+  /// Render with a filled primary surface at rest (used on the desktop
+  /// Work stage where the CTA is the single focal action).
+  final bool solid;
 
   @override
   State<ReadCaseStudyCta> createState() => _ReadCaseStudyCtaState();
@@ -33,16 +38,14 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
 
   @override
   Widget build(BuildContext context) {
-    final ctaColor = widget.isDark ? widget.scheme.primary : AppColors.tealDeep;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final activeBg = ctaColor.withValues(
-      alpha: widget.isHovered
-          ? (widget.isDark ? 0.20 : 0.12)
-          : (widget.isDark ? 0.08 : 0.04),
-    );
-    final activeBorder = ctaColor.withValues(
-      alpha: widget.isHovered ? 0.55 : 0.25,
-    );
+    final goldText = widget.isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final filled = widget.solid || widget.isHovered;
+    final fg = filled ? widget.scheme.onPrimary : goldText;
+    final activeBg = filled
+        ? widget.scheme.primary
+        : widget.scheme.primary.withValues(alpha: widget.isDark ? 0.14 : 0.10);
 
     return Semantics(
       button: true,
@@ -53,46 +56,57 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
           onTapDown: (_) => setState(() => _isPressed = true),
           onTapUp: (_) => setState(() => _isPressed = false),
           onTapCancel: () => setState(() => _isPressed = false),
-          onTap: () {
-            SoundService.instance.playClick();
-            widget.onTap();
-          },
+          onTap: widget.onTap,
           onFocusChange: widget.onFocusChange,
-          borderRadius: BorderRadius.circular(AppRadius.xs),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           child: AnimatedContainer(
             duration: reduceMotion ? Duration.zero : AppMotion.snap,
-            padding:
-                const EdgeInsets.symmetric(vertical: 6.0, horizontal: 10.0),
+            curve: AppMotion.easeOutSnappy,
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: EdgeInsets.symmetric(
+              vertical: 11,
+              horizontal: widget.isDesktop ? 16 : 12,
+            ),
             decoration: BoxDecoration(
               color: activeBg,
-              borderRadius: BorderRadius.circular(AppRadius.xs),
-              border: Border.all(
-                color: activeBorder,
-                width: widget.isHovered ? 1.2 : 1.0,
-              ),
-              boxShadow: widget.isHovered
-                  ? [
-                      BoxShadow(
-                        color: ctaColor.withValues(
-                            alpha: widget.isDark ? 0.32 : 0.18),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      ),
-                    ]
-                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: ExcludeSemantics(
               child: AnimatedScale(
-                scale: _isPressed ? 0.96 : 1.0,
-                duration: reduceMotion ? Duration.zero : AppMotion.micro,
-                curve: Curves.easeOutCubic,
-                child: Text(
-                  AppLocalizations.of(context)!.uiReadCaseStudy,
-                  style: TextStyle(
-                    color: ctaColor,
-                    fontSize: AppTypography.body,
-                    fontWeight: FontWeight.w700,
-                  ),
+                scale: !reduceMotion && _isPressed ? 0.96 : 1.0,
+                duration: reduceMotion
+                    ? Duration.zero
+                    : (_isPressed ? AppMotion.micro : AppMotion.snap),
+                curve: AppMotion.easeOutSnappy,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        AppLocalizations.of(context)!.uiReadCaseStudy,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: fg,
+                          fontSize: AppTypography.body,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: widget.isDesktop ? 6 : 4),
+                    AnimatedSlide(
+                      offset: !reduceMotion && widget.isHovered
+                          ? Offset(isRtl ? -0.18 : 0.18, 0)
+                          : Offset.zero,
+                      duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      child: DirIcon(
+                        Icons.arrow_forward_rounded,
+                        size: widget.isDesktop ? 15 : 14,
+                        color: fg,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

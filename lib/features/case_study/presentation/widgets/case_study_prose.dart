@@ -57,7 +57,7 @@ class Prose extends StatelessWidget {
   }
 }
 
-/// Vertical bullet list. The markers are muted: gold means tappable.
+/// Vertical bullet list with machined tonal markers.
 class BulletList extends StatelessWidget {
   const BulletList({super.key, required this.items});
   final List<String> items;
@@ -74,25 +74,28 @@ class BulletList extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: context.mutedText,
-                            borderRadius: BorderRadius.circular(AppRadius.xxs),
-                          ),
+                      Container(
+                        width: 20,
+                        height: 20,
+                        margin: const EdgeInsets.only(top: 2, right: 10),
+                        decoration: BoxDecoration(
+                          color: context.tonalSurface,
+                          borderRadius: BorderRadius.circular(AppRadius.xs),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.chevron_right_rounded,
+                          size: 14,
+                          color: context.sequenceLine,
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.smd),
                       Expanded(
                         child: Text(
                           t,
                           style: TextStyle(
                             fontSize: AppTypography.body,
                             height: 1.55,
-                            color: scheme.onSurface.withValues(alpha: 0.82),
+                            color: scheme.onSurface.withValues(alpha: 0.85),
                           ),
                         ),
                       ),

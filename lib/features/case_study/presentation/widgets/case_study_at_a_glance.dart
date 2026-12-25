@@ -34,19 +34,18 @@ class CaseStudyAtAGlance extends StatelessWidget {
     revealCaseStudySection(
       controller,
       outcomesKey,
-      reduceMotion: MediaQuery.disableAnimationsOf(context),
+      reduceMotion: AppMedia.reduceMotion(context),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = context.isDarkMode;
     final l10n = AppLocalizations.of(context)!;
     final steps = [
-      _Step(label: l10n.studyChallenge, text: challenge),
-      _Step(label: l10n.studyBuilt, text: built),
-      _Step(label: l10n.studyResult, text: result),
+      _Step(index: '01', label: l10n.studyChallenge, text: challenge),
+      _Step(index: '02', label: l10n.studyBuilt, text: built),
+      _Step(index: '03', label: l10n.studyResult, text: result),
     ];
 
     return Semantics(
@@ -56,11 +55,9 @@ class CaseStudyAtAGlance extends StatelessWidget {
         key: const Key('case_study_at_a_glance'),
         padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
         decoration: BoxDecoration(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.035)
-              : Colors.white.withValues(alpha: 0.8),
+          color: context.cardGlass,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: context.divider),
+          border: Border.all(color: context.glassBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,7 +89,9 @@ class CaseStudyAtAGlance extends StatelessWidget {
                   ],
                 ],
               ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
+            Divider(height: 1, color: context.divider),
+            const SizedBox(height: AppSpacing.xs),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
@@ -118,8 +117,13 @@ class CaseStudyAtAGlance extends StatelessWidget {
 }
 
 class _Step extends StatelessWidget {
-  const _Step({required this.label, required this.text});
+  const _Step({
+    required this.index,
+    required this.label,
+    required this.text,
+  });
 
+  final String index;
   final String label;
   final String text;
 
@@ -128,21 +132,37 @@ class _Step extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: AppTypography.label + 1,
-            fontWeight: FontWeight.w600,
-            color: context.mutedText,
-          ),
+        Row(
+          children: [
+            Text(
+              index,
+              style: TextStyle(
+                fontSize: AppTypography.label,
+                fontWeight: FontWeight.w700,
+                color: context.sequenceLine,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: AppTypography.label + 1,
+                  fontWeight: FontWeight.w700,
+                  color: context.onSurface,
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.sm),
         Text(
           text,
           style: TextStyle(
             fontSize: AppTypography.body,
             height: 1.55,
-            color: context.onSurface.withValues(alpha: 0.9),
+            color: context.mutedText,
           ),
         ),
       ],

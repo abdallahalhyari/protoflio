@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_scroll_interceptor.dart';
 import 'package:profile/features/shell/presentation/widgets/magazine_page_transformer.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
@@ -77,22 +77,63 @@ class DesktopHomeLayout extends StatelessWidget {
               );
             },
           ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: ExcludeSemantics(
+                child: ValueListenableBuilder<int>(
+                  valueListenable: pageIndex,
+                  builder: (context, active, _) {
+                    final factor = ((active + 1) / pageCount).clamp(0.0, 1.0);
+                    // Animate only the paint transform. For a keyboard jump the
+                    // pager has already settled when this builder runs.
+                    final instant = AppMedia.reduceMotion(context) ||
+                        !isPageTransitioning.value;
+                    final start = AlignmentDirectional.centerStart
+                        .resolve(Directionality.of(context));
+                    return SizedBox(
+                      height: 2,
+                      child: RepaintBoundary(
+                        child: TweenAnimationBuilder<double>(
+                          key: const Key('section_progress'),
+                          tween: Tween(end: factor),
+                          duration:
+                              instant ? Duration.zero : AppMotion.switcher,
+                          curve: AppMotion.easeOutSnappy,
+                          builder: (_, value, child) => Transform.scale(
+                            scaleX: value,
+                            scaleY: 1,
+                            alignment: start,
+                            child: child,
+                          ),
+                          child: ColoredBox(
+                              color: Theme.of(context).colorScheme.primary),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
           const Positioned(
             top: 0,
             left: 0,
             right: 0,
             child: SafeArea(child: TopNav()),
           ),
-          const Positioned(
+          const PositionedDirectional(
             top: 12,
-            right: 12,
+            end: 24,
             child: SafeArea(
               child: RepaintBoundary(child: DesktopToolbar()),
             ),
           ),
-          const Positioned(
+          const PositionedDirectional(
             bottom: 12,
-            left: 16,
+            start: 16,
             child: SafeArea(
               child: RepaintBoundary(child: FolioBar()),
             ),

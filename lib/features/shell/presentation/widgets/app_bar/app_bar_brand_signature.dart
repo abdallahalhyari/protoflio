@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -20,9 +21,6 @@ class AppBarBrandSignature extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    final secondary = Theme.of(context).colorScheme.secondary;
-
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
@@ -41,35 +39,7 @@ class AppBarBrandSignature extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
-                      gradient: LinearGradient(
-                        colors: [primary, secondary],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: primary.withValues(alpha: AppAlpha.border),
-                          blurRadius: 8,
-                        ),
-                      ],
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'A',
-                        style: TextStyle(
-                          fontFamily: AppTypography.displayFont,
-                          color: Colors.white,
-                          fontSize: AppTypography.lead,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ),
-                  ),
+                  const SignatureMark(),
                   const SizedBox(width: AppSpacing.sm),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -118,8 +88,8 @@ class AppBarBrandSignature extends StatelessWidget {
           children: [
             Text(
               '$ordinal$denom',
-              style: const TextStyle(
-                color: AppColors.teal,
+              style: TextStyle(
+                color: context.sequenceLine,
                 fontSize: AppTypography.label,
                 fontWeight: FontWeight.w900,
               ),

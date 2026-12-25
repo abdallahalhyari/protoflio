@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
@@ -25,49 +25,45 @@ class CardHeroImage extends StatelessWidget {
         'project_hero_${caseStudySlug ?? project.name.toLowerCase().replaceAll(' ', '_')}';
 
     return SizedBox(
-      height: isDesktop ? 165 : 130,
-      child: ClipRect(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Hero(
-              tag: heroTag,
-              child: RetryingAssetImage(
-                project.heroImagePath!,
-                fit: BoxFit.cover,
-                cacheWidth: 800,
-                gaplessPlayback: true,
-                // The card names the project in text below; the hero art
-                // is decorative branding, so keep it off the a11y tree.
-                excludeFromSemantics: true,
-              ),
+      height: isDesktop ? 190 : 156,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Hero(
+            tag: heroTag,
+            child: RetryingAssetImage(
+              project.heroImagePath!,
+              fit: BoxFit.cover,
+              cacheWidth: 800,
+              gaplessPlayback: true,
+              // The card names the project in text below; the hero art
+              // is decorative branding, so keep it off the a11y tree.
+              excludeFromSemantics: true,
             ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.72),
-                    Colors.black.withValues(alpha: 0.08),
-                  ],
-                ),
-              ),
-              child: const SizedBox.expand(),
-            ),
+          ),
+          if (isDark)
             Positioned(
               left: 0,
               right: 0,
               bottom: 0,
-              child: Container(
-                height: 1,
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : AppColors.ink200,
+              height: 36,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        context.cardGlass.withValues(alpha: 0),
+                        context.cardGlass,
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

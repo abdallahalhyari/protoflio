@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -36,6 +37,7 @@ class CaseStudyActionPill extends StatefulWidget {
 
 class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
   bool _hovered = false;
+  bool _pressed = false;
 
   Future<void> _handleTap() async {
     SoundService.instance.playClick();
@@ -51,8 +53,10 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
   @override
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
-    final primary =
-        widget.isLinkedIn ? AppColors.linkedIn : widget.scheme.primary;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final primary = widget.isLinkedIn
+        ? AppColors.linkedIn
+        : (isDark ? AppColors.goldSoft : AppColors.goldDeep);
 
     return Semantics(
       link: true,
@@ -64,57 +68,57 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
         waitDuration: AppMotion.tooltipWait,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: Material(
+          onEnter: (e) {
+            if (e.kind == PointerDeviceKind.mouse) {
+              setState(() => _hovered = true);
+            }
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
+          child: AnimatedScale(
+            scale: _pressed && !reduceMotion ? 0.96 : 1.0,
+            duration: reduceMotion
+                ? Duration.zero
+                : (_pressed ? AppMotion.micro : AppMotion.xs),
+            curve: AppMotion.easeOutSnappy,
+            child: Material(
               type: MaterialType.transparency,
               child: InkWell(
+                onTapDown: (_) => setState(() => _pressed = true),
+                onTapUp: (_) => setState(() => _pressed = false),
+                onTapCancel: () => setState(() => _pressed = false),
                 onTap: _handleTap,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.smd),
                 onFocusChange: (focused) => setState(() => _hovered = focused),
                 child: ExcludeSemantics(
-                    child: AnimatedScale(
-                  scale: _hovered ? 1.05 : 1.0,
-                  duration: AppMotion.snap,
                   child: AnimatedContainer(
-                    duration: AppMotion.snap,
+                    duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                     decoration: BoxDecoration(
                       color: _hovered
                           ? (isDark
-                              ? primary.withValues(alpha: 0.22)
-                              : primary.withValues(alpha: AppAlpha.hover))
+                              ? primary.withValues(alpha: 0.16)
+                              : primary.withValues(alpha: 0.10))
                           : (isDark
                               ? Colors.white.withValues(alpha: AppAlpha.whisper)
                               : AppColors.ink100),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.smd),
                       border: Border.all(
                         color: _hovered
-                            ? primary.withValues(alpha: isDark ? 0.9 : 0.8)
-                            : (isDark
-                                ? Colors.white.withValues(alpha: 0.2)
-                                : AppColors.ink300),
-                        width: _hovered ? 1.4 : 1.0,
+                            ? primary.withValues(alpha: isDark ? 0.85 : 0.75)
+                            : context.glassBorder,
                       ),
-                      boxShadow: _hovered
-                          ? [
-                              BoxShadow(
-                                color: primary.withValues(
-                                    alpha: isDark ? 0.35 : 0.22),
-                                blurRadius: 10,
-                                spreadRadius: 0.5,
-                              ),
-                            ]
-                          : null,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (widget.isLinkedIn) ...[
                           Container(
-                            width: 13,
-                            height: 13,
+                            width: 14,
+                            height: 14,
                             decoration: BoxDecoration(
                               color: AppColors.linkedIn,
                               borderRadius:
@@ -136,9 +140,7 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
                           Icon(
                             widget.icon,
                             size: 13,
-                            color: _hovered
-                                ? (isDark ? Colors.white : primary)
-                                : (context.mutedText),
+                            color: _hovered ? primary : context.mutedText,
                           ),
                         ],
                         const SizedBox(width: 5),
@@ -150,26 +152,34 @@ class _CaseStudyActionPillState extends State<CaseStudyActionPill> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: AppTypography.label,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: _hovered
                                   ? (isDark ? Colors.white : primary)
-                                  : (context.onSurface),
+                                  : context.onSurface,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 3),
-                        Icon(
-                          Icons.arrow_outward_rounded,
-                          size: 10,
-                          color: _hovered
-                              ? primary
-                              : (isDark ? Colors.white54 : AppColors.ink500),
+                        const SizedBox(width: 4),
+                        AnimatedSlide(
+                          offset: !reduceMotion && _hovered
+                              ? const Offset(0.15, -0.15)
+                              : Offset.zero,
+                          duration:
+                              reduceMotion ? Duration.zero : AppMotion.snap,
+                          curve: AppMotion.easeOutSnappy,
+                          child: Icon(
+                            Icons.arrow_outward_rounded,
+                            size: 11,
+                            color: _hovered ? primary : context.mutedText,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                )),
-              )),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

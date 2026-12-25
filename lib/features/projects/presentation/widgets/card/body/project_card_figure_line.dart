@@ -28,14 +28,14 @@ class CardFigureLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final figureColor = isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    final figureColor = context.accentText;
     final text = Text(
       ltrContent(context, label),
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
       style: TextStyle(
         color: context.onSurface.withValues(alpha: isDark ? 0.9 : 0.85),
-        fontSize: AppTypography.body - 1,
+        fontSize: AppTypography.lead,
         height: 1.35,
       ),
     );
@@ -44,69 +44,47 @@ class CardFigureLine extends StatelessWidget {
     return Semantics(
       label: '$value $label',
       excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-        decoration: BoxDecoration(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.035)
-              : AppColors.ink100.withValues(alpha: 0.6),
-          borderRadius: BorderRadius.circular(AppRadius.xs),
-          border: Border.all(
-            color: isDark
-                ? figureColor.withValues(alpha: 0.25)
-                : figureColor.withValues(alpha: 0.35),
-          ),
-        ),
-        child: Builder(
-          builder: (context) {
-            Widget figureText(double maxWidth) => ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minWidth: maxWidth < 44 ? maxWidth : 44,
-                    maxWidth: maxWidth,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      ltrContent(context, value!),
-                      style: TextStyle(
-                        fontSize: AppTypography.heading,
-                        fontWeight: FontWeight.w600,
-                        height: 1.1,
-                        color: figureColor,
-                        letterSpacing: -0.5,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+      child: Builder(
+        builder: (context) {
+          Widget figureText(double maxWidth) => ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: maxWidth < 44 ? maxWidth : 44,
+                  maxWidth: maxWidth,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    ltrContent(context, value!),
+                    style: TextStyle(
+                      fontSize: AppTypography.heading,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                      color: figureColor,
+                      letterSpacing: -0.5,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
-                );
-            if (stacked) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  figureText(double.infinity),
-                  const SizedBox(height: 4),
-                  text,
-                ],
-              );
-            }
-            return Row(
-              children: [
-                figureText(88),
-                const SizedBox(width: 10),
-                Container(
-                  width: 1,
-                  height: 24,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.12)
-                      : AppColors.ink200,
                 ),
-                const SizedBox(width: 10),
-                Expanded(child: text),
+              );
+          if (stacked) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                figureText(double.infinity),
+                const SizedBox(height: 4),
+                text,
               ],
             );
-          },
-        ),
+          }
+          return Row(
+            children: [
+              figureText(130),
+              const SizedBox(width: 10),
+              Expanded(child: text),
+            ],
+          );
+        },
       ),
     );
   }

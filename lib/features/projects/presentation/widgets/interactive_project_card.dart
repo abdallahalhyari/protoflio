@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:profile/core/services/sound_service.dart';
@@ -55,87 +56,170 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     // Pointer over the card or keyboard focus inside it: the border turns
-    // gold, since the whole card opens its case study. Nothing moves.
+    // gold, while the artwork gives way to the implementation notes.
     final isActive = _isHovered || _isFocused;
     final caseStudySlug =
         CaseStudyRouter.slugForCompany(widget.project.company);
 
+    final art = widget.project.heroImagePath != null
+        ? CardHeroImage(
+            project: widget.project,
+            scheme: widget.scheme,
+            isDesktop: widget.isDesktop,
+            isDark: isDark,
+            caseStudySlug: caseStudySlug,
+          )
+        : CardFallbackPlaceholder(
+            project: widget.project,
+            scheme: widget.scheme,
+            isDesktop: widget.isDesktop,
+            isDark: isDark,
+            caseStudySlug: caseStudySlug,
+          );
     final pinFoot = widget.fillHeight;
     final body = CardBodyContent(
       project: widget.project,
       scheme: widget.scheme,
       isDesktop: widget.isDesktop,
-      isHovered: _isHovered || _isFocused,
+      isHovered: isActive,
       isDark: isDark,
       pinFoot: pinFoot,
       onOpenStudy: _openStudy,
-      onFocusChange: (focused) => setState(() => _isFocused = focused),
     );
 
-    return RepaintBoundary(
-      child: Semantics(
-        container: true,
-        explicitChildNodes: true,
-        child: MouseRegion(
-          onEnter: (_) => setState(() => _isHovered = true),
-          onExit: (_) => setState(() => _isHovered = false),
-          child: AnimatedContainer(
-            duration: AppMotion.cardHover,
-            curve: AppMotion.emphasized,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              color: context.cardGlass,
-              border: Border.all(
-                color: isActive
-                    ? widget.scheme.primary.withValues(alpha: 0.7)
-                    : context.glassBorderStrong,
-                // Thicker too, so keyboard focus reads without colour.
-                width: isActive ? 1.5 : 1.0,
-              ),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  canRequestFocus: false,
-                  excludeFromSemantics: true,
-                  // The gold border and title mark hover; no tint over
-                  // the whole card on top of them.
-                  hoverColor: Colors.transparent,
-                  onTap: _openStudy,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: widget.isDesktop ? 300 : 270,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (widget.project.heroImagePath != null)
-                          CardHeroImage(
-                            project: widget.project,
-                            scheme: widget.scheme,
-                            isDesktop: widget.isDesktop,
-                            isDark: isDark,
-                            caseStudySlug: caseStudySlug,
-                          )
-                        else
-                          CardFallbackPlaceholder(
-                            project: widget.project,
-                            scheme: widget.scheme,
-                            isDesktop: widget.isDesktop,
-                            isDark: isDark,
-                            caseStudySlug: caseStudySlug,
-                          ),
-                        if (pinFoot) Expanded(child: body) else body,
-                      ],
+    return Focus(
+        canRequestFocus: false,
+        onFocusChange: (focused) => setState(() => _isFocused = focused),
+        child: RepaintBoundary(
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            child: MouseRegion(
+              onEnter: (e) {
+                if (e.kind == PointerDeviceKind.mouse) {
+                  setState(() => _isHovered = true);
+                }
+              },
+              onExit: (_) {
+                if (_isHovered) setState(() => _isHovered = false);
+              },
+              child: AnimatedContainer(
+                duration: AppMedia.reduceMotion(context)
+                    ? Duration.zero
+                    : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  color: context.cardGlass,
+                  border: Border.all(
+                    color: isActive
+                        ? widget.scheme.primary.withValues(alpha: 0.7)
+                        : context.glassBorderStrong,
+                    width: 1.5,
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      canRequestFocus: false,
+                      excludeFromSemantics: true,
+                      // The gold border and title mark hover; no tint over
+                      // the whole card on top of them.
+                      hoverColor: Colors.transparent,
+                      onTap: _openStudy,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: widget.isDesktop ? 300 : 270,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (widget.isDesktop)
+                              _ProjectPreview(
+                                active: isActive,
+                                artwork: art,
+                                details: Padding(
+                                  padding: const EdgeInsets.all(AppSpacing.md),
+                                  child: ProjectImplementation(
+                                      project: widget.project),
+                                ),
+                              )
+                            else
+                              art,
+                            if (pinFoot) Expanded(child: body) else body,
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
+        ));
+  }
+}
+
+/// The notes size the frame. The artwork fills it even with larger text,
+/// so the case study action stays in place on hover and keyboard focus.
+class _ProjectPreview extends StatelessWidget {
+  const _ProjectPreview({
+    required this.active,
+    required this.artwork,
+    required this.details,
+  });
+
+  final bool active;
+  final Widget artwork;
+  final Widget details;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = AppMedia.reduceMotion(context);
+    final target = active ? 1.0 : 0.0;
+    return ClipRect(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: target),
+        duration: reduced ? Duration.zero : AppMotion.switcher,
+        curve: AppMotion.easeOutCubic,
+        builder: (context, progress, _) {
+          final t = reduced ? target : progress;
+          Widget layer(Widget child, double opacity, bool visible, double dy,
+              {StackFit fit = StackFit.loose}) {
+            return IndexedStack(
+              index: opacity == 0 ? null : 0,
+              sizing: fit,
+              children: [
+                ExcludeSemantics(
+                  excluding: !visible,
+                  child: IgnorePointer(
+                    ignoring: !visible,
+                    child: Opacity(
+                      opacity: opacity,
+                      child: Transform.translate(
+                          offset: Offset(0, dy), child: child),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }
+
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                  child: layer(artwork, 1 - t, !active, -10 * t,
+                      fit: StackFit.expand)),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 216),
+                child: layer(details, t, active, 16 * (1 - t)),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

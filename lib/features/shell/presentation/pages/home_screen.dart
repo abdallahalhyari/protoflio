@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
@@ -6,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/semantics.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/analytics_service_stub.dart'
+    if (dart.library.js_interop) 'package:profile/core/services/analytics_service_web.dart'
+    show watchConsentInset;
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
@@ -69,6 +73,9 @@ class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<bool> _showScrollToTop = ValueNotifier<bool>(false);
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<int> _pageIndex = ValueNotifier<int>(0);
+  final _consentInset = ValueNotifier<double>(0);
+  late final VoidCallback _stopConsentListener;
+  Timer? _idlePrecacheTimer;
   bool _imagesPrecached = false;
   bool? _lastDesktopLayout;
   Timer? _settleTimer;
@@ -94,6 +101,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    _stopConsentListener =
+        watchConsentInset((height) => _consentInset.value = height);
     final initialHash = UrlSyncService.instance.getInitialHash();
     final initialSection = _sectionFromHash(initialHash);
     final initialSlug = _slugFromHash(initialHash);
@@ -263,20 +272,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (_imagesPrecached) return;
     _imagesPrecached = true;
-    // Defer non-critical decodes until after first frame so they don't
-    // fight with Dart VM boot for main-thread time. The raster cache is
-    // warm by the time IntroPage / HatsGrid / Projects actually request them.
+    // Precache only the cover portrait on frame 1 so offscreen 1376x768
+    // project renders don't compete with initial boot and LCP; warm project
+    // artwork lazily once the cover has settled.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       precacheImage(const AssetImage('assets/my_image.webp'), context);
-      precacheImage(
-          const AssetImage('assets/images/projects/nathealth.webp'), context);
-      precacheImage(
-          const AssetImage('assets/images/projects/eskadenia.webp'), context);
-      precacheImage(
-          const AssetImage('assets/images/projects/solutions.webp'), context);
-      precacheImage(
-          const AssetImage('assets/images/projects/fais.webp'), context);
+      _idlePrecacheTimer?.cancel();
+      _idlePrecacheTimer = Timer(AppMotion.idleMount, () {
+        if (!mounted) return;
+        for (final path in const [
+          'assets/images/projects/nathealth.webp',
+          'assets/images/projects/natring.webp',
+          'assets/images/projects/eskadenia.webp',
+          'assets/images/projects/solutions.webp',
+          'assets/images/projects/fais.webp',
+        ]) {
+          precacheImage(AssetImage(path), context);
+        }
+      });
     });
   }
 
@@ -324,14 +338,18 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (_) {
       return;
     }
-    if (saved == null || saved <= 0) return;
+    if (!mounted || saved == null || saved <= 0) return;
+    // Avoid stacking a second prompt above the privacy controls.
+    if (_consentInset.value > 0 || MediaQuery.sizeOf(context).height < 660) {
+      return;
+    }
     // Let the cover paint first; the offer shouldn't be the first thing.
     await Future<void>.delayed(AppMotion.ambient);
     if (!mounted || _pageIndex.value != 0 || CaseStudyRouter.hasOpen) return;
     final labels = TopNav.getLabels(context);
     final l10n = AppLocalizations.of(context)!;
     final target = saved.clamp(1, _activePageCount - 1);
-    AppToast.showCornerAction(
+    final prompt = AppToast.showCornerAction(
       context,
       message: l10n.welcomeBack(labels[target]),
       actionLabel: l10n.continueAction,
@@ -344,6 +362,13 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
     );
+    void dismissOnLeave() {
+      if (_pageIndex.value != 0) prompt.close();
+    }
+
+    _pageIndex.addListener(dismissOnLeave);
+    unawaited(
+        prompt.closed.then((_) => _pageIndex.removeListener(dismissOnLeave)));
   }
 
   void _scheduleSettle(int page) {
@@ -390,11 +415,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _settleTimer?.cancel();
+    _idlePrecacheTimer?.cancel();
     _cancelHashListener?.call();
     _controller.removeListener(_onScroll);
     _controller.dispose();
     _mobileScrollController.removeListener(_onMobileScroll);
     _mobileScrollController.dispose();
+    _stopConsentListener();
+    _consentInset.dispose();
     _showScrollToTop.dispose();
     _focusNode.dispose();
     _pageIndex.dispose();
@@ -574,7 +602,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _goTo(int page, {bool syncUrl = true}) {
+  void _goTo(int page, {bool syncUrl = true, bool instant = false}) {
     final target = page.clamp(0, _activePageCount - 1);
     if (target == _pageIndex.value) return;
     if (mounted && !AppBreakpoints.isDesktop(context)) {
@@ -614,10 +642,11 @@ class _HomeScreenState extends State<HomeScreen> {
         _lastPageTurnCompletedAt.value = DateTime.now();
       }
 
-      // Reduced motion: cut to the page. The transformer already drops its
-      // page-turn effects, but a full-screen slide is the largest motion
-      // on the site.
-      if (AppMedia.reduceMotion(context)) {
+      // Reduced motion or keyboard-initiated shortcuts: cut straight to the
+      // page so repeated keyboard navigation never feels sluggish.
+      if (instant ||
+          HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty ||
+          AppMedia.reduceMotion(context)) {
         _controller.jumpToPage(target);
         settle();
         return;
@@ -626,7 +655,7 @@ class _HomeScreenState extends State<HomeScreen> {
           .animateToPage(
             target,
             duration: AppMotion.pageTurn,
-            curve: AppMotion.emphasized,
+            curve: AppMotion.easeOutSnappy,
           )
           .then((_) => settle())
           .catchError((_) => settle());
@@ -664,12 +693,16 @@ class _HomeScreenState extends State<HomeScreen> {
       controller: _homeController,
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        bottomNavigationBar: ValueListenableBuilder<double>(
+          valueListenable: _consentInset,
+          builder: (context, height, _) => SizedBox(height: height),
+        ),
         body: DesktopKeyboardNav(
           focusNode: _focusNode,
           pageCount: isDesktop ? _pageCount : _mobilePageCount,
-          onNext: _next,
-          onPrev: _prev,
-          onGoTo: _goTo,
+          onNext: () => _goTo(_pageIndex.value + 1, instant: true),
+          onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
+          onGoTo: (page) => _goTo(page, instant: true),
           onShowHelp: _showShortcutHelp,
           child: PageBackground(
             child: isDesktop
@@ -699,7 +732,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return IntroPage(
           onScrollDown: _next,
           onViewWork: () => _goTo(1),
-          onDownloadResume: _downloadResume,
+          onContact: () => _goTo(5),
         );
       case 1:
         return DeferredPage(

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/utils/hover_reset_offset_controller.dart';
@@ -28,8 +29,8 @@ class _MagneticPullState extends State<MagneticPull>
     with SingleTickerProviderStateMixin {
   late final _hover = HoverResetOffsetController(
     vsync: this,
-    duration: AppMotion.md,
-    curve: AppMotion.emphasizedDecel,
+    duration: AppMotion.entry,
+    curve: AppMotion.easeOutSnappy,
   );
 
   bool _isHovered = false;
@@ -42,7 +43,11 @@ class _MagneticPullState extends State<MagneticPull>
   }
 
   void _onPointerMove(PointerEvent event) {
-    if (!widget.enabled || !_isHovered) return;
+    if (!widget.enabled ||
+        !_isHovered ||
+        event.kind != PointerDeviceKind.mouse) {
+      return;
+    }
 
     final renderBox = _key.currentContext?.findRenderObject() as RenderBox?;
     if (renderBox == null) return;
@@ -64,13 +69,19 @@ class _MagneticPullState extends State<MagneticPull>
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.enabled) return widget.child;
+    if (!widget.enabled || AppMedia.reduceMotion(context)) return widget.child;
 
     return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) {
+          setState(() => _isHovered = true);
+        }
+      },
       onExit: (_) {
-        _hover.animateToZero();
-        setState(() => _isHovered = false);
+        if (_isHovered) {
+          _hover.animateToZero();
+          setState(() => _isHovered = false);
+        }
       },
       onHover: _onPointerMove,
       child: RepaintBoundary(

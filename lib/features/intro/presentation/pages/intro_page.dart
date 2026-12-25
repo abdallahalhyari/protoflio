@@ -3,6 +3,7 @@ import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/intro/presentation/widgets/intro_cta_row.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
+import 'package:profile/shared/widgets/screen_shell.dart' show kSectionMaxWidth;
 
 import 'package:profile/features/intro/presentation/widgets/hero/hero_statement.dart';
 import 'package:profile/features/intro/presentation/widgets/hero/profile_panel.dart';
@@ -10,22 +11,19 @@ import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
 
 /// Cover: what a recruiter screens for, in one view.
 ///   statement   name, one sentence about the work, availability, actions
-///   profile     portrait, then role, experience, base and employers
-/// Side by side on desktop, stacked on narrower screens. The name's reveal
-/// is the cover's one motion; nothing drifts behind it. On a first visit
-/// to the web build the boot screen has already shown the statement, so
-/// only the profile panel enters.
+///   profile     portrait, experience and location
+/// The web boot screen already introduces the name and portrait.
 class IntroPage extends StatefulWidget {
   final VoidCallback onScrollDown;
   final VoidCallback? onViewWork;
-  final VoidCallback? onDownloadResume;
+  final VoidCallback? onContact;
   final bool isContinuousMobile;
 
   const IntroPage({
     super.key,
     required this.onScrollDown,
     this.onViewWork,
-    this.onDownloadResume,
+    this.onContact,
     this.isContinuousMobile = false,
   });
 
@@ -41,18 +39,22 @@ class _IntroPageState extends State<IntroPage>
     duration: AppMotion.coverEntrance,
   );
 
-  /// The statement and actions were already on screen (the web boot
+  /// The statement, portrait and actions were already on screen (the web boot
   /// screen's still of this cover): show them as they are.
-  late final Animation<double> _statementReveal =
+  late final Animation<double> _coverReveal =
       bootScreenShowsCover() ? kAlwaysCompleteAnimation : _reveal;
 
   @override
   bool get wantKeepAlive => true;
 
   @override
-  void initState() {
-    super.initState();
-    _reveal.forward();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMedia.reduceMotion(context)) {
+      _reveal.value = 1;
+    } else if (_reveal.isDismissed) {
+      _reveal.forward();
+    }
   }
 
   @override
@@ -66,8 +68,8 @@ class _IntroPageState extends State<IntroPage>
     super.build(context);
     final size = MediaQuery.sizeOf(context);
     final isWide = AppBreakpoints.isDesktop(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final profile = ProfilePanel(isWide: isWide, reveal: _coverReveal);
     final statement = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -77,39 +79,34 @@ class _IntroPageState extends State<IntroPage>
         Semantics(
           container: true,
           child: HeroStatement(
+            portrait: isWide ? null : profile,
             size: size,
-            isDark: isDark,
             isWide: isWide,
-            reveal: _statementReveal,
+            reveal: _coverReveal,
           ),
         ),
         SizedBox(
-          height: isWide
-              ? (size.height < 940 ? AppSpacing.md : AppSpacing.xl)
-              : AppSpacing.lg,
+          height: size.height < 800 ? AppSpacing.md : AppSpacing.lg,
         ),
         HeroStep(
-          animation: _statementReveal,
+          animation: _coverReveal,
           begin: 0.55,
           end: 0.95,
           child: IntroCtaRow(
-            isDark: isDark,
             alignStart: true,
             onViewWork: widget.onViewWork ?? widget.onScrollDown,
-            onDownloadResume: widget.onDownloadResume ?? widget.onScrollDown,
+            onContact: widget.onContact ?? widget.onScrollDown,
           ),
         ),
       ],
     );
-    final profile = ProfilePanel(isWide: isWide, reveal: _reveal);
-
     final body = isWide
         ? Row(
             children: [
-              Expanded(flex: 6, child: statement),
+              Expanded(flex: 53, child: statement),
               const SizedBox(width: AppSpacing.xl),
               Expanded(
-                flex: 4,
+                flex: 47,
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: profile,
@@ -121,16 +118,13 @@ class _IntroPageState extends State<IntroPage>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               statement,
-              const SizedBox(height: AppSpacing.xl),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: profile,
-              ),
+              const SizedBox(height: AppSpacing.lg),
+              ProfileFacts(reveal: _reveal),
             ],
           );
 
     return ScrollableAppScreenShell(
-      maxWidth: 1200,
+      maxWidth: kSectionMaxWidth,
       isContinuousMobile: widget.isContinuousMobile,
       child: body,
     );

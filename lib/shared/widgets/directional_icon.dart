@@ -16,12 +16,20 @@ class DirIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final ic = Icon(icon, size: size, color: color);
-    if (!rtl) return ic;
+    if (!rtl) return Icon(icon, size: size, color: color);
+    // Flutter's Icon automatically mirrors glyphs whose IconData sets
+    // matchTextDirection: true (e.g. arrow_forward_rounded, chevron_right_rounded).
+    // Pin textDirection: TextDirection.ltr on the inner Icon so DirIcon's
+    // single horizontal mirror never double-flips them back to LTR.
     return Transform(
       alignment: Alignment.center,
       transform: Matrix4.identity()..scaleByDouble(-1.0, 1.0, 1.0, 1.0),
-      child: ic,
+      child: Icon(
+        icon,
+        size: size,
+        color: color,
+        textDirection: TextDirection.ltr,
+      ),
     );
   }
 }

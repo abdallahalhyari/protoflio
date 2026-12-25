@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-/// Reusable cascading entrance animation: slide-up + fade-in driven
-/// by a visibility trigger. Wraps any widget and accepts a [delayMs]
-/// offset for staggered sequencing.
+/// Reusable cascading entrance animation: GPU-composited slide-up + fade-in
+/// driven by a visibility trigger. Wraps any widget and accepts a [delayMs]
+/// offset for subtle staggered sequencing.
 ///
 /// Respects [AppMedia.reduceMotion] — immediately paints at full
 /// opacity with no translation when the user prefers reduced motion.
@@ -20,7 +20,7 @@ class StaggeredEntrance extends StatefulWidget {
     required this.child,
     required this.isVisible,
     this.delayMs = 0,
-    this.slideOffset = 24.0,
+    this.slideOffset = 10.0,
   });
 
   @override
@@ -32,8 +32,6 @@ class _StaggeredEntranceState extends State<StaggeredEntrance>
   late final AnimationController _controller;
   late final Animation<double> _opacity;
   late final Animation<Offset> _slide;
-  late final Animation<double> _scale;
-  late final Animation<double> _tilt;
   bool _hasTriggered = false;
   Timer? _delayTimer;
 
@@ -44,27 +42,28 @@ class _StaggeredEntranceState extends State<StaggeredEntrance>
       vsync: this,
       duration: AppMotion.entry,
     );
-    _opacity = CurvedAnimation(
+    final curved = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
+      curve: AppMotion.easeOutSnappy,
     );
+    _opacity = curved;
     _slide = Tween<Offset>(
-      begin: Offset(0, widget.slideOffset),
+      begin: Offset(0, (widget.slideOffset / 250.0).clamp(0.02, 0.08)),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: AppMotion.emphasizedDecel,
-    ));
-    _scale = Tween<double>(begin: 0.96, end: 1.0).animate(CurvedAnimation(
-      parent: _controller,
-      curve: AppMotion.emphasizedDecel,
-    ));
-    _tilt = Tween<double>(begin: 0.05, end: 0.0).animate(CurvedAnimation(
-      parent: _controller,
-      curve: AppMotion.emphasizedDecel,
-    ));
+    ).animate(curved);
+  }
 
-    if (widget.isVisible) {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMedia.reduceMotion(context)) {
+      _delayTimer?.cancel();
+      _delayTimer = null;
+      _hasTriggered = true;
+      if (_controller.value != 1.0) _controller.value = 1.0;
+      return;
+    }
+    if (widget.isVisible && !_hasTriggered) {
       _trigger();
     }
   }
@@ -79,9 +78,17 @@ class _StaggeredEntranceState extends State<StaggeredEntrance>
 
   void _trigger() {
     _hasTriggered = true;
-    if (widget.delayMs > 0) {
-      _delayTimer = Timer(Duration(milliseconds: widget.delayMs), () {
-        if (mounted) _controller.forward();
+    if (AppMedia.reduceMotion(context)) {
+      _controller.value = 1.0;
+      return;
+    }
+    // Cap stagger delay so long lists never feel sluggish.
+    final cappedDelay = widget.delayMs.clamp(0, 180);
+    if (cappedDelay > 0) {
+      _delayTimer = Timer(Duration(milliseconds: cappedDelay), () {
+        if (mounted && !AppMedia.reduceMotion(context)) {
+          _controller.forward();
+        }
       });
     } else {
       _controller.forward();
@@ -97,29 +104,17 @@ class _StaggeredEntranceState extends State<StaggeredEntrance>
 
   @override
   Widget build(BuildContext context) {
-    // Skip animation entirely for reduced-motion users.
     if (AppMedia.reduceMotion(context)) {
       return widget.child;
     }
 
     return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Transform(
-            alignment: Alignment.bottomCenter,
-            transform: Matrix4.identity()
-              ..setEntry(3, 2, 0.001)
-              ..translateByDouble(_slide.value.dx, _slide.value.dy, 0.0, 1.0)
-              ..scaleByDouble(_scale.value, _scale.value, 1.0, 1.0)
-              ..rotateX(_tilt.value),
-            child: FadeTransition(
-              opacity: _opacity,
-              child: child,
-            ),
-          );
-        },
-        child: widget.child,
+      child: FadeTransition(
+        opacity: _opacity,
+        child: SlideTransition(
+          position: _slide,
+          child: widget.child,
+        ),
       ),
     );
   }

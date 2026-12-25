@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/tokens.dart';
 
 class AppButtonTheme {
   AppButtonTheme._();
@@ -25,10 +26,37 @@ class AppButtonTheme {
     });
   }
 
+  static WidgetStateProperty<BorderSide?> _filledFocusBorder(
+      ColorScheme scheme) {
+    return WidgetStateProperty.resolveWith<BorderSide?>((states) {
+      if (states.contains(WidgetState.focused)) {
+        return BorderSide(color: scheme.onSurface, width: 2);
+      }
+      return null;
+    });
+  }
+
   static ButtonStyle style(ColorScheme scheme) {
     return ButtonStyle(
       side: _focusBorder(scheme),
       overlayColor: _overlay(scheme),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+      ),
+    );
+  }
+
+  static ButtonStyle filledStyle(ColorScheme scheme) {
+    return ButtonStyle(
+      elevation: const WidgetStatePropertyAll(0),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+      ),
+      side: _filledFocusBorder(scheme),
     );
   }
 
@@ -36,6 +64,7 @@ class AppButtonTheme {
     return IconButtonThemeData(
       style: ButtonStyle(
         overlayColor: _overlay(scheme),
+        side: _focusBorder(scheme),
       ),
     );
   }

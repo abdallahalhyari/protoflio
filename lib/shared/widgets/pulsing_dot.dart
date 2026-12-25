@@ -23,7 +23,13 @@ class _PulsingDotState extends State<PulsingDot>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_c.isAnimating && !MediaQuery.disableAnimationsOf(context)) {
+    final reduce = AppMedia.reduceMotion(context);
+    if (reduce) {
+      if (_c.isAnimating) _c.stop();
+      _c.value = 0;
+      return;
+    }
+    if (!_c.isAnimating) {
       if (WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
         _c.forward();
       } else {
@@ -40,22 +46,49 @@ class _PulsingDotState extends State<PulsingDot>
 
   @override
   Widget build(BuildContext context) {
-    // Static inner dot is cached via the AnimatedBuilder `child:` param so
-    // it doesn't re-decorate every frame — only the growing halo does.
-    // RepaintBoundary isolates this from ancestor repaints on scroll.
+    final reduce = AppMedia.reduceMotion(context);
+    // Static inner dot and fixed-size halo are cached so the pulsing loop
+    // only updates GPU-composited Transform.scale + Opacity without layout.
     final staticDot = Container(
       width: 6,
       height: 6,
       decoration: BoxDecoration(
         color: widget.color,
         shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: widget.color.withValues(alpha: 0.65),
-            blurRadius: 4,
-            spreadRadius: 0.5,
+      ),
+    );
+
+    if (reduce) {
+      return ExcludeSemantics(
+        child: RepaintBoundary(
+          child: SizedBox(
+            width: 14,
+            height: 14,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: widget.color.withValues(alpha: 0.18),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                staticDot,
+              ],
+            ),
           ),
-        ],
+        ),
+      );
+    }
+
+    final staticHalo = Container(
+      width: 14,
+      height: 14,
+      decoration: BoxDecoration(
+        color: widget.color.withValues(alpha: 0.38),
+        shape: BoxShape.circle,
       ),
     );
 
@@ -66,21 +99,23 @@ class _PulsingDotState extends State<PulsingDot>
           height: 14,
           child: AnimatedBuilder(
             animation: _pulseCurve,
-            child: staticDot,
-            builder: (_, child) {
+            child: Stack(
+              alignment: Alignment.center,
+              children: [staticHalo, staticDot],
+            ),
+            builder: (_, __) {
               final t = _pulseCurve.value;
               return Stack(
                 alignment: Alignment.center,
                 children: [
-                  Container(
-                    width: 7 + 7 * t,
-                    height: 7 + 7 * t,
-                    decoration: BoxDecoration(
-                      color: widget.color.withValues(alpha: 0.38 * (1 - t)),
-                      shape: BoxShape.circle,
+                  Opacity(
+                    opacity: (1 - t).clamp(0.0, 1.0),
+                    child: Transform.scale(
+                      scale: 0.5 + 0.5 * t,
+                      child: staticHalo,
                     ),
                   ),
-                  child!,
+                  staticDot,
                 ],
               );
             },

@@ -36,7 +36,9 @@ Future<void> showProjectCaseStudy(
     barrierDismissible: true,
     barrierLabel: 'Close Case Study',
     barrierColor: Colors.black.withValues(alpha: 0.65),
-    transitionDuration: AppMotion.md,
+    transitionDuration: AppMedia.reduceMotion(context)
+        ? AppMotion.reducedFade
+        : AppMotion.entry,
     pageBuilder: (context, animation, secondaryAnimation) {
       return Scaffold(
         backgroundColor: Colors.transparent,
@@ -54,14 +56,14 @@ Future<void> showProjectCaseStudy(
       }
       final curvedAnimation = CurvedAnimation(
         parent: animation,
-        curve: AppMotion.emphasizedDecel,
-        reverseCurve: AppMotion.emphasizedAccel,
+        curve: AppMotion.easeOutSnappy,
+        reverseCurve: AppMotion.easeOutSnappy,
       );
       return FadeTransition(
         opacity: curvedAnimation,
         child: SlideTransition(
           position: Tween<Offset>(
-            begin: const Offset(0, 0.04),
+            begin: const Offset(0, 0.03),
             end: Offset.zero,
           ).animate(curvedAnimation),
           child: ScaleTransition(

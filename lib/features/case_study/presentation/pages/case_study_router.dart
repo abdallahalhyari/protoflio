@@ -102,8 +102,8 @@ class CaseStudyRouter {
     _openSlug = slug;
     Analytics.event('case_study_open', params: {'study': slug});
     final route = PageRouteBuilder<void>(
-      transitionDuration: AppMotion.md,
-      reverseTransitionDuration: AppMotion.sm,
+      transitionDuration: AppMotion.sm,
+      reverseTransitionDuration: AppMotion.snap,
       // The page follows the reader's direction: its frame and summaries
       // are translated. The technical body is English and marks itself
       // left-to-right (EnglishContent, in case_study_prose.dart).
@@ -115,8 +115,8 @@ class CaseStudyRouter {
         }
         final curved = CurvedAnimation(
           parent: animation,
-          curve: AppMotion.emphasizedDecel,
-          reverseCurve: AppMotion.emphasizedAccel,
+          curve: AppMotion.easeOutSnappy,
+          reverseCurve: AppMotion.emphasizedDecel,
         );
         return FadeTransition(
           opacity: curved,

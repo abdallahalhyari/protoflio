@@ -59,7 +59,7 @@ class _EngineeringPageView extends StatefulWidget {
   State<_EngineeringPageView> createState() => _EngineeringPageViewState();
 }
 
-/// Engineering: five architectures, one at a time. The chips pick one; its
+/// Engineering shows one architecture at a time. The chips pick one; its
 /// layers run down a teal line beside what it is, why, what it costs, its
 /// safeguards and where it ran.
 class _EngineeringPageViewState extends State<_EngineeringPageView>
@@ -88,36 +88,56 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
       ),
     );
 
-    // Picking a topic swaps the view with a short fade: it answers the
-    // tap and shows that the content changed.
+    // Picking a topic swaps the view with a snappy composite fade + micro-lift;
+    // reduced-motion keeps a gentle opacity crossfade with zero movement.
     final view = BlocSelector<ArchitectureSimulatorBloc,
         ArchitectureSimulatorState, ArchitectureTopic>(
       selector: (state) => state.currentTopic,
-      builder: (context, topic) => AnimatedSwitcher(
-        duration: reduceMotion ? Duration.zero : AppMotion.switcher,
-        layoutBuilder: (current, previous) => Stack(
-          alignment: Alignment.topCenter,
-          children: [...previous, if (current != null) current],
-        ),
-        child: KeyedSubtree(
-          key: ValueKey('arch_topic_${topic.id}'),
-          child: isDesktop
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(flex: 5, child: LayerStack(topic: topic)),
-                    const SizedBox(width: AppSpacing.xl),
-                    Expanded(flex: 6, child: ArchitectureDetails(topic: topic)),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    LayerStack(topic: topic),
-                    const SizedBox(height: AppSpacing.xl),
-                    ArchitectureDetails(topic: topic),
-                  ],
-                ),
+      builder: (context, topic) => RepaintBoundary(
+        child: AnimatedSwitcher(
+          duration: reduceMotion ? AppMotion.reducedFade : AppMotion.snap,
+          switchInCurve: AppMotion.easeOutSnappy,
+          switchOutCurve: AppMotion.easeOutSnappy,
+          transitionBuilder: (child, animation) {
+            if (reduceMotion) {
+              return FadeTransition(opacity: animation, child: child);
+            }
+            final fade =
+                Tween<double>(begin: 0.35, end: 1.0).animate(animation);
+            final slide = Tween<Offset>(
+              begin: const Offset(0, 0.012),
+              end: Offset.zero,
+            ).animate(animation);
+            return FadeTransition(
+              opacity: fade,
+              child: SlideTransition(position: slide, child: child),
+            );
+          },
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [...previous, if (current != null) current],
+          ),
+          child: KeyedSubtree(
+            key: ValueKey('arch_topic_${topic.id}'),
+            child: isDesktop
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 5, child: LayerStack(topic: topic)),
+                      const SizedBox(width: AppSpacing.xl),
+                      Expanded(
+                          flex: 6, child: ArchitectureDetails(topic: topic)),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ArchitectureDetails(topic: topic),
+                      const SizedBox(height: AppSpacing.md),
+                      LayerStack(topic: topic),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

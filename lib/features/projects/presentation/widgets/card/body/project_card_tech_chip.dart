@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-/// One technology on a Work card. A plain label: the card itself is the
-/// thing to tap.
+/// One technology on a Work card. A non-interactive machined pill matching
+/// the Skills and Live Demo tag grammar.
 class CardTechTagChip extends StatelessWidget {
   final String tag;
 
@@ -14,11 +14,12 @@ class CardTechTagChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: context.divider),
+        color: context.tonalSurface,
+        borderRadius: BorderRadius.circular(AppRadius.chip),
       ),
       child: Text(
         tag,
+        textDirection: TextDirection.ltr,
         style: TextStyle(
           color: context.mutedText,
           fontSize: AppTypography.label,

@@ -17,6 +17,20 @@ enum ToastStatus { ok, critical, warn, info, neutral }
 class AppToast {
   AppToast._();
 
+  // Floating SnackBars already account for the system safe area. Leave the
+  // folio/pager clear and pass pointer events through the margin.
+  static EdgeInsets _margin(BuildContext context, [double? width]) {
+    final screen = MediaQuery.sizeOf(context);
+    final horizontal = width == null
+        ? AppSpacing.md
+        : ((screen.width - width) / 2).clamp(0.0, screen.width / 2);
+    final bottom = AppBreakpoints.isDesktop(context)
+        ? 76.0
+        : 84.0 +
+            (MediaQuery.textScalerOf(context).scale(28) - 28).clamp(0.0, 60.0);
+    return EdgeInsets.fromLTRB(horizontal, 0, horizontal, bottom);
+  }
+
   static ScaffoldFeatureController<SnackBar, SnackBarClosedReason> show(
     BuildContext context, {
     required String message,
@@ -38,7 +52,8 @@ class AppToast {
     return messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        width: width,
+        hitTestBehavior: HitTestBehavior.deferToChild,
+        margin: _margin(context, width),
         duration: duration,
         backgroundColor: theme.colorScheme.inverseSurface,
         shape: RoundedRectangleBorder(
@@ -76,14 +91,11 @@ class AppToast {
     return messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
+        hitTestBehavior: HitTestBehavior.deferToChild,
         backgroundColor: Colors.transparent,
         elevation: 0,
         duration: duration,
-        margin: const EdgeInsets.only(
-          bottom: AppSpacing.lg,
-          left: AppSpacing.md,
-          right: AppSpacing.md,
-        ),
+        margin: _margin(context),
         content: _GlassToastContent(
           message: message,
           semanticsLabel: _semanticsLabel(status, message),
@@ -109,20 +121,15 @@ class AppToast {
   }) {
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
-    final bottomInset = AppBreakpoints.isDesktop(context) ? 68.0 : 84.0;
 
     return messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
+        hitTestBehavior: HitTestBehavior.deferToChild,
         backgroundColor: Colors.transparent,
         elevation: 0,
         padding: EdgeInsets.zero,
-        margin: EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          bottomInset,
-        ),
+        margin: _margin(context),
         duration: duration,
         content: Align(
           alignment: AlignmentDirectional.centerEnd,

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
@@ -5,12 +6,12 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-/// Order of the skill groups, top of the stack first: how an app is
-/// structured, the mobile platforms, the security and protocol layer, the
-/// services behind it, then the domains and languages around the code.
+/// Order of the skill groups, core platforms first: the mobile & wearable
+/// platforms, how the apps are structured, the security and protocol layer,
+/// the backend services behind them, then the domains and languages around them.
 const List<String> kSkillStackOrder = [
-  'Architecture & State',
   'Mobile Systems',
+  'Architecture & State',
   'Security & Protocols',
   'Cloud & Infrastructure',
   'Domain Expertise',
@@ -60,59 +61,6 @@ class SkillStackIndex extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isDark = context.isDarkMode;
-    final gold = isDark ? AppColors.goldSoft : AppColors.goldDeep;
-    final rule = context.glassBorderStrong;
-
-    Widget label(String g, bool on) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              _iconForCategory(g),
-              size: 15,
-              color: on ? gold : context.mutedText,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                skillCategoryLabel(l10n, g),
-                style: TextStyle(
-                  fontSize: AppTypography.body,
-                  height: 1.3,
-                  fontWeight: on ? FontWeight.w800 : FontWeight.w600,
-                  color: on ? context.onSurface : context.mutedText,
-                ),
-              ),
-            ),
-          ],
-        );
-
-    Widget count(String g, bool on) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: on
-                ? gold.withValues(alpha: isDark ? 0.20 : 0.12)
-                : (isDark
-                    ? Colors.white.withValues(alpha: 0.05)
-                    : AppColors.ink100),
-            borderRadius: BorderRadius.circular(AppRadius.chip),
-            border: Border.all(
-              color: on
-                  ? gold.withValues(alpha: 0.6)
-                  : context.glassBorder.withValues(alpha: 0.3),
-              width: 0.8,
-            ),
-          ),
-          child: Text(
-            '${counts[g] ?? 0}',
-            style: TextStyle(
-              fontSize: AppTypography.label - 1,
-              fontWeight: FontWeight.w800,
-              color: on ? context.onSurface : context.mutedText,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-        );
 
     void tap(String g) {
       SoundService.instance.playSelection();
@@ -125,66 +73,14 @@ class SkillStackIndex extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         child: Row(
           children: [
-            for (final g in groups) ...[
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: Semantics(
-                  container: true,
-                  button: true,
-                  selected: g == active,
-                  label: '${skillCategoryLabel(l10n, g)}, ${counts[g] ?? 0}',
-                  excludeSemantics: true,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    onTap: () => tap(g),
-                    child: AnimatedContainer(
-                      duration: AppMotion.snap,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: g == active
-                            ? gold.withValues(alpha: isDark ? 0.22 : 0.14)
-                            : (isDark
-                                ? Colors.white.withValues(alpha: 0.04)
-                                : AppColors.ink100),
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        border: Border.all(
-                          color: g == active
-                              ? gold.withValues(alpha: 0.7)
-                              : context.glassBorder.withValues(alpha: 0.4),
-                          width: g == active ? 1.2 : 1.0,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            _iconForCategory(g),
-                            size: 13,
-                            color: g == active ? gold : context.mutedText,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            skillCategoryLabel(l10n, g),
-                            style: TextStyle(
-                              fontSize: AppTypography.label,
-                              fontWeight: g == active
-                                  ? FontWeight.w800
-                                  : FontWeight.w600,
-                              color: g == active
-                                  ? context.onSurface
-                                  : context.mutedText,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          count(g, g == active),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+            for (final g in groups)
+              _HorizontalSkillChip(
+                label: skillCategoryLabel(l10n, g),
+                icon: _iconForCategory(g),
+                count: counts[g] ?? 0,
+                active: g == active,
+                onTap: () => tap(g),
               ),
-            ],
           ],
         ),
       );
@@ -194,63 +90,280 @@ class SkillStackIndex extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < groups.length; i++)
-          Semantics(
-            container: true,
-            button: true,
-            selected: groups[i] == active,
-            label: '${skillCategoryLabel(l10n, groups[i])}, '
-                '${counts[groups[i]] ?? 0}',
-            excludeSemantics: true,
+          _VerticalSkillRailItem(
+            label: skillCategoryLabel(l10n, groups[i]),
+            icon: _iconForCategory(groups[i]),
+            count: counts[groups[i]] ?? 0,
+            active: groups[i] == active,
+            depth: groups.length < 2 ? 1 : i / (groups.length - 1),
+            first: i == 0,
+            last: i == groups.length - 1,
+            onTap: () => tap(groups[i]),
+          ),
+      ],
+    );
+  }
+}
+
+class _HorizontalSkillChip extends StatefulWidget {
+  const _HorizontalSkillChip({
+    required this.label,
+    required this.icon,
+    required this.count,
+    required this.active,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final int count;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  State<_HorizontalSkillChip> createState() => _HorizontalSkillChipState();
+}
+
+class _HorizontalSkillChipState extends State<_HorizontalSkillChip> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final scheme = Theme.of(context).colorScheme;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final active = widget.active;
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: Semantics(
+        container: true,
+        button: true,
+        selected: active,
+        label: '${widget.label}, ${widget.count}',
+        excludeSemantics: true,
+        child: AnimatedScale(
+          scale: _pressed && !reduceMotion ? 0.96 : 1.0,
+          duration: reduceMotion
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
+          curve: AppMotion.easeOutSnappy,
+          child: Material(
+            color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadius.sm),
-              onTap: () => tap(groups[i]),
+              borderRadius: BorderRadius.circular(AppRadius.smd),
+              onTapDown: (_) => setState(() => _pressed = true),
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              onTap: widget.onTap,
               child: AnimatedContainer(
-                duration: AppMotion.snap,
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
-                  color: groups[i] == active
-                      ? gold.withValues(alpha: isDark ? 0.08 : 0.05)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  color: active ? scheme.primary : context.tonalSurface,
+                  borderRadius: BorderRadius.circular(AppRadius.smd),
                 ),
-                child: IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        width: 22,
-                        child: CustomPaint(
-                          painter: _RailPainter(
-                            depth:
-                                groups.length < 2 ? 1 : i / (groups.length - 1),
-                            first: i == 0,
-                            last: i == groups.length - 1,
-                            on: groups[i] == active,
-                            rule: rule,
-                            gold: gold,
-                          ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 14,
+                      color: active ? scheme.onPrimary : context.mutedText,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      widget.label,
+                      style: TextStyle(
+                        fontSize: AppTypography.label,
+                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                        color: active ? scheme.onPrimary : context.onSurface,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: active
+                            ? scheme.onPrimary.withValues(alpha: 0.16)
+                            : (isDark
+                                ? Colors.white.withValues(alpha: 0.08)
+                                : AppColors.ink200),
+                        borderRadius: BorderRadius.circular(AppRadius.chip),
+                      ),
+                      child: Text(
+                        '${widget.count}',
+                        style: TextStyle(
+                          fontSize: AppTypography.label - 1,
+                          fontWeight: FontWeight.w700,
+                          color: active ? scheme.onPrimary : context.mutedText,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 4),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                  child: label(groups[i], groups[i] == active)),
-                              const SizedBox(width: 8),
-                              count(groups[i], groups[i] == active),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-      ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VerticalSkillRailItem extends StatefulWidget {
+  const _VerticalSkillRailItem({
+    required this.label,
+    required this.icon,
+    required this.count,
+    required this.active,
+    required this.depth,
+    required this.first,
+    required this.last,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final int count;
+  final bool active;
+  final double depth;
+  final bool first;
+  final bool last;
+  final VoidCallback onTap;
+
+  @override
+  State<_VerticalSkillRailItem> createState() => _VerticalSkillRailItemState();
+}
+
+class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
+  bool _hovered = false;
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final gold = context.accentText;
+    final rule = context.glassBorderStrong;
+    final reduceMotion = AppMedia.reduceMotion(context);
+    final active = widget.active;
+
+    return Semantics(
+      container: true,
+      button: true,
+      selected: active,
+      label: '${widget.label}, ${widget.count}',
+      excludeSemantics: true,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: AnimatedScale(
+          scale: _pressed && !reduceMotion ? 0.98 : 1.0,
+          duration: reduceMotion
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
+          curve: AppMotion.easeOutSnappy,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+            onTapDown: (_) => setState(() => _pressed = true),
+            onTapUp: (_) => setState(() => _pressed = false),
+            onTapCancel: () => setState(() => _pressed = false),
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: reduceMotion ? Duration.zero : AppMotion.snap,
+              curve: AppMotion.easeOutSnappy,
+              decoration: BoxDecoration(
+                color: active
+                    ? gold.withValues(alpha: isDark ? 0.08 : 0.05)
+                    : (_hovered ? context.tonalSurface : Colors.transparent),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+              ),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: 22,
+                      child: CustomPaint(
+                        painter: _RailPainter(
+                          depth: widget.depth,
+                          first: widget.first,
+                          last: widget.last,
+                          on: active,
+                          rule: rule,
+                          gold: gold,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    widget.icon,
+                                    size: 15,
+                                    color: active ? gold : context.mutedText,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      widget.label,
+                                      style: TextStyle(
+                                        fontSize: AppTypography.body,
+                                        height: 1.3,
+                                        fontWeight: active
+                                            ? FontWeight.w800
+                                            : FontWeight.w600,
+                                        color: active
+                                            ? context.onSurface
+                                            : context.mutedText,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${widget.count}',
+                              style: TextStyle(
+                                fontSize: AppTypography.label,
+                                fontWeight:
+                                    active ? FontWeight.w700 : FontWeight.w500,
+                                color: active ? gold : context.mutedText,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures()
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -283,16 +396,18 @@ class _RailPainter extends CustomPainter {
     canvas.drawLine(
         Offset(x, first ? cy : 0), Offset(x, last ? cy : size.height), line);
     if (on) {
+      // Crisp contact-plate outer ring without blur glow.
       canvas.drawCircle(
         Offset(x, cy),
-        10,
+        8.5,
         Paint()
           ..color = gold.withValues(alpha: 0.35)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
       );
     }
     canvas.drawCircle(
-        Offset(x, cy), on ? 5.5 : 3.5, Paint()..color = on ? gold : tone);
+        Offset(x, cy), on ? 4.5 : 3.0, Paint()..color = on ? gold : tone);
   }
 
   @override

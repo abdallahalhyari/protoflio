@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -5,7 +6,7 @@ import 'package:profile/features/shell/presentation/widgets/mobile_nav_sheet.dar
 
 /// One section in the menu: its number, title and what's in it. The
 /// section on screen is marked in teal, the site's colour for position.
-class NavSectionRow extends StatelessWidget {
+class NavSectionRow extends StatefulWidget {
   const NavSectionRow({
     super.key,
     required this.item,
@@ -18,63 +19,114 @@ class NavSectionRow extends StatelessWidget {
   final VoidCallback onSelect;
 
   @override
+  State<NavSectionRow> createState() => _NavSectionRowState();
+}
+
+class _NavSectionRowState extends State<NavSectionRow> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    final here = context.isDarkMode ? AppColors.tealLight : AppColors.tealDeep;
+    final isDark = context.isDarkMode;
+    final here = context.sequenceLine;
+    final isActive = widget.isActive;
+    final item = widget.item;
+    final reduce = AppMedia.reduceMotion(context);
 
     return Semantics(
       selected: isActive,
-      child: InkWell(
-        onTap: onSelect,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.smd,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 32,
-                  child: Text(
-                    item.number,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w600,
-                      height: 1.45,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: isActive ? here : context.mutedText,
+      child: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (e) {
+          if (e.kind == PointerDeviceKind.mouse ||
+              e.kind == PointerDeviceKind.touch) {
+            setState(() => _pressed = true);
+          }
+        },
+        onPointerUp: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        onPointerCancel: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        child: AnimatedScale(
+          scale: !reduce && _pressed ? 0.985 : 1.0,
+          duration: reduce
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.snap),
+          curve: AppMotion.easeOutSnappy,
+          child: InkWell(
+            onTap: widget.onSelect,
+            borderRadius: BorderRadius.circular(AppRadius.smd),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 56),
+              decoration: isActive
+                  ? BoxDecoration(
+                      color: here.withValues(alpha: isDark ? 0.10 : 0.08),
+                      borderRadius: BorderRadius.circular(AppRadius.smd),
+                      border: Border.all(
+                        color: here.withValues(alpha: isDark ? 0.30 : 0.24),
+                      ),
+                    )
+                  : null,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.smd,
+                vertical: AppSpacing.smd,
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 32,
+                    child: Text(
+                      item.number,
+                      style: TextStyle(
+                        fontSize: AppTypography.body,
+                        fontWeight:
+                            isActive ? FontWeight.w700 : FontWeight.w600,
+                        height: 1.45,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        color: isActive ? here : context.mutedText,
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.title,
-                        style: TextStyle(
-                          fontSize: AppTypography.lead,
-                          fontWeight: FontWeight.w700,
-                          height: 1.3,
-                          color: isActive ? here : context.onSurface,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.title,
+                          style: TextStyle(
+                            fontSize: AppTypography.lead,
+                            fontWeight: FontWeight.w700,
+                            height: 1.3,
+                            color: isActive ? here : context.onSurface,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        item.subtitle,
-                        style: TextStyle(
-                          fontSize: AppTypography.label + 1,
-                          height: 1.4,
-                          color: context.mutedText,
+                        const SizedBox(height: 2),
+                        Text(
+                          item.subtitle,
+                          style: TextStyle(
+                            fontSize: AppTypography.label + 1,
+                            height: 1.4,
+                            color: context.mutedText,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  if (isActive) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: here,
+                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ),

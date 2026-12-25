@@ -1,7 +1,7 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/utils/hover_reset_offset_controller.dart';
 
 class NavItem extends StatefulWidget {
   final String label;
@@ -9,7 +9,7 @@ class NavItem extends StatefulWidget {
   final VoidCallback onTap;
 
   /// Tighter padding and a smaller label, for windows under desktop width
-  /// where the full-length section names otherwise overflow the pill.
+  /// where the full-length section names otherwise overflow the header.
   final bool dense;
 
   const NavItem({
@@ -24,130 +24,82 @@ class NavItem extends StatefulWidget {
   State<NavItem> createState() => _NavItemState();
 }
 
-class _NavItemState extends State<NavItem> with SingleTickerProviderStateMixin {
-  bool _isHovered = false;
-  late final _hoverOffset = HoverResetOffsetController(
-    vsync: this,
-    duration: AppMotion.chipHover,
-    curve: AppMotion.emphasized,
-  );
-
-  @override
-  void dispose() {
-    _hoverOffset.dispose();
-    super.dispose();
-  }
-
-  void _onHover(PointerEvent event) {
-    if (widget.active || MediaQuery.disableAnimationsOf(context)) return;
-    final RenderBox? box = context.findRenderObject() as RenderBox?;
-    if (box == null) return;
-
-    final size = box.size;
-    if (size.width == 0 || size.height == 0) return;
-
-    final nx = ((event.localPosition.dx / size.width) - 0.5) * 2.0;
-    final ny = ((event.localPosition.dy / size.height) - 0.5) * 2.0;
-    _hoverOffset.set(Offset(nx.clamp(-1.0, 1.0), ny.clamp(-1.0, 1.0)));
-  }
+class _NavItemState extends State<NavItem> {
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-    final accent = Theme.of(context).colorScheme.primary;
-    final hovered = _isHovered && !widget.active;
+    final scheme = Theme.of(context).colorScheme;
+    final reduceMotion = AppMedia.reduceMotion(context);
 
-    return Semantics(
-      button: true,
-      selected: widget.active,
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _isHovered = true),
-        onExit: (_) {
-          setState(() => _isHovered = false);
-          _hoverOffset.animateToZero();
-        },
-        onHover: _onHover,
-        child: InkWell(
-          onTap: widget.onTap,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
+    return MergeSemantics(
+      child: Semantics(
+        selected: widget.active,
+        child: Listener(
+          onPointerDown: (e) {
+            if (e.kind == PointerDeviceKind.mouse ||
+                e.kind == PointerDeviceKind.touch) {
+              setState(() => _pressed = true);
+            }
+          },
+          onPointerUp: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
+          onPointerCancel: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
           child: AnimatedScale(
-            scale: hovered ? 1.05 : (widget.active ? 1.02 : 1.0),
-            duration: AppMotion.chipHover,
-            curve: AppMotion.emphasized,
-            child: ValueListenableBuilder<Offset>(
-              valueListenable: _hoverOffset.offset,
-              builder: (context, norm, child) {
-                // Max magnetic pull of 4px
-                return Transform.translate(
-                  offset: Offset(norm.dx * 4.0, norm.dy * 4.0),
-                  child: child,
-                );
-              },
-              child: AnimatedContainer(
-                duration: widget.active ? AppMotion.sm : AppMotion.chipHover,
-                curve: AppMotion.emphasized,
+            scale: _pressed && !reduceMotion ? 0.96 : 1.0,
+            duration: reduceMotion
+                ? Duration.zero
+                : (_pressed ? AppMotion.micro : AppMotion.xs),
+            curve: AppMotion.easeOutSnappy,
+            child: TextButton(
+              onPressed: widget.onTap,
+              style: TextButton.styleFrom(
+                animationDuration:
+                    reduceMotion ? Duration.zero : AppMotion.snap,
+                minimumSize: const Size(44, 44),
+                foregroundColor:
+                    widget.active ? context.accentText : context.onSurface,
+                backgroundColor: Colors.transparent,
+                visualDensity: VisualDensity.standard,
                 padding: EdgeInsets.symmetric(
-                    horizontal: widget.dense ? AppSpacing.sm : AppSpacing.smd,
-                    vertical: AppSpacing.sm),
-                decoration: BoxDecoration(
-                  color: widget.active
-                      ? context.activeChipSurface(accent)
-                      : hovered
-                          ? context.hoverChipSurface(accent)
-                          : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  border: widget.active
-                      ? Border.all(color: context.activeChipBorder(accent))
-                      : null,
-                  boxShadow: widget.active
-                      ? context.activeChipShadow(accent)
-                      : hovered
-                          ? context.hoverChipShadow(accent)
-                          : null,
+                    horizontal: widget.dense ? AppSpacing.sm : AppSpacing.smd),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.smd),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (widget.active) ...[
-                      Container(
-                        width: 6,
-                        height: 6,
-                        margin: const EdgeInsetsDirectional.only(end: 6),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: isDark ? Colors.white : accent,
-                          boxShadow: [
-                            BoxShadow(
-                              color: accent.withValues(alpha: 0.8),
-                              blurRadius: 6,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    AnimatedDefaultTextStyle(
-                      duration: AppMotion.chipHover,
-                      style: TextStyle(
-                        color: widget.active
-                            ? (isDark ? Colors.white : accent)
-                            : hovered
-                                ? context.onSurface
-                                : context.onSurface.withValues(
-                                    alpha: isDark ? 0.82 : 0.78,
-                                  ),
-                        fontSize: widget.dense
-                            ? AppTypography.label + 1
-                            : AppTypography.body + 1,
-                        fontWeight:
-                            widget.active ? FontWeight.w800 : FontWeight.w600,
-                      ),
-                      child: Text(widget.label),
-                    ),
-                  ],
+                textStyle: TextStyle(
+                  fontSize:
+                      widget.dense ? AppTypography.body : AppTypography.lead,
+                  fontWeight: FontWeight.w500,
                 ),
+              ).copyWith(
+                side: WidgetStateProperty.resolveWith((states) =>
+                    states.contains(WidgetState.focused)
+                        ? BorderSide(color: scheme.primary, width: 2)
+                        : BorderSide.none),
               ),
-            ), // ValueListenableBuilder
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Text(widget.label)),
+                  PositionedDirectional(
+                      start: 0,
+                      end: 0,
+                      bottom: 0,
+                      child: AnimatedOpacity(
+                        opacity: widget.active ? 1 : 0,
+                        duration:
+                            reduceMotion ? Duration.zero : AppMotion.chipHover,
+                        curve: AppMotion.easeOutSnappy,
+                        child: Container(height: 2, color: scheme.primary),
+                      )),
+                ],
+              ),
+            ),
           ),
         ),
       ),

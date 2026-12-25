@@ -96,8 +96,14 @@ class AppScreenShell extends StatelessWidget {
     final topExtra = wide
         ? (reserveTopNav ? kTopNavReserve : 0.0)
         : (reserveMobileTop ? kMobileTopReserve : 0.0);
-    final mobileBottomExtra =
-        (!wide && reserveBottomNav) ? kBottomNavReserve : 0.0;
+    // Keep the scrolling viewport above the animated Next control, even
+    // when its label has been enlarged by the system text scale.
+    final bottom = !reserveBottomNav
+        ? verticalPadding
+        : wide
+            ? math.max(verticalPadding,
+                44.0 + MediaQuery.textScalerOf(context).scale(16))
+            : verticalPadding + kBottomNavReserve;
 
     final side = sideInset(context, maxWidth, hPad: hPad);
     // On phones the page-progress rail floats at the trailing edge; a few
@@ -107,7 +113,7 @@ class AppScreenShell extends StatelessWidget {
           side,
           verticalPadding + topExtra,
           wide ? side : side + 8,
-          verticalPadding + mobileBottomExtra,
+          bottom,
         );
 
     Widget content = Center(

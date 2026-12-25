@@ -1,11 +1,11 @@
 # PageBackground
 
-Ambient stage for all portfolio pages. Renders base gradient + 3 parallax orb glows + optional decorative micro-dot grid + vignette. Automatically light/dark aware.
+Ambient architectural stage for all portfolio pages. Renders the base dark/light canvas gradient, a subtle top zenith studio wash, and a fading micro-dot engineering grid inside an isolated `RepaintBoundary`.
 
 ## Import
 
 ```dart
-import 'package:profile/module/home/widget/page_background.dart';
+import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 ```
 
 ## Props
@@ -13,57 +13,29 @@ import 'package:profile/module/home/widget/page_background.dart';
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `child` | `Widget` | — | Foreground page content (required) |
-| `overlay` | `Color?` | `null` | Optional scrim applied at composition time (unused by base; kept for consumer overlay) |
+| `overlay` | `Color?` | `null` | Optional flat tint alpha-blended over the scaffold surface (used by case studies) |
 
 ## Variants (auto)
 
-| Variant | Trigger | Base | Orbs | Grid | Vignette |
-|---|---|---|---|---|---|
-| Dark | `context.isDarkMode == true` | Deep obsidian LinearGradient (`0xFF080C14`→`0xFF0B101D`) | Indigo/cyan/violet radials | Micro-dot painter (desktop only) | Radial vignette (desktop only) |
-| Light | `context.isDarkMode == false` | Slate LinearGradient (`0xFFFAFBFC`→`slate200`) | Indigo/sky/amber radials | Micro-dot painter (desktop only) | none |
-
-## Interactivity
-
-`MouseRegion.onHover` reads cursor position, computes offset relative to viewport center, and drives parallax on the orb layer only:
-
-- Offset skipped when `disableAnimationsOf(context)` is true
-- Sub-motion gate: `distanceSquared < 36` rejects micro-jitter
-- Orb layer wrapped in a single `Transform.translate` so only the composite transform layer updates, not the paint tree
-
-## States
-
-| State | Behavior |
-|---|---|
-| Idle | Base + 3 orbs at rest |
-| Hovering | Orbs translate up to ±24 (dark) / ±20 (light) px based on cursor offset |
-| Mouse exit | Snap back to `Offset.zero` (no animation — subtle) |
-| Reduced motion | Parallax offset locked at `Offset.zero` |
-| Mobile (`< AppBreakpoints.tablet`) | Micro-dot painter + vignette skipped to save fill-rate |
+| Variant | Trigger | Base | Zenith Wash | Grid |
+|---|---|---|---|---|
+| Dark | `brightness == Brightness.dark` | `stageDarkStart` → `stageDarkMid` → `stageDarkEnd` | `AppColors.gold @ 6.5%` | `white @ 5.5%` fading radially |
+| Light | `brightness == Brightness.light` | `stageLightStart` → `stageLightMid` → `stageLightEnd` | `AppColors.gold @ 4.5%` | `AppColors.ink900 @ 4.5%` fading radially |
 
 ## Tokens Used
 
-- **Colors**: `AppColors.accentIndigoDeep`, `slate100/200`, hardcoded gradient hexes (dark obsidian palette)
-- **Breakpoints**: `AppBreakpoints.tablet`
+- **Colors**: `AppColors.stageDark*`, `AppColors.stageLight*`, `AppColors.gold`, `AppColors.ink900`
 
-## Accessibility
+## Accessibility & Performance
 
-- Purely decorative — wrapped in `IgnorePointer` where necessary
-- Foreground `child` receives all pointer + keyboard events
-- No SR announcements
-
-## Do's and Don'ts
-
-| ✅ Do | ❌ Don't |
-|---|---|
-| Use once per Scaffold body | Nest — two `PageBackground`s composite orb glow on top of each other |
-| Pair with `RepaintBoundary` around `child` | Set `overlay` for interactive scrim — apply overlay in the child instead |
-| Rely on it as the sole backdrop | Add a solid-color `Container` behind it — gradient will be occluded |
+- Purely decorative — `CustomPaint` wrapped in `IgnorePointer` + `RepaintBoundary`
+- Static zero-tick paint (no mouse-move orb churn or shader blur overhead)
+- Foreground `child` receives all pointer and keyboard events
 
 ## Example
 
 ```dart
 PageBackground(
-  overlay: AppColors.scrimMedium,
   child: HomeContent(),
 )
 ```

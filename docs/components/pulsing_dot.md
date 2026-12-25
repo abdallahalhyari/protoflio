@@ -5,7 +5,7 @@
 ## Import
 
 ```dart
-import 'package:profile/module/home/widget/pulsing_dot.dart';
+import 'package:profile/shared/widgets/pulsing_dot.dart';
 ```
 
 ## Props
@@ -62,8 +62,8 @@ Per-frame layer (only the halo repaints; static dot is cached via `AnimatedBuild
 
 ```dart
 Row(children: [
-  PulsingDot(color: AppColors.accentGreen),
-  const SizedBox(width: 6),
-  Text('AVAILABLE', style: TextStyle(fontSize: AppTypography.editorial, letterSpacing: 1.2)),
+  PulsingDot(color: context.statusPositive),
+  const SizedBox(width: AppSpacing.xs + 2),
+  Expanded(child: Text(l10n.introAvailability)),
 ])
 ```

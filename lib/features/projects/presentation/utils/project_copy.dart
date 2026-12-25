@@ -29,32 +29,17 @@ String? localizedProjectOutcome(AppLocalizations loc, Project project) {
   return switch (project.company) {
     'NatHealth' => loc.projectOutcomeNatHealth,
     'ESKADENIA Software' => loc.projectOutcomeEskadenia,
-    'Solutions Now IT' => null,
+    'Solutions Now IT' => loc.projectOutcomeSolutions,
     'Future Advanced Internet Solutions' => loc.projectOutcomeFais,
     _ => project.results!.first,
   };
 }
 
-/// The one number a card leads with, taken from the case study. Null when
-/// a project has no measured result to quote.
+/// Metric numbers are intentionally omitted on Work cards so each entry leads
+/// with its plain qualitative outcome instead of headline figures.
 ({String value, String label})? localizedProjectFigure(
-    AppLocalizations loc, Project project) {
-  return switch (project.company) {
-    'NatHealth' => (
-        value: loc.projectFigureValueNatHealth,
-        label: loc.projectFigureLabelNatHealth,
-      ),
-    'ESKADENIA Software' => (
-        value: loc.projectFigureValueEskadenia,
-        label: loc.projectFigureLabelEskadenia,
-      ),
-    'Solutions Now IT' => (
-        value: loc.projectFigureValueSolutions,
-        label: loc.projectFigureLabelSolutions,
-      ),
-    _ => null,
-  };
-}
+        AppLocalizations loc, Project project) =>
+    null;
 
 /// The case study in three lines: what was hard, how it was built, and
 /// what I personally did.

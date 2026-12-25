@@ -129,10 +129,11 @@ class _DeferredPageState extends State<DeferredPage>
       );
     }
 
+    final reduceMotion = AppMedia.reduceMotion(context);
     return AnimatedSwitcher(
-      duration: AppMotion.sm,
-      switchInCurve: AppMotion.standard,
-      switchOutCurve: AppMotion.standard,
+      duration: reduceMotion ? AppMotion.reducedFade : AppMotion.sm,
+      switchInCurve: AppMotion.easeOutSnappy,
+      switchOutCurve: AppMotion.easeOutSnappy,
       child: content,
     );
   }

@@ -64,15 +64,20 @@ class MobileNavSheet extends StatelessWidget {
     required VoidCallback onDownloadResume,
   }) {
     SoundService.instance.playClick();
+    final reduceMotion = AppMedia.reduceMotion(context);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: 0.75),
-      sheetAnimationStyle: const AnimationStyle(
-        duration: AppMotion.md,
-        reverseDuration: AppMotion.sm,
-      ),
+      sheetAnimationStyle: reduceMotion
+          ? AnimationStyle.noAnimation
+          : const AnimationStyle(
+              duration: AppMotion.entry,
+              reverseDuration: AppMotion.snap,
+              curve: AppMotion.drawer,
+              reverseCurve: AppMotion.easeOutSnappy,
+            ),
       builder: (_) => MobileNavSheet(
         activeIndex: activeIndex,
         onSelectSection: onSelectSection,
@@ -89,24 +94,10 @@ class MobileNavSheet extends StatelessWidget {
     return RepaintBoundary(
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: isDark
-              ? AppColors.ink900.withValues(alpha: 0.95)
-              : Colors.white.withValues(alpha: 0.96),
+          color: context.modalSurface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: Border.all(
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.15)
-                : Colors.black.withValues(alpha: 0.08),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: isDark
-                  ? Colors.black.withValues(alpha: 0.6)
-                  : Colors.black.withValues(alpha: AppAlpha.hover),
-              blurRadius: 30,
-              offset: const Offset(0, -8),
-            ),
-          ],
+          border: Border.all(color: context.glassBorder),
+          boxShadow: AppElevation.sheet(isDark),
         ),
         child: ConditionalBlur(
           sigma: 20,

@@ -204,19 +204,27 @@ class _TurnPainter extends CustomPainter {
       ).createShader(shadowRect);
     canvas.drawRect(shadowRect, _paint);
 
-    // Reader scan line & gold aura glow
-    final goldGlow = isDark ? AppColors.gold : AppColors.goldDeep;
+    // Crisp contact-gold reader line with directional edge sheen (no blur smudge)
+    final goldSheen = isDark ? AppColors.gold : AppColors.goldDeep;
     final goldLine = isDark ? AppColors.goldSoft : AppColors.gold;
 
-    _paint
-      ..shader = null
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14)
-      ..color = goldGlow.withValues(alpha: 0.55 * strength);
-    canvas.drawRect(Rect.fromLTWH(0, y - 6, size.width, 18), _paint);
+    final sheenRect = Rect.fromLTWH(0, y, size.width, 16);
     _paint
       ..maskFilter = null
-      ..color = goldLine.withValues(alpha: 0.95 * strength);
-    canvas.drawRect(Rect.fromLTWH(0, y, size.width, 2), _paint);
+      ..color = goldSheen
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          goldSheen.withValues(alpha: 0.22 * strength),
+          goldSheen.withValues(alpha: 0),
+        ],
+      ).createShader(sheenRect);
+    canvas.drawRect(sheenRect, _paint);
+    _paint
+      ..shader = null
+      ..color = goldLine.withValues(alpha: 0.92 * strength);
+    canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1.5), _paint);
   }
 
   @override

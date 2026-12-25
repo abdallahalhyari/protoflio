@@ -10,6 +10,7 @@ import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/intro/presentation/widgets/quick_profile_actions.dart';
+import 'package:profile/shared/widgets/portfolio_dialog.dart';
 
 const String _kEmail = ProfileLinks.email;
 const String _kLinkedIn = ProfileLinks.linkedIn;
@@ -27,16 +28,25 @@ Future<void> showQuickProfile(
   SoundService.instance.playClick();
   final sheet = QuickProfileCard(onDownloadResume: onDownloadResume);
   if (MediaQuery.sizeOf(context).width < AppBreakpoints.tablet) {
+    final reduceMotion = AppMedia.reduceMotion(context);
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
       backgroundColor: context.modalSurface,
+      sheetAnimationStyle: reduceMotion
+          ? AnimationStyle.noAnimation
+          : const AnimationStyle(
+              duration: AppMotion.entry,
+              reverseDuration: AppMotion.snap,
+              curve: AppMotion.drawer,
+              reverseCurve: AppMotion.easeOutSnappy,
+            ),
       builder: (_) => sheet,
     );
   }
-  return showDialog<void>(
+  return showPortfolioDialog<void>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.55),
     builder: (ctx) => Dialog(
@@ -66,6 +76,9 @@ class QuickProfileCard extends StatelessWidget {
         ),
         (l10n.quickProfileStack, l10n.introTechStack),
         (l10n.introBasedIn, l10n.introLocation),
+        (l10n.heroFactStudyLabel, l10n.cardFactStudyValue),
+        (l10n.heroFactPermitLabel, l10n.cardFactPermitValue),
+        (l10n.heroFactLanguagesLabel, l10n.heroFactLanguagesValue),
         (
           l10n.introStatus,
           '${l10n.introOpenForRoles}. ${l10n.introAvailableContracts}. '
@@ -192,8 +205,12 @@ class _Fact extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.divider)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -201,19 +218,19 @@ class _Fact extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: AppTypography.label,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w800,
               letterSpacing: 0.2,
               color: context.mutedText,
             ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 3),
           child ??
               Text(
                 value!,
                 style: const TextStyle(
                   fontSize: AppTypography.body,
                   fontWeight: FontWeight.w600,
-                  height: 1.4,
+                  height: 1.45,
                 ),
               ),
         ],

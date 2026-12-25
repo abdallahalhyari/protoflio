@@ -106,7 +106,7 @@ class ExperienceDesktopGrid extends StatelessWidget {
             flex: 4,
             child: StaggeredEntrance(
               isVisible: state.isVisible,
-              delayMs: 120,
+              delayMs: 60,
               child: CredentialsBentoCard(
                 isVisible: state.isVisible,
                 isDesktop: true,

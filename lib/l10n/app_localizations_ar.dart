@@ -30,6 +30,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navContact => 'تواصل';
 
   @override
+  String get coverBrno => 'في برنو حضورياً بدءاً من فبراير 2027';
+
+  @override
+  String get roleDetails => 'تفاصيل الدور';
+
+  @override
+  String get engineeringDetails => 'التفاصيل التقنية';
+
+  @override
+  String get contactMore => 'طرق تواصل أخرى';
+
+  @override
+  String get roleNatHealth =>
+      'قدت دمج بطاقات NFC (E-Health Gate) وقياس NatRing عبر BLE.';
+
+  @override
+  String get roleEskadenia =>
+      'أعدت هيكلة تطبيقات المستشفيات والجامعات إلى حزم MVVM معيارية.';
+
+  @override
+  String get roleSolutions =>
+      'طوّرت نظام تصميم مشترك في Flutter ومسارات قصص فيديو مسرّعة بالعتاد.';
+
+  @override
+  String get roleFais => 'حسّنت معدل إتمام الشراء وعالجت مشاكل البث.';
+
+  @override
   String get navResume => 'السيرة الذاتية';
 
   @override
@@ -52,6 +79,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contactCopyAddressBtn => 'نسخ العنوان';
+
+  @override
+  String get contactCopied => 'تم النسخ';
+
+  @override
+  String get contactCopyFailed =>
+      'تعذّر النسخ. حدّد عنوان البريد الإلكتروني وانسخه يدوياً.';
 
   @override
   String get skillsEmptyTitle => 'لا توجد مهارات في هذه الفئة بعد';
@@ -168,7 +202,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get viewMyWork => 'عرض أعمالي';
+  String get viewMyWork => 'عرض المشاريع';
 
   @override
   String get downloadResume => 'تحميل السيرة الذاتية';
@@ -181,17 +215,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'مهندس تطبيقات جوّال أول. أبني تطبيقات Flutter وAndroid أصلية تعمل دون اتصال، وتتعامل مع عتاد الجهاز، وتحمي بيانات المستخدمين.';
+      'أبني أنظمة هواتف آمنة لبطاقات NFC الذكية وأجهزة BLE القابلة للارتداء.';
 
   @override
-  String get introAvailability =>
-      'متاح الآن للعمل عن بُعد وبالعقود. وحضورياً في برنو اعتباراً من فبراير 2027.';
+  String get introAvailability => 'في عمّان. متاح الآن للعمل عن بُعد وبعقود.';
 
   @override
-  String get introEmailMe => 'راسلني';
+  String get introEmailMe => 'تواصل معي';
 
   @override
-  String get introRoleLine => 'مهندس تطبيقات هواتف أول';
+  String get introRoleLine => 'مهندس أول لتطبيقات Flutter وAndroid';
 
   @override
   String get introWorkEligibility => 'الانتقال إلى برنو في فبراير 2027';
@@ -274,7 +307,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introTechStack =>
-      'فلاتر، أندرويد، آي أو إس، معمارية البرمجيات، العمل دون اتصال، NFC، الأمان، أنظمة الوقت الفعلي';
+      'Flutter، Android (Kotlin)، iOS، البنية النظيفة، BLoC وGoRouter، العمل دون اتصال مع SQLCipher، بطاقات NFC APDU، قياس BLE وECG الحيوي، أمان JWT، وحماية نظام التصميم في CI';
 
   @override
   String get introBasedIn => 'الموقع';
@@ -366,7 +399,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'منصة صحية حيوية تستخدم بطاقات NFC الذكية للرعاية الرقمية والمطالبات والامتثال التنظيمي.';
+      'منظومة صحية حيوية: قياس حيوي عبر الخاتم الذكي BLE (تطبيق Ring)، ومطالبات البطاقات الذكية NFC (E-Health Gate)، والامتثال التنظيمي.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -389,22 +422,54 @@ class AppLocalizationsAr extends AppLocalizations {
       'الحفاظ على 60 إطارًا في الثانية ضمن سير عمل المستشفيات والجامعات كثيف البيانات.';
 
   @override
-  String get projectOutcomeFais =>
-      'رفع إتمام عمليات الشراء وتقليل المعاملات المتروكة.';
+  String get projectOutcomeFais => 'أكمل عدد أكبر من المتسوقين الشراء.';
 
   @override
-  String get contactHeaderTitle => 'هل لديك مشكلة صعبة في تطبيقات الهاتف؟';
+  String get contactTemplates => 'مسودات البريد';
+
+  @override
+  String get contactRoleDraft => 'فرصة عمل';
+
+  @override
+  String get contactAuditDraft => 'مراجعة معمارية التطبيق';
+
+  @override
+  String get contactAppDraft => 'تطوير تطبيق';
+
+  @override
+  String get contactAdviceDraft => 'استشارة تقنية';
+
+  @override
+  String get contactMailFailure => 'تعذّر فتح تطبيق البريد. يمكنك نسخ العنوان.';
+
+  @override
+  String get workImplementation => 'كيف نفّذت المشروع';
+
+  @override
+  String get projectOutcomeSolutions =>
+      'أطلقت تطبيقي الولاء والفيديو في الموعد المحدد.';
+
+  @override
+  String get workSwipe => 'اسحب للأعلى لمزيد من المشاريع';
+
+  @override
+  String workPosition(int current, int total) {
+    return 'المشروع $current من $total';
+  }
+
+  @override
+  String get contactHeaderTitle => 'تواصل معي';
 
   @override
   String get contactHeaderSubtitle =>
-      'أرسلها لي. أقبل مراجعات معمارية الهواتف والعمل التعاقدي الآن، وأبحث عن دور أول في تطبيقات الهاتف في برنو من فبراير 2027. البريد الإلكتروني أسرع طريقة للرد.';
+      'هل تبحث عن مهندس تطبيقات أول أو تخطط لمشروع؟ راسلني مباشرة أو اختر مسودة لتعديلها قبل الإرسال.';
 
   @override
   String get skillsHeaderTitle => 'المهارات';
 
   @override
   String get skillsHeaderSubtitle =>
-      'ما أعمل به وأين استخدمته. ابحث عن أداة أو صفِّ حسب المجال.';
+      'ما أعمل به وأين استخدمته — مرتّب من منصات الهواتف إلى البروتوكولات والمجالات.';
 
   @override
   String get sectionSubtitleEngineering =>
@@ -591,39 +656,97 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studyRoleFlutterDev => 'مطوّر Flutter';
 
   @override
+  String get currencyCacheSample =>
+      'مثال على GitHub · تخزين العملات محليًا في SQLite';
+
+  @override
+  String get claimDemoTitle => 'تجربة المطالبات دون اتصال';
+
+  @override
+  String get claimOnline => 'متصل';
+
+  @override
+  String get claimOffline => 'دون اتصال';
+
+  @override
+  String get claimReady => 'مطالبة تجريبية جاهزة';
+
+  @override
+  String get claimDisconnected => 'انقطع الاتصال في العيادة.';
+
+  @override
+  String get claimQueued => 'حُفظت على الهاتف بانتظار المزامنة.';
+
+  @override
+  String get claimSynced => 'تمت مزامنة المطالبة. لا مطالبات معلّقة.';
+
+  @override
+  String get claimDrop => 'حاكِ انقطاع الاتصال';
+
+  @override
+  String get claimSubmit => 'إرسال المطالبة';
+
+  @override
+  String get claimRestore => 'إعادة الاتصال';
+
+  @override
+  String get claimReset => 'جرّب مجددًا';
+
+  @override
+  String get crashHeading => 'انخفاض معدل الأعطال بنسبة 35٪';
+
+  @override
+  String get crashBasis =>
+      'معدل الأعطال النسبي خلال المناوبات الطبية. القيمة المرجعية = 100.';
+
+  @override
+  String get crashBefore => 'قبل التحسين';
+
+  @override
+  String get crashAfter => 'بعد التحسين';
+
+  @override
+  String get aboutRecommendation =>
+      '«عمله دائمًا على أعلى مستوى، ويرحّب بأي ملاحظات واقتراحات للتحسين.»';
+
+  @override
+  String get aboutRecommendationSource => 'توصية على LinkedIn · مترجمة';
+
+  @override
   String get studyNatIntro =>
-      'منصة رعاية صحية حرجة تعتمد بطاقات NFC الذكية لأكبر جهة إدارة تأمين صحي (TPA) في الأردن. ‏Ring App وE-Health Gate وCompliance System — ثلاثة تطبيقات منسّقة على بنية مشتركة.';
+      'ثلاثة تطبيقات لأكبر جهة لإدارة التأمين الصحي في الأردن للمطالبات عبر NFC وقراءات الخاتم الذكي والامتثال.';
 
   @override
   String get studyNatChallenge =>
-      'كانت المطالبات الورقية تُبطئ التعويضات وتعرّض أكبر جهة لإدارة التأمين الصحي في الأردن للاحتيال، وكان اتصال كثير من العيادات غير مستقر.';
+      'كانت المطالبات الورقية تُبطئ التعويضات وتعرّض أكبر جهة لإدارة التأمين الصحي في الأردن للاحتيال، بينما هدد تدفق الخاتم الذكي المستمر بتضارب الكتابة في قاعدة البيانات.';
 
   @override
   String get studyNatBuilt =>
-      'مجموعة من ثلاثة تطبيقات لبطاقات NFC الذكية: جسر APDU أصلي بلغة Kotlin، ومزامنة offline-first عبر WorkManager، ورموز JWT مرتبطة بالعتاد.';
+      'مجموعة تطبيقات صحية: جسر NFC APDU أصلي بلغة Kotlin لـ E-Health Gate، ومسار NatRing عبر BLE وTelemetryBloc وتخطيط ECG المباشر مع إدخال SQLCipher المجمّع (ADR-0001) وقوالب AppScreen مضمونة في CI (ADR-0003)، بالإضافة إلى مزامنة WorkManager ورموز JWT المرتبطة بالعتاد.';
 
   @override
   String get studyNatResult =>
-      'تحقّق من البطاقة في أقل من ثانية، ومطالبات لا تضيع عند انقطاع الاتصال، وصفر اختراقات أمنية، وثلاثة تطبيقات على بنية واحدة.';
+      'تحقّق لاتلامسي فوري من البطاقة، وتوحيد شاشات NatRing بضوابط CI، وأمان مرتبط بالعتاد، وتطبيقات متناسقة على بنية واحدة.';
 
   @override
   String get studyNatOutcome1 =>
-      'تحقّق لاتلامسي من البطاقة، من الهواتف الرائدة إلى الاقتصادية';
+      'تحقّق لاتلامسي فوري من البطاقة الذكية عبر الهواتف الرائدة والاقتصادية.';
 
   @override
   String get studyNatOutcome2 =>
-      'مزامنة دفعية موثوقة دون اتصال أثناء انقطاع الشبكة';
+      'توحيد شاشات NatRing على قوالب AppScreen مضمونة في CI.';
 
   @override
   String get studyNatOutcome3 =>
-      'اختراقات أمنية مع دورة حياة رموز مرتبطة بالعتاد';
+      'حماية البيانات السريرية والحيوية بدورة حياة رموز JWT مرتبطة بالعتاد.';
 
   @override
-  String get studyNatOutcome4 => 'تطبيقات منسّقة أُطلقت على البنية المشتركة';
+  String get studyNatOutcome4 =>
+      'تطبيقات صحية منسّقة أُطلقت على بنية معيارية مشتركة.';
 
   @override
   String get studyEskIntro =>
-      'بنية جوال مؤسسية عالية الأداء تشغّل أنظمة معلومات المستشفيات (HIS) ومنصات التعليم في منطقة الشرق الأوسط وشمال أفريقيا. أُعيد بناء قواعد الكود القديمة الأحادية إلى حزم ميزات منفصلة قابلة للاختبار دون أي توقف تشغيلي.';
+      'أعدت بناء تطبيقات المستشفيات والجامعات تدريجيًا، مع استمرار عمل المنصات الإنتاجية طوال فترة التحديث.';
 
   @override
   String get studyEskChallenge =>
@@ -635,19 +758,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      '‏60 FPS على جداول البيانات الكثيفة، وأعطال أقل بنسبة 35%، ونشر أربع منصات مؤسسية.';
+      'أداء سلس على جداول البيانات الكثيفة، واستقرار أعلى خلال المناوبات الطويلة، ونشر منصات مؤسسية معيارية.';
 
   @override
   String get studyEskOutcome1 =>
-      'معدل إطارات ثابت على جداول بيانات المستشفى والمخططات الطبية الكثيفة';
+      'أداء سلس ومستقر على جداول بيانات المستشفى والمخططات الطبية الكثيفة.';
 
   @override
   String get studyEskOutcome2 =>
-      'انخفاض في معدل الأعطال لدى المستخدم خلال المناوبات السريرية الطويلة';
+      'استقرار أعلى لدى المستخدم خلال المناوبات السريرية الطويلة.';
 
   @override
   String get studyEskOutcome4 =>
-      'منصات مؤسسية منشورة (HIS، العيادة، الجامعة، المدرسة)';
+      'منصات مؤسسية منشورة لأنظمة المستشفيات والعيادات والجامعات والمدارس.';
 
   @override
   String get studySolIntro =>
@@ -663,21 +786,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'أُطلق التطبيقان في الموعد بتقييم 4.7+ في المتاجر، وتسليم أسرع للميزات بنسبة 40%، ودون أي إطار مفقود في شريط القصص.';
+      'أُطلق التطبيقان في الموعد باستقبال قوي في المتاجر، وتسليم أسرع للميزات بفضل نظام التصميم المشترك، وتصفّح سلس للقصص.';
 
   @override
-  String get studySolOutcome1 => 'متوسط التقييم في App Store وGoogle Play';
+  String get studySolOutcome1 =>
+      'استقبال قوي من المستخدمين في App Store وGoogle Play.';
 
   @override
   String get studySolOutcome2 =>
-      'تقليص وقت تسليم الميزات اللاحقة بفضل مكتبة مكوّنات مشتركة';
+      'تسليم أسرع للميزات اللاحقة بفضل مكتبة المكوّنات المشتركة.';
 
   @override
   String get studySolOutcome3 =>
-      'إطارات مفقودة أثناء التنقل بالإيماءات في شريط القصص';
+      'تصفّح سلس بالإيماءات في شريط القصص دون تقطّع.';
 
   @override
-  String get studySolOutcome4 => 'تطبيقان استهلاكيان أُطلقا معًا في الموعد';
+  String get studySolOutcome4 =>
+      'تطبيقان استهلاكيان أُطلقا معًا في الموعد المحدد.';
 
   @override
   String get studyFaisIntro =>
@@ -744,20 +869,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get archTopicState => 'إدارة الحالة التفاعلية (BLoC)';
 
   @override
+  String get archTopicTelemetry => 'قياس BLE الحيوي وECG';
+
+  @override
+  String get archTopicDesignSystem => 'نظام التصميم وحماية CI';
+
+  @override
   String get uiReadCaseStudy => 'قراءة دراسة الحالة';
 
   @override
-  String get projectNameNatHealth => 'منظومة NatHealth للهواتف';
+  String get projectNameNatHealth =>
+      'المطالبات عبر NFC والأجهزة القابلة للارتداء';
 
   @override
-  String get projectNameEskadenia =>
-      'منظومة مؤسسية للتعليم الإلكتروني والرعاية الصحية';
+  String get projectNameEskadenia => 'تطبيقات المستشفيات والجامعات';
 
   @override
-  String get projectNameSolutions => 'تطبيقات مكافآت الولاء والقصص المؤقتة';
+  String get projectNameSolutions => 'الولاء والقصص المصوّرة';
 
   @override
-  String get projectNameFais => 'تطبيقات التجارة عبر الجوال وبث الوسائط';
+  String get projectNameFais => 'الدفع والبث';
 
   @override
   String get uiPortfolioSections => 'أقسام الملف';
@@ -813,22 +944,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get projectFigureValueNatHealth => '+400,000';
 
   @override
-  String get projectFigureLabelNatHealth =>
-      'مستفيد في الأردن وفلسطين والعراق. حلّت بطاقات NFC محل المطالبات الورقية.';
+  String get projectFigureLabelNatHealth => 'مستفيد في ثلاث دول';
 
   @override
   String get projectFigureValueEskadenia => '35%';
 
   @override
-  String get projectFigureLabelEskadenia =>
-      'أعطال أقل، مع 60 إطاراً في الثانية بثبات على جداول بيانات المستشفيات الكثيفة.';
+  String get projectFigureLabelEskadenia => 'أعطال أقل';
 
   @override
   String get projectFigureValueSolutions => '+4.7';
 
   @override
-  String get projectFigureLabelSolutions =>
-      'نجمة تقييم في المتجر. أُطلق التطبيقان في موعدهما.';
+  String get projectFigureLabelSolutions => 'متوسط التقييم في متجري التطبيقات';
 
   @override
   String get heroFactAvailableLabel => 'التوفر';
@@ -873,15 +1001,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'المطالبات الورقية ومخاطر الاحتيال وضعف اتصال العيادات أبطأت معالجة مطالبات التأمين.';
+      'أبطأت النماذج الورقية والتحقق اليدوي معالجة المطالبات وزادت مخاطر الاحتيال.';
 
   @override
   String get projectSystemNatHealth =>
-      'جسر NFC بـ Kotlin إلى البطاقات الذكية، وJWT مع ربط الجهاز، وطابور WorkManager يعمل دون اتصال.';
+      'Kotlin لتقنية NFC وJWT في E-Health Gate، ومنصة NatRing عبر BLE وTelemetryBloc مع SQLCipher المجمّع وWorkManager.';
 
   @override
   String get projectRoleNatHealth =>
-      'قدت بنية التطبيق وتكامل NFC الأصلي والأمان.';
+      'قدت بنية التطبيقات عبر E-Health Gate (NFC وJWT) ومنصة NatRing (BLE وBLoC).';
 
   @override
   String get projectProblemEskadenia =>
@@ -926,7 +1054,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutStoryShort =>
-      'بدأت في تطبيقات الهواتف عام 2021. ومنذ ذلك الحين ينتقل عملي باستمرار إلى أسفل الطبقات، من الشاشات إلى طبقات النظام الأصلي والأمان والمزامنة تحتها. وأرتاح لوراثة نظام قديم معقّد وتركه معيارياً وقابلاً للاختبار.';
+      'أطوّر تطبيقات للصحة والتعليم والتجارة منذ 2021. أركّز اليوم على الأمان المرتبط بالعتاد ومطالبات NFC وقياس BLE الحيوي.';
 
   @override
   String projectCopyCaseStudyLink(String project) {
@@ -941,4 +1069,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get archUsedAtLabel => 'استُخدم في';
+
+  @override
+  String get demoPreviewEn => 'معاينة لوحة المبيعات بالإنجليزية';
+
+  @override
+  String get demoPreviewAr => 'معاينة لوحة المبيعات بالعربية';
+
+  @override
+  String get demoDashboard => 'لوحة المبيعات في ميزان';
+
+  @override
+  String get demoLiveEyebrow => 'تجربة Flutter Web';
+
+  @override
+  String get demoJordanErpTitle => 'ميزان للأعمال';
+
+  @override
+  String get demoJordanErpDesc =>
+      'بدّل الأدوار لاستكشاف المبيعات والمخزون ومحاكاة فوترة «جو فوترة» لدى موزّع أردني.';
+
+  @override
+  String get demoLaunchLive => 'تشغيل العرض المباشر';
+
+  @override
+  String get demoSourceRepo => 'مستودع GitHub';
+
+  @override
+  String get demoSimulatedNote => 'بيانات تجريبية';
+
+  @override
+  String get workPrevProject => 'المشروع السابق';
+
+  @override
+  String get workNextProject => 'المشروع التالي';
+
+  @override
+  String get workLiveDemoBadge => 'مباشر';
+
+  @override
+  String get workHeaderSubtitle => 'أربع دراسات حالة وتجربة تفاعلية';
+
+  @override
+  String get studyDiscussProject => 'ناقش مشروعاً مشابهاً';
 }

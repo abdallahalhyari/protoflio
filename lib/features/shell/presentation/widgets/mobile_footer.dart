@@ -1,79 +1,54 @@
 import 'package:flutter/material.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-/// Bottom-of-scroll wordmark + rights strip shown on the mobile
-/// continuous scroll layout. Pure presentation — no controller or
-/// state coupling.
+/// End the mobile portfolio with the same mark as the header.
 class MobileFooter extends StatelessWidget {
   const MobileFooter({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: context.divider)),
-        color: context.isDarkMode
-            ? AppColors.darkSurface.withValues(alpha: 0.6)
-            : Colors.white.withValues(alpha: 0.7),
-      ),
+    final l = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 32, 24, 40),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.teal, AppColors.teal],
-                  ),
-                  borderRadius: BorderRadius.circular(AppRadius.chip),
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  'A',
-                  style: TextStyle(
-                    fontFamily: AppTypography.displayFont,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontSize: AppTypography.lead,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  'Abdallah Alhyari',
-                  style: TextStyle(
-                    color: context.onSurface,
-                    fontWeight: FontWeight.w900,
-                    fontSize: AppTypography.label,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            AppLocalizations.of(context)!.introRoleLine,
-            style: TextStyle(
-              color: context.mutedText,
-              fontSize: AppTypography.label,
-              fontWeight: FontWeight.w700,
+          const SignatureMark(),
+          const SizedBox(height: AppSpacing.md),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '${l.cardGivenName} ${l.cardSurname}',
+              style: TextStyle(
+                  fontSize: AppTypography.display,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: Directionality.of(context) == TextDirection.rtl
+                      ? 0
+                      : -1.6,
+                  color: context.onSurface),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text(
-            AppLocalizations.of(context)!.footerRightsReserved,
+            l.introRoleLine,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: context.mutedText,
+              fontSize: AppTypography.body,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l.footerRightsReserved,
+            textAlign: TextAlign.center,
             style: TextStyle(
               color: context.subtleText,
-              fontSize: AppTypography.label,
-              fontWeight: FontWeight.w600,
+              fontSize: AppTypography.body,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

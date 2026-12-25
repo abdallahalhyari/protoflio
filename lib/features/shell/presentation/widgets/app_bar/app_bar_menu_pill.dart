@@ -1,9 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-class AppBarMenuPill extends StatelessWidget {
+class AppBarMenuPill extends StatefulWidget {
   final bool tight;
   final bool isDark;
   final VoidCallback onMenuPressed;
@@ -16,62 +18,107 @@ class AppBarMenuPill extends StatelessWidget {
   });
 
   @override
+  State<AppBarMenuPill> createState() => _AppBarMenuPillState();
+}
+
+class _AppBarMenuPillState extends State<AppBarMenuPill> {
+  bool _hovered = false;
+  bool _focused = false;
+  bool _pressed = false;
+
+  void _activate() {
+    SoundService.instance.playClick();
+    widget.onMenuPressed();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
     final l10n = AppLocalizations.of(context)!;
+    final reduce = AppMedia.reduceMotion(context);
+    final scheme = Theme.of(context).colorScheme;
+    final active = _hovered || _focused;
 
     return Semantics(
       button: true,
       label: l10n.openNavigationMenu,
-      child: GestureDetector(
-        excludeFromSemantics: true,
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          SoundService.instance.playClick();
-          onMenuPressed();
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
         },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (e) {
+            if (e.kind == PointerDeviceKind.mouse ||
+                e.kind == PointerDeviceKind.touch) {
+              setState(() => _pressed = true);
+            }
+          },
+          onPointerUp: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
+          onPointerCancel: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
           child: InkWell(
-            onTap: () {
-              SoundService.instance.playClick();
-              onMenuPressed();
-            },
+            onTap: _activate,
+            onFocusChange: (focused) => setState(() => _focused = focused),
             borderRadius: BorderRadius.circular(AppRadius.pill),
-            child: ExcludeSemantics(
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: tight ? 8 : 11,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: primary.withValues(alpha: isDark ? 0.22 : 0.15),
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  border: Border.all(
-                    color: primary.withValues(alpha: 0.6),
-                    width: 1.2,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: primary.withValues(alpha: 0.2),
-                      blurRadius: 8,
+            hoverColor: Colors.transparent,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: AnimatedScale(
+                scale: !reduce && _pressed ? 0.95 : 1.0,
+                duration: reduce
+                    ? Duration.zero
+                    : (_pressed ? AppMotion.micro : AppMotion.snap),
+                curve: AppMotion.easeOutSnappy,
+                child: ExcludeSemantics(
+                  child: AnimatedContainer(
+                    duration: reduce ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widget.tight ? 8 : 11,
+                      vertical: 8,
                     ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.menu_rounded, size: 14, color: primary),
-                    const SizedBox(width: 4),
-                    Text(
-                      l10n.menuLabel,
-                      style: TextStyle(
-                        color: isDark ? Colors.white : primary,
-                        fontSize: AppTypography.label,
-                        fontWeight: FontWeight.w900,
+                    decoration: BoxDecoration(
+                      color: active ? context.cardGlass : context.glassRaised,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(
+                        color: _focused
+                            ? scheme.primary
+                            : (active
+                                ? scheme.primary.withValues(alpha: 0.45)
+                                : context.glassBorderStrong),
                       ),
                     ),
-                  ],
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.menu_rounded,
+                          size: 14,
+                          color: context.accentText,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          l10n.menuLabel,
+                          style: TextStyle(
+                            color: context.onSurface,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

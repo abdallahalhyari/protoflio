@@ -3,112 +3,124 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/pulsing_dot.dart';
 
-/// Left column of the cover: the name, one specific sentence about the
-/// work, and when you can hire me. The portrait and the screening facts
-/// sit beside it in the profile panel. Plays its slice of the cover's
-/// entrance via [reveal].
 class HeroStatement extends StatelessWidget {
-  final Size size;
-  final bool isDark;
-  final bool isWide;
-  final Animation<double> reveal;
-
   const HeroStatement({
     super.key,
     required this.size,
-    required this.isDark,
     required this.isWide,
     required this.reveal,
+    this.portrait,
   });
+
+  final Size size;
+  final bool isWide;
+  final Animation<double> reveal;
+  final Widget? portrait;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    final compactHeight = isWide && size.height < 940;
+    final l = AppLocalizations.of(context)!;
+    final short = size.height < 800;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final nameSize = isWide
-        ? (size.width * 0.075).clamp(64.0, compactHeight ? 76.0 : 96.0)
-        : (size.width * 0.17).clamp(52.0, 84.0);
-
+        ? (size.width * .081).clamp(70.0, short ? 92.0 : 112.0)
+        : (size.width * .127).clamp(38.0, 86.0);
     final nameStyle = TextStyle(
-      fontFamily: AppTypography.wordmarkFont,
+      fontFamily: AppTypography.displayFont,
       fontSize: nameSize,
-      fontWeight: FontWeight.w900,
-      height: 0.98,
+      fontWeight: FontWeight.w700,
+      letterSpacing: rtl ? 0 : -0.058 * nameSize,
+      height: rtl ? 1.22 : 1.02,
       color: context.onSurface,
     );
-
-    Widget nameLine(String text, Color? color) => FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(text, style: nameStyle.copyWith(color: color)),
-        );
-
-    final gap = compactHeight
-        ? AppSpacing.sm
-        : (isWide ? AppSpacing.lg : AppSpacing.md);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          header: true,
-          headingLevel: 1,
-          label: l10n.semanticTitle,
-          excludeSemantics: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              HeroStep(
+    final name = Semantics(
+      header: true,
+      headingLevel: 1,
+      label: l.semanticTitle,
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            HeroStep(
                 animation: reveal,
                 begin: 0.08,
                 end: 0.5,
                 mask: true,
-                child: nameLine('ABDALLAH', null),
-              ),
-              HeroStep(
+                child: Text(l.cardGivenName, style: nameStyle)),
+            HeroStep(
                 animation: reveal,
                 begin: 0.2,
                 end: 0.62,
                 mask: true,
-                child: nameLine('ALHYARI', scheme.primary),
-              ),
-            ],
-          ),
+                child: Text(l.cardSurname, style: nameStyle)),
+          ],
         ),
-        SizedBox(height: gap),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (portrait == null)
+          name
+        else
+          Row(children: [
+            Expanded(flex: 62, child: name),
+            const SizedBox(width: AppSpacing.smd),
+            Expanded(flex: 38, child: portrait!),
+          ]),
+        SizedBox(height: short ? AppSpacing.md : AppSpacing.lg),
         HeroStep(
           animation: reveal,
           begin: 0.42,
-          end: 0.8,
+          end: 0.80,
           child: ConstrainedBox(
-            // ~60 characters a line at this size.
             constraints: const BoxConstraints(maxWidth: 540),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.introSummary,
-                  style: TextStyle(
-                    fontSize: isWide && !compactHeight
-                        ? AppTypography.title
-                        : AppTypography.lead,
-                    fontWeight: FontWeight.w500,
-                    height: 1.45,
-                    color: context.onSurface,
-                  ),
+                Text(l.introRoleLine,
+                    style: TextStyle(
+                      fontSize: isWide
+                          ? 26
+                          : size.width < 420
+                              ? 20
+                              : 24,
+                      letterSpacing: rtl ? 0 : -0.65,
+                      height: 1.25,
+                      fontWeight: FontWeight.w600,
+                      color: context.accentText,
+                    )),
+                const SizedBox(height: AppSpacing.smd),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: Text(l.introSummary,
+                      style: TextStyle(
+                        fontSize: isWide ? 19 : AppTypography.lead,
+                        height: 1.48,
+                        color: context.onSurface,
+                      )),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  l10n.introAvailability,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    height: 1.5,
-                    color: context.mutedText,
-                  ),
-                ),
+                SizedBox(height: short ? AppSpacing.smd : AppSpacing.lg),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: PulsingDot(color: context.statusPositive)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                      child: Text(l.introAvailability,
+                          style: TextStyle(
+                            fontSize: isWide ? 15 : AppTypography.body,
+                            height: 1.5,
+                            color: context.mutedText,
+                          ))),
+                ]),
               ],
             ),
           ),

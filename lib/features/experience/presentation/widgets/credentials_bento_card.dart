@@ -3,6 +3,7 @@ import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/shared/utils/bidi.dart';
@@ -22,19 +23,17 @@ class CredentialsBentoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = scheme.brightness == Brightness.dark;
-
+    final reduceMotion = AppMedia.reduceMotion(context);
     return AnimatedOpacity(
-      duration: AppMotion.entry,
-      curve: AppMotion.emphasized,
+      duration: reduceMotion ? Duration.zero : AppMotion.entry,
+      curve: AppMotion.easeOutSnappy,
       opacity: isVisible ? 1.0 : 0.0,
       child: AnimatedSlide(
-        duration: AppMotion.entry,
-        curve: AppMotion.emphasized,
-        offset: isVisible || AppMedia.reduceMotion(context)
+        duration: reduceMotion ? Duration.zero : AppMotion.entry,
+        curve: AppMotion.easeOutSnappy,
+        offset: isVisible || reduceMotion || isDesktop
             ? Offset.zero
-            : (isDesktop ? const Offset(0.2, 0) : const Offset(0, 0.2)),
+            : const Offset(0, 0.035),
         child: Container(
           width: double.infinity,
           margin: EdgeInsets.only(bottom: isDesktop ? 0 : AppSpacing.lg),
@@ -49,64 +48,142 @@ class CredentialsBentoCard extends StatelessWidget {
                   height: 1.45,
                 );
 
+                final accentMark = context.sequenceLine;
+
                 Widget subhead(String text) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: Semantics(
                         header: true,
-                        child: Text(
-                          text,
-                          style: TextStyle(
-                            color: context.onSurface,
-                            fontSize: AppTypography.lead,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 3,
+                              height: 15,
+                              decoration: BoxDecoration(
+                                color: accentMark,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.xxs),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                text,
+                                style: TextStyle(
+                                  color: context.onSurface,
+                                  fontSize: AppTypography.lead,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     );
 
-                Widget entry(String title, List<String> lines) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Column(
+                Widget entry(
+                  String title,
+                  List<String> lines, {
+                  required IconData icon,
+                  required Color iconColor,
+                  bool isLast = false,
+                }) =>
+                    Container(
+                      padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
+                      margin: EdgeInsets.only(bottom: isLast ? 0 : 12),
+                      decoration: isLast
+                          ? null
+                          : BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(color: context.divider),
+                              ),
+                            ),
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            title,
-                            style: TextStyle(
-                              color: context.onSurface,
-                              fontSize: AppTypography.body,
-                              fontWeight: FontWeight.w600,
-                              height: 1.4,
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                                top: 3, end: 10),
+                            child: Icon(icon, size: 16, color: iconColor),
+                          ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  title,
+                                  style: TextStyle(
+                                    color: context.onSurface,
+                                    fontSize: AppTypography.body,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.35,
+                                  ),
+                                ),
+                                if (lines.isNotEmpty) const SizedBox(height: 2),
+                                for (final line in lines)
+                                  Text(ltrContent(context, line), style: muted),
+                              ],
                             ),
                           ),
-                          for (final line in lines)
-                            Text(ltrContent(context, line), style: muted),
                         ],
                       ),
                     );
 
+                final education = repo.getEducation();
+                final certifications = repo.getCertifications();
                 final content = Container(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  decoration: BoxDecoration(
-                    color: context.cardGlass,
-                    borderRadius: BorderRadius.circular(AppRadius.card),
-                    border: Border.all(
-                      color:
-                          isDark ? context.glassBorderStrong : AppColors.ink200,
-                    ),
-                  ),
+                  padding: isDesktop
+                      ? const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacing.lg,
+                          AppSpacing.xs,
+                          0,
+                          AppSpacing.md,
+                        )
+                      : const EdgeInsets.all(AppSpacing.lg),
+                  decoration: isDesktop
+                      ? BoxDecoration(
+                          border: BorderDirectional(
+                            start: BorderSide(color: context.divider),
+                          ),
+                        )
+                      : BoxDecoration(
+                          color: context.cardGlass,
+                          borderRadius: BorderRadius.circular(AppRadius.card),
+                        ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       subhead(l10n.sectionEducation),
-                      for (final edu in repo.getEducation())
-                        entry(edu.degree, [
-                          '${edu.institution}, ${edu.period}',
-                          if (edu.note != null) edu.note!,
-                        ]),
+                      for (var i = 0; i < education.length; i++)
+                        entry(
+                          education[i].degree,
+                          [
+                            '${education[i].institution}, ${education[i].period}',
+                            if (education[i].note != null) education[i].note!,
+                          ],
+                          icon: Icons.school_rounded,
+                          iconColor: accentMark,
+                          isLast: i == education.length - 1,
+                        ),
                       const SizedBox(height: AppSpacing.sm),
-                      subhead(l10n.sectionCertifications),
-                      for (final cert in repo.getCertifications())
-                        _certEntry(cert, entry),
+                      DetailDisclosure(
+                          label: l10n.sectionCertifications,
+                          primary: true,
+                          trailingBadge: '${certifications.length}',
+                          children: [
+                            for (var i = 0; i < certifications.length; i++)
+                              _certEntry(
+                                certifications[i],
+                                (title, lines) => entry(
+                                  title,
+                                  lines,
+                                  icon: Icons.workspace_premium_rounded,
+                                  iconColor: context.accentText,
+                                  isLast: i == certifications.length - 1,
+                                ),
+                              ),
+                          ]),
                     ],
                   ),
                 );

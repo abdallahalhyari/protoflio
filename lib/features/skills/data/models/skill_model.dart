@@ -52,6 +52,11 @@ class SkillModel extends Skill {
       if (normalized.contains('nfc') || normalized.contains('smart card')) {
         return Icons.contactless_rounded;
       }
+      if (normalized.contains('ble') ||
+          normalized.contains('wearable') ||
+          normalized.contains('biometric')) {
+        return Icons.bluetooth_connected_rounded;
+      }
       if (normalized.contains('qr') || normalized.contains('barcode')) {
         return Icons.qr_code_scanner_rounded;
       }
@@ -59,6 +64,9 @@ class SkillModel extends Skill {
         return Icons.verified_user_rounded;
       }
       if (normalized.contains('crypto')) return Icons.lock_rounded;
+      if (normalized.contains('design') || normalized.contains('guardrail')) {
+        return Icons.design_services_rounded;
+      }
       if (normalized.contains('clean') ||
           normalized.contains('mvvm') ||
           normalized.contains('arch')) {
@@ -99,9 +107,11 @@ class SkillModel extends Skill {
   static const Map<int, IconData> _skillIcons = {
     62819: Icons.android_rounded,
     62830: Icons.architecture_rounded,
+    62913: Icons.bluetooth_connected_rounded,
     63055: Icons.cloud_queue_rounded,
     63056: Icons.cloud_rounded,
     63082: Icons.contactless_rounded,
+    63132: Icons.design_services_rounded,
     63354: Icons.flutter_dash_rounded,
     63455: Icons.health_and_safety_rounded,
     63551: Icons.language_rounded,

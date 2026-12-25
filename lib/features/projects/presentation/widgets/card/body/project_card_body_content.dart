@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/features/projects/presentation/utils/project_copy.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -23,7 +24,6 @@ class CardBodyContent extends StatelessWidget {
     required this.isDark,
     required this.pinFoot,
     required this.onOpenStudy,
-    required this.onFocusChange,
   });
 
   final Project project;
@@ -36,47 +36,25 @@ class CardBodyContent extends StatelessWidget {
   /// stretched to a grid row's height.
   final bool pinFoot;
   final VoidCallback onOpenStudy;
-  final ValueChanged<bool> onFocusChange;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final name = localizedProjectName(loc, project);
     final outcome = localizedProjectOutcome(loc, project);
     final figure = localizedProjectFigure(loc, project);
-    final caseCopy = localizedProjectCase(loc, project);
     final caseStudySlug = CaseStudyRouter.slugForCompany(project.company);
-
-    // The case in three lines, in full: nothing on the card is clamped
-    // with an ellipsis, because a cut sentence reads as broken.
-    Widget dossier() => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            LabeledLine(label: loc.projectLblProblem, text: caseCopy!.problem),
-            LabeledLine(label: loc.projectLblSystem, text: caseCopy.system),
-            LabeledLine(label: loc.projectLblRole, text: caseCopy.role),
-          ],
-        );
 
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          project.company,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: AppTypography.label + 1,
-            fontWeight: FontWeight.w500,
-            color: isHovered
-                ? (isDark
-                    ? scheme.primary
-                    : AppColors.toAccessibleLightText(scheme.primary))
-                : context.mutedText,
-          ),
-        ),
-        const SizedBox(height: 5),
+        Text(project.company,
+            style: TextStyle(
+                color: context.mutedText, fontSize: AppTypography.body)),
+        const SizedBox(height: AppSpacing.xs),
         AnimatedDefaultTextStyle(
-          duration: AppMotion.snap,
+          duration:
+              AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
           style: TextStyle(
             fontFamily: AppTypography.displayFont,
             color: isHovered
@@ -89,54 +67,8 @@ class CardBodyContent extends StatelessWidget {
             letterSpacing: -0.5,
             height: 1.1,
           ),
-          child: Text(
-            localizedProjectName(loc, project),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-          ),
+          child: Text(name),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (final tag in project.stack) CardTechTagChip(tag: tag),
-          ],
-        ),
-        const SizedBox(height: 10),
-        if (caseCopy != null) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.03)
-                  : AppColors.ink100.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(AppRadius.xs),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.ink200,
-              ),
-            ),
-            child: dossier(),
-          ),
-        ] else
-          Text(
-            ltrContent(context, localizedProjectTagline(loc, project)),
-            style: TextStyle(
-              color: context.mutedText,
-              fontSize: AppTypography.body,
-              height: 1.4,
-            ),
-          ),
-      ],
-    );
-
-    final middle = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        titleBlock,
         if (outcome != null) ...[
           const SizedBox(height: 10),
           CardFigureLine(
@@ -144,9 +76,20 @@ class CardBodyContent extends StatelessWidget {
             label: figure?.label ?? outcome,
             scheme: scheme,
             isDark: isDark,
-            stacked: !isDesktop,
+            stacked:
+                !isDesktop || MediaQuery.textScalerOf(context).scale(14) > 18,
           ),
         ],
+        if (outcome == null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(ltrContent(context, localizedProjectTagline(loc, project)),
+              style: TextStyle(color: context.mutedText, height: 1.5)),
+        ],
+        if (!isDesktop)
+          DetailDisclosure(
+            label: loc.workImplementation,
+            children: [ProjectImplementation(project: project)],
+          ),
       ],
     );
 
@@ -154,26 +97,32 @@ class CardBodyContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: pinFoot ? MainAxisSize.max : MainAxisSize.min,
       children: [
-        middle,
+        titleBlock,
         if (pinFoot) const Spacer(),
         const SizedBox(height: AppSpacing.sm),
-        Row(
+        Flex(
+          direction: !isDesktop &&
+                  (MediaQuery.sizeOf(context).width < 380 ||
+                      MediaQuery.textScalerOf(context).scale(14) > 16)
+              ? Axis.vertical
+              : Axis.horizontal,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
+            Flexible(
               child: ReadCaseStudyCta(
-                projectName: localizedProjectName(loc, project),
+                projectName: name,
                 scheme: scheme,
                 isHovered: isHovered,
                 isDesktop: isDesktop,
                 isDark: isDark,
                 onTap: onOpenStudy,
-                onFocusChange: onFocusChange,
               ),
             ),
             if (project.url != null ||
                 project.linkedinUrl != null ||
                 caseStudySlug != null) ...[
-              const SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppSpacing.sm, height: AppSpacing.sm),
               CompanyQuickLinks(
                 project: project,
                 scheme: scheme,
@@ -193,6 +142,56 @@ class CardBodyContent extends StatelessWidget {
         AppSpacing.md,
       ),
       child: content,
+    );
+  }
+}
+
+class ProjectImplementation extends StatelessWidget {
+  const ProjectImplementation({
+    super.key,
+    required this.project,
+    this.inline = false,
+  });
+
+  final Project project;
+  final bool inline;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final copy = localizedProjectCase(loc, project);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (copy != null) ...[
+          LabeledLine(
+            label: loc.projectLblProblem,
+            text: copy.problem,
+            inline: inline,
+          ),
+          LabeledLine(
+            label: loc.projectLblRole,
+            text: copy.role,
+            inline: inline,
+          ),
+          LabeledLine(
+            label: loc.projectLblSystem,
+            text: copy.system,
+            inline: inline,
+          ),
+        ],
+        if (project.stack.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final tag in project.stack) CardTechTagChip(tag: tag),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -12,13 +13,14 @@ class BottomActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Column(
         children: [
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton.icon(
+            child: FilledButton.icon(
               onPressed: () {
                 SoundService.instance.playClick();
                 Navigator.of(context).pop();
@@ -32,14 +34,13 @@ class BottomActions extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: Colors.black,
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.primary,
+                foregroundColor: scheme.onPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                  borderRadius: BorderRadius.circular(AppRadius.control),
                 ),
-                elevation: 0,
               ),
             ),
           ),
@@ -49,12 +50,12 @@ class BottomActions extends StatelessWidget {
             children: [
               SocialButton(
                 label: 'LinkedIn',
-                url: 'https://www.linkedin.com/in/abdallah-alhyari-0294791a0/',
+                url: ProfileLinks.linkedIn,
               ),
               SizedBox(width: 12),
               SocialButton(
                 label: 'GitHub',
-                url: 'https://github.com/abdallahalhyari',
+                url: ProfileLinks.github,
               ),
             ],
           ),
@@ -85,16 +86,27 @@ class SocialButton extends StatelessWidget {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         }
       },
-      borderRadius: BorderRadius.circular(AppRadius.chip),
+      borderRadius: BorderRadius.circular(AppRadius.control),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: context.mutedText,
-            fontSize: AppTypography.body,
-            fontWeight: FontWeight.w600,
-          ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                color: context.mutedText,
+                fontSize: AppTypography.body,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(width: 4),
+            Icon(
+              Icons.arrow_outward_rounded,
+              size: 13,
+              color: context.mutedText,
+            ),
+          ],
         ),
       ),
     );

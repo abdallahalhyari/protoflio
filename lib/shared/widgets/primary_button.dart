@@ -1,11 +1,9 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/utils/hover_reset_offset_controller.dart';
 
-import 'package:profile/shared/widgets/primary_button_parallax_layer.dart';
 import 'package:profile/shared/widgets/primary_button_gradient_shell.dart';
-import 'package:profile/shared/widgets/magnetic_pull.dart';
 
 enum PrimaryButtonSize { sm, md, lg }
 
@@ -39,17 +37,10 @@ class PrimaryButton extends StatefulWidget {
   State<PrimaryButton> createState() => _PrimaryButtonState();
 }
 
-class _PrimaryButtonState extends State<PrimaryButton>
-    with SingleTickerProviderStateMixin {
+class _PrimaryButtonState extends State<PrimaryButton> {
   bool _isHovered = false;
   bool _isFocused = false;
   bool _isPressed = false;
-  late final _hover = HoverResetOffsetController(
-    vsync: this,
-    duration: AppMotion.xs,
-    curve: Curves.easeOutCubic,
-  );
-  final GlobalKey _key = GlobalKey();
   late final FocusNode _focusNode = FocusNode()..addListener(_onFocus);
 
   void _onFocus() {
@@ -61,7 +52,6 @@ class _PrimaryButtonState extends State<PrimaryButton>
   void dispose() {
     _focusNode.removeListener(_onFocus);
     _focusNode.dispose();
-    _hover.dispose();
     super.dispose();
   }
 
@@ -108,7 +98,7 @@ class _PrimaryButtonState extends State<PrimaryButton>
     final base = _baseColor(scheme);
     final dims = _dims;
     final hover = _isHovered && _enabled;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMedia.reduceMotion(context);
 
     Widget content = ExcludeSemantics(
       child: Text(
@@ -143,11 +133,23 @@ class _PrimaryButtonState extends State<PrimaryButton>
         children: [
           Flexible(child: content),
           const SizedBox(width: AppSpacing.sm),
-          Icon(widget.trailingIcon,
-              size: dims.iconSize,
-              color: _enabled
-                  ? scheme.onPrimary
-                  : scheme.onPrimary.withValues(alpha: 0.7)),
+          AnimatedSlide(
+              offset: hover && !reduceMotion
+                  ? Offset(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? -0.22
+                          : 0.22,
+                      0)
+                  : Offset.zero,
+              duration: reduceMotion
+                  ? Duration.zero
+                  : (hover ? AppMotion.chipHover : AppMotion.micro),
+              curve: AppMotion.easeOutSnappy,
+              child: Icon(widget.trailingIcon,
+                  size: dims.iconSize,
+                  color: _enabled
+                      ? scheme.onPrimary
+                      : scheme.onPrimary.withValues(alpha: 0.7))),
         ],
       );
     }
@@ -188,12 +190,11 @@ class _PrimaryButtonState extends State<PrimaryButton>
           ),
         },
         child: MouseRegion(
-          onEnter: (_) {
-            if (!_enabled) return;
+          onEnter: (event) {
+            if (!_enabled || event.kind != PointerDeviceKind.mouse) return;
             setState(() => _isHovered = true);
           },
           onExit: (_) {
-            _hover.animateToZero();
             if (_isHovered) {
               setState(() => _isHovered = false);
             }
@@ -214,43 +215,37 @@ class _PrimaryButtonState extends State<PrimaryButton>
                     widget.onPressed!();
                   }
                 : null,
-            child: MagneticPull(
-              enabled: _enabled && !reduceMotion,
-              child: AnimatedScale(
-                scale: _isPressed ? 0.95 : 1.0,
-                duration: reduceMotion ? Duration.zero : AppMotion.micro,
-                curve: Curves.easeOutCubic,
-                child: PrimaryButtonParallaxLayer(
-                  parallaxOffset: _hover.offset,
-                  child: PrimaryButtonGradientShell(
-                    containerKey: _key,
-                    base: base,
-                    scheme: scheme,
-                    hover: hover,
-                    enabled: _enabled,
-                    isFocused: _isFocused,
-                    isPill: widget.isPill,
-                    reduceMotion: reduceMotion,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: dims.hPad,
-                        vertical: dims.vPad,
-                      ),
-                      // Factor 1: hugs the label as before, but centres it
-                      // when a parent stretches the button (stacked CTAs).
-                      child: Center(
-                        widthFactor: 1,
-                        heightFactor: 1,
-                        child: content,
-                      ),
+            child: AnimatedScale(
+              scale: _isPressed && !reduceMotion ? 0.975 : 1.0,
+              duration: reduceMotion
+                  ? Duration.zero
+                  : (_isPressed ? AppMotion.micro : AppMotion.xs),
+              curve: AppMotion.easeOutSnappy,
+              child: PrimaryButtonGradientShell(
+                base: base,
+                scheme: scheme,
+                hover: hover,
+                enabled: _enabled,
+                isFocused: _isFocused,
+                isPill: widget.isPill,
+                reduceMotion: reduceMotion,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      minHeight: widget.size == PrimaryButtonSize.sm ? 40 : 44),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: dims.hPad,
+                      vertical: dims.vPad,
                     ),
+                    child:
+                        Center(widthFactor: 1, heightFactor: 1, child: content),
                   ),
-                ), // PrimaryButtonParallaxLayer
-              ), // AnimatedScale
-            ), // MagneticPull
-          ), // GestureDetector
-        ), // MouseRegion
-      ), // FocusableActionDetector
-    ); // Semantics
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -11,30 +11,41 @@ class AppTextTheme {
         ? Typography.material2021().white
         : Typography.material2021().black;
 
-    TextStyle style(double size, FontWeight weight, {double height = 1.45}) =>
+    TextStyle style(
+      double size,
+      FontWeight weight, {
+      double height = 1.45,
+      double letterSpacing = 0,
+    }) =>
         TextStyle(
           color: scheme.onSurface,
           fontSize: size,
           fontWeight: weight,
           height: height,
-          letterSpacing: 0,
+          letterSpacing: letterSpacing,
         );
 
     return baseText.copyWith(
-      displayLarge: style(AppTypography.hero, FontWeight.w600, height: 1.05),
-      displayMedium: style(AppTypography.display, FontWeight.w600, height: 1.1),
-      displaySmall: style(AppTypography.heading, FontWeight.w600, height: 1.15),
-      headlineLarge: style(AppTypography.display, FontWeight.w600, height: 1.1),
-      headlineMedium:
-          style(AppTypography.heading, FontWeight.w600, height: 1.15),
-      headlineSmall: style(AppTypography.title, FontWeight.w600, height: 1.25),
-      titleLarge: style(AppTypography.title, FontWeight.w600, height: 1.25),
+      displayLarge: style(AppTypography.hero, FontWeight.w700,
+          height: 1.02, letterSpacing: -0.03 * AppTypography.hero),
+      displayMedium: style(AppTypography.display, FontWeight.w700,
+          height: 1.08, letterSpacing: -0.025 * AppTypography.display),
+      displaySmall: style(AppTypography.heading, FontWeight.w700,
+          height: 1.15, letterSpacing: -0.02 * AppTypography.heading),
+      headlineLarge: style(AppTypography.display, FontWeight.w700,
+          height: 1.08, letterSpacing: -0.025 * AppTypography.display),
+      headlineMedium: style(AppTypography.heading, FontWeight.w700,
+          height: 1.15, letterSpacing: -0.02 * AppTypography.heading),
+      headlineSmall: style(AppTypography.title, FontWeight.w600,
+          height: 1.25, letterSpacing: -0.015 * AppTypography.title),
+      titleLarge: style(AppTypography.title, FontWeight.w600,
+          height: 1.25, letterSpacing: -0.01 * AppTypography.title),
       titleMedium: style(AppTypography.lead, FontWeight.w600, height: 1.35),
       titleSmall: style(AppTypography.body, FontWeight.w600, height: 1.4),
       bodyLarge: style(AppTypography.lead, FontWeight.w400, height: 1.55),
       bodyMedium: style(AppTypography.body, FontWeight.w400, height: 1.55),
       bodySmall: style(AppTypography.label, FontWeight.w400, height: 1.5),
-      labelLarge: style(AppTypography.body, FontWeight.w500, height: 1.2),
+      labelLarge: style(AppTypography.body, FontWeight.w600, height: 1.2),
       labelMedium: style(AppTypography.label, FontWeight.w500, height: 1.2),
       labelSmall: style(AppTypography.label, FontWeight.w500, height: 1.2),
     );

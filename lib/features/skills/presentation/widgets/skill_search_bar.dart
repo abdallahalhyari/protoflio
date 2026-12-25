@@ -40,50 +40,26 @@ class SkillSearchBar extends StatelessWidget {
             ? constraints.maxWidth * 0.4
             : double.infinity;
         return Container(
-          height: 44,
+          height: 46,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           decoration: BoxDecoration(
-            color: isDark
-                ? (isFiltered
-                    ? scheme.primary.withValues(alpha: 0.05)
-                    : Colors.white.withValues(alpha: 0.04))
-                : (isFiltered
-                    ? scheme.primary.withValues(alpha: 0.04)
-                    : AppColors.ink100.withValues(alpha: 0.8)),
+            color: context.cardGlass,
             borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(
               color: isFiltered
-                  ? scheme.primary.withValues(alpha: 0.6)
-                  : (isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : AppColors.ink200),
-              width: isFiltered ? 1.2 : 1.0,
+                  ? scheme.primary.withValues(alpha: 0.75)
+                  : context.glassBorderStrong,
+              width: isFiltered ? 1.25 : 1.0,
             ),
           ),
           child: Row(
             children: [
               Padding(
-                padding: const EdgeInsetsDirectional.only(start: 4, end: 8),
-                child: Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: isFiltered
-                        ? scheme.primary.withValues(alpha: isDark ? 0.22 : 0.12)
-                        : (isDark
-                            ? Colors.white.withValues(alpha: 0.04)
-                            : AppColors.ink200.withValues(alpha: 0.4)),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.search_rounded,
-                      size: 16,
-                      color: isFiltered
-                          ? scheme.primary
-                          : scheme.onSurface.withValues(alpha: 0.6),
-                    ),
-                  ),
+                padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
+                child: Icon(
+                  Icons.search_rounded,
+                  size: 18,
+                  color: isFiltered ? context.accentText : context.mutedText,
                 ),
               ),
               Expanded(
@@ -92,7 +68,7 @@ class SkillSearchBar extends StatelessWidget {
                   onChanged: onChanged,
                   style: TextStyle(
                     fontSize: AppTypography.body,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                     color: context.onSurface,
                   ),
                   cursorColor: scheme.primary,
@@ -102,9 +78,15 @@ class SkillSearchBar extends StatelessWidget {
                       fontSize:
                           isDesktop ? AppTypography.body : AppTypography.label,
                       color: context.mutedText,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                     ),
+                    filled: false,
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(vertical: 10),
                   ),
@@ -116,8 +98,8 @@ class SkillSearchBar extends StatelessWidget {
                   tooltip: l10n.skillsClearSearch,
                   padding: EdgeInsets.zero,
                   constraints:
-                      const BoxConstraints(minWidth: 28, minHeight: 28),
-                  color: scheme.onSurface.withValues(alpha: 0.7),
+                      const BoxConstraints(minWidth: 32, minHeight: 32),
+                  color: context.mutedText,
                   onPressed: () {
                     SoundService.instance.playClick();
                     onClear();
@@ -131,22 +113,12 @@ class SkillSearchBar extends StatelessWidget {
                 constraints: BoxConstraints(maxWidth: maxBadgeWidth),
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
                     color: isFiltered
                         ? scheme.primary.withValues(alpha: isDark ? 0.18 : 0.12)
-                        : (isDark
-                            ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                            : Colors.black.withValues(alpha: 0.05)),
+                        : context.tonalSurface,
                     borderRadius: BorderRadius.circular(AppRadius.pill),
-                    border: Border.all(
-                      color: isFiltered
-                          ? scheme.primary.withValues(alpha: 0.4)
-                          : (isDark
-                              ? Colors.white.withValues(alpha: 0.06)
-                              : Colors.transparent),
-                      width: 0.8,
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

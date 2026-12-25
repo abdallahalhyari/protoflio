@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
-import 'package:profile/core/theme/tokens.dart';
 
 /// Between-section separator on mobile continuous scroll: a short
 /// centred rule that fades out at both ends.
@@ -22,25 +21,14 @@ class MobileSectionDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-    final accent = Theme.of(context).colorScheme.primary;
     return ExcludeSemantics(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
         child: Center(
           child: Container(
-            width: 72,
-            height: 2,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              gradient: LinearGradient(
-                colors: [
-                  accent.withValues(alpha: 0),
-                  accent.withValues(alpha: isDark ? 0.7 : 0.5),
-                  accent.withValues(alpha: 0),
-                ],
-              ),
-            ),
+            width: 56,
+            height: 1.5,
+            color: context.guillocheRule,
           ),
         ),
       ),

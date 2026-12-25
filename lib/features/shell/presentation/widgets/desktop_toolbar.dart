@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,14 +10,13 @@ import 'package:profile/core/bloc/theme/theme_event.dart';
 import 'package:profile/core/bloc/theme/theme_state.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
+import 'package:profile/shared/widgets/theme_icon_toggle_button.dart';
 
-/// Top-right desktop toolbar: language picker, theme toggle, audio mute
-/// and keyboard shortcuts. Self-contained: reads its own state from
-/// ThemeBloc,
-/// LocaleBloc, and
-/// [SoundService.instance.isEnabled].
+/// Top-right desktop utility dock: language picker, theme toggle, audio mute
+/// and keyboard shortcuts share the main navigation baseline.
 class DesktopToolbar extends StatelessWidget {
   const DesktopToolbar({super.key});
 
@@ -24,19 +24,22 @@ class DesktopToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ThemeBloc, ThemeState>(
       buildWhen: (prev, curr) => prev.mode != curr.mode,
-      builder: (_, themeState) {
+      builder: (context, themeState) {
         final dark = themeState.isDark;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _LanguagePickerPuck(dark: dark),
-            const SizedBox(width: AppSpacing.sm),
-            _ThemeTogglePuck(dark: dark),
-            const SizedBox(width: AppSpacing.sm),
-            _AudioTogglePuck(dark: dark),
-            const SizedBox(width: AppSpacing.sm),
-            _ShortcutsPuck(dark: dark),
-          ],
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _LanguagePickerPuck(dark: dark),
+              const SizedBox(width: 2),
+              _ThemeTogglePuck(dark: dark),
+              const SizedBox(width: 2),
+              _AudioTogglePuck(dark: dark),
+              const SizedBox(width: 2),
+              _ShortcutsPuck(dark: dark),
+            ],
+          ),
         );
       },
     );
@@ -58,53 +61,44 @@ class _Puck extends StatefulWidget {
 
 class _PuckState extends State<_Puck> {
   bool _hovered = false;
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
-    final dark = widget.dark;
-    final primary = Theme.of(context).colorScheme.primary;
+    final reduceMotion = AppMedia.reduceMotion(context);
 
     return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedScale(
-        scale: _hovered ? 1.05 : 1.0,
-        duration: AppMotion.chipHover,
-        curve: AppMotion.emphasized,
-        child: AnimatedContainer(
-          duration: AppMotion.chipHover,
-          curve: AppMotion.emphasized,
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: dark
-                ? (_hovered
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : Colors.white.withValues(alpha: 0.06))
-                : (_hovered
-                    ? Colors.white
-                    : Colors.white.withValues(alpha: 0.92)),
-            border: Border.all(
-              color: _hovered
-                  ? primary.withValues(alpha: dark ? 0.7 : 0.6)
-                  : (dark
-                      ? Colors.white.withValues(alpha: 0.18)
-                      : AppColors.ink300),
-              width: _hovered ? 1.4 : 1.0,
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) setState(() => _hovered = true);
+      },
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
+      },
+      child: Listener(
+        onPointerDown: (_) => setState(() => _pressed = true),
+        onPointerUp: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        onPointerCancel: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        child: AnimatedScale(
+          scale: _pressed && !reduceMotion ? 0.92 : 1.0,
+          duration: reduceMotion
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
+          curve: AppMotion.easeOutSnappy,
+          child: AnimatedContainer(
+            duration: reduceMotion ? Duration.zero : AppMotion.snap,
+            curve: AppMotion.easeOutSnappy,
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.smd),
+              color: _hovered ? context.tonalSurfaceHover : Colors.transparent,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: _hovered
-                    ? primary.withValues(alpha: dark ? 0.28 : 0.16)
-                    : Colors.black.withValues(alpha: dark ? 0.25 : 0.06),
-                blurRadius: _hovered ? 12 : 6,
-                spreadRadius: _hovered ? 1 : 0,
-                offset: const Offset(0, 2),
-              ),
-            ],
+            child: Center(child: widget.child),
           ),
-          child: Center(child: widget.child),
         ),
       ),
     );
@@ -167,32 +161,18 @@ class _ThemeTogglePuck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        toggled: dark,
+    return _Puck(
+      dark: dark,
+      child: ThemeIconToggleButton(
+        dark: dark,
         label: dark ? l10n.switchToLightMode : l10n.switchToDarkMode,
-        child: _Puck(
-          dark: dark,
-          child: Tooltip(
-            message: dark ? l10n.switchToLightMode : l10n.switchToDarkMode,
-            excludeFromSemantics: true,
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              icon: Icon(
-                dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                color: dark ? Colors.white : AppColors.ink900,
-                size: 18,
-              ),
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                SoundService.instance.playClick();
-                context.read<ThemeBloc>().add(const ThemeModeToggled());
-              },
-            ),
-          ),
-        ),
+        iconColor: dark ? Colors.white : AppColors.ink900,
+        constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+        onPressed: () {
+          HapticFeedback.lightImpact();
+          SoundService.instance.playClick();
+          context.read<ThemeBloc>().add(const ThemeModeToggled());
+        },
       ),
     );
   }

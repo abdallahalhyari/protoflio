@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:profile/core/services/sound_service.dart';
@@ -7,8 +8,10 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart'
+    show TopNav;
 
-/// Bottom-of-screen prev/next pager pill for the mobile continuous
+/// Prev/next pager for the mobile continuous
 /// scroll layout. Reads page state from [HomeController].
 class MobilePager extends StatelessWidget {
   const MobilePager({super.key});
@@ -38,65 +41,31 @@ class _MobilePagerContent extends StatelessWidget {
     final isDark = context.isDarkMode;
     final l10n = AppLocalizations.of(context)!;
 
+    final sections = TopNav.getLabels(context);
     final canPrev = page > 0;
     final canNext = page < pageCount - 1;
-
-    Widget iconButton({
-      required IconData icon,
-      required String label,
-      required VoidCallback? onTap,
-    }) {
-      return Semantics(
-        button: true,
-        enabled: onTap != null,
-        label: label,
-        child: Tooltip(
-          message: label,
-          child: InkResponse(
-            radius: 22,
-            onTap: onTap,
-            // 44×44 tap target (was 30×30) around the 18px chevron.
-            child: Padding(
-              padding: const EdgeInsets.all(13),
-              child: DirIcon(
-                icon,
-                size: 18,
-                color: onTap == null
-                    ? context.glassBorderStrong
-                    : (isDark ? Colors.white : AppColors.ink700),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
+    final reduce = AppMedia.reduceMotion(context);
 
     return Material(
       color: Colors.transparent,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         decoration: BoxDecoration(
-          // Denser than glassSurface: the pill floats over body copy, and
-          // at 78% the text underneath read straight through the counter.
           color: isDark
-              ? AppColors.darkSurface.withValues(alpha: 0.95)
-              : context.glassSurface,
+              ? AppColors.darkSurface
+              : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(color: context.glassBorder),
-          boxShadow: [
-            BoxShadow(
-              color: isDark ? AppColors.shadowMedium : AppColors.shadowSoft,
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            iconButton(
+            _PagerArrowButton(
               icon: Icons.chevron_left_rounded,
               label: l10n.previousSection,
+              color: !canPrev
+                  ? context.glassBorderStrong
+                  : (isDark ? Colors.white : AppColors.ink700),
               onTap: canPrev
                   ? () {
                       SoundService.instance.playPageTurn();
@@ -105,37 +74,63 @@ class _MobilePagerContent extends StatelessWidget {
                   : null,
             ),
             const SizedBox(width: 6),
-            AnimatedSwitcher(
-              duration: AppMotion.switcher,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0.0, 0.25),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
+            Flexible(
+              child: AnimatedSwitcher(
+                duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+                switchInCurve: AppMotion.easeOutSnappy,
+                switchOutCurve: AppMotion.easeOutSnappy,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: reduce
+                      ? child
+                      : SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.14),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
                 ),
-              ),
-              child: Text(
-                // Isolated: under RTL "06 / 07" otherwise renders "07 / 06".
-                ltrAlways(
-                  context,
-                  '${(page + 1).toString().padLeft(2, '0')} / '
-                  '${pageCount.toString().padLeft(2, '0')}',
-                ),
-                key: ValueKey<int>(page),
-                style: TextStyle(
-                  fontSize: AppTypography.label,
-                  fontWeight: FontWeight.w800,
-                  color: context.mutedText,
+                child: Column(
+                  key: ValueKey<int>(page),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (page < sections.length)
+                      Text(
+                        sections[page],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: AppTypography.body,
+                          color: context.onSurface,
+                        ),
+                      ),
+                    Text(
+                      // Isolated: under RTL "06 / 07" otherwise renders "07 / 06".
+                      ltrAlways(
+                        context,
+                        '${(page + 1).toString().padLeft(2, '0')} / '
+                        '${pageCount.toString().padLeft(2, '0')}',
+                      ),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w800,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
             const SizedBox(width: 6),
-            iconButton(
+            _PagerArrowButton(
               icon: Icons.chevron_right_rounded,
               label: l10n.nextSection,
+              color: !canNext
+                  ? context.glassBorderStrong
+                  : (isDark ? Colors.white : AppColors.ink700),
               onTap: canNext
                   ? () {
                       SoundService.instance.playPageTurn();
@@ -144,6 +139,78 @@ class _MobilePagerContent extends StatelessWidget {
                   : null,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PagerArrowButton extends StatefulWidget {
+  const _PagerArrowButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  State<_PagerArrowButton> createState() => _PagerArrowButtonState();
+}
+
+class _PagerArrowButtonState extends State<_PagerArrowButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = AppMedia.reduceMotion(context);
+    final enabled = widget.onTap != null;
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: widget.label,
+      child: Tooltip(
+        message: widget.label,
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (e) {
+            if (enabled &&
+                (e.kind == PointerDeviceKind.mouse ||
+                    e.kind == PointerDeviceKind.touch)) {
+              setState(() => _pressed = true);
+            }
+          },
+          onPointerUp: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
+          onPointerCancel: (_) {
+            if (_pressed) setState(() => _pressed = false);
+          },
+          child: AnimatedScale(
+            scale: !reduce && enabled && _pressed ? 0.90 : 1.0,
+            duration: reduce
+                ? Duration.zero
+                : (_pressed ? AppMotion.micro : AppMotion.snap),
+            curve: AppMotion.easeOutSnappy,
+            child: InkResponse(
+              radius: 22,
+              onTap: widget.onTap,
+              // 44×44 tap target (was 30×30) around the 18px chevron.
+              child: Padding(
+                padding: const EdgeInsets.all(13),
+                child: DirIcon(
+                  widget.icon,
+                  size: 18,
+                  color: widget.color,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

@@ -69,7 +69,7 @@ class SolutionsCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const BulletList(items: [
-            'Flutter developer responsible for client app engineering, camera pipeline optimization, and multi-tenant UI design system implementation.',
+            'Mobile developer responsible for client app engineering, camera pipeline optimization, and multi-tenant UI design system implementation.',
             'Offloaded high-resolution image compression and EXIF metadata stripping to background Dart Isolates, restoring smooth UI responsiveness.',
             'Architected a modular multi-merchant design system with dynamic brand tokens, dark/light theme switching, and reusable widget libraries.',
             'Built the camera capture flow: hardware-accelerated preview, flash control and direct S3 multipart uploads.',
@@ -176,14 +176,12 @@ class SolutionsCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyOutcomes),
           ),
           const SizedBox(height: AppSpacing.md),
-          OutcomeGrid(
-            isDesktop: isDesktop,
+          OutcomeNotes(
             items: [
-              // Each figure is the one studySolResult states.
-              ('4.7+', l10n.studySolOutcome1),
-              ('-40%', l10n.studySolOutcome2),
-              ('0', l10n.studySolOutcome3),
-              ('2', l10n.studySolOutcome4),
+              l10n.studySolOutcome1,
+              l10n.studySolOutcome2,
+              l10n.studySolOutcome3,
+              l10n.studySolOutcome4,
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -244,7 +242,7 @@ class _Masthead extends StatelessWidget {
         Row(children: [
           Expanded(
             child: Text(
-              '${l10n.studyRoleFlutterDev}, 2021–2022',
+              '${l10n.studyRoleMobileDev}, 2021–2022',
               // Two lines on phones rather than clipping the end date
               // ("2024 — PRES…").
               maxLines: 2,
@@ -275,6 +273,10 @@ class _Masthead extends StatelessWidget {
             height: isDesktop ? 180 : 130,
             width: double.infinity,
             decoration: BoxDecoration(
+              color: AppColors.darkNight,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+            ),
+            foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.card),
               border: Border.all(
                 color: scheme.primary.withValues(alpha: 0.3),
@@ -285,6 +287,7 @@ class _Masthead extends StatelessWidget {
               child: RetryingAssetImage(
                 'assets/images/projects/solutions.webp',
                 fit: BoxFit.cover,
+                cacheWidth: 1200,
                 excludeFromSemantics: true,
               ),
             ),
@@ -307,7 +310,7 @@ class _Masthead extends StatelessWidget {
             for (final tech in const [
               'Flutter',
               'Camera Engine',
-              'AWS s3',
+              'AWS S3',
               'REST APIs',
               'Design System',
               'Isolate Compression',

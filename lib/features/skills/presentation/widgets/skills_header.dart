@@ -17,7 +17,6 @@ class SkillsHeader extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     return SectionMasthead(
       title: loc.skillsHeaderTitle,
-      subtitle: loc.skillsHeaderSubtitle,
       isDesktop: isDesktop,
     );
   }

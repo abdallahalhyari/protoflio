@@ -28,6 +28,7 @@ class CompanionFloatingChapterDock extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isCompact = screenWidth < AppBreakpoints.tablet;
+    final reduce = AppMedia.reduceMotion(context);
 
     return Positioned(
       bottom: isCompact ? 16 : 24,
@@ -36,13 +37,13 @@ class CompanionFloatingChapterDock extends StatelessWidget {
       child: Center(
         child: RepaintBoundary(
           child: AnimatedSlide(
-            offset: visible ? Offset.zero : const Offset(0, 1.4),
-            duration: AppMotion.md,
-            curve: AppMotion.emphasized,
+            offset: (reduce || visible) ? Offset.zero : const Offset(0, 1.4),
+            duration: reduce ? Duration.zero : AppMotion.entry,
+            curve: AppMotion.easeOutSnappy,
             child: AnimatedOpacity(
               opacity: visible ? 1.0 : 0.0,
-              duration: AppMotion.sm,
-              curve: AppMotion.emphasized,
+              duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+              curve: AppMotion.easeOutSnappy,
               child: IgnorePointer(
                 ignoring: !visible,
                 child: Container(
@@ -50,12 +51,12 @@ class CompanionFloatingChapterDock extends StatelessWidget {
                   constraints:
                       BoxConstraints(maxWidth: math.max(0.0, screenWidth - 24)),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.card),
                     boxShadow: context.dockShadows,
                   ),
                   child: ConditionalBlur(
                     sigma: 20,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.card),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -63,7 +64,7 @@ class CompanionFloatingChapterDock extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: context.dockSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        borderRadius: BorderRadius.circular(AppRadius.card),
                         border: Border.all(
                           color: context.dockBorder,
                           width: 1.2,

@@ -30,6 +30,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navContact => 'Contact';
 
   @override
+  String get coverBrno => 'On-site in Brno from February 2027';
+
+  @override
+  String get roleDetails => 'Role details';
+
+  @override
+  String get engineeringDetails => 'Technical details';
+
+  @override
+  String get contactMore => 'More ways to connect';
+
+  @override
+  String get roleNatHealth =>
+      'Led ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing BLE telemetry.';
+
+  @override
+  String get roleEskadenia =>
+      'Refactored hospital and university Flutter apps into modular MVVM packages.';
+
+  @override
+  String get roleSolutions =>
+      'Built a reusable Flutter design system and hardware-accelerated video stories.';
+
+  @override
+  String get roleFais =>
+      'Improved checkout completion and resolved streaming issues.';
+
+  @override
   String get navResume => 'CV';
 
   @override
@@ -53,6 +81,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactCopyAddressBtn => 'Copy address';
+
+  @override
+  String get contactCopied => 'Copied';
+
+  @override
+  String get contactCopyFailed =>
+      'Couldn’t copy. Select the email address and copy it manually.';
 
   @override
   String get skillsEmptyTitle => 'No skills in this category yet';
@@ -169,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get viewMyWork => 'View my work';
+  String get viewMyWork => 'View work';
 
   @override
   String get downloadResume => 'Download CV';
@@ -182,14 +217,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'Senior mobile engineer. I build Flutter and native Android apps that keep working offline, work with the device hardware and keep user data secure.';
+      'I build secure mobile systems for NFC smart cards and BLE wearables.';
 
   @override
   String get introAvailability =>
-      'Available now for remote and contract work. On-site in Brno from February 2027.';
+      'Based in Amman. Available now for remote and contract work.';
 
   @override
-  String get introEmailMe => 'Email me';
+  String get introEmailMe => 'Start a conversation';
 
   @override
   String get introRoleLine => 'Senior Flutter & Android engineer';
@@ -274,7 +309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introTechStack =>
-      'Flutter, Android, iOS, architecture, offline-first, NFC, security, real-time systems';
+      'Flutter, Android (Kotlin), iOS, Clean Architecture, BLoC & GoRouter, offline-first SQLCipher, NFC APDU, BLE & ECG telemetry, JWT security, CI design-system guardrails';
 
   @override
   String get introBasedIn => 'Location';
@@ -366,7 +401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Mission-critical NFC smart-card healthcare platform for mobile care, digital claims, and regulatory compliance.';
+      'Mission-critical healthcare suite: NatRing BLE smart-ring biometric telemetry (TelemetryBloc), E-Health Gate NFC smart-card claims, and regulatory compliance.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -386,25 +421,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeEskadenia =>
-      'Sustained 60fps across complex, data-heavy hospital and university workflows.';
+      'Smooth rendering and stronger stability across dense hospital and university workflows.';
 
   @override
-  String get projectOutcomeFais =>
-      'Improved checkout completion and reduced abandoned transactions.';
+  String get projectOutcomeFais => 'More shoppers completed checkout.';
 
   @override
-  String get contactHeaderTitle => 'Have a difficult mobile problem?';
+  String get contactTemplates => 'Email drafts';
+
+  @override
+  String get contactRoleDraft => 'Job opportunity';
+
+  @override
+  String get contactAuditDraft => 'Architecture review';
+
+  @override
+  String get contactAppDraft => 'App development';
+
+  @override
+  String get contactAdviceDraft => 'Technical advice';
+
+  @override
+  String get contactMailFailure =>
+      'Couldn’t open your email app. Copy the address instead.';
+
+  @override
+  String get workImplementation => 'How I built it';
+
+  @override
+  String get projectOutcomeSolutions =>
+      'Launched both the loyalty and video apps on schedule.';
+
+  @override
+  String get workSwipe => 'Swipe up for more projects';
+
+  @override
+  String workPosition(int current, int total) {
+    return 'Project $current of $total';
+  }
+
+  @override
+  String get contactHeaderTitle => 'Start a conversation';
 
   @override
   String get contactHeaderSubtitle =>
-      'Send it over. I take on mobile architecture reviews and contract work now, and I am looking for a senior mobile role in Brno from February 2027. Email gets the fastest reply.';
+      'Hiring for a senior mobile role or planning a project? Write directly or choose an email draft to edit before sending.';
 
   @override
   String get skillsHeaderTitle => 'Skills';
 
   @override
   String get skillsHeaderSubtitle =>
-      'What I work with and where I used it. Search a tool or filter by area.';
+      'What I work with and where I used it — organized from mobile platforms down to protocols and domains.';
 
   @override
   String get sectionSubtitleEngineering =>
@@ -591,40 +659,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyRoleFlutterDev => 'Flutter developer';
 
   @override
+  String get currencyCacheSample =>
+      'GitHub sample · Caching currencies in SQLite';
+
+  @override
+  String get claimDemoTitle => 'Offline claim demo';
+
+  @override
+  String get claimOnline => 'Connected';
+
+  @override
+  String get claimOffline => 'Offline';
+
+  @override
+  String get claimReady => 'Sample claim ready';
+
+  @override
+  String get claimDisconnected => 'The clinic lost its connection.';
+
+  @override
+  String get claimQueued => 'Saved on the phone. Waiting to sync.';
+
+  @override
+  String get claimSynced => 'Claim synced. Queue empty.';
+
+  @override
+  String get claimDrop => 'Simulate outage';
+
+  @override
+  String get claimSubmit => 'Submit claim';
+
+  @override
+  String get claimRestore => 'Reconnect';
+
+  @override
+  String get claimReset => 'Try again';
+
+  @override
+  String get crashHeading => '35% lower crash rate';
+
+  @override
+  String get crashBasis =>
+      'Relative crash rate during clinical shifts. Baseline = 100.';
+
+  @override
+  String get crashBefore => 'Before';
+
+  @override
+  String get crashAfter => 'After';
+
+  @override
+  String get aboutRecommendation =>
+      '“his work is always on top, and he welcomes any feedback and improvement.”';
+
+  @override
+  String get aboutRecommendationSource => 'LinkedIn recommendation';
+
+  @override
   String get studyNatIntro =>
-      'Mission-critical NFC smart-card healthcare platform serving Jordan\'s largest health-insurance TPA. Ring App, E-Health Gate, and Compliance System — shipped as three coordinated clients on a shared architecture.';
+      'Three apps for Jordan’s largest health insurance administrator handle NFC claims, smart-ring readings and compliance.';
 
   @override
   String get studyNatChallenge =>
-      'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, and many clinics had unreliable connectivity.';
+      'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, while continuous wearable streams risked local database contention.';
 
   @override
   String get studyNatBuilt =>
-      'A three-app NFC smart-card suite: a native Kotlin APDU bridge, an offline-first WorkManager sync pipeline, and hardware-bound JWT tokens.';
+      'A multi-app healthcare suite: a native Kotlin ISO-7816 APDU NFC bridge for E-Health Gate, NatRing\'s BLE smart-ring telemetry & live ECG TelemetryBloc pipeline with batched SQLCipher ingestion (ADR-0001) and CI-enforced AppScreen templates (ADR-0003), plus WorkManager background sync and hardware-bound JWTs.';
 
   @override
   String get studyNatResult =>
-      'Card verification in under a second, claims that survive connectivity drops, zero security breaches, and three clients shipped on one architecture.';
+      'Instant contactless card verification, unified NatRing screens under CI guardrails, hardware-bound security, and coordinated clients on one architecture.';
 
   @override
   String get studyNatOutcome1 =>
-      'contactless card verification, flagship to budget handsets';
+      'Instant contactless smart-card verification from flagship to budget handsets.';
 
   @override
   String get studyNatOutcome2 =>
-      'reliable offline batch sync during connectivity drops';
+      'Unified NatRing feature screens onto CI-enforced AppScreen templates.';
 
   @override
   String get studyNatOutcome3 =>
-      'security breaches under hardware-bound token lifecycle';
+      'Protected clinical and biometric flows under a hardware-bound JWT lifecycle.';
 
   @override
   String get studyNatOutcome4 =>
-      'coordinated clients shipped on the shared architecture';
+      'Coordinated healthcare clients shipped on one shared modular architecture.';
 
   @override
   String get studyEskIntro =>
-      'High-performance enterprise mobile architecture powering Hospital Information Systems (HIS) and Education platforms across the MENA region. Rebuilt legacy monolithic codebases into decoupled, testable feature packages with zero operational downtime.';
+      'I rebuilt hospital and university apps module by module, keeping production platforms running throughout the rollout.';
 
   @override
   String get studyEskChallenge =>
@@ -636,19 +761,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      '60 FPS on dense data tables, 35% fewer crashes, and four enterprise platforms deployed.';
+      'Smooth rendering on dense clinical tables, stronger stability across long ward shifts, and modular enterprise platforms deployed.';
 
   @override
   String get studyEskOutcome1 =>
-      'sustained frame rate on dense hospital data tables and medical charts';
+      'Smooth frame pacing on dense hospital data tables and medical charts.';
 
   @override
   String get studyEskOutcome2 =>
-      'reduction in client-side crash rate across multi-hour clinical shifts';
+      'Higher client-side stability across multi-hour clinical shifts.';
 
   @override
   String get studyEskOutcome4 =>
-      'enterprise platforms deployed (HIS, Clinic, University, School)';
+      'Enterprise platforms deployed across HIS, Clinic, University, and School workflows.';
 
   @override
   String get studySolIntro =>
@@ -656,7 +781,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolChallenge =>
-      'Two consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.';
+      'Consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.';
 
   @override
   String get studySolBuilt =>
@@ -664,23 +789,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'Both apps launched on schedule with a 4.7+ store rating, 40% faster feature turnaround, and zero dropped frames in the story carousel.';
+      'Both apps launched on schedule with strong store reception, faster feature turnaround via a shared design system, and smooth story playback.';
 
   @override
   String get studySolOutcome1 =>
-      'average star rating across iOS App Store and Google Play';
+      'Strong user reception across both iOS App Store and Google Play.';
 
   @override
   String get studySolOutcome2 =>
-      'reduction in subsequent feature turnaround time via shared component library';
+      'Faster subsequent feature delivery through the shared component library.';
 
   @override
   String get studySolOutcome3 =>
-      'dropped frames during horizontal story carousel gesture navigation';
+      'Smooth horizontal story carousel navigation without frame stutter.';
 
   @override
   String get studySolOutcome4 =>
-      'production consumer applications launched simultaneously on schedule';
+      'Production consumer applications launched together on schedule.';
 
   @override
   String get studyFaisIntro =>
@@ -746,20 +871,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archTopicState => 'State management (BLoC)';
 
   @override
+  String get archTopicTelemetry => 'BLE telemetry & ECG';
+
+  @override
+  String get archTopicDesignSystem => 'Design system & guardrails';
+
+  @override
   String get uiReadCaseStudy => 'Read case study';
 
   @override
-  String get projectNameNatHealth => 'NatHealth Mobile Suite';
+  String get projectNameNatHealth => 'NFC claims and wearables';
 
   @override
-  String get projectNameEskadenia => 'E-Learning & Healthcare Enterprise Suite';
+  String get projectNameEskadenia => 'Hospital and university apps';
 
   @override
-  String get projectNameSolutions =>
-      'Loyalty Rewards & Ephemeral Social Media Apps';
+  String get projectNameSolutions => 'Loyalty and video stories';
 
   @override
-  String get projectNameFais => 'M-Commerce & Media-Streaming Clients';
+  String get projectNameFais => 'Checkout and streaming';
 
   @override
   String get uiPortfolioSections => 'Sections';
@@ -816,21 +946,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectFigureLabelNatHealth =>
-      'beneficiaries served across Jordan, Palestine and Iraq. Paper claims replaced by NFC cards.';
+      'beneficiaries across three countries';
 
   @override
   String get projectFigureValueEskadenia => '35%';
 
   @override
-  String get projectFigureLabelEskadenia =>
-      'fewer crashes, with a steady 60 FPS on dense hospital data tables.';
+  String get projectFigureLabelEskadenia => 'fewer crashes';
 
   @override
   String get projectFigureValueSolutions => '4.7+';
 
   @override
   String get projectFigureLabelSolutions =>
-      'star store rating. Both apps shipped on time.';
+      'average rating across both app stores';
 
   @override
   String get heroFactAvailableLabel => 'Available';
@@ -877,15 +1006,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'Paper claims, fraud risk and unreliable clinic connectivity slowed insurance claim processing.';
+      'Paper forms and manual verification slowed claims processing and invited fraud.';
 
   @override
   String get projectSystemNatHealth =>
-      'Kotlin NFC bridge to smart cards, JWT with device binding, and an offline-first WorkManager queue.';
+      'Kotlin ISO-7816 NFC & JWT for E-Health Gate; NatRing BLE + TelemetryBloc with 2s-batched SQLCipher and WorkManager sync.';
 
   @override
   String get projectRoleNatHealth =>
-      'Led mobile architecture, native NFC integration and security.';
+      'Led mobile architecture across E-Health Gate (NFC/JWT) and NatRing (BLE/BLoC telemetry).';
 
   @override
   String get projectProblemEskadenia =>
@@ -930,7 +1059,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutStoryShort =>
-      'I started in mobile in 2021. Since then my work has moved steadily down the stack, from screens to the native, security and sync layers underneath. I am comfortable inheriting a complicated legacy system and leaving it modular and testable.';
+      'Since 2021, I’ve built mobile apps for healthcare, education and commerce. Today I focus on hardware-bound security, NFC smart-card claims, and BLE biometric telemetry.';
 
   @override
   String projectCopyCaseStudyLink(String project) {
@@ -945,4 +1074,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archUsedAtLabel => 'Used at';
+
+  @override
+  String get demoPreviewEn => 'Preview the sales dashboard in English';
+
+  @override
+  String get demoPreviewAr => 'Preview the sales dashboard in Arabic';
+
+  @override
+  String get demoDashboard => 'Mizan sales dashboard';
+
+  @override
+  String get demoLiveEyebrow => 'Flutter Web demo';
+
+  @override
+  String get demoJordanErpTitle => 'Mizan ERP';
+
+  @override
+  String get demoJordanErpDesc =>
+      'Switch roles to explore sales, inventory and simulated JoFotara invoicing for a distributor in Jordan.';
+
+  @override
+  String get demoLaunchLive => 'Launch live demo';
+
+  @override
+  String get demoSourceRepo => 'GitHub repository';
+
+  @override
+  String get demoSimulatedNote => 'Sample data';
+
+  @override
+  String get workPrevProject => 'Previous project';
+
+  @override
+  String get workNextProject => 'Next project';
+
+  @override
+  String get workLiveDemoBadge => 'LIVE';
+
+  @override
+  String get workHeaderSubtitle => 'Four case studies and a live demo';
+
+  @override
+  String get studyDiscussProject => 'Discuss a similar project';
 }

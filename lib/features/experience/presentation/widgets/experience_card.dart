@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 
 import 'package:profile/core/services/sound_service.dart';
@@ -44,8 +45,9 @@ class ExperienceCard extends StatefulWidget {
 
 class _ExperienceCardState extends State<ExperienceCard> {
   bool _hover = false;
+  bool _pressed = false;
 
-  static const double _bandTop = 14;
+  static const double _bandTop = 12;
   static const double _gutterWidth = 148;
   static const double _spineWidth = 20;
   static const double _nodeSize = 10;
@@ -58,14 +60,12 @@ class _ExperienceCardState extends State<ExperienceCard> {
     final isCurrent = isCurrentExperience(exp.period);
     final period = formatExperiencePeriod(context, exp.period);
 
-    final spine = (isDark ? AppColors.tealLight : AppColors.teal)
-        .withValues(alpha: isDark ? 0.45 : 0.85);
-    final plate = isDark ? AppColors.tealLight : AppColors.teal;
-    final band = context.onSurface.withValues(
-      alpha: widget.isSelected
-          ? (isDark ? 0.05 : 0.04)
-          : (_hover ? (isDark ? 0.025 : 0.02) : 0.0),
-    );
+    final spine = context.sequenceLine.withValues(alpha: isDark ? 0.45 : 0.75);
+    final plate = context.sequenceLine;
+    final elevated = isCurrent || widget.isSelected || _hover;
+    final cardFill = (widget.isSelected || _hover)
+        ? context.cardGlassHover
+        : (isCurrent ? context.cardGlass : Colors.transparent);
 
     Widget segment(bool visible) => Container(
           width: 1.5,
@@ -87,6 +87,7 @@ class _ExperienceCardState extends State<ExperienceCard> {
       ),
     );
 
+    final reduceMotion = AppMedia.reduceMotion(context);
     return Semantics(
       container: true,
       selected: widget.isSelected,
@@ -98,13 +99,23 @@ class _ExperienceCardState extends State<ExperienceCard> {
       explicitChildNodes: true,
       child: GestureDetector(
         excludeFromSemantics: true,
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
         onTap: () {
           SoundService.instance.playClick();
           widget.onSelect?.call();
         },
         child: MouseRegion(
-          onEnter: (_) => setState(() => _hover = true),
-          onExit: (_) => setState(() => _hover = false),
+          cursor: SystemMouseCursors.click,
+          onEnter: (e) {
+            if (e.kind == PointerDeviceKind.mouse) {
+              setState(() => _hover = true);
+            }
+          },
+          onExit: (_) {
+            if (_hover) setState(() => _hover = false);
+          },
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,27 +155,58 @@ class _ExperienceCardState extends State<ExperienceCard> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: AnimatedContainer(
-                    duration: AppMotion.snap,
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      isDesktop ? 16 : 12,
-                      _bandTop,
-                      isDesktop ? 16 : 12,
-                      isDesktop ? 22 : 18,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      bottom: widget.isLast ? 0 : AppSpacing.sm + 4,
                     ),
-                    decoration: BoxDecoration(
-                      color: band,
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
-                    ),
-                    child: CardContent(
-                      exp: exp,
-                      scheme: widget.scheme,
-                      isDesktop: isDesktop,
-                      period: isDesktop ? null : period,
-                      isCurrent: isCurrent,
-                      isDark: isDark,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AnimatedScale(
+                          scale: _pressed && !reduceMotion ? 0.992 : 1.0,
+                          duration: reduceMotion
+                              ? Duration.zero
+                              : (_pressed ? AppMotion.micro : AppMotion.xs),
+                          curve: AppMotion.easeOutSnappy,
+                          child: AnimatedContainer(
+                            duration:
+                                reduceMotion ? Duration.zero : AppMotion.snap,
+                            curve: AppMotion.easeOutSnappy,
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                              isDesktop ? 18 : 14,
+                              _bandTop,
+                              isDesktop ? 18 : 14,
+                              isDesktop ? 14 : 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: cardFill,
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.card),
+                              border: Border.all(
+                                color: widget.isSelected
+                                    ? widget.scheme.primary
+                                        .withValues(alpha: 0.55)
+                                    : Colors.transparent,
+                              ),
+                            ),
+                            child: CardContent(
+                              exp: exp,
+                              scheme: widget.scheme,
+                              isDesktop: isDesktop,
+                              period: isDesktop ? null : period,
+                              isCurrent: isCurrent,
+                              isDark: isDark,
+                            ),
+                          ),
+                        ),
+                        if (!widget.isLast && !elevated)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xs),
+                            child: Divider(height: 1, color: context.divider),
+                          ),
+                      ],
                     ),
                   ),
                 ),

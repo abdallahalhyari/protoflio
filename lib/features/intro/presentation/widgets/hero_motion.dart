@@ -4,9 +4,8 @@ import 'package:profile/core/theme/tokens.dart';
 
 /// One beat of the cover's entrance, played from a shared [animation].
 ///
-/// The cover runs a single scripted sequence: each element takes a slice
-/// ([begin]..[end], 0–1) of one controller. With [mask] the child rises
-/// out of its own box (a line of type surfacing); otherwise it fades up.
+/// Drive each interval from the cover's controller without attaching
+/// additional status listeners as the viewport or theme changes.
 class HeroStep extends StatelessWidget {
   final Animation<double> animation;
   final double begin;
@@ -22,28 +21,54 @@ class HeroStep extends StatelessWidget {
     required this.end,
     required this.child,
     this.mask = false,
-    this.rise = 0.25,
+    this.rise = 0.20,
   });
 
   @override
   Widget build(BuildContext context) {
     if (AppMedia.reduceMotion(context)) return child;
-    final t = CurvedAnimation(
-      parent: animation,
-      curve: Interval(begin, end, curve: AppMotion.emphasizedDecel),
-    );
-    final moving = AnimatedBuilder(
-      animation: t,
+    final curved = animation.drive(CurveTween(
+      curve: Interval(begin, end, curve: AppMotion.easeOutSnappy),
+    ));
+    final slide = SlideTransition(
+      position: Tween<Offset>(
+        begin: Offset(0, mask ? 1.0 : rise),
+        end: Offset.zero,
+      ).animate(curved),
       child: child,
-      builder: (context, child) {
-        final v = t.value;
-        final lifted = FractionalTranslation(
-          translation: Offset(0, mask ? 1 - v : (1 - v) * rise),
-          child: child,
-        );
-        return mask ? lifted : Opacity(opacity: v, child: lifted);
-      },
     );
-    return mask ? ClipRect(child: moving) : moving;
+    if (mask) return ClipRect(child: slide);
+    return FadeTransition(opacity: curved, child: slide);
+  }
+}
+
+/// Smooth composite-only portrait entrance: subtle scale (0.96 -> 1.0) and
+/// opacity settle without per-frame custom clipping.
+class PortraitReveal extends StatelessWidget {
+  const PortraitReveal({
+    super.key,
+    required this.animation,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (AppMedia.reduceMotion(context)) return child;
+    final curved = animation.drive(CurveTween(
+      curve: const Interval(0.08, 0.86, curve: AppMotion.easeOutSnappy),
+    ));
+    return RepaintBoundary(
+      child: FadeTransition(
+        opacity: curved,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+          alignment: Alignment.topCenter,
+          child: child,
+        ),
+      ),
+    );
   }
 }

@@ -39,8 +39,21 @@ class TechnicalChapter extends StatelessWidget {
         children: [
           ChapterHeading(title),
           const SizedBox(height: AppSpacing.sm),
-          for (int i = 0; i < steps.length; i++)
-            TechStepEntry(step: steps[i], isFirst: i == 0),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: context.divider),
+                bottom: BorderSide(color: context.divider),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (int i = 0; i < steps.length; i++)
+                  TechStepEntry(step: steps[i], isFirst: i == 0),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -52,22 +65,26 @@ class TechStepEntry extends StatelessWidget {
 
   final TechStep step;
 
-  /// The chapter heading's rule already sits above the first entry.
+  /// The container top sits above the first entry.
   final bool isFirst;
 
   /// Room for the layer as a column of its own.
-  static const double _sideLabelMinWidth = 560;
-  static const double _labelColumn = 120;
+  static const double _sideLabelMinWidth = 540;
+  static const double _labelColumn = 132;
 
   @override
   Widget build(BuildContext context) {
-    final layer = Text(
-      step.layer,
-      style: TextStyle(
-        fontSize: AppTypography.label + 1,
-        fontWeight: FontWeight.w600,
-        height: 1.6,
-        color: context.mutedText,
+    final layer = Padding(
+      padding: const EdgeInsets.only(top: 3),
+      child: Text(
+        step.layer,
+        style: TextStyle(
+          fontSize: AppTypography.label,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.3,
+          height: 1.3,
+          color: context.sequenceLine,
+        ),
       ),
     );
     final detail = Column(
@@ -88,7 +105,7 @@ class TechStepEntry extends StatelessWidget {
           style: TextStyle(
             fontSize: AppTypography.body,
             height: 1.6,
-            color: context.onSurface.withValues(alpha: 0.85),
+            color: context.mutedText,
           ),
         ),
       ],
@@ -115,7 +132,7 @@ class TechStepEntry extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   layer,
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.xs + 2),
                   detail,
                 ],
               ),

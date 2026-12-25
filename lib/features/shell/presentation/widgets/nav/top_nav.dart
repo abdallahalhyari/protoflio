@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +7,6 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 
@@ -42,14 +41,10 @@ class TopNav extends StatelessWidget {
   }
 
   Widget _build(BuildContext context, int current) {
-    final accent = Theme.of(context).colorScheme.primary;
     final l10n = AppLocalizations.of(context)!;
 
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = AppBreakpoints.isDesktop(context);
-    final horizontalReserve = isDesktop ? 320.0 : AppSpacing.xl;
-    final offsetForToolbar = isDesktop && width < AppBreakpoints.desktop;
-
     final compactResume = width < AppBreakpoints.desktop;
     final denseLinks = width < kDenseNavBelow;
     final resumeLabel = l10n.navResume;
@@ -60,12 +55,12 @@ class TopNav extends StatelessWidget {
     }
 
     final resumeStyle = OutlinedButton.styleFrom(
-      foregroundColor: context.resumeAccent,
+      minimumSize: const Size(48, 44),
+      foregroundColor: context.accentText,
       side: BorderSide(color: context.resumeBorder, width: 1.2),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
+      shape: const StadiumBorder(),
+      visualDensity: VisualDensity.standard,
     );
 
     return Semantics(
@@ -73,32 +68,22 @@ class TopNav extends StatelessWidget {
       explicitChildNodes: true,
       label: l10n.sectionNavigationLabel,
       child: Padding(
-        padding: offsetForToolbar
-            ? const EdgeInsets.only(left: AppSpacing.md, right: 170)
-            : EdgeInsets.zero,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: offsetForToolbar
-                  ? double.infinity
-                  : math.max(0.0, width - horizontalReserve),
-            ),
-            child: RepaintBoundary(
-              child: ConditionalBlur(
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                child: Container(
-                  margin: const EdgeInsets.only(top: AppSpacing.smd),
-                  padding: EdgeInsets.symmetric(
-                      horizontal: denseLinks ? AppSpacing.sm : AppSpacing.md,
-                      vertical: AppSpacing.xs),
-                  decoration: BoxDecoration(
-                    color: context.glassSurface,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    border: Border.all(
-                      color: context.navSurfaceBorder(accent),
-                    ),
-                    boxShadow: context.ambientGlow(accent),
-                  ),
+        padding: EdgeInsetsDirectional.fromSTEB(
+            isDesktop ? 32 : 16, 12, isDesktop ? 216 : 16, 0),
+        child: Row(
+          children: [
+            if (isDesktop) ...[
+              IconButton(
+                tooltip: l10n.brandBackToTop,
+                icon: const SignatureMark(),
+                onPressed: () => HomeController.of(context).goTo(0),
+              ),
+              SizedBox(width: denseLinks ? 10 : 28),
+            ],
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: RepaintBoundary(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -128,13 +113,7 @@ class TopNav extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Container(
-                        width: 1,
-                        height: 18,
-                        color: context.navDivider,
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
+                      const SizedBox(width: AppSpacing.md),
                       MergeSemantics(
                         child: Semantics(
                           button: true,
@@ -149,7 +128,7 @@ class TopNav extends StatelessWidget {
                                       padding: const WidgetStatePropertyAll(
                                           EdgeInsets.all(6)),
                                       minimumSize: const WidgetStatePropertyAll(
-                                          Size(32, 32)),
+                                          Size(44, 44)),
                                     ),
                                     child: const Icon(Icons.download_rounded,
                                         size: 16),
@@ -163,7 +142,7 @@ class TopNav extends StatelessWidget {
                                     resumeLabel,
                                     semanticsLabel: '',
                                     style: const TextStyle(
-                                      fontSize: AppTypography.label,
+                                      fontSize: AppTypography.body,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
@@ -176,7 +155,7 @@ class TopNav extends StatelessWidget {
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -4,8 +4,8 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 /// The NatHealth system as a flow: NFC hardware, the native Kotlin APDU
-/// channel, the Flutter UI, the offline queue and encrypted cache side by
-/// side, then the TPA backend. A row where the nodes stay legible; a
+/// channel, the Flutter UI, background WorkManager sync and encrypted cache
+/// side by side, then the TPA backend. A row where the nodes stay legible; a
 /// column on narrow screens, where a scaled-down row became unreadable.
 class NfcArchitectureDiagram extends StatelessWidget {
   final bool isDesktop;
@@ -33,8 +33,9 @@ class NfcArchitectureDiagram extends StatelessWidget {
     Icons.android_rounded,
   );
   static const _ui = ('Flutter UI\n(Clean Arch)', Icons.layers_rounded);
-  static const _queue = ('WorkManager\n(Offline Queue)', Icons.sync_rounded);
-  static const _cache = ('SQLite DB\n(Encrypted Cache)', Icons.storage_rounded);
+  static const _queue = ('WorkManager\n(Background Sync)', Icons.sync_rounded);
+  static const _cache =
+      ('SQLCipher DB\n(Encrypted Cache)', Icons.storage_rounded);
   static const _backend = ('TPA Backend\n(REST API)', Icons.cloud_done_rounded);
 
   @override
@@ -44,8 +45,8 @@ class NfcArchitectureDiagram extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'NatHealth architecture: NFC hardware to native Kotlin APDU '
-          'channel to Flutter UI, then WorkManager offline queue and '
-          'encrypted SQLite cache, to the TPA backend',
+          'channel to Flutter UI, then WorkManager background sync and '
+          'encrypted SQLCipher cache, to the TPA backend',
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: EdgeInsets.all(isDesktop ? AppSpacing.md : AppSpacing.smd),

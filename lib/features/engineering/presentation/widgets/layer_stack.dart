@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -8,7 +9,7 @@ import 'package:profile/l10n/app_localizations.dart';
 /// An architecture's layers, top to bottom, on one continuous teal line:
 /// teal is the site's colour for order and sequence, and these layers are
 /// an order (each depends only on the ones below it, or runs after the
-/// one above). Nothing here is selectable; the line carries the reading.
+/// one above). Each step can be expanded independently.
 class LayerStack extends StatelessWidget {
   const LayerStack({super.key, required this.topic});
 
@@ -20,7 +21,7 @@ class LayerStack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final line = context.isDarkMode ? AppColors.tealLight : AppColors.tealDeep;
+    final line = context.sequenceLine;
     final steps = topic.diagramSteps;
 
     // The layers are written in English, so they read left to right in
@@ -31,17 +32,47 @@ class LayerStack extends StatelessWidget {
           '${l10n.engTiers(steps.length)}',
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var i = 0; i < steps.length; i++)
-              _LayerRow(
-                step: steps[i],
-                line: line,
-                isFirst: i == 0,
-                isLast: i == steps.length - 1,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            color: context.cardGlass,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            border: Border.all(color: context.glassBorder),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 3,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: line,
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.engTiers(steps.length),
+                    style: TextStyle(
+                      fontSize: AppTypography.label,
+                      fontWeight: FontWeight.w700,
+                      color: context.mutedText,
+                    ),
+                  ),
+                ],
               ),
-          ],
+              const SizedBox(height: AppSpacing.sm),
+              for (var i = 0; i < steps.length; i++)
+                _LayerRow(
+                  step: steps[i],
+                  line: line,
+                  isFirst: i == 0,
+                  isLast: i == steps.length - 1,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -62,14 +93,14 @@ class _LayerRow extends StatelessWidget {
   final bool isLast;
 
   /// Where the node sits: level with the layer's title line.
-  static const double _nodeTop = 24;
+  static const double _nodeTop = 26;
 
   @override
   Widget build(BuildContext context) {
     Widget segment(bool visible) => Center(
           child: Container(
             width: 2,
-            color: visible ? line.withValues(alpha: 0.7) : Colors.transparent,
+            color: visible ? line.withValues(alpha: 0.55) : Colors.transparent,
           ),
         );
 
@@ -96,37 +127,47 @@ class _LayerRow extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : AppSpacing.lg),
+            child: Container(
+              padding: EdgeInsets.only(
+                top: isFirst ? 0 : AppSpacing.sm,
+                bottom: isLast ? 0 : AppSpacing.sm,
+              ),
+              decoration: isFirst
+                  ? null
+                  : BoxDecoration(
+                      border: Border(top: BorderSide(color: context.divider)),
+                    ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    step.layer,
-                    style: TextStyle(
-                      fontSize: AppTypography.label + 1,
-                      height: 1.5,
-                      color: context.mutedText,
-                    ),
+                  Row(
+                    children: [
+                      Icon(step.icon, size: 15, color: line),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          step.layer,
+                          style: TextStyle(
+                            fontSize: AppTypography.label + 1,
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                            color: context.mutedText,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    step.title,
-                    style: TextStyle(
-                      fontSize: AppTypography.lead,
-                      fontWeight: FontWeight.w700,
-                      height: 1.35,
-                      color: context.onSurface,
+                  const SizedBox(height: 2),
+                  DetailDisclosure(primary: true, label: step.title, children: [
+                    Text(
+                      step.details,
+                      style: TextStyle(
+                        fontSize: AppTypography.body,
+                        height: 1.55,
+                        color: context.mutedText,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    step.details,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      height: 1.55,
-                      color: context.onSurface.withValues(alpha: 0.85),
-                    ),
-                  ),
+                  ]),
                 ],
               ),
             ),
