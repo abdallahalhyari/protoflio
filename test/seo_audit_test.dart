@@ -242,8 +242,8 @@ void main() {
       expect(manifest['name'], contains('Abdallah Alhyari'));
       expect(manifest['short_name'], 'Alhyari');
       expect(manifest['display'], 'standalone');
-      expect(manifest['theme_color'], '#090D14');
-      expect(manifest['background_color'], '#090D14');
+      expect(manifest['theme_color'], '#101112');
+      expect(manifest['background_color'], '#101112');
     });
 
     test('Manifest contains app shortcuts for quick deep-linking', () {

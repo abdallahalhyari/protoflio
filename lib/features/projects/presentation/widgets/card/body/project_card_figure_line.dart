@@ -57,11 +57,12 @@ class CardFigureLine extends StatelessWidget {
                   child: Text(
                     ltrContent(context, value!),
                     style: TextStyle(
-                      fontSize: AppTypography.heading,
-                      fontWeight: FontWeight.w700,
-                      height: 1.1,
+                      fontFamily: AppTypography.editorialFont,
+                      fontSize: AppTypography.projectTitle + 2,
+                      fontWeight: FontWeight.w400,
+                      height: 1.05,
                       color: figureColor,
-                      letterSpacing: -0.5,
+                      letterSpacing: -0.6,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),

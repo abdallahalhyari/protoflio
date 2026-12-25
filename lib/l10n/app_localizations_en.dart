@@ -245,7 +245,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introAvailableContracts => 'Available for contracts';
 
   @override
-  String get contactPdfSize => 'PDF, 227 KB';
+  String get contactPdfSize => 'PDF, 238 KB';
 
   @override
   String get footerRightsReserved => '© 2026 Abdallah Alhyari';
