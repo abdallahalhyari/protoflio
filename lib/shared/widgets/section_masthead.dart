@@ -98,9 +98,9 @@ class _SectionMastheadState extends State<SectionMasthead>
                   Text(
                     chapter,
                     style: TextStyle(
-                      fontFamily: AppTypography.bodyFont,
+                      fontFamily: AppTypography.monoFont,
                       fontSize: AppTypography.label,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 1.4,
                       color: context.accentText,
                       fontFeatures: const [FontFeature.tabularFigures()],
@@ -108,9 +108,16 @@ class _SectionMastheadState extends State<SectionMasthead>
                   ),
                   const SizedBox(width: 10),
                   Container(
-                    width: 48,
+                    width: 52,
                     height: 1,
-                    color: context.accentText.withValues(alpha: .45),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          context.accentText.withValues(alpha: 0.65),
+                          context.accentText.withValues(alpha: 0.0),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),

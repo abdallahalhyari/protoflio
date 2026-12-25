@@ -38,6 +38,7 @@ class _DetailDisclosureState extends State<DetailDisclosure>
     with SingleTickerProviderStateMixin {
   bool _open = false;
   bool _focused = false;
+  bool _hovered = false;
   bool _pressed = false;
   bool _keyboard = false;
   late final _reveal = AnimationController(
@@ -106,9 +107,13 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                 },
                 onTapUp: (_) => setState(() => _pressed = false),
                 onTapCancel: () => setState(() => _pressed = false),
+                onHover: (hovered) {
+                  if (_hovered != hovered) setState(() => _hovered = hovered);
+                },
                 onTap: _toggle,
                 onFocusChange: (focused) => setState(() => _focused = focused),
                 borderRadius: BorderRadius.circular(AppRadius.sm),
+                hoverColor: Colors.transparent,
                 focusColor: context.accentText.withValues(alpha: 0.16),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 48),
@@ -162,16 +167,37 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                         ),
                         if (widget.trailingBadge != null) ...[
                           const SizedBox(width: AppSpacing.sm),
-                          Text(
-                            widget.trailingBadge!,
-                            style: TextStyle(
-                              fontFamily: AppTypography.monoFont,
-                              fontSize: AppTypography.label,
-                              fontWeight: FontWeight.w600,
-                              color: context.mutedText,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: context.tonalSurface,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.control - 2,
+                              ),
+                              border: Border.all(
+                                color: _open
+                                    ? context.accentText.withValues(
+                                        alpha: context.isDarkMode ? 0.34 : 0.26,
+                                      )
+                                    : context.glassBorder,
+                              ),
+                            ),
+                            child: Text(
+                              widget.trailingBadge!,
+                              style: TextStyle(
+                                fontFamily: AppTypography.monoFont,
+                                fontSize: AppTypography.label,
+                                fontWeight: FontWeight.w600,
+                                color: _open
+                                    ? context.accentText
+                                    : context.mutedText,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -187,9 +213,11 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                 ? context.accentText.withValues(
                                     alpha: context.isDarkMode ? 0.14 : 0.10,
                                   )
-                                : Colors.transparent,
+                                : (_hovered
+                                    ? context.tonalSurfaceHover
+                                    : Colors.transparent),
                             border: Border.all(
-                              color: _open
+                              color: _open || _hovered
                                   ? context.accentText.withValues(
                                       alpha: context.isDarkMode ? 0.38 : 0.28,
                                     )
@@ -206,7 +234,9 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                             child: Icon(
                               Icons.expand_more_rounded,
                               size: 20,
-                              color: _open ? context.accentText : color,
+                              color: _open || _hovered
+                                  ? context.accentText
+                                  : color,
                             ),
                           ),
                         ),

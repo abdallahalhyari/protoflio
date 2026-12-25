@@ -356,6 +356,7 @@ class _RailStepBtn extends StatefulWidget {
 }
 
 class _RailStepBtnState extends State<_RailStepBtn> {
+  bool _hovered = false;
   bool _focused = false;
   bool _pressed = false;
 
@@ -363,38 +364,64 @@ class _RailStepBtnState extends State<_RailStepBtn> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final reduce = AppMedia.reduceMotion(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final isForward = widget.icon == Icons.arrow_forward_rounded;
+    final nudge = (isForward ? 0.14 : -0.14) * (isRtl ? -1 : 1);
+
     return Tooltip(
       message: widget.tooltip,
-      child: AnimatedScale(
-        scale: !reduce && _pressed ? 0.96 : 1.0,
-        duration: reduce
-            ? Duration.zero
-            : (_pressed ? AppMotion.xs : AppMotion.micro),
-        curve: AppMotion.easeOutSnappy,
-        child: Material(
-          color: context.tonalSurface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            side: BorderSide(
-              color: _focused ? scheme.primary : context.glassBorderStrong,
-              width: 1.5,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: AnimatedScale(
+          scale: !reduce && _pressed ? 0.96 : 1.0,
+          duration: reduce
+              ? Duration.zero
+              : (_pressed ? AppMotion.xs : AppMotion.micro),
+          curve: AppMotion.easeOutSnappy,
+          child: Material(
+            color: _hovered ? context.tonalSurfaceHover : context.tonalSurface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.control),
+              side: BorderSide(
+                color: _focused
+                    ? scheme.primary
+                    : (_hovered
+                        ? context.accentText.withValues(alpha: 0.45)
+                        : context.glassBorderStrong),
+                width: 1.5,
+              ),
             ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.onPressed,
-            onFocusChange: (f) => setState(() => _focused = f),
-            onTapDown: (_) => setState(() => _pressed = true),
-            onTapUp: (_) => setState(() => _pressed = false),
-            onTapCancel: () => setState(() => _pressed = false),
-            child: SizedBox(
-              width: 44,
-              height: 44,
-              child: Center(
-                child: DirIcon(
-                  widget.icon,
-                  size: 18,
-                  color: context.onSurface,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: widget.onPressed,
+              onFocusChange: (f) => setState(() => _focused = f),
+              onTapDown: (_) => setState(() => _pressed = true),
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              hoverColor: Colors.transparent,
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Center(
+                  child: AnimatedSlide(
+                    offset:
+                        _hovered && !reduce ? Offset(nudge, 0) : Offset.zero,
+                    duration: reduce ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                    child: DirIcon(
+                      widget.icon,
+                      size: 18,
+                      color: _hovered ? context.accentText : context.onSurface,
+                    ),
+                  ),
                 ),
               ),
             ),

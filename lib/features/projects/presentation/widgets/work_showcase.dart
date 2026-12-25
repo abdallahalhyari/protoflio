@@ -537,6 +537,7 @@ class _StepIconButton extends StatefulWidget {
 }
 
 class _StepIconButtonState extends State<_StepIconButton> {
+  bool _hovered = false;
   bool _focused = false;
   bool _pressed = false;
 
@@ -544,40 +545,67 @@ class _StepIconButtonState extends State<_StepIconButton> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final reduceMotion = AppMedia.reduceMotion(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final isForward = widget.icon == Icons.arrow_forward_rounded;
+    final nudge = (isForward ? 0.14 : -0.14) * (isRtl ? -1 : 1);
+
     return Tooltip(
       message: widget.tooltip,
-      child: AnimatedScale(
-        scale: !reduceMotion && _pressed ? 0.97 : 1.0,
-        duration: reduceMotion
-            ? Duration.zero
-            : (_pressed ? AppMotion.xs : AppMotion.micro),
-        curve: AppMotion.easeOutSnappy,
-        child: Material(
-          color: context.tonalSurface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            side: BorderSide(
-              color: _focused ? scheme.primary : context.glassBorderStrong,
-              width: 1.5,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: AnimatedScale(
+          scale: !reduceMotion && _pressed ? 0.96 : 1.0,
+          duration: reduceMotion
+              ? Duration.zero
+              : (_pressed ? AppMotion.xs : AppMotion.micro),
+          curve: AppMotion.easeOutSnappy,
+          child: Material(
+            color: _hovered ? context.tonalSurfaceHover : context.tonalSurface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.control),
+              side: BorderSide(
+                color: _focused
+                    ? scheme.primary
+                    : (_hovered
+                        ? context.accentText.withValues(alpha: 0.45)
+                        : context.glassBorderStrong),
+                width: 1.5,
+              ),
             ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.onPressed,
-            onFocusChange: (focused) => setState(() => _focused = focused),
-            onTapDown: (details) {
-              if (details.kind != null) setState(() => _pressed = true);
-            },
-            onTapUp: (_) => setState(() => _pressed = false),
-            onTapCancel: () => setState(() => _pressed = false),
-            child: SizedBox(
-              width: 44,
-              height: 44,
-              child: Center(
-                child: DirIcon(
-                  widget.icon,
-                  size: 18,
-                  color: context.onSurface,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: widget.onPressed,
+              onFocusChange: (focused) => setState(() => _focused = focused),
+              onTapDown: (details) {
+                if (details.kind != null) setState(() => _pressed = true);
+              },
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              hoverColor: Colors.transparent,
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Center(
+                  child: AnimatedSlide(
+                    offset: _hovered && !reduceMotion
+                        ? Offset(nudge, 0)
+                        : Offset.zero,
+                    duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                    child: DirIcon(
+                      widget.icon,
+                      size: 18,
+                      color: _hovered ? context.accentText : context.onSurface,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -916,13 +944,45 @@ class _ArtworkHoverState extends State<_ArtworkHover> {
         if (_inside) setState(() => _inside = false);
       },
       child: ClipRect(
-        child: AnimatedScale(
-          scale: widget.enabled && _inside ? 1.018 : 1,
-          duration: !widget.enabled
-              ? Duration.zero
-              : (_inside ? AppMotion.chipHover : AppMotion.micro),
-          curve: AppMotion.easeOutSnappy,
-          child: widget.child,
+        child: Stack(
+          children: [
+            AnimatedScale(
+              scale: widget.enabled && _inside ? 1.018 : 1,
+              duration: !widget.enabled
+                  ? Duration.zero
+                  : (_inside ? AppMotion.chipHover : AppMotion.micro),
+              curve: AppMotion.easeOutSnappy,
+              child: widget.child,
+            ),
+            PositionedDirectional(
+              end: AppSpacing.md,
+              bottom: AppSpacing.md,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: widget.enabled && _inside ? 1.0 : 0.0,
+                  duration: !widget.enabled ? Duration.zero : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: AppColors.darkNight.withValues(alpha: 0.78),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.goldSoft.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      Icons.north_east_rounded,
+                      size: 16,
+                      color: AppColors.goldSoft,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

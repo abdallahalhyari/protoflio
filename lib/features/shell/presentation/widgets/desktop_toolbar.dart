@@ -93,6 +93,9 @@ class _PuckState extends State<_Puck> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: _hovered ? context.tonalSurfaceHover : Colors.transparent,
+              border: Border.all(
+                color: _hovered ? context.glassBorder : Colors.transparent,
+              ),
             ),
             child: Center(child: widget.child),
           ),
@@ -129,6 +132,13 @@ class _LanguagePickerPuck extends StatelessWidget {
                   tooltip: '',
                   padding: EdgeInsets.zero,
                   iconSize: 18,
+                  color: context.modalSurface,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 12,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.control),
+                    side: BorderSide(color: context.glassBorder),
+                  ),
                   icon: Icon(Icons.language_rounded,
                       color: dark ? Colors.white : AppColors.ink900, size: 18),
                   onSelected: (val) {
@@ -136,10 +146,41 @@ class _LanguagePickerPuck extends StatelessWidget {
                     SoundService.instance.playClick();
                     context.read<LocaleBloc>().add(LocaleChanged(val));
                   },
-                  itemBuilder: (context) => const [
-                    PopupMenuItem(value: 'en', child: Text('English')),
-                    PopupMenuItem(value: 'ar', child: Text('العربية')),
-                    PopupMenuItem(value: 'cs', child: Text('Čeština')),
+                  itemBuilder: (context) => [
+                    for (final (code, label) in const [
+                      ('en', 'English'),
+                      ('ar', 'العربية'),
+                      ('cs', 'Čeština'),
+                    ])
+                      PopupMenuItem<String>(
+                        value: code,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                label,
+                                style: TextStyle(
+                                  fontSize: AppTypography.body,
+                                  fontWeight: locale.languageCode == code
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: locale.languageCode == code
+                                      ? context.accentText
+                                      : context.onSurface,
+                                ),
+                              ),
+                            ),
+                            if (locale.languageCode == code) ...[
+                              const SizedBox(width: 12),
+                              Icon(
+                                Icons.check_rounded,
+                                size: 16,
+                                color: context.accentText,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),
