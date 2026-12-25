@@ -163,14 +163,15 @@ class _SkillsPageViewState extends State<_SkillsPageView>
         final active = present.contains(_active)
             ? _active
             : (present.isEmpty ? null : present.first);
-        // The rail needs room beside the list; below that it becomes a row.
-        final railBeside = isDesktop && !widget.isContinuousMobile;
+        // Desktop renders all 6 domain plates in a full-width 2-column Bento
+        // Capability Matrix; mobile/narrow uses compact horizontal jump chips.
+        final showJumpChips = !isDesktop || widget.isContinuousMobile;
         final index = SkillStackIndex(
           groups: present,
           counts: counts,
           active: active,
           onSelect: _jumpTo,
-          horizontal: !railBeside,
+          horizontal: true,
         );
 
         return AppScreenShell(
@@ -187,58 +188,34 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                 index,
                 const SizedBox(height: AppSpacing.lg),
                 content,
-              ] else if (!railBeside) ...[
-                index,
-                const SizedBox(height: AppSpacing.lg),
+              ] else ...[
+                if (showJumpChips) ...[
+                  index,
+                  const SizedBox(height: AppSpacing.lg),
+                ],
                 Expanded(
-                  child: SingleChildScrollView(
-                    key: _listViewport,
-                    controller: _listController,
-                    child: content,
-                  ),
-                ),
-              ] else
-                Expanded(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: kMasterRailWidth,
-                        child: SingleChildScrollView(
-                          primary: false,
-                          child: StaggeredEntrance(
-                            isVisible: widget.isContinuousMobile ||
-                                PageActivity.isActiveOf(context),
-                            child: index,
-                          ),
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (_) {
+                      if (showJumpChips) _trackActive(present);
+                      return false;
+                    },
+                    child: SingleChildScrollView(
+                      key: _listViewport,
+                      controller: _listController,
+                      physics: const ClampingScrollPhysics(),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                        child: StaggeredEntrance(
+                          isVisible: widget.isContinuousMobile ||
+                              PageActivity.isActiveOf(context),
+                          delayMs: 50,
+                          child: content,
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.xl),
-                      Expanded(
-                        child: NotificationListener<ScrollNotification>(
-                          onNotification: (_) {
-                            _trackActive(present);
-                            return false;
-                          },
-                          child: SingleChildScrollView(
-                            key: _listViewport,
-                            controller: _listController,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.only(bottom: AppSpacing.lg),
-                              child: StaggeredEntrance(
-                                isVisible: widget.isContinuousMobile ||
-                                    PageActivity.isActiveOf(context),
-                                delayMs: 50,
-                                child: content,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
+              ],
             ],
           ),
         );

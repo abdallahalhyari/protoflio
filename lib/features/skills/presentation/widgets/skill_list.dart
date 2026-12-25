@@ -4,14 +4,16 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
+import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/editorial_chip.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-/// Skill names grouped by domain, with scannable inline tag previews and
-/// full project evidence on demand.
+/// Skill domains rendered as a 2-column Bento Capability Matrix on desktop
+/// (so every domain plate is immediately scannable without a redundant left
+/// rail) and a single-column stack on mobile/compact screens.
 class SkillList extends StatelessWidget {
   const SkillList({
     super.key,
@@ -27,7 +29,7 @@ class SkillList extends StatelessWidget {
   /// Group order (categories); groups not listed follow in data order.
   final List<String> order;
 
-  /// Keys placed on each group's heading so an index can scroll to it.
+  /// Keys placed on each group's card so a jump bar can scroll to it.
   final Map<String, GlobalKey> groupKeys;
 
   @override
@@ -46,162 +48,240 @@ class SkillList extends StatelessWidget {
         if (!order.contains(e.key)) e.key: e.value,
     };
     final showHeadings = groups.length > 1;
-
-    final isDark = context.isDarkMode;
     final entries = groups.entries.toList(growable: false);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var idx = 0; idx < entries.length; idx++) ...[
-          if (idx > 0) const SizedBox(height: AppSpacing.lg),
-          SpecularSpotlight(
-            tint: context.sequenceLine,
-            child: Container(
-              key: groupKeys[entries[idx].key],
-              padding: EdgeInsets.all(
-                isDesktop ? AppSpacing.lg : AppSpacing.md,
-              ),
-              decoration: BoxDecoration(
-                color: context.cardGlass,
-                gradient: isDark
-                    ? const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [AppColors.darkCardHover, AppColors.darkCard],
-                        stops: [0.0, 0.45],
-                      )
-                    : null,
-                borderRadius: BorderRadius.circular(AppRadius.container),
-                border: Border.all(color: context.glassBorder),
-                boxShadow: isDark
-                    ? AppElevation.floating(true)
-                    : AppElevation.subtle(false),
-              ),
-              child: Column(
+    Widget buildBentoPlate(int idx) {
+      final entry = entries[idx];
+      return _DomainBentoPlate(
+        key: groupKeys[entry.key],
+        index: idx,
+        category: entry.key,
+        title: skillCategoryLabel(l10n, entry.key),
+        skills: entry.value,
+        showHeading: showHeadings,
+        isDesktop: isDesktop,
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useBentoGrid = isDesktop &&
+            entries.length > 1 &&
+            constraints.maxWidth >= 760 &&
+            MediaQuery.textScalerOf(context).scale(16) <= 22;
+
+        if (!useBentoGrid) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var idx = 0; idx < entries.length; idx++) ...[
+                if (idx > 0) const SizedBox(height: AppSpacing.lg),
+                buildBentoPlate(idx),
+              ],
+            ],
+          );
+        }
+
+        // Pair domains into balanced 2-column Bento rows:
+        // Row 1: Mobile (6) | Architecture (5)
+        // Row 2: Security (3) | Cloud (3)
+        // Row 3: Domain (2) | Languages (1)
+        final rows = <Widget>[];
+        for (var i = 0; i < entries.length; i += 2) {
+          if (i > 0) rows.add(const SizedBox(height: AppSpacing.lg));
+          final hasSecond = i + 1 < entries.length;
+          rows.add(
+            IntrinsicHeight(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (showHeadings)
-                    Container(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      margin: const EdgeInsets.only(bottom: AppSpacing.xs),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: context.divider),
+                  Expanded(child: buildBentoPlate(i)),
+                  const SizedBox(width: AppSpacing.lg),
+                  Expanded(
+                    child: hasSecond
+                        ? buildBentoPlate(i + 1)
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: rows,
+        );
+      },
+    );
+  }
+}
+
+class _DomainBentoPlate extends StatelessWidget {
+  const _DomainBentoPlate({
+    super.key,
+    required this.index,
+    required this.category,
+    required this.title,
+    required this.skills,
+    required this.showHeading,
+    required this.isDesktop,
+  });
+
+  final int index;
+  final String category;
+  final String title;
+  final List<Skill> skills;
+  final bool showHeading;
+  final bool isDesktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final isPrimaryPair = index < 2;
+    final domainIcon = SkillStackIndex.iconForCategory(category);
+    final medallionColor =
+        isPrimaryPair ? context.accentText : context.sequenceLine;
+    final numLabel = (index + 1).toString().padLeft(2, '0');
+
+    return SpecularSpotlight(
+      tint: isPrimaryPair ? context.accentText : context.sequenceLine,
+      child: Container(
+        padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.48],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          border: Border.all(color: context.glassBorder),
+          boxShadow:
+              isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (showHeading)
+              Container(
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                margin: const EdgeInsets.only(bottom: AppSpacing.xs),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: context.divider),
+                  ),
+                ),
+                child: Semantics(
+                  header: true,
+                  child: Row(
+                    children: [
+                      ExcludeSemantics(
+                        child: Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: medallionColor.withValues(
+                              alpha: isDark ? 0.14 : 0.10,
+                            ),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: medallionColor.withValues(
+                                alpha: isDark ? 0.34 : 0.24,
+                              ),
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            domainIcon,
+                            size: 16,
+                            color: medallionColor,
+                          ),
                         ),
                       ),
-                      child: Semantics(
-                        header: true,
-                        child: Row(
+                      const SizedBox(width: AppSpacing.smd),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Container(
-                              width: 2.5,
-                              height: 20,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    context.accentText,
-                                    context.accentText.withValues(alpha: 0.25),
+                            ExcludeSemantics(
+                              child: Text(
+                                numLabel,
+                                style: TextStyle(
+                                  fontFamily: AppTypography.monoFont,
+                                  fontSize: AppTypography.label - 1,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.0,
+                                  color: context.accentText,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
                                   ],
                                 ),
-                                borderRadius:
-                                    BorderRadius.circular(AppRadius.xxs),
                               ),
                             ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Text(
-                                skillCategoryLabel(l10n, entries[idx].key),
-                                style: TextStyle(
-                                  fontFamily: AppTypography.headingFamily(
-                                    rtl: Directionality.of(context) ==
-                                        TextDirection.rtl,
-                                  ),
-                                  fontSize: Directionality.of(context) ==
-                                          TextDirection.rtl
-                                      ? AppTypography.title
-                                      : 26,
-                                  fontWeight: Directionality.of(context) ==
-                                          TextDirection.rtl
-                                      ? FontWeight.w500
-                                      : FontWeight.w400,
-                                  letterSpacing: Directionality.of(context) ==
-                                          TextDirection.rtl
-                                      ? 0
-                                      : -0.35,
-                                  height: 1.15,
-                                  color: context.onSurface,
-                                ),
-                              ),
-                            ),
-                            ExcludeSemantics(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: context.tonalSurface,
-                                  borderRadius: BorderRadius.circular(
-                                    AppRadius.control - 2,
-                                  ),
-                                  border:
-                                      Border.all(color: context.glassBorder),
-                                ),
-                                child: Text(
-                                  '${entries[idx].value.length}',
-                                  style: TextStyle(
-                                    fontFamily: AppTypography.monoFont,
-                                    fontSize: AppTypography.label,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.mutedText,
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures(),
-                                    ],
-                                  ),
-                                ),
+                            Text(
+                              title,
+                              style: TextStyle(
+                                fontFamily:
+                                    AppTypography.headingFamily(rtl: rtl),
+                                fontSize: rtl ? AppTypography.title : 26,
+                                fontWeight:
+                                    rtl ? FontWeight.w500 : FontWeight.w400,
+                                letterSpacing: rtl ? 0 : -0.35,
+                                height: 1.12,
+                                color: context.onSurface,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                  LayoutBuilder(builder: (context, c) {
-                    if (c.maxWidth < 60) return const SizedBox.shrink();
-                    final split = isDesktop &&
-                        c.maxWidth >= 640 &&
-                        MediaQuery.textScalerOf(context).scale(16) <= 22;
-                    final width =
-                        split ? (c.maxWidth - AppSpacing.xl) / 2 : c.maxWidth;
-                    final groupSkills = entries[idx].value;
-                    final lastRowStart = split
-                        ? (groupSkills.length - 1) -
-                            ((groupSkills.length - 1) % 2)
-                        : groupSkills.length - 1;
-                    return Wrap(
-                      spacing: AppSpacing.xl,
-                      runSpacing: 0,
-                      children: [
-                        for (var i = 0; i < groupSkills.length; i++)
-                          SizedBox(
-                            key: ValueKey(groupSkills[i].name),
-                            width: width,
-                            child: _SkillRow(
-                              skill: groupSkills[i],
-                              showDivider: i < lastRowStart,
+                      ExcludeSemantics(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: context.tonalSurface,
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.control - 2,
+                            ),
+                            border: Border.all(color: context.glassBorder),
+                          ),
+                          child: Text(
+                            '${skills.length}',
+                            style: TextStyle(
+                              fontFamily: AppTypography.monoFont,
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w600,
+                              color: context.mutedText,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
-                      ],
-                    );
-                  }),
-                ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
-      ],
+            for (var i = 0; i < skills.length; i++)
+              KeyedSubtree(
+                key: ValueKey(skills[i].name),
+                child: _SkillRow(
+                  skill: skills[i],
+                  showDivider: i < skills.length - 1,
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

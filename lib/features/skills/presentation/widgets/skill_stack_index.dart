@@ -39,7 +39,7 @@ class SkillStackIndex extends StatelessWidget {
   /// Phones and tablets: a single scrolling row instead of the rail.
   final bool horizontal;
 
-  static IconData _iconForCategory(String category) {
+  static IconData iconForCategory(String category) {
     switch (category) {
       case 'Architecture & State':
         return Icons.layers_rounded;
@@ -76,7 +76,7 @@ class SkillStackIndex extends StatelessWidget {
             for (final g in groups)
               _HorizontalSkillChip(
                 label: skillCategoryLabel(l10n, g),
-                icon: _iconForCategory(g),
+                icon: iconForCategory(g),
                 count: counts[g] ?? 0,
                 active: g == active,
                 onTap: () => tap(g),
@@ -100,7 +100,7 @@ class SkillStackIndex extends StatelessWidget {
           _VerticalSkillRailItem(
             indexLabel: (i + 1).toString().padLeft(2, '0'),
             label: skillCategoryLabel(l10n, groups[i]),
-            icon: _iconForCategory(groups[i]),
+            icon: iconForCategory(groups[i]),
             count: counts[groups[i]] ?? 0,
             active: groups[i] == active,
             onTap: () => tap(groups[i]),
@@ -157,7 +157,7 @@ class _HorizontalSkillChipState extends State<_HorizontalSkillChip> {
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadius.smd),
+              borderRadius: BorderRadius.circular(AppRadius.control),
               onTapDown: (_) => setState(() => _pressed = true),
               onTapUp: (_) => setState(() => _pressed = false),
               onTapCancel: () => setState(() => _pressed = false),
@@ -166,10 +166,13 @@ class _HorizontalSkillChipState extends State<_HorizontalSkillChip> {
                 duration: reduceMotion ? Duration.zero : AppMotion.snap,
                 curve: AppMotion.easeOutSnappy,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: active ? scheme.primary : context.tonalSurface,
-                  borderRadius: BorderRadius.circular(AppRadius.smd),
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  border: Border.all(
+                    color: active ? scheme.primary : context.glassBorder,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
