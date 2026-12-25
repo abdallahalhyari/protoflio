@@ -39,12 +39,16 @@ void main() {
 
       expect(find.text('NatHealth case study'), findsOneWidget);
       expect(find.text('NatHealth Mobile Suite'), findsOneWidget);
+      expect(find.text('NatRing BLE & TelemetryBloc pipeline'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
+      await tester.scrollUntilVisible(
+          find.widgetWithText(ChapterHeading, 'Lessons'), 400,
+          scrollable: find.byType(Scrollable).first);
       expect(find.widgetWithText(ChapterHeading, 'Lessons'), findsOneWidget);
-      expect(find.text('< 1s'), findsOneWidget);
+      expect(find.byType(OutcomeNotes), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Back to portfolio'), 800,
           scrollable: find.byType(Scrollable).first);
       expect(find.text('Back to portfolio'), findsOneWidget);
@@ -75,7 +79,7 @@ void main() {
       expect(find.text('System architecture'), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Lessons'), findsOneWidget);
-      expect(find.text('60 FPS'), findsOneWidget);
+      expect(find.byType(OutcomeNotes), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Back to portfolio'), 800,
           scrollable: find.byType(Scrollable).first);
       expect(find.text('Back to portfolio'), findsOneWidget);
@@ -106,7 +110,7 @@ void main() {
       expect(find.text('System architecture'), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Lessons'), findsOneWidget);
-      expect(find.text('4.7+'), findsOneWidget);
+      expect(find.byType(OutcomeNotes), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Back to portfolio'), 800,
           scrollable: find.byType(Scrollable).first);
       expect(find.text('Back to portfolio'), findsOneWidget);
@@ -160,6 +164,8 @@ void main() {
           .pumpWidget(_wrap(const NatHealthCaseStudy(), const Size(1200, 800)));
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(find.byType(CaseStudyAtAGlance), 300,
+          scrollable: find.byType(Scrollable).first);
       expect(find.byType(CaseStudyAtAGlance), findsOneWidget);
       expect(find.text('Challenge'), findsOneWidget);
       expect(find.text('What I built'), findsOneWidget);
@@ -167,15 +173,16 @@ void main() {
       await tester.binding.setSurfaceSize(null);
     });
 
-    testWidgets('Outcomes grid renders bullet impact metrics', (tester) async {
+    testWidgets('Outcomes notes render qualitative impact statements',
+        (tester) async {
       await tester.binding.setSurfaceSize(const Size(1200, 800));
       await tester
           .pumpWidget(_wrap(const NatHealthCaseStudy(), const Size(1200, 800)));
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.byType(OutcomeGrid), 500,
+      await tester.scrollUntilVisible(find.byType(OutcomeNotes), 500,
           scrollable: find.byType(Scrollable).first);
-      expect(find.byType(OutcomeGrid), findsOneWidget);
+      expect(find.byType(OutcomeNotes), findsOneWidget);
       expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
       await tester.binding.setSurfaceSize(null);
     });

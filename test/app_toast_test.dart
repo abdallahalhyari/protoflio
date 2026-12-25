@@ -19,6 +19,31 @@ Future<void> _tapAndShow(WidgetTester tester) async {
 
 void main() {
   group('AppToast', () {
+    testWidgets('toast margin keeps persistent navigation tappable',
+        (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(_host(
+          child: (context) => Column(
+                children: [
+                  TextButton(
+                      onPressed: () =>
+                          AppToast.showGlass(context, message: 'Copied'),
+                      child: const Text('go')),
+                  const Spacer(),
+                  TextButton(
+                      onPressed: () => taps++,
+                      child: const Text('Next section')),
+                ],
+              )));
+      await _tapAndShow(tester);
+      final next = find.text('Next section');
+      expect(tester.getBottomLeft(find.text('Copied')).dy,
+          lessThan(tester.getTopLeft(next).dy));
+      await tester.tap(next);
+      expect(taps, 1);
+      await tester.pumpAndSettle(AppMotion.toast + const Duration(seconds: 1));
+    });
+
     testWidgets('ok status paints statusOk accent bar + check icon',
         (tester) async {
       await tester.pumpWidget(_host(

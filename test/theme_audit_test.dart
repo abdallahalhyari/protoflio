@@ -62,8 +62,8 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.textContaining('ABDALLAH'), findsWidgets);
-        expect(find.text('View my work'), findsOneWidget);
+        expect(find.text('Alhyari'), findsWidgets);
+        expect(find.text('View work'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.binding.setSurfaceSize(null);
       });
@@ -77,8 +77,7 @@ void main() {
           brightness: brightness,
         ));
         await tester.pump(const Duration(milliseconds: 300));
-        expect(
-            find.textContaining('Four employers, four systems'), findsWidgets);
+        expect(find.text('NatHealth'), findsWidgets);
         expect(tester.takeException(), isNull);
 
         // Mobile
@@ -89,8 +88,7 @@ void main() {
           size: const Size(390, 844),
         ));
         await tester.pump(const Duration(milliseconds: 300));
-        expect(
-            find.textContaining('Four employers, four systems'), findsWidgets);
+        expect(find.text('Swipe up for more projects'), findsWidgets);
         expect(tester.takeException(), isNull);
 
         await tester.binding.setSurfaceSize(null);
@@ -155,8 +153,7 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.textContaining("Have a difficult mobile problem?"),
-            findsWidgets);
+        expect(find.textContaining("Start a conversation"), findsWidgets);
         expect(tester.takeException(), isNull);
         await tester.binding.setSurfaceSize(null);
       });

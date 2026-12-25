@@ -43,7 +43,9 @@ void main() {
     final l10n = lookupAppLocalizations(const Locale('ar'));
     expect(find.text(l10n.introSummary), findsOneWidget);
     expect(find.text(l10n.introAvailability), findsOneWidget);
-    expect(find.text(l10n.coverWorkedAtLabel), findsOneWidget);
+    expect(find.text(l10n.coverBrno), findsOneWidget);
+    expect(find.textContaining(l10n.coverWorkedAtLabel, findRichText: true),
+        findsNothing);
     // No exceptions during layout.
     expect(tester.takeException(), isNull);
   });

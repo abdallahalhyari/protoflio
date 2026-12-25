@@ -108,13 +108,13 @@ void main() {
       );
       expect(
         indexHtml,
-        contains('NFC healthcare systems serve 400,000+ beneficiaries'),
+        contains('ISO-7816 NFC smart-card claims, NatRing BLE telemetry'),
       );
-      expect(indexHtml, contains('60 FPS with 35% fewer crashes'));
+      expect(indexHtml, contains('NFC smart cards and BLE wearables'));
       expect(
         indexHtml,
         contains(
-            '<meta property="og:title" content="Abdallah Alhyari — Senior mobile engineer, Flutter &amp; Android">'),
+            '<meta property="og:title" content="Abdallah Alhyari — Senior Flutter &amp; Android Engineer">'),
       );
     });
 
@@ -242,8 +242,8 @@ void main() {
       expect(manifest['name'], contains('Abdallah Alhyari'));
       expect(manifest['short_name'], 'Alhyari');
       expect(manifest['display'], 'standalone');
-      expect(manifest['theme_color'], '#0B101D');
-      expect(manifest['background_color'], '#0B101D');
+      expect(manifest['theme_color'], '#090D14');
+      expect(manifest['background_color'], '#090D14');
     });
 
     test('Manifest contains app shortcuts for quick deep-linking', () {

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:profile/features/contact/data/repositories/contact_repository_impl.dart';
+import 'package:profile/features/contact/domain/repositories/contact_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/theme/app_theme.dart';
@@ -21,6 +24,58 @@ Widget _wrap(Widget child, [Size size = const Size(1200, 900)]) {
 }
 
 void main() {
+  testWidgets('Recommendation credits its author and opens the CV profile',
+      (tester) async {
+    final opened = <String>[];
+    await tester.pumpWidget(_wrap(CredentialSheet(
+      isDesktop: true,
+      part: CredentialSheetPart.holder,
+      onOpenUrl: opened.add,
+      onCopyEmail: () {},
+      onOpenCv: () {},
+      onSendEmail: () {},
+    )));
+    expect(find.text('Dina Ibrahim, PMP®'), findsOneWidget);
+    expect(find.textContaining('welcomes any feedback'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('linkedin_recommendation')));
+    expect(opened, [ProfileLinks.linkedIn]);
+  });
+
+  testWidgets('each inquiry opens its own editable mail draft', (tester) async {
+    const repo = ContactRepositoryImpl();
+    final opened = <String>[];
+    await tester.pumpWidget(_wrap(RepositoryProvider<ContactRepository>.value(
+      value: repo,
+      child: CredentialSheet(
+        isDesktop: true,
+        part: CredentialSheetPart.reach,
+        onOpenUrl: opened.add,
+        onCopyEmail: () {},
+        onOpenCv: () {},
+        onSendEmail: () {},
+      ),
+    )));
+    final tracks = repo.getInquiryTracks();
+    const names = [
+      'Job opportunity',
+      'Architecture review',
+      'App development',
+      'Technical advice'
+    ];
+    for (final (index, track) in tracks.indexed) {
+      await tester.tap(find.text('Email drafts'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(names[index]));
+      await tester.pumpAndSettle();
+      final draft = Uri.parse(opened[index]);
+      expect(draft.scheme, 'mailto');
+      expect(draft.path, ProfileLinks.email);
+      expect(draft.queryParameters,
+          {'subject': track.subject, 'body': track.defaultBody});
+    }
+    expect(opened, hasLength(4));
+  });
+
   group('About & contact credential sheet', () {
     testWidgets('desktop shows reach and holder halves on one sheet',
         (tester) async {
@@ -28,20 +83,17 @@ void main() {
       await tester.pumpAndSettle();
 
       // Reach.
-      expect(find.text('Have a difficult mobile problem?'), findsOneWidget);
+      expect(find.text('Start a conversation'), findsOneWidget);
       expect(find.textContaining(ProfileLinks.email), findsWidgets);
       expect(find.text('Send email'), findsOneWidget);
       expect(find.text('Replies within 24 hours, in English or Arabic'),
           findsOneWidget);
 
-      // Holder, as credential fields.
-      expect(find.text('Surname'), findsOneWidget);
-      expect(find.text('Alhyari'), findsOneWidget);
-      expect(find.text('Given name'), findsOneWidget);
-      expect(find.text('Abdallah'), findsOneWidget);
-      // The real work-permit fact, with its condition.
-      expect(find.text('Not needed in Czechia while studying full-time'),
-          findsOneWidget);
+      expect(find.text('Abdallah Alhyari'), findsOneWidget);
+      expect(find.text('Surname'), findsNothing);
+      expect(find.text('Given name'), findsNothing);
+      expect(find.text('Hiring summary'), findsOneWidget);
+      expect(find.textContaining('I<JORMOBILEENG'), findsNothing);
     });
 
     testWidgets('drops the old executive chrome and invented stats',
@@ -60,30 +112,12 @@ void main() {
       }
     });
 
-    testWidgets('the machine-readable zone is real TD1 and silent',
-        (tester) async {
-      final handle = tester.ensureSemantics();
-      await tester.pumpWidget(_wrap(const AboutContactPage()));
-      await tester.pumpAndSettle();
-
-      final mrz = find.textContaining('I<JORMOBILEENG');
-      expect(mrz, findsOneWidget);
-      final lines = (tester.widget<Text>(mrz).data!).split('\n');
-      expect(lines, hasLength(3));
-      for (final line in lines) {
-        expect(line.length, 30);
-      }
-      // Pure texture: the facts it encodes are stated in words above.
-      expect(find.bySemanticsLabel(RegExp('MOBILEENG')), findsNothing);
-      handle.dispose();
-    });
-
     testWidgets('AboutPage wrapper renders the holder and the email',
         (tester) async {
       await tester.pumpWidget(_wrap(const AboutPage()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Alhyari'), findsOneWidget);
+      expect(find.text('Abdallah Alhyari'), findsOneWidget);
       expect(find.textContaining(ProfileLinks.email), findsWidgets);
     });
 
@@ -97,8 +131,8 @@ void main() {
         const Size(390, 844),
       ));
       await tester.pumpAndSettle();
-      expect(find.text('Alhyari'), findsOneWidget);
-      expect(find.text('Have a difficult mobile problem?'), findsNothing);
+      expect(find.text('Abdallah Alhyari'), findsOneWidget);
+      expect(find.text('Start a conversation'), findsNothing);
       expect(
         tester.widget<CredentialSheet>(find.byType(CredentialSheet)).part,
         CredentialSheetPart.holder,
@@ -112,8 +146,8 @@ void main() {
         const Size(390, 844),
       ));
       await tester.pumpAndSettle();
-      expect(find.text('Have a difficult mobile problem?'), findsOneWidget);
-      expect(find.text('Alhyari'), findsNothing);
+      expect(find.text('Start a conversation'), findsOneWidget);
+      expect(find.text('Abdallah Alhyari'), findsNothing);
     });
   });
 }

@@ -126,6 +126,17 @@ void main() {
     // NavItem for the fourth label (index 3) is the selected Semantics node.
     final selected = find.byWidgetPredicate((w) => w is NavItem && w.active);
     expect(selected, findsOneWidget);
+    expect(tester.widget<NavItem>(selected).label, 'Skills');
+    expect(tester.getSize(selected).height, greaterThanOrEqualTo(44));
+    pageIndex.value = 1;
+    await tester.pumpAndSettle();
+    expect(tester.widget<NavItem>(selected).label, 'Work');
+    expect(
+        find.descendant(
+            of: selected,
+            matching: find.byWidgetPredicate(
+                (w) => w is Semantics && w.properties.selected == true)),
+        findsOneWidget);
   });
 
   testWidgets('TopNav goTo is invoked on non-active nav item tap',

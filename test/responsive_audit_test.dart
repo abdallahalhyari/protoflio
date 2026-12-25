@@ -12,6 +12,8 @@ import 'package:profile/features/contact/presentation/pages/contact_page.dart';
 import 'package:profile/features/engineering/presentation/pages/engineering_page.dart';
 import 'package:profile/features/experience/presentation/pages/experience_page.dart';
 import 'package:profile/features/intro/presentation/pages/intro_page.dart';
+import 'package:profile/features/intro/presentation/widgets/hero/profile_panel.dart';
+import 'package:profile/features/intro/presentation/widgets/intro_cta_row.dart';
 import 'package:profile/features/projects/presentation/pages/project_modal.dart';
 import 'package:profile/features/projects/presentation/pages/projects_page.dart';
 import 'package:profile/features/skills/presentation/pages/skills_page.dart';
@@ -244,7 +246,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      expect(find.text('ABDALLAH'), findsWidgets);
+      await tester.pump(const Duration(seconds: 1));
+      final name = tester.getRect(find.text('Alhyari'));
+      final portrait = tester.getRect(find.byType(ProfilePanel));
+      expect(portrait.top, lessThan(name.bottom));
+      expect(portrait.left, greaterThan(name.right));
+      expect(tester.getRect(find.byType(IntroCtaRow)).bottom,
+          lessThanOrEqualTo(compactSize.height));
     });
 
     testWidgets('ExperiencePage renders cleanly on compact 320x568',
@@ -272,10 +280,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      expect(
-          find.text(
-              'Four employers, four systems. Each case shows the problem, how it was built, and what changed.'),
-          findsOneWidget);
+      expect(find.text('Swipe up for more projects'), findsOneWidget);
     });
 
     testWidgets('SkillsPage renders cleanly on compact 320x568',
@@ -317,7 +322,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      expect(find.text("Have a difficult mobile problem?"), findsOneWidget);
+      expect(find.text("Start a conversation"), findsOneWidget);
     });
   });
 
@@ -341,7 +346,7 @@ void main() {
                 matching: find.byType(ConstrainedBox))
             .first,
       );
-      expect(constrainedBox.constraints.maxWidth, equals(1200.0));
+      expect(constrainedBox.constraints.maxWidth, equals(kSectionMaxWidth));
       final renderBox = tester.renderObject<RenderBox>(
         find
             .descendant(
@@ -349,7 +354,7 @@ void main() {
                 matching: find.byType(ConstrainedBox))
             .first,
       );
-      expect(renderBox.size.width, lessThanOrEqualTo(1200.0));
+      expect(renderBox.size.width, lessThanOrEqualTo(kSectionMaxWidth));
     });
 
     testWidgets('ProjectsPage centers and constrains maxWidth on 4K display',

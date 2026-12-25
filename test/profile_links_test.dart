@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// canonical URL. The mobile menu once pointed at different LinkedIn and
 /// GitHub handles than the rest of the site.
 void main() {
-  const linkedIn = 'https://www.linkedin.com/in/abdallah-alhyari-0294791a0/';
+  const linkedIn = 'https://www.linkedin.com/in/abdallah-alhyari-95b915201/';
   const gitHub = 'https://github.com/abdallahalhyari';
 
   List<File> sources() => [

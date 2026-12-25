@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart' show Animate;
+import 'package:profile/core/theme/tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/theme/app_theme.dart';
@@ -23,21 +26,121 @@ Widget _wrap(
   );
 }
 
+Future<void> _showMore(WidgetTester tester) async {
+  final l10n =
+      AppLocalizations.of(tester.element(find.byType(CredentialSheet)))!;
+  final button = find.text(l10n.contactMore);
+  await tester.ensureVisible(button);
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   group('Contact Widgets Test Suite', () {
+    for (final locale in const [Locale('en'), Locale('ar'), Locale('cs')]) {
+      testWidgets(
+          'Copy email confirms in place and resets in ${locale.languageCode}',
+          (tester) async {
+        const size = Size(320, 720);
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        final messenger = tester.binding.defaultBinaryMessenger;
+        final values = <String>[];
+        messenger.setMockMethodCallHandler(SystemChannels.platform,
+            (call) async {
+          if (call.method == 'Clipboard.setData') {
+            values.add((call.arguments as Map)['text'] as String);
+          }
+          return null;
+        });
+        addTearDown(() =>
+            messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+        final reduced = locale.languageCode == 'ar';
+        await tester.pumpWidget(_wrap(
+            MediaQuery(
+              data: MediaQueryData(size: size, disableAnimations: reduced),
+              child: const AboutContactPage(),
+            ),
+            size,
+            locale));
+        await tester.pumpAndSettle();
+        final l10n = lookupAppLocalizations(locale);
+        final copy = find.text(l10n.contactCopyAddressBtn);
+        final confirmed = find.text(l10n.contactCopied);
+        await tester.ensureVisible(copy);
+        final button = find
+            .ancestor(
+                of: copy,
+                matching: find.byWidgetPredicate((w) => w is TextButton))
+            .first;
+        final before = tester.getRect(button);
+        await tester.tap(copy);
+        await tester.pump();
+        expect(values, [ProfileLinks.email]);
+        expect(confirmed, findsOneWidget);
+        expect(find.byType(SnackBar), findsNothing);
+        expect(
+            find.descendant(
+                of: find.byType(CredentialSheet),
+                matching: find.byType(Animate)),
+            reduced ? findsNothing : findsOneWidget);
+        expect(
+            tester.getRect(find
+                .ancestor(
+                    of: confirmed,
+                    matching: find.byWidgetPredicate((w) => w is TextButton))
+                .first),
+            before);
+        await tester.pump(const Duration(seconds: 2));
+        await tester.tap(confirmed);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(values, [ProfileLinks.email, ProfileLinks.email]);
+        expect(confirmed, findsOneWidget);
+        await tester.pump(AppMotion.toast);
+        expect(copy, findsOneWidget);
+        expect(confirmed, findsNothing);
+      });
+    }
+    testWidgets('Clipboard rejection keeps copy available and shows a fallback',
+        (tester) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          throw PlatformException(code: 'denied');
+        }
+        return null;
+      });
+      addTearDown(() =>
+          messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      await tester.pumpWidget(_wrap(const AboutContactPage()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy address'));
+      await tester.pumpAndSettle();
+      expect(find.text('Copied'), findsNothing);
+      expect(find.text('Copy address'), findsOneWidget);
+      expect(
+          find.text(
+              lookupAppLocalizations(const Locale('en')).contactCopyFailed),
+          findsOneWidget);
+    });
+
     testWidgets('AboutContactPage lists every way to reach the holder',
         (tester) async {
       await tester.pumpWidget(_wrap(const AboutContactPage()));
       await tester.pumpAndSettle();
 
       expect(find.textContaining(ProfileLinks.email), findsWidgets);
+      expect(find.textContaining(ProfileLinks.phoneDisplay), findsNothing);
+      expect(find.text('CV'), findsOneWidget);
+      expect(find.text('LinkedIn'), findsOneWidget);
+      await _showMore(tester);
       expect(find.textContaining(ProfileLinks.phoneDisplay), findsWidgets);
       expect(find.text('LinkedIn'), findsOneWidget);
       expect(find.text('WhatsApp'), findsOneWidget);
-      expect(find.text('Phone'), findsOneWidget);
       expect(find.text('CV'), findsOneWidget);
       expect(find.text('Call'), findsOneWidget);
-      expect(find.text('Download'), findsOneWidget);
       // Re-added on request after an earlier removal (3c00809), along with
       // the hiring summary and contact card that left the cover.
       expect(find.text('GitHub'), findsOneWidget);
@@ -61,8 +164,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // Single-action rows: tapping the label, not the action word, still
-      // fires the row. The phone row's two words are separate buttons.
+      await _showMore(tester);
       for (final text in ['LinkedIn', 'WhatsApp', 'Call', 'CV']) {
         await tester.ensureVisible(find.text(text));
         await tester.tap(find.text(text));
@@ -101,10 +203,14 @@ void main() {
       await tester.tap(find.text(l10n.quickProfileTitle));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('quick_profile')), findsOneWidget);
+      expect(find.text(l10n.cardFactPermitValue), findsOneWidget);
+      expect(find.text(l10n.cardFactStudyValue), findsOneWidget);
+      expect(find.text(l10n.heroFactLanguagesValue), findsOneWidget);
       Navigator.of(tester.element(find.byKey(const Key('quick_profile'))))
           .pop();
       await tester.pumpAndSettle();
 
+      await _showMore(tester);
       await tester.ensureVisible(find.text(l10n.contactVcard));
       await tester.tap(find.text(l10n.contactVcard));
       await tester.pumpAndSettle();
@@ -128,8 +234,9 @@ void main() {
       );
       expect(find.textContaining(ProfileLinks.email), findsWidgets);
       // Labels are localized; the holder's name comes from the Arabic ARB.
+      await _showMore(tester);
       expect(find.text('واتساب'), findsOneWidget);
-      expect(find.text('الحياري'), findsOneWidget);
+      expect(find.textContaining('الحياري'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

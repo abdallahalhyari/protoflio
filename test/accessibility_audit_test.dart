@@ -165,11 +165,12 @@ void main() {
         (tester) async {
       final exp = testExperience.first;
       await tester.pumpWidget(_wrapWithHarness(
-        child: ExperienceCard(
+        child: SingleChildScrollView(
+            child: ExperienceCard(
           exp: exp,
           scheme: AppTheme.dark().colorScheme,
           isDesktop: true,
-        ),
+        )),
       ));
       await tester.pumpAndSettle();
 
@@ -191,6 +192,9 @@ void main() {
               w.properties.linkUrl != null &&
               (w.properties.label?.contains(exp.company) ?? false),
         );
+        expect(actionPillSemantics, findsNothing);
+        await tester.tap(find.text('Role details'));
+        await tester.pumpAndSettle();
         expect(actionPillSemantics, findsWidgets);
       }
     });
@@ -212,31 +216,15 @@ void main() {
       expect(chipSemantics, findsOneWidget);
     });
 
-    testWidgets('IntroCtaRow ghost buttons declare button semantics',
-        (tester) async {
+    testWidgets('IntroCtaRow names its contact action', (tester) async {
       await tester.pumpWidget(_wrapWithHarness(
         child: IntroCtaRow(
-          isDark: true,
           onViewWork: () {},
-          onDownloadResume: () {},
+          onContact: () {},
         ),
       ));
       await tester.pumpAndSettle();
-
-      expect(
-        find.byWidgetPredicate((w) =>
-            w is Semantics &&
-            w.properties.button == true &&
-            (w.properties.label?.contains('Download CV') ?? false)),
-        findsOneWidget,
-      );
-      expect(
-        find.byWidgetPredicate((w) =>
-            w is Semantics &&
-            w.properties.button == true &&
-            (w.properties.label?.contains('Email me') ?? false)),
-        findsOneWidget,
-      );
+      expect(find.bySemanticsLabel('Start a conversation'), findsOneWidget);
       expect(
         find.byWidgetPredicate((w) =>
             w is Semantics &&

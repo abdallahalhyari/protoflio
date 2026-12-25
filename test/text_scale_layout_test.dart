@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/main.dart';
 import 'helpers/test_data.dart';
+import 'package:profile/features/contact/data/repositories/contact_repository_impl.dart';
 
 /// Renders the whole app at a given viewport and OS text scale, visits every
 /// section, and returns the layout errors (overflows) reported on the way.
@@ -26,6 +27,7 @@ Future<List<String>> _layoutErrors(
   addTearDown(() => FlutterError.onError = previous);
 
   await tester.pumpWidget(PortfolioApp(
+    contactRepo: const ContactRepositoryImpl(),
     projectRepo: TestProjectRepository(),
     experienceRepo: TestExperienceRepository(),
     skillRepo: TestSkillRepository(),
@@ -33,7 +35,7 @@ Future<List<String>> _layoutErrors(
   for (int i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 200));
   }
-  if (size.width >= 900) {
+  if (size.width >= 900 && size.width > size.height) {
     for (final key in [
       LogicalKeyboardKey.digit2,
       LogicalKeyboardKey.digit3,
@@ -62,6 +64,8 @@ void main() {
   // project grid, contact card, hat cards and the mobile app bar all
   // overflowed — the app bar even at 1x on a 390px phone.
   const sizes = {
+    'compact 320': Size(320, 568),
+    'ultrawide': Size(2560, 1080),
     'phone 360': Size(360, 740),
     'phone 390': Size(390, 844),
     'tablet 820': Size(820, 1180),

@@ -43,6 +43,11 @@ void main() {
     await tester.pumpWidget(_host(_stub(pageIndex: pageIndex)));
     await tester.pumpAndSettle();
     expect(find.text('03 / 07'), findsOneWidget);
+    expect(find.text('Experience'), findsOneWidget);
+    pageIndex.value = 6;
+    await tester.pumpAndSettle();
+    expect(find.text('Contact'), findsOneWidget);
+    expect(find.text('07 / 07'), findsOneWidget);
   });
 
   testWidgets('MobilePager next-tap calls scrollToMobileSection',

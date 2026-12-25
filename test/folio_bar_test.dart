@@ -39,7 +39,13 @@ void main() {
     expect(find.textContaining(' of '), findsNothing);
     expect(find.text('Home'), findsNothing);
 
+    pageIndex.value = 1;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 40));
     pageIndex.value = 2;
+    await tester.pump();
+    expect(find.text('Next: Work'), findsNothing);
+    expect(find.text('Next: Experience'), findsNothing);
     await tester.pumpAndSettle();
     expect(find.text('Next: Skills'), findsOneWidget);
   });

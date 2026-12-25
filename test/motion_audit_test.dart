@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_data.dart';
+import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
+import 'package:profile/shared/widgets/section_masthead.dart';
+import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
 
@@ -16,6 +19,14 @@ import 'package:profile/features/projects/presentation/widgets/interactive_proje
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/widgets/crash_rate_comparison.dart';
+import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
+import 'package:profile/features/case_study/presentation/widgets/offline_claim_demo.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_menu_pill.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_theme_toggle.dart';
+import 'package:profile/shared/widgets/portfolio_dialog.dart';
+import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 HomeController _mockController({int initialPage = 0}) {
@@ -168,7 +179,133 @@ void main() {
   });
 
   group('Interactive Widgets Motion & Reduced-Motion Response', () {
-    testWidgets('Work card does not move on hover; its border answers',
+    testWidgets(
+        'portrait reveal uses composite scale/fade, keeps size stable, and respects reduced motion',
+        (tester) async {
+      final time = AnimationController(vsync: tester, value: 0.48);
+      addTearDown(time.dispose);
+      const photo = SizedBox(key: Key('print'), width: 100, height: 160);
+      Widget scene(bool reduced) => _wrapWithMedia(
+            disableAnimations: reduced,
+            child: PortraitReveal(animation: time, child: photo),
+          );
+      await tester.pumpWidget(scene(false));
+      final scaleFinder = find.descendant(
+        of: find.byType(PortraitReveal),
+        matching: find.byType(ScaleTransition),
+      );
+      final fadeFinder = find.descendant(
+        of: find.byType(PortraitReveal),
+        matching: find.byType(FadeTransition),
+      );
+      expect(scaleFinder, findsOneWidget);
+      expect(fadeFinder, findsOneWidget);
+      expect(
+        tester.widget<ScaleTransition>(scaleFinder).scale.value,
+        inExclusiveRange(0.96, 1.0),
+      );
+      expect(
+        tester.widget<FadeTransition>(fadeFinder).opacity.value,
+        inExclusiveRange(0.0, 1.0),
+      );
+      time.value = 1;
+      await tester.pump();
+      expect(tester.widget<ScaleTransition>(scaleFinder).scale.value, 1.0);
+      expect(tester.widget<FadeTransition>(fadeFinder).opacity.value, 1.0);
+      time.value = 0;
+      expect(
+          tester.getSize(find.byKey(const Key('print'))), const Size(100, 160));
+      await tester.pumpWidget(scene(true));
+      expect(scaleFinder, findsNothing);
+      expect(fadeFinder, findsNothing);
+      expect(find.byKey(const Key('print')), findsOneWidget);
+    });
+
+    testWidgets('a scrolled masthead completes its entrance only once',
+        (tester) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await tester.pumpWidget(_wrapWithMedia(
+        size: const Size(390, 600),
+        child: SingleChildScrollView(
+          controller: scroll,
+          child: const Column(children: [
+            SizedBox(height: 940),
+            SectionMasthead(title: 'Work', subtitle: 'Cases', isDesktop: false),
+            SizedBox(height: 940),
+          ]),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final title = find.text('Work');
+      final before = tester.getTopLeft(title).dy;
+      scroll.jumpTo(880);
+      await tester.pumpAndSettle();
+      final end = tester.getTopLeft(title).dy;
+      expect(end, lessThan(before - 880));
+      scroll.jumpTo(0);
+      await tester.pumpAndSettle();
+      scroll.jumpTo(880);
+      await tester.pump();
+      expect(tester.getTopLeft(title).dy, end);
+    });
+
+    testWidgets('masthead enters in reading order only on first activation',
+        (tester) async {
+      Widget scene(bool active) => _wrapWithMedia(
+            child: PageActivity(
+              isActive: active,
+              child: const SectionMasthead(
+                  title: 'Work', subtitle: 'Cases', isDesktop: true),
+            ),
+          );
+      await tester.pumpWidget(scene(false));
+      final title = find.text('Work');
+      final subtitle = find.text('Cases');
+      final start = tester.getTopLeft(title).dy;
+      final second = tester.getTopLeft(subtitle).dy;
+      await tester.pumpWidget(scene(true));
+      // At 20ms into the 280ms entrance, the title has begun rising while the
+      // subtitle (staggered at 0.13 => ~36ms) has not started moving yet.
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(tester.getTopLeft(title).dy, lessThan(start));
+      expect(tester.getTopLeft(subtitle).dy, second);
+      await tester.pumpAndSettle();
+      final end = tester.getTopLeft(title).dy;
+      expect(end, lessThan(start));
+      await tester.pumpWidget(scene(false));
+      await tester.pumpWidget(scene(true));
+      expect(tester.getTopLeft(title).dy, end);
+    });
+
+    for (final reduced in [false, true]) {
+      testWidgets(
+          'section marker follows navigation with reduced motion = $reduced',
+          (tester) async {
+        final ctrl = _mockController();
+        await tester.pumpWidget(_wrapWithMedia(
+          controller: ctrl,
+          accessibleNavigation: reduced,
+          child: const Center(child: MobileProgressRail()),
+        ));
+        final marker = find.byKey(const Key('section-marker'));
+        final from = tester.getCenter(marker).dy;
+        final destination = tester.getCenter(find.byType(InkResponse).at(3)).dy;
+        ctrl.scrollToMobileSection(3);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 60));
+        final mid = tester.getCenter(marker).dy;
+        expect(
+            mid,
+            reduced
+                ? closeTo(destination, 0.01)
+                : inExclusiveRange(from, destination));
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(marker).dy, closeTo(destination, 0.01));
+      });
+    }
+
+    testWidgets('Work card holds its position while its contents crossfade',
         (tester) async {
       final project = testProjects.first;
 
@@ -192,6 +329,12 @@ void main() {
       await gesture.addPointer(location: Offset.zero);
       await gesture
           .moveTo(tester.getCenter(find.byType(InteractiveProjectCard)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 80));
+      final layer = find.ancestor(
+          of: find.text('My role'), matching: find.byType(Opacity));
+      expect(tester.widget<Opacity>(layer.first).opacity,
+          inExclusiveRange(0.0, 1.0));
       await tester.pumpAndSettle();
 
       // No tilt, no zoom: every scale on the card stays at rest.
@@ -265,11 +408,11 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets(
-        'NavItem uses AppMotion.emphasized curve on selection transition',
+    testWidgets('NavItem switches selection without motion when requested',
         (tester) async {
       await tester.pumpWidget(
         _wrapWithMedia(
+          disableAnimations: true,
           child: NavItem(
             label: 'WORK',
             active: true,
@@ -279,14 +422,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final animatedContainer = tester.widget<AnimatedContainer>(
+      final button = tester.widget<TextButton>(
         find.descendant(
-          of: find.byType(NavItem),
-          matching: find.byType(AnimatedContainer),
-        ),
+            of: find.byType(NavItem), matching: find.byType(TextButton)),
       );
-
-      expect(animatedContainer.curve, AppMotion.emphasized);
+      expect(button.style!.animationDuration, Duration.zero);
       expect(tester.takeException(), isNull);
     });
 
@@ -316,6 +456,184 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(find.text(project.name), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('AppMotion.easeOutSnappy and reducedFade meet sub-300ms targets', () {
+      expect(AppMotion.easeOutSnappy.transform(0.2), greaterThan(0.6));
+      expect(AppMotion.reducedFade, lessThanOrEqualTo(AppMotion.xs));
+      expect(
+          AppMotion.snap, lessThanOrEqualTo(const Duration(milliseconds: 250)));
+      expect(AppMotion.entry,
+          lessThanOrEqualTo(const Duration(milliseconds: 300)));
+    });
+
+    testWidgets(
+        'showPortfolioDialog omits scale wrapper when reduceMotion is active',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          disableAnimations: true,
+          child: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => showPortfolioDialog<void>(
+                context: context,
+                builder: (_) => const Dialog(child: Text('Reduced Dialog')),
+              ),
+              child: const Text('Launch Dialog'),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Launch Dialog'));
+      await tester.pump();
+      await tester.pump(AppMotion.reducedFade);
+
+      expect(find.text('Reduced Dialog'), findsOneWidget);
+      final scaleFinder = find.ancestor(
+        of: find.text('Reduced Dialog'),
+        matching: find.byType(ScaleTransition),
+      );
+      expect(scaleFinder, findsNothing);
+    });
+
+    testWidgets('AppBarMenuPill triggers callback without exceptions',
+        (tester) async {
+      var opened = false;
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          child: AppBarMenuPill(
+            tight: false,
+            isDark: true,
+            onMenuPressed: () => opened = true,
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(AppBarMenuPill));
+      await tester.pumpAndSettle();
+
+      expect(opened, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'OfflineClaimDemo steps through phases cleanly with reduced motion',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          disableAnimations: true,
+          child: const OfflineClaimDemo(),
+        ),
+      );
+
+      final action = find.byKey(const Key('claim_demo_action'));
+      expect(action, findsOneWidget);
+
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('AppBarThemeToggle keeps IconButton icon contract intact',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          child: const AppBarThemeToggle(),
+        ),
+      );
+
+      final iconButton = find.byWidgetPredicate(
+        (w) =>
+            w is IconButton &&
+            w.icon is Icon &&
+            ((w.icon as Icon).icon == Icons.light_mode_rounded ||
+                (w.icon as Icon).icon == Icons.dark_mode_rounded),
+      );
+      expect(iconButton, findsOneWidget);
+
+      await tester.tap(iconButton);
+      await tester.pump();
+      await tester.pump(AppMotion.chipHover);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'PulsingDot uses composite scale+opacity without AnimatedBuilder under reduced motion',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          disableAnimations: true,
+          child: const PulsingDot(color: AppColors.teal),
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byType(PulsingDot),
+          matching: find.byType(AnimatedBuilder),
+        ),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('CrashRateComparison settles cleanly to final metrics',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          child: const CrashRateComparison(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('100'), findsOneWidget);
+      expect(find.text('65'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'DirIcon pins inner Icon textDirection to LTR under RTL so matchTextDirection icons never double-flip',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          child: const Directionality(
+            textDirection: TextDirection.rtl,
+            child: DirIcon(Icons.arrow_forward_rounded),
+          ),
+        ),
+      );
+      final innerIcon = tester.widget<Icon>(
+        find.descendant(
+          of: find.byType(DirIcon),
+          matching: find.byType(Icon),
+        ),
+      );
+      expect(innerIcon.textDirection, TextDirection.ltr);
+    });
+
+    testWidgets('NatRingTelemetryDemo cycles through all 4 pipeline stages',
+        (tester) async {
+      await tester.pumpWidget(
+        _wrapWithMedia(
+          child: const NatRingTelemetryDemo(),
+        ),
+      );
+      expect(find.textContaining('01 / 04'), findsOneWidget);
+      final btn = find.byKey(const Key('natring_demo_step_btn'));
+      await tester.tap(btn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('02 / 04'), findsOneWidget);
+      await tester.tap(btn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('03 / 04'), findsOneWidget);
+      await tester.tap(btn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('04 / 04'), findsOneWidget);
+      await tester.tap(btn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('01 / 04'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

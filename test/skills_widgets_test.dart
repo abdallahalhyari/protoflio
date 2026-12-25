@@ -32,17 +32,15 @@ void main() {
       expect(find.text('No skills in this category yet'), findsOneWidget);
     });
 
-    testWidgets('SkillsHeader renders title, disciplines text, and badge',
-        (tester) async {
+    testWidgets('SkillsHeader leads with the section name', (tester) async {
       await tester.pumpWidget(_wrap(const SkillsHeader(isDesktop: true)));
       await tester.pumpAndSettle();
 
       expect(find.text('Skills'), findsOneWidget);
-      expect(find.textContaining('What I work with and where I used it'),
-          findsOneWidget);
+      expect(find.byType(Text), findsOneWidget);
     });
 
-    testWidgets('SkillList shows each skill\'s evidence without a tap',
+    testWidgets('SkillList shows each skill\'s evidence on demand',
         (tester) async {
       final skill = testSkills.first;
       await tester.pumpWidget(_wrap(
@@ -54,11 +52,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(skill.name), findsOneWidget);
+      expect(find.text(skill.description), findsNothing);
+      await tester.tap(find.text(skill.name));
+      await tester.pumpAndSettle();
       expect(find.text(skill.provenIn), findsOneWidget);
       expect(find.text(skill.description), findsOneWidget);
       for (final tag in skill.tags) {
         expect(find.text(tag), findsOneWidget);
       }
+      await tester.tap(find.text(skill.name));
+      await tester.pumpAndSettle();
+      expect(find.text(skill.description), findsNothing);
       // No self-rated level.
       expect(find.text('Lead'), findsNothing);
       expect(find.text('Core'), findsNothing);
@@ -71,11 +75,11 @@ void main() {
 
       final arabic = await AppLocalizations.delegate.load(const Locale('ar'));
       expect(arabic.skillsHeaderTitle, 'المهارات');
-      expect(arabic.skillsHeaderSubtitle, contains('ابحث'));
+      expect(arabic.skillsHeaderSubtitle, contains('منصات'));
 
       final czech = await AppLocalizations.delegate.load(const Locale('cs'));
       expect(czech.skillsHeaderTitle, 'Dovednosti');
-      expect(czech.skillsHeaderSubtitle, contains('Vyhledejte'));
+      expect(czech.skillsHeaderSubtitle, contains('uspořádáno'));
     });
 
     testWidgets('SkillsEmptyState renders and triggers onShowAll',

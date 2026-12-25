@@ -39,7 +39,7 @@ void main() {
     expect(find.text('Případová studie NatHealth'), findsOneWidget);
     expect(find.text('Výzva'), findsOneWidget);
     expect(find.text('Co jsem vytvořil'), findsOneWidget);
-    expect(find.textContaining('Ověření karty za méně než sekundu'),
+    expect(find.textContaining('Okamžité bezkontaktní ověření karty'),
         findsOneWidget);
     // Lazy list: the note sits just below the first screen in Czech.
     await tester.scrollUntilVisible(

@@ -22,15 +22,11 @@ Widget _wrap(Widget child, [Size size = const Size(1200, 900)]) {
 
 void main() {
   group('Engineering Widgets Test Suite', () {
-    testWidgets('EngineeringHeader renders title, subtitle, and badge',
+    testWidgets('EngineeringHeader leads with the section name',
         (tester) async {
       await tester.pumpWidget(_wrap(const EngineeringHeader(isDesktop: true)));
       await tester.pumpAndSettle();
 
-      expect(
-          find.text(
-              'The architectures behind my mobile suites: layers, offline sync, NFC and token security.'),
-          findsOneWidget);
       expect(find.text('Engineering'), findsOneWidget);
     });
 
@@ -60,7 +56,7 @@ void main() {
       expect(selected, 1);
     });
 
-    testWidgets('LayerStack lists every layer, in order, and is not a control',
+    testWidgets('LayerStack lists each layer in order and reveals its details',
         (tester) async {
       final topic = kArchitectureTopics.first;
       await tester.pumpWidget(_wrap(LayerStack(topic: topic)));
@@ -73,18 +69,12 @@ void main() {
       expect(tops, orderedEquals([...tops]..sort()));
       // No per-layer timing figures: they weren't measurements.
       expect(find.text('Latency target'), findsNothing);
-      // Layers are read, not picked: nothing in the stack takes taps.
-      expect(
-        find.descendant(
-            of: find.byType(LayerStack), matching: find.byType(InkWell)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(
-            of: find.byType(LayerStack),
-            matching: find.byType(GestureDetector)),
-        findsNothing,
-      );
+      final step = topic.diagramSteps.first;
+      expect(find.text(step.details), findsNothing);
+      await tester.tap(find.text(step.title));
+      await tester.pumpAndSettle();
+      expect(find.text(step.details), findsOneWidget);
+      expect(find.text(topic.diagramSteps.last.details), findsNothing);
     });
 
     testWidgets('ArchitectureDetails states why, the cost and where it ran',
@@ -96,15 +86,17 @@ void main() {
       // The heading is the topic's display name.
       expect(find.text('Offline-first sync'), findsOneWidget);
       expect(find.text(topic.summary), findsOneWidget);
+      expect(find.text(topic.cost), findsNothing);
+      await tester.tap(find.text('Technical details'));
+      await tester.pumpAndSettle();
       expect(find.text('Why this choice'), findsOneWidget);
       expect(find.text('What it costs'), findsOneWidget);
       expect(find.text(topic.cost), findsOneWidget);
       expect(find.text('Safeguards'), findsOneWidget);
       expect(find.text('Used at'), findsOneWidget);
       expect(find.text(topic.usedAt), findsOneWidget);
-      // There is no playground to send anyone to, so no demo button.
-      expect(find.textContaining('demos'), findsNothing);
-      expect(find.byType(OutlinedButton), findsNothing);
+      expect(find.text('GitHub sample · Caching currencies in SQLite'),
+          findsOneWidget);
     });
 
     test('every topic separates its cost from why it was chosen', () {

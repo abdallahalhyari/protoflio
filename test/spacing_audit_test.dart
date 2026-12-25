@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:profile/features/shell/presentation/widgets/folio_bar.dart';
+import 'package:profile/features/shell/presentation/widgets/mobile_pager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
@@ -10,13 +12,14 @@ import 'package:profile/features/experience/presentation/pages/experience_page.d
 import 'package:profile/features/experience/presentation/widgets/experience_header.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
+import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-HomeController _mockController() {
+HomeController _mockController([ValueNotifier<int>? index]) {
   return HomeController(
-    pageIndex: ValueNotifier<int>(0),
+    pageIndex: index ?? ValueNotifier<int>(0),
     showScrollToTop: ValueNotifier<bool>(false),
     pageCount: 7,
     goTo: (int _, {bool syncUrl = true}) {},
@@ -27,7 +30,8 @@ HomeController _mockController() {
   );
 }
 
-Widget _wrap(Widget child, {Size? size, EdgeInsets? padding}) {
+Widget _wrap(Widget child,
+    {Size? size, EdgeInsets? padding, ValueNotifier<int>? page}) {
   return MultiBlocProvider(
     providers: [
       BlocProvider<ThemeBloc>(create: (_) => ThemeBloc()),
@@ -38,7 +42,7 @@ Widget _wrap(Widget child, {Size? size, EdgeInsets? padding}) {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: HomeControllerScope(
-        controller: _mockController(),
+        controller: _mockController(page),
         child: MediaQuery(
           data: MediaQueryData(
             size: size ?? const Size(1200, 900),
@@ -53,6 +57,30 @@ Widget _wrap(Widget child, {Size? size, EdgeInsets? padding}) {
 
 void main() {
   group('Page Padding & Spacing Audit Regression Tests', () {
+    testWidgets('desktop content clears the Next control during page changes',
+        (tester) async {
+      const size = Size(1250, 726);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final index = ValueNotifier<int>(0);
+      addTearDown(index.dispose);
+      const frame = Key('content-frame');
+      await tester.pumpWidget(_wrap(
+          const Stack(children: [
+            AppScreenShell(child: SizedBox.expand(key: frame)),
+            Positioned(bottom: 12, left: 16, child: FolioBar()),
+          ]),
+          size: size,
+          page: index));
+      final bottom = tester.getBottomLeft(find.byKey(frame)).dy;
+      expect(bottom, lessThan(tester.getTopLeft(find.byType(FolioBar)).dy));
+      index.value = 1;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(bottom, lessThan(tester.getTopLeft(find.byType(FolioBar)).dy));
+      await tester.pumpAndSettle();
+    });
+
     testWidgets(
         'ExperiencePage does not double-pad horizontally inside AppScreenShell',
         (tester) async {
@@ -88,29 +116,18 @@ void main() {
           .pumpWidget(_wrap(const TopNav(), size: const Size(960, 800)));
       await tester.pumpAndSettle();
 
-      // The toolbar (~140px + 12px margin) sits at the top right; the nav
-      // pill must end left of it. Below desktop width the pill centres in
-      // the space left of the toolbar rather than the whole viewport.
-      Rect pillRect() => tester.getRect(find
-          .descendant(
-              of: find.byType(TopNav), matching: find.byType(RepaintBoundary))
-          .first);
-      expect(pillRect().right, lessThanOrEqualTo(960 - 152));
-
-      // Desktop width: centred, with the 320px symmetric reserve.
+      // The 182px utility group sits 24px from the trailing edge.
+      Rect resumeButton() => tester.getRect(
+          find.byWidgetPredicate((widget) => widget is OutlinedButton));
+      expect(resumeButton().right, lessThan(960 - 206));
       await tester.binding.setSurfaceSize(const Size(1280, 800));
       await tester
           .pumpWidget(_wrap(const TopNav(), size: const Size(1280, 800)));
       await tester.pumpAndSettle();
-      final wide = tester.widget<ConstrainedBox>(
-        find
-            .descendant(
-                of: find.byType(TopNav), matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(wide.constraints.maxWidth, 1280.0 - 320);
-      expect(pillRect().right, lessThanOrEqualTo(1280 - 152));
-
+      expect(resumeButton().right, lessThan(1280 - 206));
+      // A long label can extend beyond the clipped scroll viewport.
+      expect(tester.getRect(find.byType(EdgeFadeScroller)).right,
+          lessThan(resumeButton().left));
       await tester.binding.setSurfaceSize(null);
     });
 
@@ -122,21 +139,17 @@ void main() {
           .pumpWidget(_wrap(const TopNav(), size: const Size(400, 800)));
       await tester.pumpAndSettle();
 
-      final constrainedBox = tester.widget<ConstrainedBox>(
-        find
-            .descendant(
-                of: find.byType(TopNav), matching: find.byType(ConstrainedBox))
-            .first,
-      );
-
-      // Width 400 - AppSpacing.xl (32) = 368 max width
-      expect(constrainedBox.constraints.maxWidth, 368.0);
-
+      final links = tester.getRect(find
+          .descendant(
+              of: find.byType(TopNav), matching: find.byType(RepaintBoundary))
+          .first);
+      expect(links.width, 400 - AppSpacing.xl);
+      expect(links.left, AppSpacing.md);
       await tester.binding.setSurfaceSize(null);
     });
 
     testWidgets(
-        'MobileHomeLayout SingleChildScrollView clears floating MobilePager and safe area',
+        'MobileHomeLayout keeps scrolling content above the pager and safe area',
         (tester) async {
       final keys = List.generate(7, (_) => GlobalKey());
       final scrollController = ScrollController();
@@ -153,13 +166,11 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 300));
 
-      final scrollView = tester.widget<ListView>(
-        find.byKey(const PageStorageKey<String>('mobile_scrollview')),
-      );
-
-      final padding = scrollView.padding as EdgeInsets;
-      // Expect bottom padding to be 80 + bottomSafeArea (114)
-      expect(padding.bottom, 80.0 + bottomSafeArea);
+      final scrollView = tester.getRect(
+          find.byKey(const PageStorageKey<String>('mobile_scrollview')));
+      final pager = tester.getRect(find.byType(MobilePager));
+      expect(scrollView.bottom, lessThanOrEqualTo(pager.top));
+      expect(pager.bottom, lessThanOrEqualTo(844 - bottomSafeArea));
     });
 
     testWidgets('CaseStudyLayout caps reading width to 960px on wide monitors',

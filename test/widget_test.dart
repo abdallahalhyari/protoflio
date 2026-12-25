@@ -28,8 +28,15 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.textContaining('ABDALLAH'), findsWidgets);
-    expect(find.text('View my work'), findsOneWidget);
+    expect(find.text('Alhyari'), findsWidgets);
+    expect(find.text('View work'), findsOneWidget);
+    final role = find.text('Senior Flutter & Android engineer');
+    final availability = find.textContaining('Based in Amman.');
+    expect(tester.getTopLeft(role.first).dy,
+        lessThan(tester.getTopLeft(availability).dy));
+    expect(tester.getTopLeft(availability).dy,
+        lessThan(tester.getTopLeft(find.text('View work')).dy));
+    expect(find.text('Start a conversation'), findsWidgets);
   });
 
   testWidgets(
@@ -51,11 +58,11 @@ void main() {
 
     // Mobile stacks every case study in one column; scroll down to the last.
     await tester.scrollUntilVisible(
-      find.text('M-Commerce & Media-Streaming Clients'),
+      find.text('Checkout and streaming'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('M-Commerce & Media-Streaming Clients'), findsOneWidget);
+    expect(find.text('Checkout and streaming'), findsOneWidget);
 
     await tester.binding.setSurfaceSize(null);
   });
@@ -105,7 +112,7 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.textContaining('ABDALLAH'), findsWidgets);
+    expect(find.text('Alhyari'), findsWidgets);
 
     // Send pointer scroll event downwards (dy: 150) to advance from Intro to Projects
     await tester.sendEventToBinding(

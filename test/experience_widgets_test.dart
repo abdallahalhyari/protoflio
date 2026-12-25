@@ -22,20 +22,12 @@ Widget _wrap(Widget child, [Size size = const Size(1200, 900)]) {
 
 void main() {
   group('Experience Widgets Test Suite', () {
-    testWidgets('ExperienceHeader renders title and enterprise impact badge',
+    testWidgets('ExperienceHeader leads with just the section name',
         (tester) async {
       await tester.pumpWidget(_wrap(const ExperienceHeader(isDesktop: true)));
       await tester.pumpAndSettle();
 
-      expect(
-          find.text(
-              'Four roles since 2021, from shipping features to owning the native and security layer.'),
-          findsOneWidget);
       expect(find.text('Experience'), findsOneWidget);
-      expect(
-          find.text(
-              'Four roles since 2021, from shipping features to owning the native and security layer.'),
-          findsOneWidget);
     });
 
     testWidgets('CredentialsBentoCard renders Education & Certifications',
@@ -52,6 +44,9 @@ void main() {
       expect(find.text('Certifications'), findsOneWidget);
       expect(find.textContaining('Al-Hussein Bin Talal University'),
           findsOneWidget);
+      expect(find.textContaining('Udemy'), findsNothing);
+      await tester.tap(find.text('Certifications'));
+      await tester.pumpAndSettle();
       expect(find.textContaining('Udemy'), findsWidgets);
     });
 
@@ -84,6 +79,11 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      expect(find.textContaining('ISO-7816 NFC'), findsOneWidget);
+      expect(find.text(exp.highlights.last), findsNothing);
+      await tester.tap(find.text('Role details'));
+      await tester.pumpAndSettle();
+      expect(find.text(exp.highlights.last), findsOneWidget);
       expect(find.text('Website'), findsOneWidget);
       expect(find.text('LinkedIn'), findsOneWidget);
       expect(find.byIcon(Icons.language_rounded), findsOneWidget);

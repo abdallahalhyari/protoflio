@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -44,8 +45,19 @@ void _expectImageMatches(String html) {
 }
 
 void main() {
+  final home = File('web/index.html').readAsStringSync();
   test('homepage preview image is the size its tags declare', () {
-    _expectImageMatches(File('web/index.html').readAsStringSync());
+    _expectImageMatches(home);
+  });
+
+  test('search and social descriptions lead with relevant results', () {
+    final search = _meta(home, 'description')!;
+    final social = _meta(home, 'og:description')!;
+    expect(search.length, lessThanOrEqualTo(160));
+    expect(search, contains('NatRing'));
+    expect(social.length, lessThanOrEqualTo(160));
+    expect(social, contains('NFC smart cards'));
+    expect(_meta(home, 'og:image:alt'), contains('Abdallah Alhyari'));
   });
 
   for (final slug in CaseStudyRouter.slugToCompany.keys) {
@@ -57,6 +69,19 @@ void main() {
       expect(_meta(html, 'og:url'), 'https://alhyari.web.app/work/$slug/');
       expect(_meta(html, 'og:title'), contains('case study'));
       expect(_meta(html, 'og:description'), isNotEmpty);
+      expect(_meta(html, 'og:description')!.length, lessThanOrEqualTo(160));
+      expect(home, contains('href="work/$slug/"'));
+      final schema = jsonDecode(html
+          .split('<script type="application/ld+json">')
+          .last
+          .split('</script>')
+          .first) as Map<String, dynamic>;
+      expect(schema['@type'], 'Article');
+      expect(schema['@id'], _meta(html, 'og:url'));
+      expect(schema['image'], _meta(html, 'og:image'));
+      expect(schema['description'], _meta(html, 'og:description'));
+      expect(home, contains('"@id": "${schema['@id']}"'));
+      expect(html, contains('<h1>'));
       expect(html, contains("#work/$slug')"));
       _expectImageMatches(html);
       expect(File('web/sitemap.xml').readAsStringSync(),

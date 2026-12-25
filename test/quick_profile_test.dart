@@ -68,6 +68,7 @@ void main() {
         findsOneWidget);
     expect(find.textContaining('NatHealth', findRichText: true), findsWidgets);
 
+    await tester.ensureVisible(find.byKey(const Key('quick_profile_cv')));
     await tester.tap(find.byKey(const Key('quick_profile_cv')));
     expect(cvOpened, isTrue);
   });
@@ -129,6 +130,7 @@ void main() {
     await tester.tap(find
         .text(lookupAppLocalizations(const Locale('en')).quickProfileTitle));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('quick_profile_copy')));
     await tester.tap(find.byKey(const Key('quick_profile_copy')));
     await tester.pumpAndSettle();
 
@@ -138,7 +140,7 @@ void main() {
     expect(copied, contains('Senior mobile engineer, NatHealth'));
     expect(copied, contains('alhyariabdallh@gmail.com'));
     expect(copied,
-        contains('https://www.linkedin.com/in/abdallah-alhyari-0294791a0/'));
+        contains('https://www.linkedin.com/in/abdallah-alhyari-95b915201/'));
     expect(copied, isNot(contains('*')), reason: 'plain text, no markup');
   });
 
