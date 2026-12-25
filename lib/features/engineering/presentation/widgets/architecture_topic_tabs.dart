@@ -7,18 +7,22 @@ import 'package:profile/features/engineering/presentation/utils/architecture_lab
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 
-/// Architecture topic selector: renders as a numbered Master-Detail vertical
-/// index rail on desktop (matching the Work showcase template) and compact
-/// topic menu on mobile / narrow screens.
-class ArchitectureTopicTabs extends StatelessWidget {
+/// Architecture topic selector: renders as a horizontal numbered blueprint
+/// studio strip on desktop ([horizontalStrip]), a vertical rail when
+/// [vertical] is true, or a compact topic menu on mobile / narrow screens.
+class ArchitectureTopicTabs extends StatefulWidget {
   final List<ArchitectureTopic> topics;
   final int selectedIndex;
   final ValueChanged<int> onSelectTopic;
 
-  /// When true (desktop Master-Detail template), renders a numbered vertical
-  /// index rail with prev/next stepper matching the Work showcase rail.
+  /// When true, renders a numbered vertical index rail.
   final bool vertical;
+
+  /// When true (desktop Blueprint Studio layout), renders a sleek horizontal
+  /// numbered topic strip with pinned `01 / 07` prev/next controls.
+  final bool horizontalStrip;
 
   const ArchitectureTopicTabs({
     super.key,
@@ -26,13 +30,45 @@ class ArchitectureTopicTabs extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelectTopic,
     this.vertical = false,
+    this.horizontalStrip = false,
   });
 
   @override
+  State<ArchitectureTopicTabs> createState() => _ArchitectureTopicTabsState();
+}
+
+class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
+  final Map<int, GlobalKey> _pillKeys = {};
+
+  GlobalKey _keyFor(int i) =>
+      _pillKeys.putIfAbsent(i, () => GlobalKey(debugLabel: 'arch_strip_$i'));
+
+  @override
+  void didUpdateWidget(ArchitectureTopicTabs oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.horizontalStrip &&
+        widget.selectedIndex != oldWidget.selectedIndex) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final ctx = _pillKeys[widget.selectedIndex]?.currentContext;
+        if (ctx == null || !ctx.mounted) return;
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.35,
+          duration:
+              AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
+          curve: AppMotion.easeOutSnappy,
+        );
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final topics = widget.topics;
     if (topics.isEmpty) return const SizedBox.shrink();
     final total = topics.length;
-    final safe = selectedIndex.clamp(0, total - 1);
+    final safe = widget.selectedIndex.clamp(0, total - 1);
     final pos = ltrAlways(
       context,
       '${(safe + 1).toString().padLeft(2, '0')} / '
@@ -50,22 +86,102 @@ class ArchitectureTopicTabs extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
+
+    if (widget.horizontalStrip) {
+      return Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: context.glassBorder),
+          boxShadow: AppElevation.subtle(context.isDarkMode),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: EdgeFadeScroller(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (int i = 0; i < total; i++) ...[
+                      if (i > 0) const SizedBox(width: 4),
+                      KeyedSubtree(
+                        key: _keyFor(i),
+                        child: _BlueprintStripPill(
+                          index: i,
+                          topic: topics[i],
+                          isSelected: safe == i,
+                          onTap: () => widget.onSelectTopic(i),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              width: 1,
+              height: 24,
+              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 2),
+              color: context.divider,
+            ),
+            progress,
+            const SizedBox(width: AppSpacing.sm),
+            _RailStepBtn(
+              tooltip: l10n.previousTopic,
+              icon: Icons.arrow_back_rounded,
+              onPressed: () => widget.onSelectTopic((safe - 1 + total) % total),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            _RailStepBtn(
+              tooltip: l10n.nextTopic,
+              icon: Icons.arrow_forward_rounded,
+              onPressed: () => widget.onSelectTopic((safe + 1) % total),
+            ),
+          ],
+        ),
+      );
+    }
+
     final controls = Row(
       children: [
         Expanded(
-          child: vertical
+          child: widget.vertical
               ? progress
               : MenuAnchor(
+                  style: MenuStyle(
+                    backgroundColor:
+                        WidgetStatePropertyAll(context.modalSurface),
+                    surfaceTintColor:
+                        const WidgetStatePropertyAll(Colors.transparent),
+                    elevation: const WidgetStatePropertyAll(12),
+                    shape: WidgetStatePropertyAll(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.control),
+                        side: BorderSide(color: context.glassBorder),
+                      ),
+                    ),
+                  ),
                   menuChildren: [
                     for (int i = 0; i < total; i++)
                       MenuItemButton(
-                        onPressed: () => onSelectTopic(i),
+                        onPressed: () => widget.onSelectTopic(i),
                         leadingIcon: i == safe
                             ? Icon(Icons.check_rounded,
                                 color: context.sequenceLine)
                             : SizedBox(
                                 width: 24,
-                                child: Center(child: Text('${i + 1}'))),
+                                child: Center(
+                                  child: Text(
+                                    '${i + 1}',
+                                    style: TextStyle(
+                                      fontFamily: AppTypography.monoFont,
+                                      fontSize: AppTypography.label,
+                                      color: context.mutedText,
+                                    ),
+                                  ),
+                                ),
+                              ),
                         child:
                             Text(architectureTopicLabel(l10n, topics[i].title)),
                       ),
@@ -75,6 +191,8 @@ class ArchitectureTopicTabs extends StatelessWidget {
                         controller.isOpen ? controller.close : controller.open,
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 44),
+                      backgroundColor: context.tonalSurface,
+                      foregroundColor: context.onSurface,
                       padding:
                           const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                       side: BorderSide(
@@ -101,21 +219,21 @@ class ArchitectureTopicTabs extends StatelessWidget {
                   ),
                 ),
         ),
-        if (!vertical) const SizedBox(width: AppSpacing.sm),
+        if (!widget.vertical) const SizedBox(width: AppSpacing.sm),
         _RailStepBtn(
           tooltip: l10n.previousTopic,
           icon: Icons.arrow_back_rounded,
-          onPressed: () => onSelectTopic((safe - 1 + total) % total),
+          onPressed: () => widget.onSelectTopic((safe - 1 + total) % total),
         ),
         const SizedBox(width: AppSpacing.xs + 2),
         _RailStepBtn(
           tooltip: l10n.nextTopic,
           icon: Icons.arrow_forward_rounded,
-          onPressed: () => onSelectTopic((safe + 1) % total),
+          onPressed: () => widget.onSelectTopic((safe + 1) % total),
         ),
       ],
     );
-    if (!vertical) return controls;
+    if (!widget.vertical) return controls;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -132,12 +250,141 @@ class ArchitectureTopicTabs extends StatelessWidget {
             index: i,
             topic: topics[i],
             isSelected: safe == i,
-            onTap: () => onSelectTopic(i),
+            onTap: () => widget.onSelectTopic(i),
           ),
         ],
         const SizedBox(height: AppSpacing.md),
         controls,
       ],
+    );
+  }
+}
+
+class _BlueprintStripPill extends StatefulWidget {
+  const _BlueprintStripPill({
+    required this.index,
+    required this.topic,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final int index;
+  final ArchitectureTopic topic;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  State<_BlueprintStripPill> createState() => _BlueprintStripPillState();
+}
+
+class _BlueprintStripPillState extends State<_BlueprintStripPill> {
+  bool _hovered = false;
+  bool _focused = false;
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    final reduce = AppMedia.reduceMotion(context);
+    final isDark = context.isDarkMode;
+    final active = widget.isSelected;
+    final numLabel = (widget.index + 1).toString().padLeft(2, '0');
+    final label = architectureTopicLabel(l10n, widget.topic.title);
+
+    return Semantics(
+      button: true,
+      selected: active,
+      label: label,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (e) {
+          if (e.kind == PointerDeviceKind.mouse) {
+            setState(() => _hovered = true);
+          }
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: AnimatedScale(
+          scale: !reduce && _pressed ? 0.97 : 1.0,
+          duration: reduce
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
+          curve: AppMotion.easeOutSnappy,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: widget.onTap,
+              onFocusChange: (f) => setState(() => _focused = f),
+              onTapDown: (_) => setState(() => _pressed = true),
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              borderRadius: BorderRadius.circular(AppRadius.control),
+              hoverColor: Colors.transparent,
+              child: ExcludeSemantics(
+                child: AnimatedContainer(
+                  duration: reduce ? Duration.zero : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  constraints: const BoxConstraints(minHeight: 44),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: active
+                        ? (isDark
+                            ? AppColors.darkCardHover
+                            : context.tonalSurface)
+                        : (_hovered
+                            ? context.tonalSurface
+                            : Colors.transparent),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
+                    border: Border.all(
+                      color: _focused
+                          ? scheme.primary
+                          : (active
+                              ? context.accentText
+                                  .withValues(alpha: isDark ? 0.45 : 0.36)
+                              : Colors.transparent),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        numLabel,
+                        style: TextStyle(
+                          fontFamily: AppTypography.monoFont,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
+                          color:
+                              active ? context.accentText : context.subtleText,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: AppTypography.body,
+                          fontWeight:
+                              active ? FontWeight.w700 : FontWeight.w500,
+                          color: active
+                              ? context.onSurface
+                              : (_hovered
+                                  ? context.onSurface
+                                  : context.mutedText),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

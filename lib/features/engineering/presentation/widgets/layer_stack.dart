@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -7,10 +8,9 @@ import 'package:profile/features/engineering/domain/entities/architecture_topic.
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-/// An architecture's layers, top to bottom, on one continuous teal line:
-/// teal is the site's colour for order and sequence, and these layers are
-/// an order (each depends only on the ones below it, or runs after the
-/// one above). Each step can be expanded independently.
+/// Interactive architectural blueprint topology: renders the architecture's
+/// layers as connected pipeline node cards over an engraved dot-matrix canvas.
+/// Each layer expands independently on tap to inspect its implementation notes.
 class LayerStack extends StatelessWidget {
   const LayerStack({
     super.key,
@@ -20,18 +20,15 @@ class LayerStack extends StatelessWidget {
 
   final ArchitectureTopic topic;
 
-  /// When true, renders directly inside a parent stage card without adding a
-  /// nested card box around itself.
+  /// When true, omits the outer card shell (kept for flexible reuse).
   final bool embedded;
-
-  static const double _spine = 28;
-  static const double _node = 11;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final line = context.sequenceLine;
     final steps = topic.diagramSteps;
+    final isDark = context.isDarkMode;
 
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -54,28 +51,89 @@ class LayerStack extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Text(
-              l10n.engTiers(steps.length),
-              style: TextStyle(
-                fontFamily: AppTypography.monoFont,
-                fontSize: AppTypography.label,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
-                color: context.accentText,
+            Expanded(
+              child: Text(
+                l10n.engTiers(steps.length),
+                style: TextStyle(
+                  fontFamily: AppTypography.monoFont,
+                  fontSize: AppTypography.label,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.8,
+                  color: context.accentText,
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: line.withValues(alpha: isDark ? 0.12 : 0.08),
+                borderRadius: BorderRadius.circular(AppRadius.control - 2),
+                border: Border.all(
+                  color: line.withValues(alpha: isDark ? 0.28 : 0.20),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.south_rounded, size: 11, color: line),
+                  const SizedBox(width: 4),
+                  Text(
+                    'L1 → L${steps.length}',
+                    style: TextStyle(
+                      fontFamily: AppTypography.monoFont,
+                      fontSize: AppTypography.label - 1,
+                      fontWeight: FontWeight.w700,
+                      color: line,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
-        for (var i = 0; i < steps.length; i++)
-          _LayerRow(
+        const SizedBox(height: AppSpacing.md),
+        for (var i = 0; i < steps.length; i++) ...[
+          if (i > 0) _FlowConnector(color: line),
+          _LayerNodeCard(
             index: i + 1,
             step: steps[i],
             line: line,
-            isFirst: i == 0,
-            isLast: i == steps.length - 1,
           ),
+        ],
       ],
+    );
+
+    final framed = SpecularSpotlight(
+      tint: line,
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.5],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          border: Border.all(color: context.glassBorder),
+          boxShadow:
+              isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: CustomPaint(
+          painter: _BlueprintDotGridPainter(
+            dotColor: (isDark ? AppColors.tealLight : AppColors.ink400)
+                .withValues(alpha: isDark ? 0.11 : 0.16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: body,
+          ),
+        ),
+      ),
     );
 
     // The layers are written in English, so they read left to right in
@@ -86,174 +144,188 @@ class LayerStack extends StatelessWidget {
           '${l10n.engTiers(steps.length)}',
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: embedded
-            ? body
-            : SpecularSpotlight(
-                borderRadius: AppRadius.card,
-                tint: line,
-                child: Container(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  decoration: BoxDecoration(
-                    color: context.cardGlass,
-                    gradient: context.isDarkMode
-                        ? const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.darkCardHover,
-                              AppColors.darkCard,
-                            ],
-                            stops: [0.0, 0.45],
-                          )
-                        : null,
-                    borderRadius: BorderRadius.circular(AppRadius.card),
-                    border: Border.all(color: context.glassBorder),
-                    boxShadow: context.isDarkMode
-                        ? AppElevation.floating(true)
-                        : AppElevation.subtle(false),
-                  ),
-                  child: body,
-                ),
-              ),
+        child: embedded ? body : framed,
       ),
     );
   }
 }
 
-class _LayerRow extends StatelessWidget {
-  const _LayerRow({
+class _FlowConnector extends StatelessWidget {
+  const _FlowConnector({required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 18,
+      child: Row(
+        children: [
+          const SizedBox(width: 31),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Container(
+                  width: 1.5,
+                  color: color.withValues(alpha: 0.45),
+                ),
+              ),
+              Icon(
+                Icons.arrow_drop_down_rounded,
+                size: 14,
+                color: color.withValues(alpha: 0.78),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LayerNodeCard extends StatefulWidget {
+  const _LayerNodeCard({
     required this.index,
     required this.step,
     required this.line,
-    required this.isFirst,
-    required this.isLast,
   });
 
   final int index;
   final DiagramStep step;
   final Color line;
-  final bool isFirst;
-  final bool isLast;
 
-  /// Where the node sits: level with the layer's title line.
-  static const double _nodeTop = 26;
+  @override
+  State<_LayerNodeCard> createState() => _LayerNodeCardState();
+}
+
+class _LayerNodeCardState extends State<_LayerNodeCard> {
+  bool _hovered = false;
 
   @override
   Widget build(BuildContext context) {
-    Widget segment(bool visible) => Center(
-          child: Container(
-            width: 2,
-            color: visible ? line.withValues(alpha: 0.48) : Colors.transparent,
-          ),
-        );
+    final isDark = context.isDarkMode;
+    final reduce = AppMedia.reduceMotion(context);
+    final isGoldNode = widget.step.color == AppColors.gold;
+    final nodeTint = isGoldNode ? context.accentText : widget.line;
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: LayerStack._spine,
-            child: Column(
-              children: [
-                SizedBox(height: _nodeTop, child: segment(!isFirst)),
-                Container(
-                  width: LayerStack._node + 6,
-                  height: LayerStack._node + 6,
-                  decoration: BoxDecoration(
-                    color: line.withValues(alpha: 0.16),
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: LayerStack._node - 2,
-                    height: LayerStack._node - 2,
-                    decoration: BoxDecoration(
-                      color: line,
-                      shape: BoxShape.circle,
-                    ),
+    return MouseRegion(
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) {
+          setState(() => _hovered = true);
+        }
+      },
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
+      },
+      child: AnimatedContainer(
+        duration: reduce ? Duration.zero : AppMotion.snap,
+        curve: AppMotion.easeOutSnappy,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: 4,
+        ),
+        decoration: BoxDecoration(
+          color: _hovered
+              ? context.tonalSurfaceHover
+              : (isDark
+                  ? AppColors.darkSurface.withValues(alpha: 0.72)
+                  : AppColors.paper.withValues(alpha: 0.78)),
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(
+            color: _hovered
+                ? nodeTint.withValues(alpha: isDark ? 0.42 : 0.34)
+                : context.glassBorder,
+          ),
+        ),
+        child: DetailDisclosure(
+          primary: true,
+          label: widget.step.title,
+          subtitle: 'L${widget.index} · ${widget.step.layer}',
+          leading: ExcludeSemantics(
+            child: AnimatedContainer(
+              duration: reduce ? Duration.zero : AppMotion.snap,
+              curve: AppMotion.easeOutSnappy,
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: nodeTint.withValues(
+                  alpha: _hovered
+                      ? (isDark ? 0.20 : 0.14)
+                      : (isDark ? 0.12 : 0.08),
+                ),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: nodeTint.withValues(
+                    alpha: _hovered
+                        ? (isDark ? 0.50 : 0.40)
+                        : (isDark ? 0.28 : 0.22),
                   ),
                 ),
-                Expanded(child: segment(!isLast)),
-              ],
+              ),
+              alignment: Alignment.center,
+              child: Icon(widget.step.icon, size: 17, color: nodeTint),
             ),
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.only(
-                top: isFirst ? 0 : AppSpacing.sm,
-                bottom: isLast ? 0 : AppSpacing.sm,
-              ),
-              decoration: isFirst
-                  ? null
-                  : BoxDecoration(
-                      border: Border(top: BorderSide(color: context.divider)),
-                    ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: AppSpacing.xs),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.tonalSurface,
-                          borderRadius: BorderRadius.circular(
-                            AppRadius.control - 2,
-                          ),
-                          border: Border.all(
-                            color: context.accentText.withValues(
-                              alpha: context.isDarkMode ? 0.34 : 0.28,
-                            ),
-                          ),
-                        ),
-                        child: Text(
-                          'L$index',
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w700,
-                            color: context.accentText,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
+                  Container(
+                    width: 2.5,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          nodeTint,
+                          nodeTint.withValues(alpha: 0.22),
+                        ],
                       ),
-                      const SizedBox(width: 8),
-                      Icon(step.icon, size: 15, color: line),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          step.layer,
-                          style: TextStyle(
-                            fontSize: AppTypography.label + 1,
-                            fontWeight: FontWeight.w600,
-                            height: 1.4,
-                            color: context.mutedText,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: 2),
-                  DetailDisclosure(primary: true, label: step.title, children: [
-                    Text(
-                      step.details,
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      widget.step.details,
                       style: TextStyle(
                         fontSize: AppTypography.body,
                         height: 1.55,
                         color: context.mutedText,
                       ),
                     ),
-                  ]),
+                  ),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// Subtle engraved dot-matrix blueprint background for the architecture canvas.
+class _BlueprintDotGridPainter extends CustomPainter {
+  const _BlueprintDotGridPainter({required this.dotColor});
+
+  final Color dotColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final paint = Paint()..color = dotColor;
+    const step = 22.0;
+    for (double y = step / 2; y < size.height; y += step) {
+      for (double x = step / 2; x < size.width; x += step) {
+        canvas.drawCircle(Offset(x, y), 0.9, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BlueprintDotGridPainter oldDelegate) =>
+      oldDelegate.dotColor != dotColor;
 }
