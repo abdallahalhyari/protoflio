@@ -7,6 +7,7 @@ import 'package:profile/features/skills/presentation/utils/skill_category_labels
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Skill names grouped by domain, with scannable inline tag previews and
 /// full project evidence on demand.
@@ -45,79 +46,115 @@ class SkillList extends StatelessWidget {
     };
     final showHeadings = groups.length > 1;
 
+    final isDark = context.isDarkMode;
+    final entries = groups.entries.toList(growable: false);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final entry in groups.entries) ...[
-          if (showHeadings)
-            Container(
-              key: groupKeys[entry.key],
-              padding: EdgeInsets.only(
-                top: entry.key == groups.keys.first ? 0 : AppSpacing.xl,
-                bottom: AppSpacing.sm,
+        for (var idx = 0; idx < entries.length; idx++) ...[
+          if (idx > 0) const SizedBox(height: AppSpacing.lg),
+          SpecularSpotlight(
+            tint: context.sequenceLine,
+            child: Container(
+              key: groupKeys[entries[idx].key],
+              padding: EdgeInsets.all(
+                isDesktop ? AppSpacing.lg : AppSpacing.md,
               ),
-              margin: const EdgeInsets.only(bottom: AppSpacing.xs),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: context.divider)),
+                color: context.cardGlass,
+                gradient: isDark
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [AppColors.darkCardHover, AppColors.darkCard],
+                        stops: [0.0, 0.45],
+                      )
+                    : null,
+                borderRadius: BorderRadius.circular(AppRadius.container),
+                border: Border.all(color: context.glassBorder),
+                boxShadow: isDark
+                    ? AppElevation.floating(true)
+                    : AppElevation.subtle(false),
               ),
-              child: Semantics(
-                header: true,
-                child: Row(
-                  children: [
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (showHeadings)
                     Container(
-                      width: 3,
-                      height: 18,
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      margin: const EdgeInsets.only(bottom: AppSpacing.xs),
                       decoration: BoxDecoration(
-                        color: context.sequenceLine,
-                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                        border: Border(
+                          bottom: BorderSide(color: context.divider),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        skillCategoryLabel(l10n, entry.key),
-                        style: TextStyle(
-                          fontSize: AppTypography.title,
-                          fontWeight: FontWeight.w700,
-                          color: context.onSurface,
+                      child: Semantics(
+                        header: true,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 3,
+                              height: 18,
+                              decoration: BoxDecoration(
+                                color: context.sequenceLine,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.xxs),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Text(
+                                skillCategoryLabel(l10n, entries[idx].key),
+                                style: TextStyle(
+                                  fontSize: AppTypography.title,
+                                  fontWeight: FontWeight.w700,
+                                  color: context.onSurface,
+                                ),
+                              ),
+                            ),
+                            ExcludeSemantics(
+                              child: Text(
+                                '${entries[idx].value.length}',
+                                style: TextStyle(
+                                  fontFamily: AppTypography.monoFont,
+                                  fontSize: AppTypography.label,
+                                  fontWeight: FontWeight.w600,
+                                  color: context.mutedText,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    ExcludeSemantics(
-                      child: Text(
-                        '${entry.value.length}',
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w600,
-                          color: context.mutedText,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  LayoutBuilder(builder: (context, c) {
+                    if (c.maxWidth < 60) return const SizedBox.shrink();
+                    final split = isDesktop &&
+                        c.maxWidth >= 640 &&
+                        MediaQuery.textScalerOf(context).scale(16) <= 22;
+                    final width =
+                        split ? (c.maxWidth - AppSpacing.xl) / 2 : c.maxWidth;
+                    return Wrap(
+                      spacing: AppSpacing.xl,
+                      runSpacing: 0,
+                      children: [
+                        for (final skill in entries[idx].value)
+                          SizedBox(
+                            key: ValueKey(skill.name),
+                            width: width,
+                            child: _SkillRow(skill: skill),
+                          ),
+                      ],
+                    );
+                  }),
+                ],
               ),
             ),
-          LayoutBuilder(builder: (context, c) {
-            if (c.maxWidth < 60) return const SizedBox.shrink();
-            final split = isDesktop &&
-                c.maxWidth >= 680 &&
-                MediaQuery.textScalerOf(context).scale(16) <= 22;
-            final width = split ? (c.maxWidth - AppSpacing.xl) / 2 : c.maxWidth;
-            return Wrap(
-              spacing: AppSpacing.xl,
-              runSpacing: 0,
-              children: [
-                for (final skill in entry.value)
-                  SizedBox(
-                    key: ValueKey(skill.name),
-                    width: width,
-                    child: _SkillRow(skill: skill),
-                  ),
-              ],
-            );
-          }),
+          ),
         ],
       ],
     );

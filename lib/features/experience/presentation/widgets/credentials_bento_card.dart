@@ -7,6 +7,7 @@ import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Education and certifications beside the career timeline: one card,
 /// two plain subheads. A certification's provider sits on its own muted
@@ -141,63 +142,65 @@ class CredentialsBentoCard extends StatelessWidget {
 
                 final education = repo.getEducation();
                 final certifications = repo.getCertifications();
-                final content = Container(
-                  padding: isDesktop
-                      ? const EdgeInsetsDirectional.fromSTEB(
-                          AppSpacing.lg,
-                          AppSpacing.xs,
-                          0,
-                          AppSpacing.md,
-                        )
-                      : const EdgeInsets.all(AppSpacing.lg),
-                  decoration: isDesktop
-                      ? BoxDecoration(
-                          border: BorderDirectional(
-                            start: BorderSide(color: context.divider),
+                final isDark = context.isDarkMode;
+                final content = SpecularSpotlight(
+                  tint: accentMark,
+                  child: Container(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    decoration: BoxDecoration(
+                      color: context.cardGlass,
+                      gradient: isDark
+                          ? const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                AppColors.darkCardHover,
+                                AppColors.darkCard,
+                              ],
+                              stops: [0.0, 0.45],
+                            )
+                          : null,
+                      borderRadius: BorderRadius.circular(AppRadius.container),
+                      border: Border.all(color: context.glassBorder),
+                      boxShadow: isDark
+                          ? AppElevation.floating(true)
+                          : AppElevation.subtle(false),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        subhead(l10n.sectionEducation),
+                        for (var i = 0; i < education.length; i++)
+                          entry(
+                            education[i].degree,
+                            [
+                              '${education[i].institution}, ${education[i].period}',
+                              if (education[i].note != null) education[i].note!,
+                            ],
+                            icon: Icons.school_rounded,
+                            iconColor: accentMark,
+                            isLast: i == education.length - 1,
                           ),
-                        )
-                      : BoxDecoration(
-                          color: context.cardGlass,
-                          borderRadius: BorderRadius.circular(AppRadius.card),
-                          border: Border.all(color: context.glassBorder),
-                          boxShadow: context.isDarkMode
-                              ? AppElevation.floating(true)
-                              : AppElevation.subtle(false),
-                        ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      subhead(l10n.sectionEducation),
-                      for (var i = 0; i < education.length; i++)
-                        entry(
-                          education[i].degree,
-                          [
-                            '${education[i].institution}, ${education[i].period}',
-                            if (education[i].note != null) education[i].note!,
-                          ],
-                          icon: Icons.school_rounded,
-                          iconColor: accentMark,
-                          isLast: i == education.length - 1,
-                        ),
-                      const SizedBox(height: AppSpacing.sm),
-                      DetailDisclosure(
-                          label: l10n.sectionCertifications,
-                          primary: true,
-                          trailingBadge: '${certifications.length}',
-                          children: [
-                            for (var i = 0; i < certifications.length; i++)
-                              _certEntry(
-                                certifications[i],
-                                (title, lines) => entry(
-                                  title,
-                                  lines,
-                                  icon: Icons.workspace_premium_rounded,
-                                  iconColor: context.accentText,
-                                  isLast: i == certifications.length - 1,
+                        const SizedBox(height: AppSpacing.sm),
+                        DetailDisclosure(
+                            label: l10n.sectionCertifications,
+                            primary: true,
+                            trailingBadge: '${certifications.length}',
+                            children: [
+                              for (var i = 0; i < certifications.length; i++)
+                                _certEntry(
+                                  certifications[i],
+                                  (title, lines) => entry(
+                                    title,
+                                    lines,
+                                    icon: Icons.workspace_premium_rounded,
+                                    iconColor: context.accentText,
+                                    isLast: i == certifications.length - 1,
+                                  ),
                                 ),
-                              ),
-                          ]),
-                    ],
+                            ]),
+                      ],
+                    ),
                   ),
                 );
 

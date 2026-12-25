@@ -46,9 +46,9 @@ END:VCARD''';
         width: 380,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkSurfaceElevated : Colors.white,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(color: context.glassBorder),
+          color: context.modalSurface,
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          border: Border.all(color: context.glassBorderStrong),
           boxShadow: AppElevation.modal(isDark),
         ),
         // Scrolls on short windows (a 600px-tall laptop) instead of
@@ -61,13 +61,15 @@ END:VCARD''';
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(8),
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
                       color: accent.withValues(alpha: AppAlpha.hover),
-                      borderRadius: BorderRadius.circular(AppRadius.xs),
+                      shape: BoxShape.circle,
                     ),
+                    alignment: Alignment.center,
                     child: Icon(Icons.qr_code_scanner_rounded,
-                        color: accent, size: 20),
+                        color: accent, size: 18),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -104,15 +106,9 @@ END:VCARD''';
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  borderRadius: BorderRadius.circular(AppRadius.card),
                   border: Border.all(color: AppColors.ink200),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: AppAlpha.whisper),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  boxShadow: AppElevation.subtle(false),
                 ),
                 child: QrImageView(
                   data: vCardData,
@@ -137,10 +133,8 @@ END:VCARD''';
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.04)
-                      : AppColors.ink50,
-                  borderRadius: BorderRadius.circular(AppRadius.xs),
+                  color: context.tonalSurface,
+                  borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(color: context.glassBorder),
                 ),
                 child: Column(
@@ -164,7 +158,8 @@ END:VCARD''';
                     Text(
                       '${ProfileLinks.email} · ${ProfileLinks.phoneDisplay}',
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: context.onSurface.withValues(alpha: 0.7),
+                        fontFamily: AppTypography.monoFont,
+                        color: context.mutedText,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -185,6 +180,7 @@ END:VCARD''';
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: const StadiumBorder(),
                       ),
                       icon: const Icon(Icons.copy_rounded, size: 16),
                       label: Text(l10n.vcardCopyText),
@@ -199,6 +195,7 @@ END:VCARD''';
                       },
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: const StadiumBorder(),
                       ),
                       icon: const Icon(Icons.check_rounded, size: 16),
                       label: Text(l10n.done),

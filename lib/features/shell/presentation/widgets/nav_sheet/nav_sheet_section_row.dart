@@ -80,6 +80,7 @@ class _NavSectionRowState extends State<NavSectionRow> {
                     child: Text(
                       item.number,
                       style: TextStyle(
+                        fontFamily: AppTypography.monoFont,
                         fontSize: AppTypography.body,
                         fontWeight:
                             isActive ? FontWeight.w700 : FontWeight.w600,
@@ -117,11 +118,20 @@ class _NavSectionRowState extends State<NavSectionRow> {
                   if (isActive) ...[
                     const SizedBox(width: AppSpacing.sm),
                     Container(
-                      width: 7,
-                      height: 7,
+                      width: 14,
+                      height: 14,
                       decoration: BoxDecoration(
-                        color: here,
-                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                        color: here.withValues(alpha: 0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: here,
+                          shape: BoxShape.circle,
+                        ),
                       ),
                     ),
                   ],

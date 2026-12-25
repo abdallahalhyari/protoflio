@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/services/sound_service.dart';
 
@@ -14,6 +15,7 @@ import 'package:profile/features/engineering/presentation/widgets/layer_stack.da
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
 import 'package:profile/features/engineering/presentation/widgets/engineering_header.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 class EngineeringPage extends StatelessWidget {
   final bool isContinuousMobile;
@@ -71,22 +73,58 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
   Widget build(BuildContext context) {
     super.build(context);
     final isDesktop = AppBreakpoints.isDesktop(context);
+    final isDark = context.isDarkMode;
     final reduceMotion = AppMedia.reduceMotion(context);
+    final useMasterDetail = isDesktop && !widget.isContinuousMobile;
 
-    final chips = BlocSelector<ArchitectureSimulatorBloc,
-        ArchitectureSimulatorState, int>(
-      selector: (state) => state.selectedTopicIndex,
-      builder: (context, selectedTopicIndex) => ArchitectureTopicTabs(
-        topics: kArchitectureTopics,
-        selectedIndex: selectedTopicIndex,
-        onSelectTopic: (index) {
-          SoundService.instance.playClick();
-          context
-              .read<ArchitectureSimulatorBloc>()
-              .add(SimulatorTopicSelected(index));
-        },
-      ),
-    );
+    Widget buildTopicSelector({required bool vertical}) => BlocSelector<
+            ArchitectureSimulatorBloc, ArchitectureSimulatorState, int>(
+          selector: (state) => state.selectedTopicIndex,
+          builder: (context, selectedTopicIndex) => ArchitectureTopicTabs(
+            topics: kArchitectureTopics,
+            selectedIndex: selectedTopicIndex,
+            vertical: vertical,
+            onSelectTopic: (index) {
+              SoundService.instance.playClick();
+              context
+                  .read<ArchitectureSimulatorBloc>()
+                  .add(SimulatorTopicSelected(index));
+            },
+          ),
+        );
+
+    Widget buildStageCard(ArchitectureTopic topic) => SpecularSpotlight(
+          tint: context.sequenceLine,
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: context.cardGlass,
+              gradient: isDark
+                  ? const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.darkCardHover, AppColors.darkCard],
+                      stops: [0.0, 0.45],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.container),
+              border: Border.all(color: context.glassBorder),
+              boxShadow: isDark
+                  ? AppElevation.floating(true)
+                  : AppElevation.subtle(false),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ArchitectureDetails(topic: topic),
+                const SizedBox(height: AppSpacing.md),
+                Divider(height: 1, color: context.divider),
+                const SizedBox(height: AppSpacing.md),
+                LayerStack(topic: topic, embedded: true),
+              ],
+            ),
+          ),
+        );
 
     // Picking a topic swaps the view with a snappy composite fade + micro-lift;
     // reduced-motion keeps a gentle opacity crossfade with zero movement.
@@ -119,24 +157,7 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
           ),
           child: KeyedSubtree(
             key: ValueKey('arch_topic_${topic.id}'),
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 5, child: LayerStack(topic: topic)),
-                      const SizedBox(width: AppSpacing.xl),
-                      Expanded(
-                          flex: 6, child: ArchitectureDetails(topic: topic)),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ArchitectureDetails(topic: topic),
-                      const SizedBox(height: AppSpacing.md),
-                      LayerStack(topic: topic),
-                    ],
-                  ),
+            child: buildStageCard(topic),
           ),
         ),
       ),
@@ -147,9 +168,23 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
       children: [
         EngineeringHeader(isDesktop: isDesktop),
         const SizedBox(height: AppSpacing.sectionContent),
-        chips,
-        const SizedBox(height: AppSpacing.xl),
-        view,
+        if (useMasterDetail)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 318,
+                child: buildTopicSelector(vertical: true),
+              ),
+              const SizedBox(width: AppSpacing.xl),
+              Expanded(child: view),
+            ],
+          )
+        else ...[
+          buildTopicSelector(vertical: false),
+          const SizedBox(height: AppSpacing.lg),
+          view,
+        ],
         const SizedBox(height: AppSpacing.lg),
       ],
     );

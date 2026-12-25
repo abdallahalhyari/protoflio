@@ -89,17 +89,17 @@ class SkillStackIndex extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < groups.length; i++)
+        for (var i = 0; i < groups.length; i++) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
           _VerticalSkillRailItem(
+            indexLabel: (i + 1).toString().padLeft(2, '0'),
             label: skillCategoryLabel(l10n, groups[i]),
             icon: _iconForCategory(groups[i]),
             count: counts[groups[i]] ?? 0,
             active: groups[i] == active,
-            depth: groups.length < 2 ? 1 : i / (groups.length - 1),
-            first: i == 0,
-            last: i == groups.length - 1,
             onTap: () => tap(groups[i]),
           ),
+        ],
       ],
     );
   }
@@ -217,23 +217,19 @@ class _HorizontalSkillChipState extends State<_HorizontalSkillChip> {
 
 class _VerticalSkillRailItem extends StatefulWidget {
   const _VerticalSkillRailItem({
+    required this.indexLabel,
     required this.label,
     required this.icon,
     required this.count,
     required this.active,
-    required this.depth,
-    required this.first,
-    required this.last,
     required this.onTap,
   });
 
+  final String indexLabel;
   final String label;
   final IconData icon;
   final int count;
   final bool active;
-  final double depth;
-  final bool first;
-  final bool last;
   final VoidCallback onTap;
 
   @override
@@ -246,11 +242,18 @@ class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final isDark = context.isDarkMode;
     final gold = context.accentText;
-    final rule = context.glassBorderStrong;
     final reduceMotion = AppMedia.reduceMotion(context);
     final active = widget.active;
+
+    final bgColor = active
+        ? context.cardGlass
+        : (_hovered ? context.tonalSurface : Colors.transparent);
+    final borderColor = active
+        ? scheme.primary.withValues(alpha: isDark ? 0.34 : 0.28)
+        : Colors.transparent;
 
     return Semantics(
       container: true,
@@ -274,90 +277,101 @@ class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
               ? Duration.zero
               : (_pressed ? AppMotion.micro : AppMotion.xs),
           curve: AppMotion.easeOutSnappy,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            onTapDown: (_) => setState(() => _pressed = true),
-            onTapUp: (_) => setState(() => _pressed = false),
-            onTapCancel: () => setState(() => _pressed = false),
-            onTap: widget.onTap,
-            child: AnimatedContainer(
-              duration: reduceMotion ? Duration.zero : AppMotion.snap,
-              curve: AppMotion.easeOutSnappy,
-              decoration: BoxDecoration(
-                color: active
-                    ? gold.withValues(alpha: isDark ? 0.08 : 0.05)
-                    : (_hovered ? context.tonalSurface : Colors.transparent),
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-              ),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      width: 22,
-                      child: CustomPaint(
-                        painter: _RailPainter(
-                          depth: widget.depth,
-                          first: widget.first,
-                          last: widget.last,
-                          on: active,
-                          rule: rule,
-                          gold: gold,
-                        ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppRadius.control),
+              hoverColor: Colors.transparent,
+              onTapDown: (_) => setState(() => _pressed = true),
+              onTapUp: (_) => setState(() => _pressed = false),
+              onTapCancel: () => setState(() => _pressed = false),
+              onTap: widget.onTap,
+              child: AnimatedContainer(
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                constraints: const BoxConstraints(minHeight: 52),
+                decoration: BoxDecoration(
+                  color: bgColor,
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  border: Border.all(color: borderColor, width: 1.5),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AnimatedContainer(
+                        duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                        width: 3,
+                        color: active ? scheme.primary : Colors.transparent,
                       ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 4),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    widget.icon,
-                                    size: 15,
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            12,
+                            10,
+                            12,
+                            10,
+                          ),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 24,
+                                child: Text(
+                                  widget.indexLabel,
+                                  style: TextStyle(
+                                    fontFamily: AppTypography.monoFont,
+                                    fontSize: AppTypography.label,
+                                    fontWeight: FontWeight.w700,
                                     color: active ? gold : context.mutedText,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
                                   ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      widget.label,
-                                      style: TextStyle(
-                                        fontSize: AppTypography.body,
-                                        height: 1.3,
-                                        fontWeight: active
-                                            ? FontWeight.w800
-                                            : FontWeight.w600,
-                                        color: active
-                                            ? context.onSurface
-                                            : context.mutedText,
-                                      ),
-                                    ),
+                                ),
+                              ),
+                              Icon(
+                                widget.icon,
+                                size: 15,
+                                color: active ? gold : context.sequenceLine,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  widget.label,
+                                  style: TextStyle(
+                                    fontSize: AppTypography.body,
+                                    height: 1.3,
+                                    fontWeight: active
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
+                                    color: active
+                                        ? context.onSurface
+                                        : context.mutedText,
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              '${widget.count}',
-                              style: TextStyle(
-                                fontSize: AppTypography.label,
-                                fontWeight:
-                                    active ? FontWeight.w700 : FontWeight.w500,
-                                color: active ? gold : context.mutedText,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures()
-                                ],
+                              const SizedBox(width: 8),
+                              Text(
+                                '${widget.count}',
+                                style: TextStyle(
+                                  fontFamily: AppTypography.monoFont,
+                                  fontSize: AppTypography.label,
+                                  fontWeight: active
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: active ? gold : context.mutedText,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -366,54 +380,4 @@ class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
       ),
     );
   }
-}
-
-class _RailPainter extends CustomPainter {
-  _RailPainter({
-    required this.depth,
-    required this.first,
-    required this.last,
-    required this.on,
-    required this.rule,
-    required this.gold,
-  });
-
-  final double depth;
-  final bool first;
-  final bool last;
-  final bool on;
-  final Color rule;
-  final Color gold;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const x = 6.0;
-    final cy = size.height / 2;
-    final tone = Color.lerp(rule, gold, depth)!;
-    final line = Paint()
-      ..strokeWidth = on ? 2.0 : 1.5
-      ..color = on ? gold.withValues(alpha: 0.8) : tone;
-    canvas.drawLine(
-        Offset(x, first ? cy : 0), Offset(x, last ? cy : size.height), line);
-    if (on) {
-      // Crisp contact-plate outer ring without blur glow.
-      canvas.drawCircle(
-        Offset(x, cy),
-        8.5,
-        Paint()
-          ..color = gold.withValues(alpha: 0.35)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
-      );
-    }
-    canvas.drawCircle(
-        Offset(x, cy), on ? 4.5 : 3.0, Paint()..color = on ? gold : tone);
-  }
-
-  @override
-  bool shouldRepaint(_RailPainter old) =>
-      old.depth != depth ||
-      old.on != on ||
-      old.rule != rule ||
-      old.gold != gold;
 }

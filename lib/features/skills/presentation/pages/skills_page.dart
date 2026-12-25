@@ -203,7 +203,7 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: 224,
+                        width: 288,
                         child: SingleChildScrollView(
                           primary: false,
                           child: StaggeredEntrance(

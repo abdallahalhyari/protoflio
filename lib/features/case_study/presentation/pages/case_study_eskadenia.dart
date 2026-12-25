@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/editorial_chip.dart';
-import 'package:profile/shared/widgets/primary_button.dart';
-import 'package:profile/core/theme/surface_tone.dart';
-import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 /// Deep-dive case study on ESKADENIA Software's E-Learning & Healthcare
 /// Enterprise Suite.
@@ -31,7 +25,29 @@ class EskadeniaCaseStudy extends StatelessWidget {
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return [
-          _Masthead(isDesktop: isDesktop),
+          CaseStudyMasthead(
+            chapter: '02',
+            rolePeriod: '${l10n.studyRoleFlutterDev}, 2022–2024',
+            title: 'E-Learning & Healthcare Enterprise Suite',
+            slug: 'eskadenia',
+            heroImagePath: 'assets/images/projects/eskadenia.webp',
+            intro: l10n.studyEskIntro,
+            techStack: const [
+              'Flutter',
+              'Dart',
+              'MVVM Architecture',
+              'REST APIs',
+              'SQL Server',
+              'DevTools Profiling',
+              'Modular Packages',
+              'Clean Repository',
+            ],
+            company: 'ESKADENIA Software',
+            websiteUrl: 'https://www.eskadenia.com',
+            linkedinUrl: 'https://www.linkedin.com/company/eskadenia-software',
+            isDesktop: isDesktop,
+            compactHeroOnShortDesktop: true,
+          ),
           const SizedBox(height: AppSpacing.xl),
           CaseStudyAtAGlance(
             slug: 'eskadenia',
@@ -206,160 +222,10 @@ class EskadeniaCaseStudy extends StatelessWidget {
             isDesktop: isDesktop,
           ),
           const SizedBox(height: AppSpacing.xxl),
-          Center(
-            child: Wrap(
-              spacing: AppSpacing.md,
-              runSpacing: AppSpacing.md,
-              alignment: WrapAlignment.center,
-              children: [
-                PrimaryButton(
-                  label: l10n.studyBackToPortfolio,
-                  icon: Icons.arrow_back_rounded,
-                  isPill: true,
-                  onPressed: () {
-                    Analytics.event('case_study_cta',
-                        params: {'study': 'eskadenia', 'cta': 'back'});
-                    Navigator.of(context).maybePop();
-                  },
-                ),
-                OutlinedButton.icon(
-                  onPressed: () {
-                    Analytics.event('case_study_cta',
-                        params: {'study': 'eskadenia', 'cta': 'contact'});
-                    UrlSyncService.instance.updateHash('contact');
-                    Navigator.of(context).maybePop();
-                  },
-                  icon: const Icon(Icons.mail_outline_rounded, size: 18),
-                  label: Text(l10n.studyDiscussProject),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: context.onSurface,
-                    backgroundColor: context.tonalSurface,
-                    minimumSize: const Size(0, 48),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.sm + 4,
-                    ),
-                    side: BorderSide(color: context.glassBorderStrong),
-                    shape: const StadiumBorder(),
-                    textStyle: const TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const CaseStudyFooterCta(slug: 'eskadenia'),
           const SizedBox(height: AppSpacing.xl),
         ];
       },
-    );
-  }
-}
-
-class _Masthead extends StatelessWidget {
-  const _Masthead({required this.isDesktop});
-
-  final bool isDesktop;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          Expanded(
-            child: Text(
-              '${l10n.studyRoleFlutterDev}, 2022–2024',
-              // Two lines on phones rather than clipping the end date
-              // ("2024 — PRES…").
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: AppTypography.label,
-                fontWeight: FontWeight.w800,
-                color: context.mutedText,
-              ),
-            ),
-          ),
-        ]),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          'E-Learning & Healthcare Enterprise Suite',
-          style: TextStyle(
-            fontFamily: AppTypography.displayFont,
-            fontSize: isDesktop ? AppTypography.hero : AppTypography.display,
-            fontWeight: FontWeight.w900,
-            height: 1.05,
-            color: scheme.onSurface,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          height:
-              isDesktop && MediaQuery.sizeOf(context).height >= 780 ? 180 : 130,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.darkNight,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            boxShadow: AppElevation.floating(context.isDarkMode),
-          ),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Hero(
-            tag: 'project_hero_eskadenia',
-            child: RetryingAssetImage(
-              'assets/images/projects/eskadenia.webp',
-              fit: BoxFit.cover,
-              cacheWidth: 1200,
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          l10n.studyEskIntro,
-          style: TextStyle(
-            fontSize: AppTypography.lead,
-            height: 1.55,
-            color: scheme.onSurface.withValues(alpha: 0.85),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final tech in const [
-              'Flutter',
-              'Dart',
-              'MVVM Architecture',
-              'REST APIs',
-              'SQL Server',
-              'DevTools Profiling',
-              'Modular Packages',
-              'Clean Repository',
-            ])
-              EditorialChip(
-                label: tech,
-                tone: ChipTone.neutral,
-                variant: ChipVariant.outline,
-              ),
-          ],
-        ),
-        const CaseStudyCorporateHeader(
-          company: 'ESKADENIA Software',
-          websiteUrl: 'https://www.eskadenia.com',
-          linkedinUrl: 'https://www.linkedin.com/company/eskadenia-software',
-          slug: 'eskadenia',
-          title: 'E-Learning & Healthcare Enterprise Suite',
-        ),
-      ],
     );
   }
 }

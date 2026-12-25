@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
@@ -8,9 +6,6 @@ import 'package:profile/features/case_study/presentation/widgets/natring_telemet
 import 'package:profile/features/projects/presentation/widgets/natring_telemetry_diagram.dart';
 import 'package:profile/features/projects/presentation/widgets/nfc_architecture_diagram.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/editorial_chip.dart';
-import 'package:profile/shared/widgets/primary_button.dart';
-import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 /// Deep-dive case study on the NatHealth mobile ecosystem — ISO-7816
@@ -33,7 +28,28 @@ class NatHealthCaseStudy extends StatelessWidget {
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return [
-          _Masthead(isDesktop: isDesktop),
+          CaseStudyMasthead(
+            chapter: '01',
+            rolePeriod:
+                '${l10n.introSeniorEngineer}, 2024–${l10n.studyPresent}',
+            title: 'NatHealth Mobile Suite',
+            slug: 'nathealth',
+            heroImagePath: 'assets/images/projects/nathealth.webp',
+            intro: l10n.studyNatIntro,
+            techStack: const [
+              'Flutter',
+              'Kotlin',
+              'NatRing BLE & TelemetryBloc',
+              'ISO-7816 APDU NFC',
+              'SQLCipher & WorkManager',
+              'JWT + Keystore',
+              'BLoC & GoRouter',
+            ],
+            company: 'NatHealth',
+            websiteUrl: 'https://www.nathealth.net',
+            linkedinUrl: 'https://www.linkedin.com/company/nathealth',
+            isDesktop: isDesktop,
+          ),
           const SizedBox(height: AppSpacing.xl),
           CaseStudyAtAGlance(
             slug: 'nathealth',
@@ -250,158 +266,10 @@ class NatHealthCaseStudy extends StatelessWidget {
             isDesktop: isDesktop,
           ),
           const SizedBox(height: AppSpacing.xxl),
-          Center(
-            child: Wrap(
-              spacing: AppSpacing.md,
-              runSpacing: AppSpacing.md,
-              alignment: WrapAlignment.center,
-              children: [
-                PrimaryButton(
-                  label: l10n.studyBackToPortfolio,
-                  icon: Icons.arrow_back_rounded,
-                  isPill: true,
-                  onPressed: () {
-                    Analytics.event('case_study_cta',
-                        params: {'study': 'nathealth', 'cta': 'back'});
-                    Navigator.of(context).maybePop();
-                  },
-                ),
-                OutlinedButton.icon(
-                  onPressed: () {
-                    Analytics.event('case_study_cta',
-                        params: {'study': 'nathealth', 'cta': 'contact'});
-                    UrlSyncService.instance.updateHash('contact');
-                    Navigator.of(context).maybePop();
-                  },
-                  icon: const Icon(Icons.mail_outline_rounded, size: 18),
-                  label: Text(l10n.studyDiscussProject),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: context.onSurface,
-                    backgroundColor: context.tonalSurface,
-                    minimumSize: const Size(0, 48),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.sm + 4,
-                    ),
-                    side: BorderSide(color: context.glassBorderStrong),
-                    shape: const StadiumBorder(),
-                    textStyle: const TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const CaseStudyFooterCta(slug: 'nathealth'),
           const SizedBox(height: AppSpacing.xl),
         ];
       },
-    );
-  }
-}
-
-class _Masthead extends StatelessWidget {
-  const _Masthead({required this.isDesktop});
-
-  final bool isDesktop;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          Expanded(
-            child: Text(
-              '${l10n.introSeniorEngineer}, 2024–${l10n.studyPresent}',
-              // Two lines on phones rather than clipping the end date
-              // ("2024 — PRES…").
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: AppTypography.label,
-                fontWeight: FontWeight.w800,
-                color: context.mutedText,
-              ),
-            ),
-          ),
-        ]),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          'NatHealth Mobile Suite',
-          style: TextStyle(
-            fontFamily: AppTypography.displayFont,
-            fontSize: isDesktop ? AppTypography.hero : AppTypography.display,
-            fontWeight: FontWeight.w900,
-            height: 1.0,
-            color: scheme.onSurface,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          height: isDesktop ? 180 : 130,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.darkNight,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            boxShadow: AppElevation.floating(context.isDarkMode),
-          ),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Hero(
-            tag: 'project_hero_nathealth',
-            child: RetryingAssetImage(
-              'assets/images/projects/nathealth.webp',
-              fit: BoxFit.cover,
-              cacheWidth: 1200,
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          l10n.studyNatIntro,
-          style: TextStyle(
-            fontSize: AppTypography.lead,
-            height: 1.55,
-            color: scheme.onSurface.withValues(alpha: 0.85),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final tech in const [
-              'Flutter',
-              'Kotlin',
-              'NatRing BLE & TelemetryBloc',
-              'ISO-7816 APDU NFC',
-              'SQLCipher & WorkManager',
-              'JWT + Keystore',
-              'BLoC & GoRouter',
-            ])
-              EditorialChip(
-                label: tech,
-                tone: ChipTone.neutral,
-                variant: ChipVariant.outline,
-              ),
-          ],
-        ),
-        const CaseStudyCorporateHeader(
-          company: 'NatHealth',
-          websiteUrl: 'https://www.nathealth.net',
-          linkedinUrl: 'https://www.linkedin.com/company/nathealth',
-          slug: 'nathealth',
-          title: 'NatHealth Mobile Suite',
-        ),
-      ],
     );
   }
 }

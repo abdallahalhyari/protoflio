@@ -18,8 +18,8 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
         backgroundColor: ctx.modalSurface,
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          side: BorderSide(color: ctx.glassBorder),
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          side: BorderSide(color: ctx.glassBorderStrong),
         ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
@@ -115,6 +115,7 @@ String _withoutKey(String hint, String key) {
 Widget _keyText(BuildContext ctx, String key) => Text(
       key,
       style: TextStyle(
+        fontFamily: AppTypography.monoFont,
         color: ctx.onSurface,
         fontSize: AppTypography.label,
         fontWeight: FontWeight.w700,

@@ -51,23 +51,22 @@ class CompanionFloatingChapterDock extends StatelessWidget {
                   constraints:
                       BoxConstraints(maxWidth: math.max(0.0, screenWidth - 24)),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     boxShadow: context.dockShadows,
                   ),
                   child: ConditionalBlur(
                     sigma: 20,
-                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
+                        horizontal: 8,
+                        vertical: 5,
                       ),
                       decoration: BoxDecoration(
                         color: context.dockSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.card),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                         border: Border.all(
                           color: context.dockBorder,
-                          width: 1.2,
                         ),
                       ),
                       child: Row(

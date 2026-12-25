@@ -57,7 +57,7 @@ class Prose extends StatelessWidget {
   }
 }
 
-/// Vertical bullet list with machined tonal markers.
+/// Vertical bullet list with bare editorial markers.
 class BulletList extends StatelessWidget {
   const BulletList({super.key, required this.items});
   final List<String> items;
@@ -74,18 +74,11 @@ class BulletList extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        margin: const EdgeInsets.only(top: 2, right: 10),
-                        decoration: BoxDecoration(
-                          color: context.tonalSurface,
-                          borderRadius: BorderRadius.circular(AppRadius.xs),
-                        ),
-                        alignment: Alignment.center,
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3, right: 10),
                         child: Icon(
                           Icons.chevron_right_rounded,
-                          size: 14,
+                          size: 16,
                           color: context.sequenceLine,
                         ),
                       ),
