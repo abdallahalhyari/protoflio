@@ -121,7 +121,13 @@ class ArchitectureTopicTabs extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < topics.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
+          if (i > 0 && safe != i && safe != i - 1)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Divider(height: 1, thickness: 1, color: context.divider),
+            )
+          else if (i > 0)
+            const SizedBox(height: AppSpacing.xs),
           _ArchitectureRailRow(
             index: i,
             topic: topics[i],
@@ -215,8 +221,20 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                   constraints: const BoxConstraints(minHeight: 54),
                   decoration: BoxDecoration(
                     color: bgColor,
+                    gradient: active && context.isDarkMode
+                        ? const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              AppColors.darkCardHover,
+                              AppColors.darkCard,
+                            ],
+                          )
+                        : null,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                     border: Border.all(color: borderColor, width: 1.5),
+                    boxShadow:
+                        active ? AppElevation.subtle(context.isDarkMode) : null,
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: IntrinsicHeight(
@@ -225,7 +243,7 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                       children: [
                         AnimatedContainer(
                           duration: reduce ? Duration.zero : AppMotion.snap,
-                          width: 3,
+                          width: 2.5,
                           color: active ? scheme.primary : Colors.transparent,
                         ),
                         Expanded(
@@ -295,6 +313,16 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                                     ],
                                   ),
                                 ),
+                                if (active || _hovered) ...[
+                                  const SizedBox(width: AppSpacing.xs),
+                                  DirIcon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 14,
+                                    color: active
+                                        ? context.accentText
+                                        : context.mutedText,
+                                  ),
+                                ],
                               ],
                             ),
                           ),

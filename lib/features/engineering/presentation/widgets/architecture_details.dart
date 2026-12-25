@@ -234,15 +234,26 @@ class _Safeguard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rule = context.sequenceLine;
+    final isDark = context.isDarkMode;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: 3, end: 10),
-            child: Icon(Icons.check_rounded, size: 15, color: rule),
+          Container(
+            width: 20,
+            height: 20,
+            margin: const EdgeInsetsDirectional.only(top: 1, end: 10),
+            decoration: BoxDecoration(
+              color: rule.withValues(alpha: isDark ? 0.14 : 0.10),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: rule.withValues(alpha: isDark ? 0.30 : 0.24),
+              ),
+            ),
+            alignment: Alignment.center,
+            child: Icon(Icons.check_rounded, size: 12, color: rule),
           ),
           Expanded(child: Text(text, style: style)),
         ],

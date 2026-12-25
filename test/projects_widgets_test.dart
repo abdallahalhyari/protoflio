@@ -155,7 +155,6 @@ void main() {
           find.text(
               'Offline medical sync failure under low network bandwidth.'),
           findsOneWidget);
-      expect(find.byIcon(Icons.api_rounded), findsOneWidget);
     });
 
     testWidgets('ProjectHighlightRow formats prefix and body', (tester) async {
@@ -171,7 +170,6 @@ void main() {
       expect(find.textContaining('SECURITY:'), findsOneWidget);
       expect(find.textContaining('Keystore backed JWT encryption'),
           findsOneWidget);
-      expect(find.textContaining('§'), findsOneWidget);
     });
 
     testWidgets(

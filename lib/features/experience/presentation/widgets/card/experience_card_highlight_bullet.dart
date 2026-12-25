@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/utils/bidi.dart';
-import 'package:profile/shared/widgets/directional_icon.dart';
 
-/// One achievement under a role, marked with a short teal rule (the
-/// timeline spine's colour). Every highlight carries the same weight:
-/// none is singled out in a gold lead-in.
+/// One achievement under a role, marked with a short editorial rule in the
+/// timeline spine's colour. Every highlight carries the same weight.
 class HighlightBullet extends StatelessWidget {
   const HighlightBullet({super.key, required this.text});
 
@@ -19,13 +17,11 @@ class HighlightBullet extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: 4, end: 8),
-            child: DirIcon(
-              Icons.chevron_right_rounded,
-              size: 15,
-              color: context.sequenceLine,
-            ),
+          Container(
+            width: 11,
+            height: 1.5,
+            margin: const EdgeInsetsDirectional.only(top: 10, end: 10),
+            color: context.sequenceLine.withValues(alpha: 0.8),
           ),
           Expanded(
             child: Text(

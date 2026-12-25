@@ -27,59 +27,55 @@ class ProjectDossierCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
-        padding: EdgeInsets.all(isDesktop ? 12 : 10),
         decoration: BoxDecoration(
-          color: isDark
-              ? accentColor.withValues(alpha: 0.08)
-              : Colors.white.withValues(alpha: 0.90),
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(
-              color: (isDark ? accentColor : effectiveAccent)
-                  .withValues(alpha: isDark ? 0.32 : 0.45),
-              width: 1.1),
-          boxShadow: [
-            BoxShadow(
-              color: (isDark ? accentColor : effectiveAccent)
-                  .withValues(alpha: isDark ? 0.06 : 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 3),
-            ),
-          ],
+          color: context.cardGlass,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          border: Border.all(color: context.glassBorder),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.api_rounded, size: 12, color: effectiveAccent),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: effectiveAccent,
-                    fontSize: AppTypography.label,
-                    fontWeight: FontWeight.w900,
+        clipBehavior: Clip.antiAlias,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(width: 2.5, color: effectiveAccent),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(isDesktop ? 14 : 11),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: TextStyle(
+                          fontFamily: AppTypography.monoFont,
+                          color: effectiveAccent,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        value,
+                        style: TextStyle(
+                          color: context.onSurface,
+                          fontSize: AppTypography.body,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              value,
-              style: TextStyle(
-                color: context.onSurface,
-                fontSize: AppTypography.label,
-                height: 1.45,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// A bullet highlight row formatted with section prefix and colored category marker.
+/// A bullet highlight row formatted with an editorial gold dash and prefix.
 class ProjectHighlightRow extends StatelessWidget {
   final String highlight;
   final bool isDesktop;
@@ -94,7 +90,6 @@ class ProjectHighlightRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final colonIndex = highlight.indexOf(':');
     final hasColon = colonIndex != -1;
     final prefix = hasColon ? highlight.substring(0, colonIndex + 1) : '';
@@ -105,13 +100,11 @@ class ProjectHighlightRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '§ ',
-            style: TextStyle(
-              color: scheme.primary,
-              fontWeight: FontWeight.w900,
-              fontSize: AppTypography.label,
-            ),
+          Container(
+            width: 10,
+            height: 1.5,
+            margin: const EdgeInsetsDirectional.only(top: 7, end: 8),
+            color: context.accentText.withValues(alpha: 0.75),
           ),
           Expanded(
             child: Text.rich(
@@ -121,8 +114,8 @@ class ProjectHighlightRow extends StatelessWidget {
                     TextSpan(
                       text: '$prefix ',
                       style: TextStyle(
-                        color: isDark ? AppColors.goldSoft : AppColors.goldDeep,
-                        fontWeight: FontWeight.w800,
+                        color: context.accentText,
+                        fontWeight: FontWeight.w700,
                         fontSize: AppTypography.label,
                       ),
                     ),
@@ -131,7 +124,7 @@ class ProjectHighlightRow extends StatelessWidget {
                     style: TextStyle(
                       color: context.onSurface,
                       fontSize: AppTypography.label,
-                      height: 1.35,
+                      height: 1.4,
                     ),
                   ),
                 ],

@@ -153,15 +153,23 @@ class SkillList extends StatelessWidget {
                         MediaQuery.textScalerOf(context).scale(16) <= 22;
                     final width =
                         split ? (c.maxWidth - AppSpacing.xl) / 2 : c.maxWidth;
+                    final groupSkills = entries[idx].value;
+                    final lastRowStart = split
+                        ? (groupSkills.length - 1) -
+                            ((groupSkills.length - 1) % 2)
+                        : groupSkills.length - 1;
                     return Wrap(
                       spacing: AppSpacing.xl,
                       runSpacing: 0,
                       children: [
-                        for (final skill in entries[idx].value)
+                        for (var i = 0; i < groupSkills.length; i++)
                           SizedBox(
-                            key: ValueKey(skill.name),
+                            key: ValueKey(groupSkills[i].name),
                             width: width,
-                            child: _SkillRow(skill: skill),
+                            child: _SkillRow(
+                              skill: groupSkills[i],
+                              showDivider: i < lastRowStart,
+                            ),
                           ),
                       ],
                     );
@@ -177,9 +185,10 @@ class SkillList extends StatelessWidget {
 }
 
 class _SkillRow extends StatefulWidget {
-  const _SkillRow({required this.skill});
+  const _SkillRow({required this.skill, this.showDivider = true});
 
   final Skill skill;
+  final bool showDivider;
 
   @override
   State<_SkillRow> createState() => _SkillRowState();
@@ -192,6 +201,7 @@ class _SkillRowState extends State<_SkillRow> {
   Widget build(BuildContext context) {
     final skill = widget.skill;
     final reduce = AppMedia.reduceMotion(context);
+    final isDark = context.isDarkMode;
     final tagPreview =
         skill.tags.isNotEmpty ? skill.tags.take(2).join(' · ') : null;
 
@@ -205,16 +215,18 @@ class _SkillRowState extends State<_SkillRow> {
         if (_hovered) setState(() => _hovered = false);
       },
       child: Container(
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: context.divider)),
-        ),
+        decoration: widget.showDivider
+            ? BoxDecoration(
+                border: Border(bottom: BorderSide(color: context.divider)),
+              )
+            : null,
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: AnimatedContainer(
           duration: reduce ? Duration.zero : AppMotion.snap,
           curve: AppMotion.easeOutSnappy,
           decoration: BoxDecoration(
             color: _hovered ? context.tonalSurface : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadius.sm),
+            borderRadius: BorderRadius.circular(AppRadius.control),
           ),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.sm,
@@ -225,10 +237,30 @@ class _SkillRowState extends State<_SkillRow> {
             label: skill.name,
             subtitle: tagPreview,
             leading: ExcludeSemantics(
-              child: Icon(
-                skill.icon,
-                size: 18,
-                color: context.sequenceLine,
+              child: AnimatedContainer(
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: _hovered
+                      ? context.accentText
+                          .withValues(alpha: isDark ? 0.14 : 0.10)
+                      : context.tonalSurface,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: _hovered
+                        ? context.accentText
+                            .withValues(alpha: isDark ? 0.38 : 0.30)
+                        : context.divider,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  skill.icon,
+                  size: 16,
+                  color: _hovered ? context.accentText : context.sequenceLine,
+                ),
               ),
             ),
             children: [

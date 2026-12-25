@@ -77,13 +77,11 @@ class BulletList extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 3, right: 10),
-                        child: Icon(
-                          Icons.chevron_right_rounded,
-                          size: 16,
-                          color: context.sequenceLine,
-                        ),
+                      Container(
+                        width: 12,
+                        height: 1.5,
+                        margin: const EdgeInsets.only(top: 10, right: 12),
+                        color: context.accentText.withValues(alpha: 0.72),
                       ),
                       Expanded(
                         child: Text(

@@ -57,85 +57,108 @@ class _NavSectionRowState extends State<NavSectionRow> {
           curve: AppMotion.easeOutSnappy,
           child: InkWell(
             onTap: widget.onSelect,
-            borderRadius: BorderRadius.circular(AppRadius.smd),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             child: Container(
               constraints: const BoxConstraints(minHeight: 56),
               decoration: isActive
                   ? BoxDecoration(
                       color: here.withValues(alpha: isDark ? 0.10 : 0.08),
-                      borderRadius: BorderRadius.circular(AppRadius.smd),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                       border: Border.all(
                         color: here.withValues(alpha: isDark ? 0.30 : 0.24),
                       ),
                     )
                   : null,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.smd,
-                vertical: AppSpacing.smd,
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 32,
-                    child: Text(
-                      item.number,
-                      style: TextStyle(
-                        fontFamily: AppTypography.monoFont,
-                        fontSize: AppTypography.body,
-                        fontWeight:
-                            isActive ? FontWeight.w700 : FontWeight.w600,
-                        height: 1.45,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        color: isActive ? here : context.mutedText,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.title,
-                          style: TextStyle(
-                            fontSize: AppTypography.lead,
-                            fontWeight: FontWeight.w700,
-                            height: 1.3,
-                            color: isActive ? here : context.onSurface,
-                          ),
+              clipBehavior: isActive ? Clip.antiAlias : Clip.none,
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (isActive) Container(width: 2.5, color: here),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.smd,
+                          vertical: AppSpacing.smd,
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          item.subtitle,
-                          style: TextStyle(
-                            fontSize: AppTypography.label + 1,
-                            height: 1.4,
-                            color: context.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (isActive) ...[
-                    const SizedBox(width: AppSpacing.sm),
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        color: here.withValues(alpha: 0.18),
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: here,
-                          shape: BoxShape.circle,
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 32,
+                              child: Text(
+                                item.number,
+                                style: TextStyle(
+                                  fontFamily: AppTypography.monoFont,
+                                  fontSize: AppTypography.body,
+                                  fontWeight: isActive
+                                      ? FontWeight.w700
+                                      : FontWeight.w600,
+                                  height: 1.45,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                  color: isActive ? here : context.mutedText,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    item.title,
+                                    style: TextStyle(
+                                      fontSize: AppTypography.lead,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.3,
+                                      color:
+                                          isActive ? here : context.onSurface,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    item.subtitle,
+                                    style: TextStyle(
+                                      fontSize: AppTypography.label + 1,
+                                      height: 1.4,
+                                      color: context.mutedText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            if (isActive)
+                              Container(
+                                width: 14,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                  color: here.withValues(alpha: 0.18),
+                                  shape: BoxShape.circle,
+                                ),
+                                alignment: Alignment.center,
+                                child: Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: BoxDecoration(
+                                    color: here,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              )
+                            else
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                size: 16,
+                                color: context.mutedText.withValues(alpha: 0.5),
+                              ),
+                          ],
                         ),
                       ),
                     ),
                   ],
-                ],
+                ),
               ),
             ),
           ),

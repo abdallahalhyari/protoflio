@@ -127,7 +127,17 @@ class _WorkShowcaseState extends State<WorkShowcase> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (int i = 0; i < projects.length; i++) ...[
-                  if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
+                  if (i > 0 && safeIndex != i && safeIndex != i - 1)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: context.divider,
+                      ),
+                    )
+                  else if (i > 0)
+                    const SizedBox(height: AppSpacing.xs),
                   _WorkIndexRow(
                     key: ValueKey('work_rail_item_$i'),
                     node: _node(i),
@@ -257,8 +267,9 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
     final borderColor = _focused
         ? scheme.primary
         : (active
-            ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.34 : 0.28)
+            ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.36 : 0.28)
             : Colors.transparent);
+    final isDark = context.isDarkMode;
 
     return Semantics(
       button: true,
@@ -305,12 +316,20 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
                 constraints: const BoxConstraints(minHeight: 64),
                 decoration: BoxDecoration(
                   color: bgColor,
+                  gradient: active && isDark
+                      ? const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [AppColors.darkCardHover, AppColors.darkCard],
+                        )
+                      : null,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   // Constant width avoids layout reflow during state swaps.
                   border: Border.all(
                     color: borderColor,
                     width: 1.5,
                   ),
+                  boxShadow: active ? AppElevation.subtle(isDark) : null,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: IntrinsicHeight(
@@ -319,7 +338,7 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
                     children: [
                       AnimatedContainer(
                         duration: instant ? Duration.zero : AppMotion.snap,
-                        width: 3,
+                        width: 2.5,
                         color: active ? scheme.primary : Colors.transparent,
                       ),
                       Expanded(
@@ -418,6 +437,15 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
                                     letterSpacing: 0.4,
                                     color: context.sequenceLine,
                                   ),
+                                ),
+                              ] else if (active || _hovered) ...[
+                                const SizedBox(width: AppSpacing.xs),
+                                DirIcon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 14,
+                                  color: active
+                                      ? context.accentText
+                                      : context.mutedText,
                                 ),
                               ],
                             ],

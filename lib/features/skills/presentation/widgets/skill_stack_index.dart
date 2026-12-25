@@ -90,7 +90,13 @@ class SkillStackIndex extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < groups.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
+          if (i > 0 && groups[i] != active && groups[i - 1] != active)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Divider(height: 1, thickness: 1, color: context.divider),
+            )
+          else if (i > 0)
+            const SizedBox(height: AppSpacing.xs),
           _VerticalSkillRailItem(
             indexLabel: (i + 1).toString().padLeft(2, '0'),
             label: skillCategoryLabel(l10n, groups[i]),
@@ -292,8 +298,16 @@ class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
                 constraints: const BoxConstraints(minHeight: 52),
                 decoration: BoxDecoration(
                   color: bgColor,
+                  gradient: active && isDark
+                      ? const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [AppColors.darkCardHover, AppColors.darkCard],
+                        )
+                      : null,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(color: borderColor, width: 1.5),
+                  boxShadow: active ? AppElevation.subtle(isDark) : null,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: IntrinsicHeight(
@@ -302,7 +316,7 @@ class _VerticalSkillRailItemState extends State<_VerticalSkillRailItem> {
                     children: [
                       AnimatedContainer(
                         duration: reduceMotion ? Duration.zero : AppMotion.snap,
-                        width: 3,
+                        width: 2.5,
                         color: active ? scheme.primary : Colors.transparent,
                       ),
                       Expanded(
