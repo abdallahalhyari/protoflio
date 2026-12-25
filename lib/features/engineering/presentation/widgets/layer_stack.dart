@@ -39,10 +39,17 @@ class LayerStack extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: 3,
-              height: 14,
+              width: 2.5,
+              height: 16,
               decoration: BoxDecoration(
-                color: context.accentText,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    context.accentText,
+                    context.accentText.withValues(alpha: 0.25),
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(AppRadius.xxs),
               ),
             ),
@@ -187,14 +194,31 @@ class _LayerRow extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        'L$index',
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: context.accentText,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.tonalSurface,
+                          borderRadius: BorderRadius.circular(
+                            AppRadius.control - 2,
+                          ),
+                          border: Border.all(
+                            color: context.accentText.withValues(
+                              alpha: context.isDarkMode ? 0.34 : 0.28,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          'L$index',
+                          style: TextStyle(
+                            fontFamily: AppTypography.monoFont,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w700,
+                            color: context.accentText,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),

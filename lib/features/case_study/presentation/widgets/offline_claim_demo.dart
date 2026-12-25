@@ -3,6 +3,8 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/primary_button.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 enum _Phase { ready, offline, queued, synced }
 
@@ -47,7 +49,8 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
         ),
     };
     final connected = _phase == _Phase.ready || _phase == _Phase.synced;
-    final scheme = Theme.of(context).colorScheme;
+    final isDark = context.isDarkMode;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final color = connected ? context.sequenceLine : context.accentText;
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,9 +59,13 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
             header: true,
             child: Text(loc.claimDemoTitle,
                 style: TextStyle(
+                    fontFamily: AppTypography.headingFamily(rtl: rtl),
                     color: context.onSurface,
-                    fontWeight: FontWeight.w700,
-                    fontSize: AppTypography.title))),
+                    fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                    letterSpacing: rtl ? 0 : -0.35,
+                    fontSize:
+                        rtl ? AppTypography.title : AppTypography.title + 4,
+                    height: 1.15))),
         const SizedBox(height: AppSpacing.sm),
         Semantics(
             liveRegion: true,
@@ -89,16 +96,9 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
             )),
       ],
     );
-    final button = FilledButton.icon(
+    final button = PrimaryButton(
       key: const Key('claim_demo_action'),
-      style: FilledButton.styleFrom(
-          backgroundColor: scheme.primary,
-          foregroundColor: scheme.onPrimary,
-          padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md, vertical: AppSpacing.smd),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.control))),
+      size: PrimaryButtonSize.sm,
       onPressed: () {
         if (next == _Phase.offline) {
           Analytics.event('case_study_demo_start',
@@ -109,19 +109,31 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
         }
         setState(() => _phase = next);
       },
-      icon: Icon(icon, size: 18),
-      label: Text(action),
+      icon: icon,
+      label: action,
     );
+    Widget nodeMedallion(IconData glyph, Color glyphColor) => Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: glyphColor.withValues(alpha: isDark ? 0.12 : 0.08),
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: glyphColor.withValues(alpha: isDark ? 0.30 : 0.22),
+            ),
+          ),
+          alignment: Alignment.center,
+          child: Icon(glyph, size: 19, color: glyphColor),
+        );
     final route = ExcludeSemantics(
       child: SizedBox(
-          width: 168,
+          width: 184,
           child: Row(children: [
-            Icon(
+            nodeMedallion(
                 _phase == _Phase.queued
                     ? Icons.save_rounded
                     : Icons.phone_android_rounded,
-                size: 30,
-                color: context.onSurface),
+                context.onSurface),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
                 child: Stack(alignment: Alignment.center, children: [
@@ -129,7 +141,7 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
                 for (int i = 0; i < 6; i++)
                   Expanded(
                       child: Container(
-                          height: 2,
+                          height: 1.5,
                           margin: EdgeInsets.symmetric(
                               horizontal: connected ? 0 : 3),
                           color: connected ? color : context.mutedText)),
@@ -146,45 +158,60 @@ class _OfflineClaimDemoState extends State<OfflineClaimDemo> {
                     child: ColoredBox(
                         color: context.cardGlass,
                         child: Icon(Icons.description_rounded,
-                            color: color, size: 20))),
+                            color: color, size: 18))),
             ])),
             const SizedBox(width: AppSpacing.sm),
-            Icon(
+            nodeMedallion(
                 !connected
                     ? Icons.cloud_off_rounded
                     : _phase == _Phase.synced
                         ? Icons.cloud_done_rounded
                         : Icons.cloud_rounded,
-                size: 32,
-                color: color),
+                color),
           ])),
     );
-    return Container(
-      decoration: BoxDecoration(
+    return SpecularSpotlight(
+      borderRadius: AppRadius.card,
+      tint: color,
+      child: Container(
+        decoration: BoxDecoration(
           color: context.cardGlass,
-          borderRadius: BorderRadius.circular(AppRadius.card)),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: LayoutBuilder(builder: (context, box) {
-        if (box.maxWidth >= 720 &&
-            MediaQuery.textScalerOf(context).scale(16) <= 19) {
-          return Row(children: [
-            Expanded(child: details),
-            const SizedBox(width: AppSpacing.md),
-            route,
-            const SizedBox(width: AppSpacing.lg),
-            SizedBox(width: 218, child: button),
-          ]);
-        }
-        return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              details,
-              const SizedBox(height: AppSpacing.md),
-              Center(child: route),
-              const SizedBox(height: AppSpacing.md),
-              button,
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.55],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: context.glassBorder),
+          boxShadow:
+              isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
+        ),
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: LayoutBuilder(builder: (context, box) {
+          if (box.maxWidth >= 720 &&
+              MediaQuery.textScalerOf(context).scale(16) <= 19) {
+            return Row(children: [
+              Expanded(child: details),
+              const SizedBox(width: AppSpacing.md),
+              route,
+              const SizedBox(width: AppSpacing.lg),
+              SizedBox(width: 218, child: button),
             ]);
-      }),
+          }
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                details,
+                const SizedBox(height: AppSpacing.md),
+                Center(child: route),
+                const SizedBox(height: AppSpacing.md),
+                button,
+              ]);
+        }),
+      ),
     );
   }
 }

@@ -103,7 +103,9 @@ class ArchitectureDetails extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: context.tonalSurface,
-                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      borderRadius: BorderRadius.circular(
+                        AppRadius.control - 2,
+                      ),
                       border: Border.all(color: context.glassBorder),
                     ),
                     child: Text(
@@ -121,27 +123,38 @@ class ArchitectureDetails extends StatelessWidget {
           ),
           if (topic.technicalHighlights.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsetsDirectional.only(
-                start: AppSpacing.md,
-                top: 2,
-                bottom: 2,
-              ),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(color: context.sequenceLine, width: 2),
-                ),
-              ),
-              child: _English(
-                Text(
-                  topic.technicalHighlights.first,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    height: 1.5,
-                    color: context.onSurface.withValues(alpha: 0.9),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 2.5,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          context.sequenceLine,
+                          context.sequenceLine.withValues(alpha: 0.25),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: _English(
+                      Text(
+                        topic.technicalHighlights.first,
+                        style: TextStyle(
+                          fontSize: AppTypography.body,
+                          height: 1.5,
+                          color: context.onSurface.withValues(alpha: 0.9),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -165,19 +178,36 @@ class ArchitectureDetails extends StatelessWidget {
                 for (final item in topic.technicalHighlights)
                   _English(_Safeguard(text: item, style: body)),
                 if (topic.id == 'offline_first')
-                  TextButton.icon(
-                    onPressed: () {
-                      Analytics.event('cta_code_sample',
-                          params: {'sample': 'currency_cache'});
-                      launchUrl(Uri.parse(ProfileLinks.currencyCache),
-                          mode: LaunchMode.externalApplication);
-                    },
-                    icon: const Icon(Icons.code_rounded, size: 20),
-                    style: TextButton.styleFrom(
-                      foregroundColor: context.accentText,
-                      minimumSize: const Size(0, 48),
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Analytics.event('cta_code_sample',
+                            params: {'sample': 'currency_cache'});
+                        launchUrl(Uri.parse(ProfileLinks.currencyCache),
+                            mode: LaunchMode.externalApplication);
+                      },
+                      icon: Icon(
+                        Icons.code_rounded,
+                        size: 17,
+                        color: context.accentText,
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.onSurface,
+                        backgroundColor: context.tonalSurface,
+                        side: BorderSide(color: context.glassBorder),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control),
+                        ),
+                        minimumSize: const Size(0, 44),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                      ),
+                      label: Text(l10n.currencyCacheSample),
                     ),
-                    label: Text(l10n.currencyCacheSample),
                   ),
               ]),
         ],
@@ -207,17 +237,34 @@ class _Subhead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Semantics(
         header: true,
-        child: Text(
-          text,
-          style: TextStyle(
-            color: context.sequenceLine,
-            fontSize: AppTypography.label + 1,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.2,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 10,
+              height: 1.5,
+              margin: const EdgeInsetsDirectional.only(end: 8),
+              decoration: BoxDecoration(
+                color: context.accentText,
+                borderRadius: BorderRadius.circular(AppRadius.xxs),
+              ),
+            ),
+            Flexible(
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontFamily: AppTypography.monoFont,
+                  color: context.sequenceLine,
+                  fontSize: AppTypography.label,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

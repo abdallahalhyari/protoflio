@@ -74,17 +74,29 @@ class TechStepEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final layer = Padding(
-      padding: const EdgeInsets.only(top: 3),
-      child: Text(
-        step.layer,
-        style: TextStyle(
-          fontFamily: AppTypography.monoFont,
-          fontSize: AppTypography.label,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.6,
-          height: 1.3,
-          color: context.sequenceLine,
+    final isDark = context.isDarkMode;
+    final layer = Align(
+      alignment: AlignmentDirectional.topStart,
+      child: Container(
+        margin: const EdgeInsets.only(top: 1),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: context.tonalSurface,
+          borderRadius: BorderRadius.circular(AppRadius.control - 2),
+          border: Border.all(
+            color: context.sequenceLine.withValues(alpha: isDark ? 0.28 : 0.22),
+          ),
+        ),
+        child: Text(
+          step.layer,
+          style: TextStyle(
+            fontFamily: AppTypography.monoFont,
+            fontSize: AppTypography.label,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+            height: 1.25,
+            color: context.sequenceLine,
+          ),
         ),
       ),
     );

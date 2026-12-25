@@ -3,6 +3,7 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 enum _TelemetryStage { stream, mapper, batch, bloc }
@@ -77,7 +78,6 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
     final isDark = context.isDarkMode;
-    final scheme = Theme.of(context).colorScheme;
     final (_, indexLabel, title, icon, detail, nextAction) =
         _stages[_stage.index];
     final progress = (_stage.index + 1) / _stages.length;
@@ -85,11 +85,15 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
     final header = Row(
       children: [
         Container(
-          width: 30,
-          height: 30,
+          width: 32,
+          height: 32,
           decoration: BoxDecoration(
-            color: context.sequenceLine.withValues(alpha: isDark ? 0.16 : 0.12),
+            color: context.sequenceLine.withValues(alpha: isDark ? 0.14 : 0.10),
             shape: BoxShape.circle,
+            border: Border.all(
+              color:
+                  context.sequenceLine.withValues(alpha: isDark ? 0.32 : 0.24),
+            ),
           ),
           alignment: Alignment.center,
           child: Icon(icon, size: 16, color: context.sequenceLine),
@@ -110,28 +114,14 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       ],
     );
 
-    final actionButton = FilledButton.icon(
+    final actionButton = PrimaryButton(
       key: const Key('natring_demo_step_btn'),
+      size: PrimaryButtonSize.sm,
       onPressed: _advance,
-      icon: Icon(
-        _stage == _TelemetryStage.bloc
-            ? Icons.replay_rounded
-            : Icons.play_arrow_rounded,
-        size: 16,
-      ),
-      label: Text(nextAction),
-      style: FilledButton.styleFrom(
-        backgroundColor: scheme.primary,
-        foregroundColor: scheme.onPrimary,
-        minimumSize: const Size(0, 44),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.control),
-        ),
-      ),
+      icon: _stage == _TelemetryStage.bloc
+          ? Icons.replay_rounded
+          : Icons.play_arrow_rounded,
+      label: nextAction,
     );
 
     return SpecularSpotlight(
@@ -249,7 +239,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
             ClipRRect(
               borderRadius: BorderRadius.circular(AppRadius.xs),
               child: ColoredBox(
-                color: context.glassBorder,
+                color: context.progressTrack,
                 child: TweenAnimationBuilder<double>(
                   tween: Tween<double>(end: progress),
                   duration: reduce ? Duration.zero : AppMotion.snap,
@@ -259,30 +249,58 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
                     widthFactor: factor,
                     child: bar,
                   ),
-                  child: ColoredBox(
-                    color: context.sequenceLine,
-                    child: const SizedBox(height: 4),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: context.accentText,
+                      gradient: isDark
+                          ? const LinearGradient(
+                              colors: [AppColors.gold, AppColors.goldSoft],
+                            )
+                          : null,
+                    ),
+                    child: const SizedBox(height: 2.5),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.smd),
             Semantics(
               liveRegion: true,
               child: AnimatedSwitcher(
                 duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
                 switchInCurve: AppMotion.easeOutSnappy,
                 switchOutCurve: AppMotion.easeOutSnappy,
-                child: Align(
+                child: IntrinsicHeight(
                   key: ValueKey<_TelemetryStage>(_stage),
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    detail,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      height: 1.5,
-                      color: context.mutedText,
-                    ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        width: 2.5,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(AppRadius.xxs),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              context.sequenceLine,
+                              context.sequenceLine.withValues(alpha: 0.25),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          detail,
+                          style: TextStyle(
+                            fontSize: AppTypography.body,
+                            height: 1.5,
+                            color: context.mutedText,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
