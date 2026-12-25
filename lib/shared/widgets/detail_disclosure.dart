@@ -15,6 +15,9 @@ class DetailDisclosure extends StatefulWidget {
     this.subtitle,
     this.leading,
     this.trailingBadge,
+    this.onExpandedChanged,
+    this.onPressChanged,
+    this.scaleOnPress = true,
   });
 
   final String label;
@@ -29,6 +32,17 @@ class DetailDisclosure extends StatefulWidget {
 
   /// Optional compact trailing count or status badge before the chevron.
   final String? trailingBadge;
+
+  /// Notifies the parent when the disclosure opens or closes.
+  final ValueChanged<bool>? onExpandedChanged;
+
+  /// Notifies the parent when pointer press state changes, so an enclosing
+  /// card can own the press feedback without nesting controls.
+  final ValueChanged<bool>? onPressChanged;
+
+  /// Whether this widget applies its own subtle press scale. Set to false
+  /// when an enclosing container scales on press via [onPressChanged].
+  final bool scaleOnPress;
 
   @override
   State<DetailDisclosure> createState() => _DetailDisclosureState();
@@ -55,9 +69,16 @@ class _DetailDisclosureState extends State<DetailDisclosure>
   );
   late final _preview = ReverseAnimation(_progress);
 
+  void _setPressed(bool value) {
+    if (_pressed == value) return;
+    setState(() => _pressed = value);
+    widget.onPressChanged?.call(value);
+  }
+
   void _toggle() {
     _keyboard = HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
     setState(() => _open = !_open);
+    widget.onExpandedChanged?.call(_open);
     if (_keyboard || AppMedia.reduceMotion(context)) {
       _reveal.value = _open ? 1 : 0;
     } else if (_open) {
@@ -87,7 +108,7 @@ class _DetailDisclosureState extends State<DetailDisclosure>
           button: true,
           expanded: _open,
           child: AnimatedScale(
-            scale: !instant && _pressed ? 0.988 : 1.0,
+            scale: widget.scaleOnPress && !instant && _pressed ? 0.988 : 1.0,
             duration: instant
                 ? Duration.zero
                 : (_pressed ? AppMotion.micro : AppMotion.xs),
@@ -102,11 +123,11 @@ class _DetailDisclosureState extends State<DetailDisclosure>
               child: InkWell(
                 onTapDown: (d) {
                   if (d.kind != PointerDeviceKind.unknown) {
-                    setState(() => _pressed = true);
+                    _setPressed(true);
                   }
                 },
-                onTapUp: (_) => setState(() => _pressed = false),
-                onTapCancel: () => setState(() => _pressed = false),
+                onTapUp: (_) => _setPressed(false),
+                onTapCancel: () => _setPressed(false),
                 onHover: (hovered) {
                   if (_hovered != hovered) setState(() => _hovered = hovered);
                 },

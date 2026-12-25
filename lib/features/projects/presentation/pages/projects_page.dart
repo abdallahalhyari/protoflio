@@ -5,7 +5,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/projects/presentation/widgets/featured_demo_card.dart';
 import 'package:profile/features/projects/presentation/widgets/interactive_project_card.dart';
-import 'package:profile/features/projects/presentation/widgets/work_showcase.dart';
+import 'package:profile/features/projects/presentation/widgets/work_gallery.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
@@ -35,10 +35,8 @@ class _ProjectsPageState extends State<ProjectsPage>
   @override
   bool get wantKeepAlive => true;
 
-  /// Below this content width the showcase falls back to a stacked column.
-  static const double _showcaseMinWidth = 820;
-
-  int _selectedIndex = 0;
+  /// Below this content width the gallery falls back to a stacked column.
+  static const double _galleryMinWidth = 820;
 
   @override
   Widget build(BuildContext context) {
@@ -63,17 +61,13 @@ class _ProjectsPageState extends State<ProjectsPage>
         const SizedBox(height: AppSpacing.sectionContent),
         LayoutBuilder(
           builder: (context, constraints) {
-            final useShowcase = isDesktop &&
+            final useGallery = isDesktop &&
                 !widget.isContinuousMobile &&
-                constraints.maxWidth >= _showcaseMinWidth &&
+                constraints.maxWidth >= _galleryMinWidth &&
                 MediaQuery.textScalerOf(context).scale(14) <= 21;
 
-            if (useShowcase) {
-              return WorkShowcase(
-                projects: projects,
-                selectedIndex: _selectedIndex,
-                onSelect: (index) => setState(() => _selectedIndex = index),
-              );
+            if (useGallery) {
+              return WorkGallery(projects: projects);
             }
 
             return Column(

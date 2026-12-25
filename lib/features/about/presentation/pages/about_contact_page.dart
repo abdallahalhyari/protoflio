@@ -17,7 +17,6 @@ import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
-import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Contact actions and a short profile, split into sections on phones.
@@ -107,7 +106,10 @@ class _AboutContactPageState extends State<AboutContactPage>
         _animateCheck = !keyboard && !AppMedia.reduceMotion(context);
       });
     }
-    _copyReset = Timer(AppMotion.toast, () => setState(() => _copied = false));
+    _copyReset = Timer(AppMotion.toast, () {
+      if (!mounted) return;
+      setState(() => _copied = false);
+    });
     unawaited(SemanticsService.sendAnnouncement(
       View.of(context),
       AppLocalizations.of(context)!.copiedToClipboard(ProfileLinks.email),
@@ -132,6 +134,9 @@ class _AboutContactPageState extends State<AboutContactPage>
             _ => CredentialSheetPart.full,
           };
 
+    final entranceVisible =
+        widget.isContinuousMobile || PageActivity.isActiveOf(context);
+
     return Focus(
       focusNode: _focusNode,
       child: ScrollableAppScreenShell(
@@ -155,20 +160,16 @@ class _AboutContactPageState extends State<AboutContactPage>
               ),
               const SizedBox(height: AppSpacing.sectionContent),
             ],
-            StaggeredEntrance(
-              isVisible:
-                  widget.isContinuousMobile || PageActivity.isActiveOf(context),
-              delayMs: 50,
-              child: CredentialSheet(
-                part: part,
-                isDesktop: isDesktop,
-                onSendEmail: () => unawaited(_openMail()),
-                onCopyEmail: _copyEmail,
-                copied: _copied,
-                animateCheck: _animateCheck,
-                onOpenUrl: (url) => unawaited(_open(url)),
-                onOpenCv: () => unawaited(CvService.open(context)),
-              ),
+            CredentialSheet(
+              part: part,
+              isDesktop: isDesktop,
+              entranceVisible: entranceVisible,
+              onSendEmail: () => unawaited(_openMail()),
+              onCopyEmail: _copyEmail,
+              copied: _copied,
+              animateCheck: _animateCheck,
+              onOpenUrl: (url) => unawaited(_open(url)),
+              onOpenCv: () => unawaited(CvService.open(context)),
             ),
             const SizedBox(height: AppSpacing.xxl),
           ],

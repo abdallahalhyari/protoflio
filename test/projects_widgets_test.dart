@@ -1,7 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/rendering.dart' show SemanticsAction;
-import 'package:flutter_animate/flutter_animate.dart' show Animate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_data.dart';
@@ -248,139 +246,27 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 250));
 
-      expect(find.byKey(const Key('projects_showcase')), findsOneWidget);
-      expect(find.byKey(const Key('work_index_rail')), findsOneWidget);
-      expect(find.byKey(const Key('work_showcase_stage')), findsOneWidget);
+      expect(find.byKey(const Key('work_gallery')), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        expect(find.byKey(ValueKey('work_gallery_card_$i')), findsOneWidget);
+      }
 
-      final railRect = tester.getRect(find.byKey(const Key('work_index_rail')));
-      final stageRect =
-          tester.getRect(find.byKey(const Key('work_showcase_stage')));
-      expect(stageRect.left, greaterThan(railRect.right));
+      // First row renders two cards side by side at equal height.
+      final firstRect =
+          tester.getRect(find.byKey(const ValueKey('work_gallery_card_0')));
+      final secondRect =
+          tester.getRect(find.byKey(const ValueKey('work_gallery_card_1')));
+      expect(secondRect.left, greaterThan(firstRect.right));
+      expect(secondRect.height, closeTo(firstRect.height, 1.0));
 
-      expect(find.text('Problem'), findsOneWidget);
-      expect(find.text('My role'), findsOneWidget);
-      expect(find.text('System'), findsNothing);
-      final details = find.text('Technical details');
-      await tester.ensureVisible(details);
-      await tester.tap(details);
-      await tester.pumpAndSettle();
-      expect(find.text('System'), findsOneWidget);
-      expect(find.text('01 / 05'), findsOneWidget);
-
-      // Select second project from the rail.
-      await tester.tap(find.byKey(const ValueKey('work_rail_item_1')));
-      await tester.pumpAndSettle();
-      expect(find.text('02 / 05'), findsOneWidget);
-      expect(find.textContaining('hospital and university'), findsWidgets);
-      expect(find.text('System'), findsNothing);
-      expect(details, findsOneWidget);
-
-      // Select live Jordan ERP demo from the rail.
-      await tester.tap(find.byKey(const Key('work_rail_item_demo')));
-      await tester.pumpAndSettle();
-      expect(find.text('05 / 05'), findsOneWidget);
+      // All four case studies + the full-width Mizan ERP demo are immediately present.
+      expect(find.text('NatHealth'), findsOneWidget);
+      expect(find.text('ESKADENIA Software'), findsOneWidget);
       expect(find.byKey(const Key('featured_demo_jordan_erp')), findsOneWidget);
-      expect(find.text('Mizan ERP'), findsNWidgets(2));
-
-      // Next wraps cleanly back to 01 / 05.
-      await tester.tap(find.byKey(const Key('work_next_btn')));
-      await tester.pumpAndSettle();
-      expect(find.text('01 / 05'), findsOneWidget);
+      expect(find.text('Mizan ERP'), findsOneWidget);
+      expect(find.byType(ReadCaseStudyCta), findsNWidgets(4));
       expect(tester.takeException(), isNull);
     });
-
-    testWidgets(
-        'Work rail exposes tap semantics and keyboard focus follows selection',
-        (tester) async {
-      tester.view.physicalSize = const Size(1280, 720);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final handle = tester.ensureSemantics();
-      try {
-        await tester.pumpWidget(
-            _wrap(const ProjectsPage(), const Size(1280, 720), false));
-        await tester.pumpAndSettle();
-        for (final suffix in ['0', '1', '2', '3', 'demo']) {
-          final item = find.byKey(ValueKey('work_rail_item_$suffix'));
-          expect(
-              tester
-                  .getSemantics(item)
-                  .getSemanticsData()
-                  .hasAction(SemanticsAction.tap),
-              isTrue);
-        }
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.pump();
-        for (final (key, index) in [
-          (LogicalKeyboardKey.arrowDown, 2),
-          (LogicalKeyboardKey.enter, 2),
-          (LogicalKeyboardKey.end, 5),
-          (LogicalKeyboardKey.enter, 5),
-          (LogicalKeyboardKey.arrowDown, 1),
-          (LogicalKeyboardKey.arrowUp, 5),
-          (LogicalKeyboardKey.home, 1),
-        ]) {
-          await tester.sendKeyEvent(key);
-          await tester.pump();
-          expect(find.text('0$index / 05'), findsOneWidget);
-          expect(FocusManager.instance.primaryFocus?.debugLabel,
-              'Work item ${index - 1}');
-          expect(find.byType(Animate), findsNothing);
-        }
-        await tester.tap(find.byKey(const Key('work_rail_item_2')));
-        await tester.pumpAndSettle();
-        expect(FocusManager.instance.primaryFocus?.debugLabel, 'Work item 2');
-        await tester.sendKeyEvent(LogicalKeyboardKey.end);
-        await tester.pump();
-        expect(find.text('05 / 05'), findsOneWidget);
-        expect(FocusManager.instance.primaryFocus?.debugLabel, 'Work item 4');
-      } finally {
-        handle.dispose();
-      }
-    });
-
-    for (final reduced in [false, true]) {
-      testWidgets(
-          'Work pointer motion, short viewport and rapid selection, reduced=$reduced',
-          (tester) async {
-        const size = Size(1280, 720);
-        tester.view.physicalSize = size;
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.reset);
-        await tester.pumpWidget(_wrap(
-            MediaQuery(
-                data: MediaQueryData(size: size, disableAnimations: reduced),
-                child: const ProjectsPage()),
-            size,
-            false));
-        await tester.pumpAndSettle();
-        final study = tester.getRect(find.byType(ReadCaseStudyCta));
-        expect(
-            study.bottom, lessThan(tester.getTopLeft(find.text('Problem')).dy));
-        expect(study.bottom, lessThan(size.height - 60));
-        await tester.tap(find.byKey(const Key('work_rail_item_demo')));
-        await tester.pump();
-        final animation = tester.widget<Animate>(find.byType(Animate));
-        expect(animation.duration,
-            reduced ? AppMotion.reducedFade : AppMotion.snap);
-        final stage = find.byKey(const Key("work_showcase_stage"));
-        expect(
-            tester.getTopLeft(find.byType(FeaturedDemoCard)).dy -
-                tester.getTopLeft(stage).dy,
-            closeTo(reduced ? 0 : 6, 0.1));
-        expect(
-            tester
-                .getBottomLeft(find.byKey(const Key('jordan_erp_launch_btn')))
-                .dy,
-            lessThan(610));
-        await tester.pump(const Duration(milliseconds: 40));
-        await tester.tap(find.byKey(const Key('work_rail_item_1')));
-        await tester.pump();
-        expect(find.byType(Animate), findsNothing);
-        expect(find.byType(FeaturedDemoCard), findsNothing);
-        expect(find.text('02 / 05'), findsOneWidget);
-      });
-    }
 
     testWidgets('ProjectsPage mobile stacks the projects in one column',
         (tester) async {

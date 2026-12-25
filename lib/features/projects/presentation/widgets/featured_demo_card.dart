@@ -190,39 +190,43 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
     Widget option(bool ar) {
       final selected = ar == arabic;
       final label = ar ? loc.demoPreviewAr : loc.demoPreviewEn;
-      return Semantics(
-        selected: selected,
-        label: label,
-        child: TextButton(
-          key: ValueKey(ar ? 'preview_ar' : 'preview_en'),
-          style: TextButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.control - 2),
+      return MergeSemantics(
+        child: Semantics(
+          selected: selected,
+          label: label,
+          child: TextButton(
+            key: ValueKey(ar ? 'preview_ar' : 'preview_en'),
+            style: TextButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control - 2),
+              ),
+              minimumSize: const Size(0, 44),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              backgroundColor:
+                  selected ? context.cardGlass : Colors.transparent,
+              foregroundColor:
+                  selected ? context.accentText : context.mutedText,
+              side: BorderSide(
+                color: selected
+                    ? context.accentText.withValues(alpha: 0.42)
+                    : Colors.transparent,
+              ),
+              animationDuration: instant ? Duration.zero : AppMotion.micro,
             ),
-            minimumSize: const Size(0, 44),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            backgroundColor: selected ? context.cardGlass : Colors.transparent,
-            foregroundColor: selected ? context.accentText : context.mutedText,
-            side: BorderSide(
-              color: selected
-                  ? context.accentText.withValues(alpha: 0.42)
-                  : Colors.transparent,
-            ),
-            animationDuration: instant ? Duration.zero : AppMotion.micro,
-          ),
-          onPressed: () {
-            if (selected) return;
-            setState(() {
-              _keyboard =
-                  HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
-              _arabic = ar;
-            });
-          },
-          child: ExcludeSemantics(
-            child: Text(
-              ar ? 'العربية' : 'English',
-              style: TextStyle(
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            onPressed: () {
+              if (selected) return;
+              setState(() {
+                _keyboard =
+                    HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
+                _arabic = ar;
+              });
+            },
+            child: ExcludeSemantics(
+              child: Text(
+                ar ? 'العربية' : 'English',
+                style: TextStyle(
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
             ),
           ),

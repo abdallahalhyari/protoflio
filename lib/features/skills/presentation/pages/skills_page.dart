@@ -9,10 +9,9 @@ import 'package:profile/features/skills/domain/repositories/skill_repository.dar
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_list.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
+import 'package:profile/features/skills/presentation/widgets/skills_spotlight_studio.dart';
 
 class SkillsPage extends StatelessWidget {
   final bool isContinuousMobile;
@@ -57,73 +56,6 @@ class _SkillsPageViewState extends State<_SkillsPageView>
   @override
   bool get wantKeepAlive => true;
 
-  final Map<String, GlobalKey> _groupKeys = {
-    for (final c in kSkillStackOrder) c: GlobalKey(debugLabel: 'skills_$c'),
-  };
-  final GlobalKey _listViewport = GlobalKey(debugLabel: 'skills_list');
-  String? _active;
-
-  final ScrollController _listController = ScrollController();
-
-  void _jumpTo(String group) {
-    final ctx = _groupKeys[group]?.currentContext;
-    final reduced = AppMedia.reduceMotion(context);
-    setState(() => _active = group);
-    if (ctx == null) return;
-    // Paged layouts scroll only the list: ensureVisible would also move the
-    // page pager and start a page turn. The continuous phone layout has no
-    // list of its own, so there the outer scroll is the right one.
-    if (!_listController.hasClients) {
-      Scrollable.ensureVisible(
-        ctx,
-        // A little below the top, clear of the phone app bar.
-        alignment: 0.1,
-        duration: reduced ? Duration.zero : AppMotion.sm,
-        curve: AppMotion.easeOutSnappy,
-      );
-      return;
-    }
-    final viewport = _listViewport.currentContext?.findRenderObject();
-    final box = ctx.findRenderObject();
-    if (viewport is! RenderBox || box is! RenderBox) return;
-    final delta = box.localToGlobal(Offset.zero).dy -
-        viewport.localToGlobal(Offset.zero).dy;
-    final target = (_listController.offset + delta).clamp(
-      0.0,
-      _listController.position.maxScrollExtent,
-    );
-    if (reduced) {
-      _listController.jumpTo(target);
-      return;
-    }
-    _listController.animateTo(
-      target,
-      duration: AppMotion.sm,
-      curve: AppMotion.easeOutSnappy,
-    );
-  }
-
-  /// The lit group follows the list: the last heading that has reached the
-  /// top of the list viewport.
-  void _trackActive(List<String> present) {
-    final viewport = _listViewport.currentContext?.findRenderObject();
-    if (viewport is! RenderBox || !viewport.hasSize) return;
-    final top = viewport.localToGlobal(Offset.zero).dy;
-    String? current = present.isEmpty ? null : present.first;
-    for (final g in present) {
-      final box = _groupKeys[g]?.currentContext?.findRenderObject();
-      if (box is! RenderBox || !box.hasSize) continue;
-      if (box.localToGlobal(Offset.zero).dy - top <= 32) current = g;
-    }
-    if (current != _active) setState(() => _active = current);
-  }
-
-  @override
-  void dispose() {
-    _listController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context); // AutomaticKeepAliveClientMixin requirement
@@ -132,9 +64,8 @@ class _SkillsPageViewState extends State<_SkillsPageView>
     return BlocBuilder<SkillsFilterBloc, SkillsFilterState>(
       builder: (context, state) {
         final displayedSkills = state.filteredSkills;
-        final selectedCategory = state.selectedCategory;
 
-        final Widget content = displayedSkills.isEmpty
+        final Widget studio = displayedSkills.isEmpty
             ? SkillsEmptyState(
                 key: const ValueKey('skills_empty'),
                 query: state.searchQuery,
@@ -144,35 +75,19 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                       .add(const SkillsFilterReset());
                 },
               )
-            : SkillList(
-                key: ValueKey('skills_list_$selectedCategory'),
+            : SkillsSpotlightStudio(
                 skills: displayedSkills,
+                selectedCategory: state.selectedCategory,
+                categoryCounts: state.categoryCounts,
+                totalCount: state.allSkills.length,
                 isDesktop: isDesktop,
-                order: kSkillStackOrder,
-                groupKeys: _groupKeys,
+                isContinuousMobile: widget.isContinuousMobile,
+                onSelectCategory: (category) {
+                  context
+                      .read<SkillsFilterBloc>()
+                      .add(SkillCategorySelected(category));
+                },
               );
-
-        final counts = <String, int>{};
-        for (final s in displayedSkills) {
-          counts[s.category] = (counts[s.category] ?? 0) + 1;
-        }
-        final present = [
-          for (final c in kSkillStackOrder)
-            if (counts.containsKey(c)) c,
-        ];
-        final active = present.contains(_active)
-            ? _active
-            : (present.isEmpty ? null : present.first);
-        // Desktop renders all 6 domain plates in a full-width 2-column Bento
-        // Capability Matrix; mobile/narrow uses compact horizontal jump chips.
-        final showJumpChips = !isDesktop || widget.isContinuousMobile;
-        final index = SkillStackIndex(
-          groups: present,
-          counts: counts,
-          active: active,
-          onSelect: _jumpTo,
-          horizontal: true,
-        );
 
         return AppScreenShell(
           maxWidth: kSectionMaxWidth,
@@ -184,38 +99,17 @@ class _SkillsPageViewState extends State<_SkillsPageView>
             children: [
               SkillsHeader(isDesktop: isDesktop),
               const SizedBox(height: AppSpacing.sectionContent),
-              if (widget.isContinuousMobile) ...[
-                index,
-                const SizedBox(height: AppSpacing.lg),
-                content,
-              ] else ...[
-                if (showJumpChips) ...[
-                  index,
-                  const SizedBox(height: AppSpacing.lg),
-                ],
+              if (widget.isContinuousMobile)
+                studio
+              else
                 Expanded(
-                  child: NotificationListener<ScrollNotification>(
-                    onNotification: (_) {
-                      if (showJumpChips) _trackActive(present);
-                      return false;
-                    },
-                    child: SingleChildScrollView(
-                      key: _listViewport,
-                      controller: _listController,
-                      physics: const ClampingScrollPhysics(),
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                        child: StaggeredEntrance(
-                          isVisible: widget.isContinuousMobile ||
-                              PageActivity.isActiveOf(context),
-                          delayMs: 50,
-                          child: content,
-                        ),
-                      ),
-                    ),
+                  child: StaggeredEntrance(
+                    isVisible: widget.isContinuousMobile ||
+                        PageActivity.isActiveOf(context),
+                    delayMs: 50,
+                    child: studio,
                   ),
                 ),
-              ],
             ],
           ),
         );

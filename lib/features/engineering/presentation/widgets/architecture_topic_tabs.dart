@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
@@ -17,11 +18,17 @@ class ArchitectureTopicTabs extends StatefulWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelectTopic;
 
+  /// Optional callback invoked instead of [onSelectTopic] when the selection
+  /// was initiated from the keyboard (arrow keys, Home/End, or Enter/Space),
+  /// allowing the parent to cut immediately with zero transition animation.
+  final ValueChanged<int>? onKeyboardSelectTopic;
+
   /// When true, renders a numbered vertical index rail.
   final bool vertical;
 
   /// When true (desktop Blueprint Studio layout), renders a sleek horizontal
-  /// numbered topic strip with pinned `01 / 07` prev/next controls.
+  /// numbered topic strip with pinned `01 / 07` prev/next controls and
+  /// instant arrow-key navigation.
   final bool horizontalStrip;
 
   const ArchitectureTopicTabs({
@@ -29,6 +36,7 @@ class ArchitectureTopicTabs extends StatefulWidget {
     required this.topics,
     required this.selectedIndex,
     required this.onSelectTopic,
+    this.onKeyboardSelectTopic,
     this.vertical = false,
     this.horizontalStrip = false,
   });
@@ -39,15 +47,30 @@ class ArchitectureTopicTabs extends StatefulWidget {
 
 class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
   final Map<int, GlobalKey> _pillKeys = {};
+  final Map<int, FocusNode> _pillFocusNodes = {};
 
   GlobalKey _keyFor(int i) =>
       _pillKeys.putIfAbsent(i, () => GlobalKey(debugLabel: 'arch_strip_$i'));
+
+  FocusNode _focusNodeFor(int i) => _pillFocusNodes.putIfAbsent(
+        i,
+        () => FocusNode(debugLabel: 'arch_strip_focus_$i'),
+      );
+
+  @override
+  void dispose() {
+    for (final node in _pillFocusNodes.values) {
+      node.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(ArchitectureTopicTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.horizontalStrip &&
         widget.selectedIndex != oldWidget.selectedIndex) {
+      final instant = HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         final ctx = _pillKeys[widget.selectedIndex]?.currentContext;
@@ -55,12 +78,29 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
         Scrollable.ensureVisible(
           ctx,
           alignment: 0.35,
-          duration:
-              AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
+          duration: (instant || AppMedia.reduceMotion(context))
+              ? Duration.zero
+              : AppMotion.snap,
           curve: AppMotion.easeOutSnappy,
         );
       });
     }
+  }
+
+  void _select(int index, {required bool keyboard}) {
+    if (keyboard && widget.onKeyboardSelectTopic != null) {
+      widget.onKeyboardSelectTopic!(index);
+    } else {
+      widget.onSelectTopic(index);
+    }
+  }
+
+  void _stepByKeyboard(int index) {
+    final total = widget.topics.length;
+    if (total == 0) return;
+    final target = ((index % total) + total) % total;
+    _focusNodeFor(target).requestFocus();
+    _select(target, keyboard: true);
   }
 
   @override
@@ -69,6 +109,7 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
     if (topics.isEmpty) return const SizedBox.shrink();
     final total = topics.length;
     final safe = widget.selectedIndex.clamp(0, total - 1);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final pos = ltrAlways(
       context,
       '${(safe + 1).toString().padLeft(2, '0')} / '
@@ -79,7 +120,6 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
     final progress = Text(
       pos,
       style: TextStyle(
-        fontFamily: AppTypography.monoFont,
         fontSize: AppTypography.caption,
         fontWeight: FontWeight.w600,
         color: context.mutedText,
@@ -88,34 +128,49 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
     );
 
     if (widget.horizontalStrip) {
+      final forwardKey =
+          isRtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight;
+      final backwardKey =
+          isRtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft;
+
       return Container(
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           color: context.cardGlass,
           borderRadius: BorderRadius.circular(AppRadius.card),
           border: Border.all(color: context.glassBorder),
-          boxShadow: AppElevation.subtle(context.isDarkMode),
         ),
         child: Row(
           children: [
             Expanded(
-              child: EdgeFadeScroller(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (int i = 0; i < total; i++) ...[
-                      if (i > 0) const SizedBox(width: 4),
-                      KeyedSubtree(
-                        key: _keyFor(i),
-                        child: _BlueprintStripPill(
-                          index: i,
-                          topic: topics[i],
-                          isSelected: safe == i,
-                          onTap: () => widget.onSelectTopic(i),
+              child: CallbackShortcuts(
+                bindings: <ShortcutActivator, VoidCallback>{
+                  SingleActivator(forwardKey): () => _stepByKeyboard(safe + 1),
+                  SingleActivator(backwardKey): () => _stepByKeyboard(safe - 1),
+                  const SingleActivator(LogicalKeyboardKey.home): () =>
+                      _stepByKeyboard(0),
+                  const SingleActivator(LogicalKeyboardKey.end): () =>
+                      _stepByKeyboard(total - 1),
+                },
+                child: EdgeFadeScroller(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (int i = 0; i < total; i++) ...[
+                        if (i > 0) const SizedBox(width: AppSpacing.xs),
+                        KeyedSubtree(
+                          key: _keyFor(i),
+                          child: _BlueprintStripPill(
+                            index: i,
+                            topic: topics[i],
+                            isSelected: safe == i,
+                            focusNode: _focusNodeFor(i),
+                            onTap: (keyboard) => _select(i, keyboard: keyboard),
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -130,13 +185,19 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
             _RailStepBtn(
               tooltip: l10n.previousTopic,
               icon: Icons.arrow_back_rounded,
-              onPressed: () => widget.onSelectTopic((safe - 1 + total) % total),
+              onPressed: (keyboard) => _select(
+                (safe - 1 + total) % total,
+                keyboard: keyboard,
+              ),
             ),
             const SizedBox(width: AppSpacing.xs),
             _RailStepBtn(
               tooltip: l10n.nextTopic,
               icon: Icons.arrow_forward_rounded,
-              onPressed: () => widget.onSelectTopic((safe + 1) % total),
+              onPressed: (keyboard) => _select(
+                (safe + 1) % total,
+                keyboard: keyboard,
+              ),
             ),
           ],
         ),
@@ -175,9 +236,11 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
                                   child: Text(
                                     '${i + 1}',
                                     style: TextStyle(
-                                      fontFamily: AppTypography.monoFont,
                                       fontSize: AppTypography.label,
                                       color: context.mutedText,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
                                     ),
                                   ),
                                 ),
@@ -196,24 +259,28 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
                       padding:
                           const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                       side: BorderSide(
-                          color: controller.isOpen
-                              ? context.sequenceLine
-                              : context.glassBorderStrong),
+                        color: controller.isOpen
+                            ? context.sequenceLine
+                            : context.glassBorderStrong,
+                      ),
                       shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.control)),
+                        borderRadius: BorderRadius.circular(AppRadius.control),
+                      ),
                     ),
                     child: Row(
                       children: [
                         Expanded(
-                            child: Wrap(
-                          spacing: AppSpacing.sm,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [Text(l10n.engineeringTopic), progress],
-                        )),
-                        Icon(controller.isOpen
-                            ? Icons.expand_less_rounded
-                            : Icons.expand_more_rounded),
+                          child: Wrap(
+                            spacing: AppSpacing.sm,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [Text(l10n.engineeringTopic), progress],
+                          ),
+                        ),
+                        Icon(
+                          controller.isOpen
+                              ? Icons.expand_less_rounded
+                              : Icons.expand_more_rounded,
+                        ),
                       ],
                     ),
                   ),
@@ -223,13 +290,19 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
         _RailStepBtn(
           tooltip: l10n.previousTopic,
           icon: Icons.arrow_back_rounded,
-          onPressed: () => widget.onSelectTopic((safe - 1 + total) % total),
+          onPressed: (keyboard) => _select(
+            (safe - 1 + total) % total,
+            keyboard: keyboard,
+          ),
         ),
         const SizedBox(width: AppSpacing.xs + 2),
         _RailStepBtn(
           tooltip: l10n.nextTopic,
           icon: Icons.arrow_forward_rounded,
-          onPressed: () => widget.onSelectTopic((safe + 1) % total),
+          onPressed: (keyboard) => _select(
+            (safe + 1) % total,
+            keyboard: keyboard,
+          ),
         ),
       ],
     );
@@ -265,13 +338,15 @@ class _BlueprintStripPill extends StatefulWidget {
     required this.index,
     required this.topic,
     required this.isSelected,
+    required this.focusNode,
     required this.onTap,
   });
 
   final int index;
   final ArchitectureTopic topic;
   final bool isSelected;
-  final VoidCallback onTap;
+  final FocusNode focusNode;
+  final ValueChanged<bool> onTap;
 
   @override
   State<_BlueprintStripPill> createState() => _BlueprintStripPillState();
@@ -281,6 +356,7 @@ class _BlueprintStripPillState extends State<_BlueprintStripPill> {
   bool _hovered = false;
   bool _focused = false;
   bool _pressed = false;
+  bool _sawPointerDown = false;
 
   @override
   Widget build(BuildContext context) {
@@ -315,21 +391,32 @@ class _BlueprintStripPillState extends State<_BlueprintStripPill> {
           child: Material(
             type: MaterialType.transparency,
             child: InkWell(
-              onTap: widget.onTap,
+              focusNode: widget.focusNode,
+              onTap: () {
+                final keyboard = !_sawPointerDown;
+                _sawPointerDown = false;
+                widget.onTap(keyboard);
+              },
               onFocusChange: (f) => setState(() => _focused = f),
-              onTapDown: (_) => setState(() => _pressed = true),
+              onTapDown: (_) {
+                _sawPointerDown = true;
+                setState(() => _pressed = true);
+              },
               onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
+              onTapCancel: () {
+                _sawPointerDown = false;
+                setState(() => _pressed = false);
+              },
               borderRadius: BorderRadius.circular(AppRadius.control),
               hoverColor: Colors.transparent,
               child: ExcludeSemantics(
                 child: AnimatedContainer(
-                  duration: reduce ? Duration.zero : AppMotion.snap,
+                  duration: reduce ? Duration.zero : AppMotion.chipHover,
                   curve: AppMotion.easeOutSnappy,
                   constraints: const BoxConstraints(minHeight: 44),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
-                    vertical: 10,
+                    vertical: 9,
                   ),
                   decoration: BoxDecoration(
                     color: active
@@ -345,36 +432,66 @@ class _BlueprintStripPillState extends State<_BlueprintStripPill> {
                           ? scheme.primary
                           : (active
                               ? context.accentText
-                                  .withValues(alpha: isDark ? 0.45 : 0.36)
+                                  .withValues(alpha: isDark ? 0.44 : 0.34)
                               : Colors.transparent),
+                      width: _focused ? 1.5 : 1.0,
                     ),
                   ),
-                  child: Row(
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        numLabel,
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color:
-                              active ? context.accentText : context.subtleText,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: AppTypography.body,
-                          fontWeight:
-                              active ? FontWeight.w700 : FontWeight.w500,
-                          color: active
-                              ? context.onSurface
-                              : (_hovered
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            numLabel,
+                            style: TextStyle(
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w700,
+                              color: active
+                                  ? context.accentText
+                                  : context.mutedText,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: AppTypography.body,
+                              fontWeight:
+                                  active ? FontWeight.w700 : FontWeight.w500,
+                              color: active
                                   ? context.onSurface
-                                  : context.mutedText),
+                                  : (_hovered
+                                      ? context.onSurface
+                                      : context.mutedText),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      AnimatedOpacity(
+                        opacity: active ? 1.0 : 0.0,
+                        duration: reduce ? Duration.zero : AppMotion.chipHover,
+                        curve: AppMotion.easeOutSnappy,
+                        child: AnimatedScale(
+                          scale: active ? 1.0 : 0.9,
+                          duration:
+                              reduce ? Duration.zero : AppMotion.chipHover,
+                          curve: AppMotion.easeOutSnappy,
+                          child: Container(
+                            width: 18,
+                            height: 2,
+                            decoration: BoxDecoration(
+                              color: context.accentText,
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.hairline),
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -428,7 +545,7 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
     final borderColor = _focused
         ? scheme.primary
         : (active
-            ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.34 : 0.28)
+            ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.36 : 0.28)
             : Colors.transparent);
 
     return Semantics(
@@ -463,25 +580,13 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
               hoverColor: Colors.transparent,
               child: ExcludeSemantics(
                 child: AnimatedContainer(
-                  duration: reduce ? Duration.zero : AppMotion.snap,
+                  duration: reduce ? Duration.zero : AppMotion.chipHover,
                   curve: AppMotion.easeOutSnappy,
                   constraints: const BoxConstraints(minHeight: 54),
                   decoration: BoxDecoration(
                     color: bgColor,
-                    gradient: active && context.isDarkMode
-                        ? const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.darkCardHover,
-                              AppColors.darkCard,
-                            ],
-                          )
-                        : null,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                     border: Border.all(color: borderColor, width: 1.5),
-                    boxShadow:
-                        active ? AppElevation.subtle(context.isDarkMode) : null,
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: IntrinsicHeight(
@@ -489,7 +594,8 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         AnimatedContainer(
-                          duration: reduce ? Duration.zero : AppMotion.snap,
+                          duration:
+                              reduce ? Duration.zero : AppMotion.chipHover,
                           width: 2.5,
                           color: active ? scheme.primary : Colors.transparent,
                         ),
@@ -508,7 +614,6 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                                   child: Text(
                                     numLabel,
                                     style: TextStyle(
-                                      fontFamily: AppTypography.monoFont,
                                       fontSize: AppTypography.caption,
                                       fontWeight: FontWeight.w700,
                                       color: active
@@ -531,7 +636,6 @@ class _ArchitectureRailRowState extends State<_ArchitectureRailRow> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                          fontFamily: AppTypography.monoFont,
                                           fontSize: AppTypography.label,
                                           fontWeight: FontWeight.w600,
                                           color: active
@@ -596,7 +700,7 @@ class _RailStepBtn extends StatefulWidget {
 
   final String tooltip;
   final IconData icon;
-  final VoidCallback onPressed;
+  final ValueChanged<bool> onPressed;
 
   @override
   State<_RailStepBtn> createState() => _RailStepBtnState();
@@ -606,6 +710,7 @@ class _RailStepBtnState extends State<_RailStepBtn> {
   bool _hovered = false;
   bool _focused = false;
   bool _pressed = false;
+  bool _sawPointerDown = false;
 
   @override
   Widget build(BuildContext context) {
@@ -628,10 +733,10 @@ class _RailStepBtnState extends State<_RailStepBtn> {
           if (_hovered) setState(() => _hovered = false);
         },
         child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.96 : 1.0,
+          scale: !reduce && _pressed ? 0.97 : 1.0,
           duration: reduce
               ? Duration.zero
-              : (_pressed ? AppMotion.xs : AppMotion.micro),
+              : (_pressed ? AppMotion.micro : AppMotion.xs),
           curve: AppMotion.easeOutSnappy,
           child: Material(
             color: _hovered ? context.tonalSurfaceHover : context.tonalSurface,
@@ -643,16 +748,26 @@ class _RailStepBtnState extends State<_RailStepBtn> {
                     : (_hovered
                         ? context.accentText.withValues(alpha: 0.45)
                         : context.glassBorderStrong),
-                width: 1.5,
+                width: _focused ? 1.5 : 1.0,
               ),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: widget.onPressed,
+              onTap: () {
+                final keyboard = !_sawPointerDown;
+                _sawPointerDown = false;
+                widget.onPressed(keyboard);
+              },
               onFocusChange: (f) => setState(() => _focused = f),
-              onTapDown: (_) => setState(() => _pressed = true),
+              onTapDown: (_) {
+                _sawPointerDown = true;
+                setState(() => _pressed = true);
+              },
               onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
+              onTapCancel: () {
+                _sawPointerDown = false;
+                setState(() => _pressed = false);
+              },
               hoverColor: Colors.transparent,
               child: SizedBox(
                 width: 44,
@@ -661,7 +776,7 @@ class _RailStepBtnState extends State<_RailStepBtn> {
                   child: AnimatedSlide(
                     offset:
                         _hovered && !reduce ? Offset(nudge, 0) : Offset.zero,
-                    duration: reduce ? Duration.zero : AppMotion.snap,
+                    duration: reduce ? Duration.zero : AppMotion.chipHover,
                     curve: AppMotion.easeOutSnappy,
                     child: DirIcon(
                       widget.icon,
