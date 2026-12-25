@@ -188,6 +188,13 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                     alpha: context.isDarkMode ? 0.14 : 0.10,
                                   )
                                 : Colors.transparent,
+                            border: Border.all(
+                              color: _open
+                                  ? context.accentText.withValues(
+                                      alpha: context.isDarkMode ? 0.38 : 0.28,
+                                    )
+                                  : context.divider,
+                            ),
                           ),
                           alignment: Alignment.center,
                           child: AnimatedRotation(

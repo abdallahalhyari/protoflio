@@ -20,6 +20,7 @@ class ProjectTitleSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -30,11 +31,14 @@ class ProjectTitleSection extends StatelessWidget {
           child: Text(
             localizedProjectName(loc, project),
             style: TextStyle(
-              fontFamily: AppTypography.displayFont,
+              fontFamily: AppTypography.headingFamily(rtl: rtl),
               color: context.onSurface,
-              fontSize: isDesktop ? 38 : 28,
-              fontWeight: FontWeight.w900,
-              height: 1.05,
+              fontSize: isDesktop
+                  ? (rtl ? AppTypography.projectTitle : AppTypography.display)
+                  : (rtl ? AppTypography.heading : AppTypography.projectTitle),
+              fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+              letterSpacing: rtl ? 0 : -0.6,
+              height: rtl ? 1.18 : 1.06,
             ),
           ),
         ),

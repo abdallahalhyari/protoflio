@@ -11,7 +11,7 @@
   <meta name="description" content="Abdallah Alhyari builds Flutter and Android mobile systems: ISO-7816 NFC smart-card claims, NatRing BLE telemetry, and modular hospital apps.">
   <meta name="author" content="Abdallah Alhyari">
   <meta name="keywords" content="Abdallah Alhyari, Senior Flutter Engineer, Senior Android Developer, Kotlin, BLE Wearable Telemetry, Live ECG, NFC ISO-7816 APDU, SQLCipher, Offline-First Architecture, WorkManager, BLoC, JWT Security, Mobile Solutions Architect, Amman Jordan, Brno Czech Republic">
-  <meta name="theme-color" content="#090D14">
+  <meta name="theme-color" content="#101112">
   <meta name="color-scheme" content="dark light">
 
   <!-- Search Engine Directives -->
@@ -330,8 +330,11 @@
       width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
       background: radial-gradient(ellipse 80% 82% at 32.5% 26%, #B6A18A, #746252 52%, #2A2727);
       overflow: hidden; border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(230, 204, 158, 0.42);
       position: relative; margin-bottom: 42px;
+    }
+    #boot-loader.light .boot-photo {
+      border-color: rgba(29, 30, 31, 0.10);
     }
     .boot-photo img, .boot-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     @keyframes cover-rise {
@@ -389,7 +392,7 @@
     }
     .boot-progress::after {
       content: ""; position: absolute; top: 0; bottom: 0; width: 30%;
-      background: var(--boot-line);
+      background: var(--boot-accent);
       animation: boot-sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes boot-sweep {

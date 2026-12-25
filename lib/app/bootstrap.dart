@@ -18,7 +18,11 @@ import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens/colors.dart';
+import 'package:profile/core/theme/tokens/elevation.dart';
 import 'package:profile/core/theme/tokens/motion.dart';
+import 'package:profile/core/theme/tokens/radius.dart';
+import 'package:profile/core/theme/tokens/typography.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
 
 const _themePrefsKey = ThemeBloc.prefsKey;
 const _localePrefsKey = LocaleBloc.prefsKey;
@@ -265,25 +269,25 @@ class _StartupLoadingScreenState extends State<_StartupLoadingScreen>
   Widget build(BuildContext context) {
     final theme = AppTheme.dark();
     final accent = AppColors.gold;
-    final panelBorder = Colors.white.withValues(alpha: 0.12);
+    final panelBorder = AppColors.goldSoft.withValues(alpha: 0.24);
 
     return Theme(
       data: theme,
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Material(
-          color: AppColors.ink950,
+          color: AppColors.darkSurface,
           child: DecoratedBox(
             decoration: const BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment(0, -0.16),
-                radius: 1.1,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.darkCanvas,
-                  AppColors.darkSurface,
-                  AppColors.ink950,
+                  AppColors.stageDarkStart,
+                  AppColors.stageDarkMid,
+                  AppColors.stageDarkEnd,
                 ],
-                stops: [0.0, 0.52, 1.0],
+                stops: [0.0, 0.48, 1.0],
               ),
             ),
             child: Center(
@@ -293,62 +297,30 @@ class _StartupLoadingScreenState extends State<_StartupLoadingScreen>
                   scale: _scale,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 28,
-                      vertical: 24,
+                      horizontal: 32,
+                      vertical: 28,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.02),
-                      borderRadius: BorderRadius.circular(22),
+                      color: AppColors.darkCard,
+                      borderRadius: BorderRadius.circular(AppRadius.container),
                       border: Border.all(color: panelBorder),
-                      boxShadow: [
-                        BoxShadow(
-                          color: accent.withValues(alpha: 0.22),
-                          blurRadius: 36,
-                          spreadRadius: 4,
-                        ),
-                      ],
+                      boxShadow: AppElevation.modal(true),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          width: 52,
-                          height: 52,
-                          margin: const EdgeInsets.only(bottom: 16),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            gradient: const LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                AppColors.gold,
-                                AppColors.goldDeep,
-                                AppColors.teal,
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.gold.withValues(alpha: 0.40),
-                                blurRadius: 20,
-                              ),
-                            ],
-                          ),
-                          child: const Center(
-                            child: Text(
-                              'A',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 16),
+                          child: SignatureMark(),
                         ),
-                        Text(
+                        const Text(
                           'Abdallah Alhyari',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                          style: TextStyle(
+                            fontFamily: AppTypography.editorialFont,
+                            fontSize: AppTypography.projectTitle,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: -0.5,
+                            color: AppColors.ivory,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -356,15 +328,15 @@ class _StartupLoadingScreenState extends State<_StartupLoadingScreen>
                           'Senior mobile engineer, Flutter & Android',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: AppColors.goldSoft,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 22),
                         SizedBox(
                           width: 220,
                           child: LinearProgressIndicator(
-                            minHeight: 3,
-                            borderRadius: BorderRadius.circular(999),
+                            minHeight: 2,
+                            borderRadius: BorderRadius.circular(AppRadius.xxs),
                             backgroundColor:
                                 Colors.white.withValues(alpha: 0.08),
                             valueColor: AlwaysStoppedAnimation<Color>(accent),
@@ -374,7 +346,7 @@ class _StartupLoadingScreenState extends State<_StartupLoadingScreen>
                         Text(
                           'Loading portfolio…',
                           style: theme.textTheme.labelLarge?.copyWith(
-                            color: Colors.white.withValues(alpha: 0.7),
+                            color: AppColors.ivory.withValues(alpha: 0.65),
                           ),
                         ),
                       ],
@@ -431,11 +403,12 @@ class _StartupErrorScreen extends StatelessWidget {
                     vertical: 28,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.02),
-                    borderRadius: BorderRadius.circular(22),
+                    color: AppColors.darkCard,
+                    borderRadius: BorderRadius.circular(AppRadius.container),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.12),
+                      color: AppColors.ivory.withValues(alpha: 0.14),
                     ),
+                    boxShadow: AppElevation.modal(true),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -457,11 +430,13 @@ class _StartupErrorScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 18),
-                      Text(
+                      const Text(
                         'Startup failed',
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
+                        style: TextStyle(
+                          fontFamily: AppTypography.editorialFont,
+                          fontSize: AppTypography.heading,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.ivory,
                         ),
                       ),
                       const SizedBox(height: 8),

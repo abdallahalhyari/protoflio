@@ -197,7 +197,7 @@ class _GlassToastContent extends StatelessWidget {
       child: ExcludeSemantics(
         child: Center(
           child: ConditionalBlur(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             child: Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,
@@ -205,18 +205,11 @@ class _GlassToastContent extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: context.glassSurface,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.control),
                 border: Border.all(
-                  color: accent.withValues(alpha: 0.65),
-                  width: 1.2,
+                  color: accent.withValues(alpha: 0.55),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+                boxShadow: AppElevation.floating(isDark),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -265,21 +258,14 @@ class _CornerActionToast extends StatelessWidget {
       container: true,
       liveRegion: true,
       child: ConditionalBlur(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         child: Container(
-          padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
+          padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
           decoration: BoxDecoration(
             color: context.glassSurface,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            border: Border.all(color: accent.withValues(alpha: 0.55)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black
-                    .withValues(alpha: context.isDarkMode ? 0.34 : 0.12),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(AppRadius.control),
+            border: Border.all(color: accent.withValues(alpha: 0.45)),
+            boxShadow: AppElevation.floating(context.isDarkMode),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -310,7 +296,7 @@ class _CornerActionToast extends StatelessWidget {
                     vertical: AppSpacing.sm,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                 ),
                 child: Text(
