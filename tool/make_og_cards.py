@@ -11,19 +11,19 @@ study's own tags and forwards people to `/#work/<slug>`. Re-run after
 changing a title, summary, headline metric, artwork or the headshot.
 """
 import html
+import json
 import os
 
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
 STUDIES = {
-    'nathealth': ('NatHealth Mobile Suite', '< 1s',
-                  'contactless smart-card verification'),
-    'eskadenia': ('E-Learning & Healthcare Enterprise Suite', '60 FPS',
-                  'on dense hospital data tables'),
-    'solutions': ('Loyalty Rewards & Ephemeral Social Media Apps', '4.7+',
-                  'average App Store & Play rating'),
-    # No measured figure for this role: the card states what was built.
+    'nathealth': ('NatHealth Mobile Suite', None,
+                  'ISO-7816 NFC smart-card claims and NatRing BLE telemetry'),
+    'eskadenia': ('E-Learning & Healthcare Enterprise Suite', None,
+                  'Modular MVVM Flutter refactor for hospital and university platforms'),
+    'solutions': ('Loyalty Rewards & Ephemeral Social Media Apps', None,
+                  'Shared Flutter design system and hardware-accelerated video stories'),
     'fais': ('M-Commerce & Media-Streaming Clients', None,
              'Checkout that is safe to retry, and streaming that keeps playing'),
 }
@@ -31,14 +31,14 @@ DISPLAY = 'fonts/Tenada.ttf'  # the name only, as on the site's cover
 SANS = 'fonts/ReadexPro.ttf'     # everything else (variable weight)
 
 # The site's dark theme (lib/core/theme/tokens/colors.dart).
-INK_TOP = (13, 19, 27)       # stageDarkStart
-INK = (11, 16, 24)           # darkCanvas
-INK_BOTTOM = (9, 14, 20)     # stageDarkEnd
-GOLD = (191, 153, 66)        # dark-theme primary, as on the cover's surname
-GOLD_SOFT = (227, 203, 142)  # goldSoft, figures on ink
+INK_TOP = (12, 17, 27)       # stageDarkStart
+INK = (9, 13, 20)            # darkCanvas
+INK_BOTTOM = (7, 10, 16)     # stageDarkEnd
+GOLD = (201, 162, 67)        # brushed champagne gold, as on the cover's surname
+GOLD_SOFT = (232, 206, 136)  # goldSoft, figures on obsidian
 TEXT = (255, 255, 255)
-MUTED = (186, 188, 191)      # white at 72% on ink (mutedText)
-RULE = (42, 52, 66)          # glassBorderStrong on ink
+MUTED = (186, 188, 191)      # white at 72% on obsidian (mutedText)
+RULE = (42, 52, 66)          # glassBorderStrong on obsidian
 
 
 def sans(size, weight='Regular'):
@@ -120,11 +120,26 @@ def home_card():
     img = ink_background()
     d = ImageDraw.Draw(img)
 
-    # Portrait: the photo at its own proportions on a white print with a
-    # hairline edge, as beside the cover's statement.
-    # The cut-out has a transparent backdrop; the print is white.
+    # Portrait: transparent cutout on a subtle studio-lit slate backdrop,
+    # matching the cover's ProfilePanel pedestal.
     cut = Image.open('assets/my_image.webp').convert('RGBA')
-    photo = Image.new('RGBA', cut.size, (255, 255, 255, 255))
+    cw, ch = cut.size
+    photo = Image.new('RGBA', (cw, ch))
+    px = photo.load()
+    cx, cy = cw * 0.5, ch * 0.32
+    max_r = max(cw, ch) * 0.78
+    c0, c1 = (36, 50, 74), (17, 25, 35)  # AppColors.ink800 -> AppColors.darkCard
+    for y in range(ch):
+        dy = y - cy
+        for x in range(cw):
+            dx = x - cx
+            t = min(1.0, ((dx * dx + dy * dy) ** 0.5) / max_r)
+            px[x, y] = (
+                round(c0[0] + (c1[0] - c0[0]) * t),
+                round(c0[1] + (c1[1] - c0[1]) * t),
+                round(c0[2] + (c1[2] - c0[2]) * t),
+                255,
+            )
     photo = Image.alpha_composite(photo, cut).convert('RGB')
     ph = 486
     pw = round(photo.width * ph / photo.height)
@@ -142,7 +157,7 @@ def home_card():
     d.text((x, 118), 'ABDALLAH', font=name, fill=TEXT)
     d.text((x, 208), 'ALHYARI', font=name, fill=GOLD)
     d.text((x, 338), 'Senior mobile engineer, Flutter & Android',
-           font=sans(36, 'SemiBold'), fill=TEXT)
+           font=sans(30, 'SemiBold'), fill=TEXT)
     y = 394
     for line in wrap(d, 'Available now for remote and contract work. '
                         'On-site in Brno from February 2027.', sans(26), 560):
@@ -154,19 +169,14 @@ def home_card():
 
 
 SUMMARIES = {
-    'nathealth': 'NFC smart-card healthcare suite for Jordan\'s largest '
-                 'health-insurance TPA: card verification in under a second, '
-                 'claims that survive connectivity drops, zero security '
-                 'breaches.',
-    'eskadenia': 'Incremental MVVM refactor of hospital and university apps: '
-                 '60 FPS on dense data tables, 35% fewer crashes, zero '
-                 'downtime across four enterprise platforms.',
-    'solutions': 'Two consumer apps shipped on schedule: a hardware-'
-                 'accelerated camera pipeline, a shared design system, a 4.7+ '
-                 'store rating and 40% faster feature turnaround.',
-    'fais': 'Idempotent m-commerce checkout and resilient media streaming: '
-            'higher checkout completion and fewer support tickets for failed '
-            'orders.',
+    'nathealth': 'ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing '
+                 'BLE biometric telemetry with hardware-bound JWT security.',
+    'eskadenia': 'Hospital and university apps rebuilt module by module into '
+                 'decoupled MVVM Flutter packages with DevTools profiling.',
+    'solutions': 'Loyalty rewards and ephemeral video stories built on a '
+                 'shared Flutter design system and background media isolates.',
+    'fais': 'Safer checkout retries helped more shoppers complete orders and '
+            'reduced support tickets. Playback diagnostics helped resolve buffering during live streams.',
 }
 
 PAGE = """<!DOCTYPE html>
@@ -178,8 +188,11 @@ PAGE = """<!DOCTYPE html>
   <title>{title} — case study by Abdallah Alhyari</title>
   <meta name="description" content="{summary}">
   <link rel="canonical" href="{url}">
+  <meta name="author" content="Abdallah Alhyari">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Abdallah Alhyari — Senior mobile engineer, Flutter &amp; Android">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Abdallah Alhyari">
   <meta property="og:title" content="{title} — case study">
   <meta property="og:description" content="{summary}">
   <meta property="og:url" content="{url}">
@@ -189,13 +202,16 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{alt}">
-  <meta name="theme-color" content="#0B1018">
+  <script type="application/ld+json">{breadcrumb}</script>
+  <script type="application/ld+json">{schema}</script>
+  <meta name="theme-color" content="#090D14">
   <style>
-    html, body {{ margin: 0; height: 100%; background: #0B1018; color: #E2E8F0;
+    html, body {{ margin: 0; height: 100%; background: #090D14; color: #E2E8F0;
       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
     main {{ min-height: 100%; display: grid; place-items: center; padding: 24px;
       box-sizing: border-box; text-align: center; }}
-    a {{ color: #E3CB8E; }}
+    article {{ max-width: 60ch; }}
+    a {{ color: #E8CE88; }}
   </style>
   <script>
     // People go straight to the case study; crawlers read the tags above.
@@ -204,7 +220,12 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
   <main>
-    <p>Opening the <a href="/#work/{slug}">{title} case study</a>…</p>
+    <article>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <p><a href="/#work/{slug}">Open interactive case study</a></p>
+      <p><a href="/#case-study-{slug}">Read the project summary by Abdallah Alhyari</a></p>
+    </article>
   </main>
 </body>
 </html>
@@ -213,13 +234,55 @@ PAGE = """<!DOCTYPE html>
 
 def share_page(slug, title, metric, caption):
     esc = lambda s: html.escape(s, quote=True)
+    url = f'https://alhyari.web.app/work/{slug}/'
+    image = f'https://alhyari.web.app/og/{slug}.jpg'
+    schema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': url,
+        'url': url,
+        'headline': title,
+        'description': SUMMARIES[slug],
+        'author': {
+            '@type': 'Person',
+            '@id': 'https://alhyari.web.app/#person',
+            'name': 'Abdallah Alhyari',
+            'url': 'https://alhyari.web.app/',
+        },
+        'image': image,
+    }
+    breadcrumb = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': 'https://alhyari.web.app/',
+            },
+            {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Work',
+                'item': 'https://alhyari.web.app/#work',
+            },
+            {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': title,
+                'item': url,
+            },
+        ],
+    }
     out = PAGE.format(
+        schema=json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c'),
+        breadcrumb=json.dumps(breadcrumb, ensure_ascii=False).replace('<', r'\u003c'),
         slug=slug,
         title=esc(title),
         summary=esc(SUMMARIES[slug]),
         alt=esc(f'{title}: {metric} {caption}' if metric else f'{title}: {caption}'),
-        url=f'https://alhyari.web.app/work/{slug}/',
-        image=f'https://alhyari.web.app/og/{slug}.jpg',
+        url=url, image=image,
     )
     os.makedirs(f'web/work/{slug}', exist_ok=True)
     with open(f'web/work/{slug}/index.html', 'w', encoding='utf-8') as f:

@@ -1,5 +1,6 @@
-// Executive Portfolio PWA Service Worker (Cache-First + Stale-While-Revalidate)
-const CACHE_NAME = 'alhyari-portfolio-v1';
+// Only cache resources from this portfolio. App code has stable filenames
+// across releases and must be revalidated as a unit, including WASM.
+const CACHE_NAME = 'alhyari-portfolio-v2';
 
 const STATIC_ASSETS = [
   './',
@@ -14,11 +15,9 @@ const STATIC_ASSETS = [
   './assets/fonts/ShareTechMono-Regular.ttf',
   './assets/fonts/MaterialIcons-Regular.otf',
   './assets/assets/my_image.webp',
-  './assets/assets/hat.webp',
   './assets/assets/data/projects.json',
   './assets/assets/data/skills.json',
   './assets/assets/data/experience.json',
-  './assets/assets/data/hats.json',
   './assets/assets/data/education.json',
   './assets/assets/data/certifications.json',
 ];
@@ -26,7 +25,8 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll(STATIC_ASSETS.map(path =>
+        new Request(path, {cache: 'no-cache'})));
     }).then(() => self.skipWaiting())
   );
 });
@@ -36,7 +36,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('alhyari-portfolio-') && key !== CACHE_NAME) {
             return caches.delete(key);
           }
         })
@@ -46,54 +46,34 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Ignore non-GET requests or browser extension requests
-  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
-    return;
-  }
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      request.headers.has('range')) return;
 
-  const url = new URL(event.request.url);
-
-  // Cache-First strategy for WASM modules, CanvasKit binaries, TTF fonts, and WebP images
-  if (
-    url.pathname.endsWith('.wasm') ||
-    url.pathname.endsWith('.ttf') ||
-    url.pathname.endsWith('.woff2') ||
-    url.pathname.endsWith('.webp') ||
-    url.pathname.includes('/canvaskit/')
-  ) {
-    event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return networkResponse;
-        });
-      })
-    );
-    return;
-  }
-
-  // Stale-While-Revalidate for HTML, JSON data, and JavaScript chunks
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      }).catch(() => cachedResponse);
-
-      return cachedResponse || fetchPromise;
-    })
-  );
+  const image = /\.(?:webp|png|ico)$/i.test(url.pathname);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (image) {
+      const saved = await cache.match(request);
+      if (saved) return saved;
+    }
+    let response;
+    try {
+      // Revalidate even if an older deployment marked this URL immutable.
+      response = await fetch(request, {cache: image ? 'default' : 'no-cache'});
+    } catch (error) {
+      const saved = await cache.match(request);
+      if (saved) return saved;
+      if (request.mode === 'navigate') {
+        const shell = await cache.match('./index.html');
+        if (shell) return shell;
+      }
+      throw error;
+    }
+    if (response.status === 200 && !response.redirected) {
+      event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+    }
+    return response;
+  })());
 });

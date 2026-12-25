@@ -109,7 +109,7 @@ Build-flag notes:
 - `--wasm` compiles Dart to WebAssembly instead of JavaScript, delivering near-native performance and faster initial load times.
 - `--tree-shake-icons` drops unused MaterialIcons glyphs from the icon font (usually cuts ~80–90% of the icon-font bytes).
 - `--no-source-maps` keeps the release payload lean; drop it if you need to debug production stack traces.
-- `patch_flutter_js.js` patches the generated bundle for Lighthouse best-practices compliance (disables the SW, uses local CanvasKit, injects `.part.js` prefetch tags).
+- `patch_flutter_js.js` configures local CanvasKit and disables the legacy Flutter worker. The portfolio registers its own worker. Flutter loads deferred JavaScript only when needed.
 - iOS release build should ship Impeller (default on stable). No extra flag needed.
 
 Configuration lives in `firebase.json` (single hosting target: `alhyari`) and `.firebaserc` (default project `testfirestore-9b0b0` — the project's default Hosting site of the same name exists but is unused/undeletable; deploys don't target it).
@@ -119,5 +119,5 @@ CI/CD: `.github/workflows/flutter-ci.yml` runs format-check + analyze + test + b
 ## Contact
 
 - Email: alhyariabdallh@gmail.com
-- LinkedIn: [in/abdallah-alhyari](https://www.linkedin.com/in/abdallah-alhyari-0294791a0/)
+- LinkedIn: [in/abdallah-alhyari](https://www.linkedin.com/in/abdallah-alhyari-95b915201/)
 - GitHub: [@abdallahalhyari](https://github.com/abdallahalhyari)

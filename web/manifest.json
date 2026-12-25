@@ -4,9 +4,9 @@
     "start_url": ".",
     "scope": ".",
     "display": "standalone",
-    "background_color": "#0B101D",
-    "theme_color": "#0B101D",
-    "description": "Portfolio of Abdallah Alhyari — Senior Mobile Engineer (Flutter / Android). NFC, JWT, healthcare, enterprise.",
+    "background_color": "#090D14",
+    "theme_color": "#090D14",
+    "description": "Portfolio of Abdallah Alhyari — Senior Mobile Engineer (Flutter & Android). NFC smart cards, BLE wearables, SQLCipher, and JWT security.",
     "prefer_related_applications": false,
     "categories": ["portfolio", "productivity", "business"],
     "lang": "en",
@@ -45,7 +45,7 @@
         {
             "name": "Engineering Systems Architecture",
             "short_name": "Engineering",
-            "description": "NFC, offline-first sync, and security blueprints",
+            "description": "NFC, BLE telemetry, and security blueprints",
             "url": "./#engineering",
             "icons": [{ "src": "icons/Icon-192.png", "sizes": "192x192" }]
         },
