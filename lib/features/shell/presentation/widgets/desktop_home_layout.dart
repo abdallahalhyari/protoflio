@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_scroll_interceptor.dart';
 import 'package:profile/features/shell/presentation/widgets/magazine_page_transformer.dart';
@@ -98,8 +99,9 @@ class DesktopHomeLayout extends StatelessWidget {
                         !isPageTransitioning.value;
                     final start = AlignmentDirectional.centerStart
                         .resolve(Directionality.of(context));
+                    final isDark = context.isDarkMode;
                     return SizedBox(
-                      height: 2,
+                      height: 2.5,
                       child: RepaintBoundary(
                         child: TweenAnimationBuilder<double>(
                           key: const Key('section_progress'),
@@ -113,8 +115,21 @@ class DesktopHomeLayout extends StatelessWidget {
                             alignment: start,
                             child: child,
                           ),
-                          child: ColoredBox(
-                              color: Theme.of(context).colorScheme.primary),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? AppColors.goldSoft
+                                  : AppColors.goldDeep,
+                              gradient: isDark
+                                  ? const LinearGradient(
+                                      colors: [
+                                        AppColors.gold,
+                                        AppColors.goldSoft,
+                                      ],
+                                    )
+                                  : null,
+                            ),
+                          ),
                         ),
                       ),
                     );

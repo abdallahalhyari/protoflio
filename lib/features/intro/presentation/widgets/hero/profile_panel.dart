@@ -39,7 +39,7 @@ class ProfilePanel extends StatelessWidget {
         tint: Colors.white,
         radius: 300,
         intensity: isDark ? 0.10 : 0.12,
-        showTopRim: false,
+        showTopRim: isWide,
         child: CustomPaint(
           painter: const _Antenna(),
           child: RetryingAssetImage(

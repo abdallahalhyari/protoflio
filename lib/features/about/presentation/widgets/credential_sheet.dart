@@ -14,6 +14,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
@@ -107,7 +108,6 @@ class _Reach extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
     final tracks = context.read<ContactRepository?>()?.getInquiryTracks() ??
         const <InquiryTrack>[];
     String draftName(InquiryTrack track) => switch (track.title) {
@@ -121,6 +121,21 @@ class _Reach extends StatelessWidget {
     final headingSize = isDesktop
         ? (rtl ? AppTypography.heading : 36.0)
         : (rtl ? AppTypography.title : 28.0);
+    final controlShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+    );
+    final utilityBtnStyle = OutlinedButton.styleFrom(
+      minimumSize: const Size(0, 44),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      backgroundColor: context.tonalSurface,
+      foregroundColor: context.onSurface,
+      side: BorderSide(color: context.glassBorder),
+      shape: controlShape,
+      textStyle: const TextStyle(
+        fontSize: AppTypography.body,
+        fontWeight: FontWeight.w600,
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,35 +167,56 @@ class _Reach extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            FilledButton.icon(
+            PrimaryButton(
+              label: l10n.contactSendEmailBtn,
+              icon: Icons.send_rounded,
               onPressed: onSendEmail,
-              icon: const Icon(Icons.send_rounded, size: 16),
-              label: Text(l10n.contactSendEmailBtn),
-              style: FilledButton.styleFrom(
-                backgroundColor: scheme.primary,
-                foregroundColor: scheme.onPrimary,
-                minimumSize: const Size(0, 48),
-                visualDensity: VisualDensity.standard,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                textStyle: const TextStyle(
-                  fontSize: AppTypography.body,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
             ),
             if (tracks.isNotEmpty)
               MenuAnchor(
+                style: MenuStyle(
+                  backgroundColor: WidgetStatePropertyAll(context.modalSurface),
+                  surfaceTintColor:
+                      const WidgetStatePropertyAll(Colors.transparent),
+                  elevation: const WidgetStatePropertyAll(12),
+                  padding: const WidgetStatePropertyAll(
+                    EdgeInsets.symmetric(vertical: 6),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      side: BorderSide(color: context.glassBorder),
+                    ),
+                  ),
+                ),
                 menuChildren: [
                   for (final track in tracks)
                     MenuItemButton(
-                      leadingIcon: Icon(track.icon, size: 18),
+                      style: MenuItemButton.styleFrom(
+                        foregroundColor: context.onSurface,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+                      ),
+                      leadingIcon: Icon(
+                        track.icon,
+                        size: 17,
+                        color: context.accentText,
+                      ),
                       onPressed: () {
                         Analytics.ctaContactPreset(track.title);
                         onOpenUrl(mailtoUri(ProfileLinks.email,
                                 subject: track.subject, body: track.defaultBody)
                             .toString());
                       },
-                      child: Text(draftName(track)),
+                      child: Text(
+                        draftName(track),
+                        style: const TextStyle(
+                          fontSize: AppTypography.body,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
                 ],
                 builder: (context, controller, child) => OutlinedButton.icon(
@@ -188,15 +224,29 @@ class _Reach extends StatelessWidget {
                       ? controller.close
                       : () => controller.open(),
                   style: OutlinedButton.styleFrom(
-                      visualDensity: VisualDensity.standard,
-                      minimumSize: const Size(0, 48)),
+                    visualDensity: VisualDensity.standard,
+                    minimumSize: const Size(0, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    backgroundColor: context.tonalSurface,
+                    foregroundColor: context.onSurface,
+                    side: BorderSide(color: context.glassBorderStrong),
+                    shape: controlShape,
+                    textStyle: const TextStyle(
+                      fontSize: AppTypography.body,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   icon: AnimatedRotation(
                     turns: controller.isOpen ? 0.5 : 0,
                     duration: AppMedia.reduceMotion(context)
                         ? Duration.zero
                         : AppMotion.snap,
                     curve: AppMotion.easeOutSnappy,
-                    child: const Icon(Icons.expand_more_rounded, size: 20),
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      size: 19,
+                      color: context.accentText,
+                    ),
                   ),
                   label: Text(l10n.contactTemplates),
                 ),
@@ -217,63 +267,109 @@ class _Reach extends StatelessWidget {
         const SizedBox(height: AppSpacing.smd),
         Wrap(
           spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
+          runSpacing: AppSpacing.sm,
           children: [
             OutlinedButton.icon(
               onPressed: onOpenCv,
-              icon: const Icon(Icons.download_rounded, size: 18),
+              icon: Icon(
+                Icons.download_rounded,
+                size: 17,
+                color: context.accentText,
+              ),
               label: Text(l10n.navResume),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, 44),
+              style: utilityBtnStyle.copyWith(
+                side: WidgetStatePropertyAll(
+                  BorderSide(
+                    color: context.accentText.withValues(alpha: 0.42),
+                  ),
+                ),
               ),
             ),
-            TextButton.icon(
+            OutlinedButton.icon(
               onPressed: () => onOpenUrl(ProfileLinks.linkedIn),
-              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              icon: Icon(
+                Icons.open_in_new_rounded,
+                size: 16,
+                color: context.mutedText,
+              ),
               label: Text(l10n.contactLinkedin),
-              style: TextButton.styleFrom(minimumSize: const Size(0, 44)),
+              style: utilityBtnStyle,
             ),
-            TextButton.icon(
+            OutlinedButton.icon(
               onPressed: () => onOpenUrl(ProfileLinks.github),
-              icon: const Icon(Icons.code_rounded, size: 18),
+              icon: Icon(
+                Icons.code_rounded,
+                size: 17,
+                color: context.mutedText,
+              ),
               label: Text(l10n.contactGithub),
-              style: TextButton.styleFrom(minimumSize: const Size(0, 44)),
+              style: utilityBtnStyle,
             ),
-            TextButton.icon(
+            OutlinedButton.icon(
               onPressed: () =>
                   showQuickProfile(context, onDownloadResume: onOpenCv),
-              icon: const Icon(Icons.badge_rounded, size: 18),
+              icon: Icon(
+                Icons.badge_rounded,
+                size: 17,
+                color: context.accentText,
+              ),
               label: Text(l10n.quickProfileTitle),
-              style: TextButton.styleFrom(minimumSize: const Size(0, 44)),
+              style: utilityBtnStyle,
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 460),
+          constraints: const BoxConstraints(maxWidth: 480),
           child: DetailDisclosure(
             label: l10n.contactMore,
             children: [
-              SelectableText(ltrAlways(context, ProfileLinks.phoneDisplay),
-                  style: TextStyle(
-                      fontSize: AppTypography.lead, color: context.onSurface)),
+              const SizedBox(height: AppSpacing.xs),
+              SelectableText(
+                ltrAlways(context, ProfileLinks.phoneDisplay),
+                style: TextStyle(
+                  fontFamily: AppTypography.monoFont,
+                  fontSize: AppTypography.lead,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.4,
+                  color: context.onSurface,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
                 children: [
-                  TextButton.icon(
+                  OutlinedButton.icon(
                     onPressed: () => onOpenUrl(ProfileLinks.whatsApp),
-                    icon: const Icon(Icons.chat_rounded, size: 18),
+                    icon: Icon(
+                      Icons.chat_rounded,
+                      size: 16,
+                      color: context.sequenceLine,
+                    ),
                     label: Text(l10n.contactWhatsapp),
+                    style: utilityBtnStyle,
                   ),
-                  TextButton.icon(
+                  OutlinedButton.icon(
                     onPressed: () => onOpenUrl('tel:${ProfileLinks.phoneRaw}'),
-                    icon: const Icon(Icons.call_rounded, size: 18),
+                    icon: Icon(
+                      Icons.call_rounded,
+                      size: 16,
+                      color: context.mutedText,
+                    ),
                     label: Text(l10n.contactCall),
+                    style: utilityBtnStyle,
                   ),
-                  TextButton.icon(
+                  OutlinedButton.icon(
                     onPressed: () => VCardQrDialog.show(context),
-                    icon: const Icon(Icons.qr_code_2_rounded, size: 18),
+                    icon: Icon(
+                      Icons.qr_code_2_rounded,
+                      size: 17,
+                      color: context.accentText,
+                    ),
                     label: Text(l10n.contactVcard),
+                    style: utilityBtnStyle,
                   ),
                 ],
               ),
@@ -351,17 +447,26 @@ class _EmailAddress extends StatelessWidget {
               visualDensity: VisualDensity.standard,
               foregroundColor: color,
               backgroundColor: context.tonalSurface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
+              side: BorderSide(
+                color: copied
+                    ? context.statusPositive.withValues(alpha: 0.50)
+                    : context.glassBorder,
+              ),
             ),
             icon: feedback,
           )
         ]);
       }
       return Wrap(
-        spacing: AppSpacing.sm,
+        spacing: AppSpacing.smd,
+        runSpacing: AppSpacing.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           address,
-          TextButton.icon(
+          OutlinedButton.icon(
             onPressed: onCopy,
             icon: feedback,
             label: IndexedStack(
@@ -369,10 +474,24 @@ class _EmailAddress extends StatelessWidget {
               index: copied ? 1 : 0,
               children: [Text(l.contactCopyAddressBtn), Text(l.contactCopied)],
             ),
-            style: TextButton.styleFrom(
+            style: OutlinedButton.styleFrom(
               foregroundColor: color,
-              minimumSize: const Size(0, 48),
+              backgroundColor: context.tonalSurface,
+              minimumSize: const Size(0, 44),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               visualDensity: VisualDensity.standard,
+              side: BorderSide(
+                color: copied
+                    ? context.statusPositive.withValues(alpha: 0.50)
+                    : context.glassBorder,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
+              textStyle: const TextStyle(
+                fontSize: AppTypography.body,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -420,7 +539,7 @@ class _Holder extends StatelessWidget {
                   width: 74,
                   height: 88,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -432,10 +551,10 @@ class _Holder extends StatelessWidget {
                     ),
                   ),
                   foregroundDecoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                     border: Border.all(
                       color: isDark
-                          ? Colors.white.withValues(alpha: 0.16)
+                          ? AppColors.goldSoft.withValues(alpha: 0.40)
                           : AppColors.ink900.withValues(alpha: 0.10),
                     ),
                   ),
@@ -514,23 +633,36 @@ class _Holder extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Divider(color: context.divider, height: 1),
             const SizedBox(height: AppSpacing.md),
-            Container(
-              padding: const EdgeInsetsDirectional.only(start: AppSpacing.smd),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(
-                    color: context.accentText.withValues(alpha: 0.55),
-                    width: 2,
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 2.5,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          context.accentText,
+                          context.accentText.withValues(alpha: 0.22),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              child: Text(
-                l10n.aboutRecommendation,
-                style: TextStyle(
-                  color: context.onSurface,
-                  fontSize: AppTypography.lead,
-                  height: 1.55,
-                ),
+                  const SizedBox(width: AppSpacing.smd),
+                  Expanded(
+                    child: Text(
+                      l10n.aboutRecommendation,
+                      style: TextStyle(
+                        color: context.onSurface,
+                        fontSize: AppTypography.lead,
+                        height: 1.55,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             TextButton(

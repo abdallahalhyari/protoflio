@@ -7,6 +7,8 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
+import 'package:profile/shared/widgets/primary_button.dart';
+import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -42,7 +44,6 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final inset = widget.isDesktop ? AppSpacing.lg : AppSpacing.md;
     final shape = RoundedRectangleBorder(
@@ -83,11 +84,23 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
-                        style: TextStyle(
-                            color: context.sequenceLine,
-                            fontSize: AppTypography.body,
-                            fontWeight: FontWeight.w600)),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PulsingDot(color: context.statusPositive),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            '${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
+                            style: TextStyle(
+                              color: context.sequenceLine,
+                              fontSize: AppTypography.body,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     Semantics(
                         header: true,
@@ -111,31 +124,37 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
                     Wrap(
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.sm,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        FilledButton.icon(
+                        PrimaryButton(
                           key: const Key('jordan_erp_launch_btn'),
+                          label: loc.demoLaunchLive,
+                          trailingIcon: Icons.open_in_new_rounded,
                           onPressed: () =>
                               _openUrl(ProfileLinks.jordanErpDemo, 'live_demo'),
-                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                          label: Text(loc.demoLaunchLive),
-                          style: FilledButton.styleFrom(
-                              minimumSize: const Size(0, 48),
-                              backgroundColor: scheme.primary,
-                              foregroundColor: scheme.onPrimary,
-                              shape: shape),
                         ),
                         OutlinedButton.icon(
                           key: const Key('jordan_erp_repo_btn'),
                           onPressed: () => _openUrl(
                               ProfileLinks.jordanErpRepo, 'github_repo'),
-                          icon: const Icon(Icons.code_rounded, size: 18),
+                          icon: Icon(
+                            Icons.code_rounded,
+                            size: 18,
+                            color: context.mutedText,
+                          ),
                           label: Text(loc.demoSourceRepo),
                           style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 48),
-                              foregroundColor: context.onSurface,
-                              side:
-                                  BorderSide(color: context.glassBorderStrong),
-                              shape: shape),
+                            minimumSize: const Size(0, 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 18),
+                            backgroundColor: context.tonalSurface,
+                            foregroundColor: context.onSurface,
+                            side: BorderSide(color: context.glassBorderStrong),
+                            shape: shape,
+                            textStyle: const TextStyle(
+                              fontSize: AppTypography.body,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -178,16 +197,15 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
           key: ValueKey(ar ? 'preview_ar' : 'preview_en'),
           style: TextButton.styleFrom(
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.smd)),
-            minimumSize: const Size(0, 48),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd),
-            backgroundColor:
-                selected ? context.tonalSurfaceHover : Colors.transparent,
-            foregroundColor:
-                selected ? context.sequenceLine : context.mutedText,
+              borderRadius: BorderRadius.circular(AppRadius.control - 2),
+            ),
+            minimumSize: const Size(0, 44),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            backgroundColor: selected ? context.cardGlass : Colors.transparent,
+            foregroundColor: selected ? context.accentText : context.mutedText,
             side: BorderSide(
               color: selected
-                  ? context.sequenceLine.withValues(alpha: 0.40)
+                  ? context.accentText.withValues(alpha: 0.42)
                   : Colors.transparent,
             ),
             animationDuration: instant ? Duration.zero : AppMotion.micro,
@@ -201,8 +219,13 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
             });
           },
           child: ExcludeSemantics(
-              child: Text(ar ? 'العربية' : 'English',
-                  style: const TextStyle(fontWeight: FontWeight.w600))),
+            child: Text(
+              ar ? 'العربية' : 'English',
+              style: TextStyle(
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+          ),
         ),
       );
     }
@@ -216,15 +239,25 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
           children: [
             Text(loc.demoDashboard,
                 style: TextStyle(
                     color: context.onSurface,
                     fontSize: AppTypography.body,
                     fontWeight: FontWeight.w600)),
-            Wrap(
-                spacing: AppSpacing.xs,
-                children: [option(false), option(true)]),
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                color: context.tonalSurface,
+                borderRadius: BorderRadius.circular(AppRadius.control),
+                border: Border.all(color: context.glassBorder),
+              ),
+              child: Wrap(
+                spacing: 3,
+                children: [option(false), option(true)],
+              ),
+            ),
           ],
         ),
       ),

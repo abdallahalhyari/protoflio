@@ -72,7 +72,7 @@ class EditorialChip extends StatelessWidget {
       case ChipVariant.outline:
         if (tone == ChipTone.neutral && onTap == null) {
           bg = context.tonalSurface;
-          border = context.divider;
+          border = context.glassBorder;
           fg = context.mutedText;
         } else {
           bg = Colors.transparent;
@@ -103,8 +103,9 @@ class EditorialChip extends StatelessWidget {
             style: TextStyle(
               color: fg,
               fontSize: fontSize,
+              letterSpacing: tone == ChipTone.neutral ? 0.15 : 0,
               fontWeight:
-                  tone == ChipTone.neutral ? FontWeight.w600 : FontWeight.w700,
+                  tone == ChipTone.neutral ? FontWeight.w500 : FontWeight.w700,
             ),
           ),
         ),
@@ -115,11 +116,16 @@ class EditorialChip extends StatelessWidget {
       ],
     );
 
+    final radius = BorderRadius.circular(
+      tone == ChipTone.neutral && variant == ChipVariant.outline
+          ? AppRadius.control - 2
+          : AppRadius.chip,
+    );
     final decorated = Container(
       padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
+        borderRadius: radius,
         border: border == Colors.transparent ? null : Border.all(color: border),
       ),
       child: row,
@@ -130,7 +136,7 @@ class EditorialChip extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
+        borderRadius: radius,
         child: decorated,
       ),
     );

@@ -7,6 +7,7 @@ import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_company_action_pill.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_highlight_bullet.dart';
+import 'package:profile/shared/widgets/editorial_chip.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 
 class CardContent extends StatelessWidget {
@@ -124,21 +125,37 @@ class CardContent extends StatelessWidget {
           ),
           if (achievement != null) ...[
             const SizedBox(height: AppSpacing.sm),
-            Container(
-              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(color: context.sequenceLine, width: 2),
-                ),
-              ),
-              child: Text(
-                achievement,
-                style: TextStyle(
-                  color: context.onSurface,
-                  fontSize: AppTypography.lead,
-                  fontWeight: FontWeight.w500,
-                  height: 1.4,
-                ),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 2.5,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          context.sequenceLine,
+                          context.sequenceLine.withValues(alpha: 0.25),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(
+                      achievement,
+                      style: TextStyle(
+                        color: context.onSurface,
+                        fontSize: AppTypography.lead,
+                        fontWeight: FontWeight.w500,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -186,22 +203,10 @@ class CardContent extends StatelessWidget {
                 runSpacing: 6,
                 children: [
                   for (final tech in _stackForCompany(exp.company))
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: context.tonalSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.chip),
-                        border: Border.all(color: context.divider),
-                      ),
-                      child: Text(
-                        tech,
-                        style: TextStyle(
-                          color: context.mutedText,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                    EditorialChip(
+                      label: tech,
+                      tone: ChipTone.neutral,
+                      variant: ChipVariant.outline,
                     ),
                 ],
               ),

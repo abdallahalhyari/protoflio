@@ -122,14 +122,39 @@ class CaseStudyMasthead extends StatelessWidget {
             border: Border.all(color: context.glassBorder),
           ),
           clipBehavior: Clip.antiAlias,
-          child: Hero(
-            tag: 'project_hero_$slug',
-            child: RetryingAssetImage(
-              heroImagePath,
-              fit: BoxFit.cover,
-              cacheWidth: 1200,
-              excludeFromSemantics: true,
-            ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Hero(
+                tag: 'project_hero_$slug',
+                child: RetryingAssetImage(
+                  heroImagePath,
+                  fit: BoxFit.cover,
+                  cacheWidth: 1200,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: IgnorePointer(
+                  child: Container(
+                    height: 1,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          (isDark ? AppColors.goldSoft : AppColors.goldDeep)
+                              .withValues(alpha: isDark ? 0.55 : 0.25),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -198,7 +223,11 @@ class CaseStudyFooterCta extends StatelessWidget {
                   params: {'study': slug, 'cta': 'contact'});
               CaseStudyRouter.popToSection(context, 'contact');
             },
-            icon: const Icon(Icons.mail_outline_rounded, size: 18),
+            icon: Icon(
+              Icons.mail_outline_rounded,
+              size: 18,
+              color: context.accentText,
+            ),
             label: Text(l10n.studyDiscussProject),
             style: OutlinedButton.styleFrom(
               foregroundColor: context.onSurface,
@@ -209,9 +238,12 @@ class CaseStudyFooterCta extends StatelessWidget {
                 vertical: AppSpacing.sm + 4,
               ),
               side: BorderSide(color: context.glassBorderStrong),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
               textStyle: const TextStyle(
                 fontSize: AppTypography.body,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
