@@ -83,19 +83,12 @@ class _TopNavState extends State<TopNav> {
       CvService.open(context);
     }
 
-    final isDark = context.isDarkMode;
-    final dockFill = isDark
-        ? context.cardGlass.withValues(alpha: 0.82)
-        : context.cardGlass.withValues(alpha: 0.90);
-
     final resumeStyle = OutlinedButton.styleFrom(
-      minimumSize: Size(compactResume ? 50 : 56, 50),
-      backgroundColor: dockFill,
+      minimumSize: Size(compactResume ? 50 : 56, 44),
       foregroundColor: context.accentText,
       side: BorderSide(color: context.glassBorderStrong),
       padding:
           EdgeInsets.symmetric(horizontal: compactResume ? 8 : 16, vertical: 8),
-      shape: const StadiumBorder(),
       visualDensity: VisualDensity.standard,
     );
 
@@ -117,24 +110,14 @@ class _TopNavState extends State<TopNav> {
               SizedBox(width: denseLinks ? 10 : 18),
             ],
             Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
+              child: Center(
                 child: RepaintBoundary(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 5,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: dockFill,
-                            borderRadius: BorderRadius.circular(AppRadius.pill),
-                            border: Border.all(color: context.glassBorder),
-                            boxShadow: AppElevation.floating(isDark),
-                          ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
                           child: EdgeFadeScroller(
                             child: Builder(
                               builder: (context) {
@@ -166,41 +149,35 @@ class _TopNavState extends State<TopNav> {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm + 2),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                          boxShadow: AppElevation.floating(isDark),
-                        ),
-                        child: MergeSemantics(
-                          child: Semantics(
-                            button: true,
-                            label: l10n.downloadResumePdf,
-                            child: compactResume
-                                ? Tooltip(
-                                    message: resumeLabel,
-                                    excludeFromSemantics: true,
-                                    child: OutlinedButton(
-                                      onPressed: onResume,
-                                      style: resumeStyle,
-                                      child: const Icon(Icons.download_rounded,
-                                          size: 16),
-                                    ),
-                                  )
-                                : OutlinedButton.icon(
+                      MergeSemantics(
+                        child: Semantics(
+                          button: true,
+                          label: l10n.downloadResumePdf,
+                          child: compactResume
+                              ? Tooltip(
+                                  message: resumeLabel,
+                                  excludeFromSemantics: true,
+                                  child: OutlinedButton(
                                     onPressed: onResume,
-                                    icon: const Icon(Icons.download_rounded,
-                                        size: 15),
-                                    label: Text(
-                                      resumeLabel,
-                                      semanticsLabel: '',
-                                      style: const TextStyle(
-                                        fontSize: AppTypography.body,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
                                     style: resumeStyle,
+                                    child: const Icon(Icons.download_rounded,
+                                        size: 16),
                                   ),
-                          ),
+                                )
+                              : OutlinedButton.icon(
+                                  onPressed: onResume,
+                                  icon: const Icon(Icons.download_rounded,
+                                      size: 15),
+                                  label: Text(
+                                    resumeLabel,
+                                    semanticsLabel: '',
+                                    style: const TextStyle(
+                                      fontSize: AppTypography.body,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  style: resumeStyle,
+                                ),
                         ),
                       ),
                     ],

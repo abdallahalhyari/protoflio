@@ -43,8 +43,11 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final inset = widget.isDesktop ? AppSpacing.lg : AppSpacing.md;
-    const shape = StadiumBorder();
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+    );
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -90,9 +93,14 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
                         header: true,
                         child: Text(loc.demoJordanErpTitle,
                             style: TextStyle(
+                                fontFamily:
+                                    AppTypography.headingFamily(rtl: rtl),
                                 color: context.onSurface,
-                                fontSize: AppTypography.heading,
-                                fontWeight: FontWeight.w800))),
+                                fontSize: rtl ? AppTypography.heading : 36,
+                                fontWeight:
+                                    rtl ? FontWeight.w500 : FontWeight.w400,
+                                letterSpacing: rtl ? 0 : -0.5,
+                                height: rtl ? 1.22 : 1.08))),
                     const SizedBox(height: AppSpacing.sm),
                     Text(loc.demoJordanErpDesc,
                         style: TextStyle(

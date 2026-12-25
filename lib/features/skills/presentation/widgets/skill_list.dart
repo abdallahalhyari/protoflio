@@ -95,9 +95,9 @@ class SkillList extends StatelessWidget {
                           children: [
                             Container(
                               width: 3,
-                              height: 18,
+                              height: 20,
                               decoration: BoxDecoration(
-                                color: context.sequenceLine,
+                                color: context.accentText,
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.xxs),
                               ),
@@ -107,8 +107,23 @@ class SkillList extends StatelessWidget {
                               child: Text(
                                 skillCategoryLabel(l10n, entries[idx].key),
                                 style: TextStyle(
-                                  fontSize: AppTypography.title,
-                                  fontWeight: FontWeight.w700,
+                                  fontFamily: AppTypography.headingFamily(
+                                    rtl: Directionality.of(context) ==
+                                        TextDirection.rtl,
+                                  ),
+                                  fontSize: Directionality.of(context) ==
+                                          TextDirection.rtl
+                                      ? AppTypography.title
+                                      : 26,
+                                  fontWeight: Directionality.of(context) ==
+                                          TextDirection.rtl
+                                      ? FontWeight.w500
+                                      : FontWeight.w400,
+                                  letterSpacing: Directionality.of(context) ==
+                                          TextDirection.rtl
+                                      ? 0
+                                      : -0.35,
+                                  height: 1.15,
                                   color: context.onSurface,
                                 ),
                               ),
@@ -178,7 +193,7 @@ class _SkillRowState extends State<_SkillRow> {
     final skill = widget.skill;
     final reduce = AppMedia.reduceMotion(context);
     final tagPreview =
-        skill.tags.isNotEmpty ? skill.tags.take(3).join(' · ') : null;
+        skill.tags.isNotEmpty ? skill.tags.take(2).join(' · ') : null;
 
     return MouseRegion(
       onEnter: (e) {

@@ -50,9 +50,18 @@ class ArchitectureDetails extends StatelessWidget {
             child: Text(
               architectureTopicLabel(l10n, topic.title),
               style: TextStyle(
-                fontSize: AppTypography.heading,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
+                fontFamily: AppTypography.headingFamily(
+                  rtl: Directionality.of(context) == TextDirection.rtl,
+                ),
+                fontSize: Directionality.of(context) == TextDirection.rtl
+                    ? AppTypography.heading
+                    : 36,
+                fontWeight: Directionality.of(context) == TextDirection.rtl
+                    ? FontWeight.w500
+                    : FontWeight.w400,
+                letterSpacing:
+                    Directionality.of(context) == TextDirection.rtl ? 0 : -0.5,
+                height: 1.1,
                 color: context.onSurface,
               ),
             ),
@@ -94,7 +103,7 @@ class ArchitectureDetails extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: context.tonalSurface,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                       border: Border.all(color: context.glassBorder),
                     ),
                     child: Text(

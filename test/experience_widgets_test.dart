@@ -79,7 +79,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('ISO-7816 NFC'), findsOneWidget);
+      expect(find.textContaining('Replaced paper claims'), findsOneWidget);
       expect(find.text(exp.highlights.last), findsNothing);
       await tester.tap(find.text('Role details'));
       await tester.pumpAndSettle();

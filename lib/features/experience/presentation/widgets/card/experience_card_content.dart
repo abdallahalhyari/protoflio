@@ -66,10 +66,18 @@ class CardContent extends StatelessWidget {
               Text(
                 exp.company,
                 style: TextStyle(
+                  fontFamily: AppTypography.headingFamily(
+                    rtl: Directionality.of(context) == TextDirection.rtl,
+                  ),
                   color: context.onSurface,
-                  fontSize: isDesktop ? 22 : 20,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
+                  fontSize: isDesktop ? 28 : 24,
+                  fontWeight: Directionality.of(context) == TextDirection.rtl
+                      ? FontWeight.w500
+                      : FontWeight.w400,
+                  letterSpacing: Directionality.of(context) == TextDirection.rtl
+                      ? 0
+                      : -0.4,
+                  height: 1.12,
                 ),
               ),
               if (isCurrent)
@@ -116,11 +124,23 @@ class CardContent extends StatelessWidget {
           ),
           if (achievement != null) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text(achievement,
+            Container(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              decoration: BoxDecoration(
+                border: BorderDirectional(
+                  start: BorderSide(color: context.sequenceLine, width: 2),
+                ),
+              ),
+              child: Text(
+                achievement,
                 style: TextStyle(
-                    color: context.onSurface,
-                    fontSize: AppTypography.lead,
-                    height: 1.4)),
+                  color: context.onSurface,
+                  fontSize: AppTypography.lead,
+                  fontWeight: FontWeight.w500,
+                  height: 1.4,
+                ),
+              ),
+            ),
           ],
           DetailDisclosure(
             label: l10n.roleDetails,

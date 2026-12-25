@@ -26,17 +26,8 @@ class DesktopToolbar extends StatelessWidget {
       buildWhen: (prev, curr) => prev.mode != curr.mode,
       builder: (context, themeState) {
         final dark = themeState.isDark;
-        final dockFill = dark
-            ? context.cardGlass.withValues(alpha: 0.82)
-            : context.cardGlass.withValues(alpha: 0.90);
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
-          decoration: BoxDecoration(
-            color: dockFill,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            border: Border.all(color: context.glassBorder),
-            boxShadow: AppElevation.floating(dark),
-          ),
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

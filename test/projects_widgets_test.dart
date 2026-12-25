@@ -234,7 +234,7 @@ void main() {
     });
 
     testWidgets(
-        'ProjectsPage desktop renders master-detail showcase with always-visible details and live demo switching',
+        'Desktop Work keeps the challenge visible and resets technical details per project',
         (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1;
@@ -259,9 +259,13 @@ void main() {
           tester.getRect(find.byKey(const Key('work_showcase_stage')));
       expect(stageRect.left, greaterThan(railRect.right));
 
-      // First project details are immediately readable without hovering.
       expect(find.text('Problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
+      expect(find.text('System'), findsNothing);
+      final details = find.text('Technical details');
+      await tester.ensureVisible(details);
+      await tester.tap(details);
+      await tester.pumpAndSettle();
       expect(find.text('System'), findsOneWidget);
       expect(find.text('01 / 05'), findsOneWidget);
 
@@ -270,6 +274,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('02 / 05'), findsOneWidget);
       expect(find.textContaining('hospital and university'), findsWidgets);
+      expect(find.text('System'), findsNothing);
+      expect(details, findsOneWidget);
 
       // Select live Jordan ERP demo from the rail.
       await tester.tap(find.byKey(const Key('work_rail_item_demo')));

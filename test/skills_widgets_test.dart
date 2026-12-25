@@ -55,6 +55,10 @@ void main() {
 
       expect(find.text(skill.name), findsOneWidget);
       expect(find.text(skill.description), findsNothing);
+      final preview = find.text(skill.tags.take(2).join(' · '));
+      expect(tester.widget<Text>(preview).maxLines, isNull);
+      expect(
+          tester.widget<Text>(preview).overflow, isNot(TextOverflow.ellipsis));
       await tester.tap(find.text(skill.name));
       await tester.pumpAndSettle();
       expect(find.text(skill.provenIn), findsOneWidget);

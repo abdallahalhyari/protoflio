@@ -45,6 +45,7 @@ class CardBodyContent extends StatelessWidget {
     final figure = localizedProjectFigure(loc, project);
     final caseStudySlug = CaseStudyRouter.slugForCompany(project.company);
 
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -56,16 +57,16 @@ class CardBodyContent extends StatelessWidget {
           duration:
               AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
           style: TextStyle(
-            fontFamily: AppTypography.displayFont,
+            fontFamily: AppTypography.headingFamily(rtl: rtl),
             color: isHovered
                 ? (isDark
                     ? scheme.primary
                     : AppColors.toAccessibleLightText(scheme.primary))
                 : (context.onSurface),
-            fontSize: isDesktop ? 26 : 22,
-            fontWeight: FontWeight.w900,
-            letterSpacing: -0.5,
-            height: 1.1,
+            fontSize: isDesktop ? (rtl ? 24 : 30) : (rtl ? 22 : 28),
+            fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+            letterSpacing: rtl ? 0 : -0.45,
+            height: rtl ? 1.2 : 1.08,
           ),
           child: Text(name),
         ),
@@ -151,15 +152,35 @@ class ProjectImplementation extends StatelessWidget {
     super.key,
     required this.project,
     this.inline = false,
+    this.collapseTechnicalDetails = false,
   });
 
   final Project project;
   final bool inline;
+  final bool collapseTechnicalDetails;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final copy = localizedProjectCase(loc, project);
+    final details = <Widget>[
+      if (copy != null)
+        LabeledLine(
+          label: loc.projectLblSystem,
+          text: copy.system,
+          inline: inline,
+        ),
+      if (project.stack.isNotEmpty) ...[
+        const SizedBox(height: AppSpacing.xs),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final tag in project.stack) CardTechTagChip(tag: tag),
+          ],
+        ),
+      ],
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,22 +196,14 @@ class ProjectImplementation extends StatelessWidget {
             text: copy.role,
             inline: inline,
           ),
-          LabeledLine(
-            label: loc.projectLblSystem,
-            text: copy.system,
-            inline: inline,
-          ),
         ],
-        if (project.stack.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final tag in project.stack) CardTechTagChip(tag: tag),
-            ],
-          ),
-        ],
+        if (collapseTechnicalDetails && details.isNotEmpty)
+          DetailDisclosure(
+            label: loc.engineeringDetails,
+            children: details,
+          )
+        else
+          ...details,
       ],
     );
   }

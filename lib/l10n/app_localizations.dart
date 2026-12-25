@@ -166,25 +166,25 @@ abstract class AppLocalizations {
   /// No description provided for @roleNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Led ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing BLE telemetry.'**
+  /// **'Replaced paper claims with instant NFC card checks and brought live NatRing readings to mobile.'**
   String get roleNatHealth;
 
   /// No description provided for @roleEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Refactored hospital and university Flutter apps into modular MVVM packages.'**
+  /// **'Made clinical screens smoother and rebuilt hospital and university apps without downtime.'**
   String get roleEskadenia;
 
   /// No description provided for @roleSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Built a reusable Flutter design system and hardware-accelerated video stories.'**
+  /// **'Launched the rewards and video apps on time with a shared Flutter design system.'**
   String get roleSolutions;
 
   /// No description provided for @roleFais.
   ///
   /// In en, this message translates to:
-  /// **'Improved checkout completion and resolved streaming issues.'**
+  /// **'Helped more shoppers complete checkout and reduced support requests for failed orders.'**
   String get roleFais;
 
   /// No description provided for @navResume.
@@ -421,6 +421,24 @@ abstract class AppLocalizations {
   /// **'Previous section'**
   String get previousSection;
 
+  /// No description provided for @engineeringTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get engineeringTopic;
+
+  /// No description provided for @previousTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous topic'**
+  String get previousTopic;
+
+  /// No description provided for @nextTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Next topic'**
+  String get nextTopic;
+
   /// No description provided for @nextSection.
   ///
   /// In en, this message translates to:
@@ -478,7 +496,7 @@ abstract class AppLocalizations {
   /// No description provided for @introSummary.
   ///
   /// In en, this message translates to:
-  /// **'I build secure mobile systems for NFC smart cards and BLE wearables.'**
+  /// **'I build secure apps for NFC smart cards and BLE wearables.'**
   String get introSummary;
 
   /// No description provided for @introAvailability.
@@ -1378,19 +1396,19 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, while continuous wearable streams risked local database contention.'**
+  /// **'Paper claims delayed reimbursements and increased the risk of fraud.'**
   String get studyNatChallenge;
 
   /// No description provided for @studyNatBuilt.
   ///
   /// In en, this message translates to:
-  /// **'A multi-app healthcare suite: a native Kotlin ISO-7816 APDU NFC bridge for E-Health Gate, NatRing\'s BLE smart-ring telemetry & live ECG TelemetryBloc pipeline with batched SQLCipher ingestion (ADR-0001) and CI-enforced AppScreen templates (ADR-0003), plus WorkManager background sync and hardware-bound JWTs.'**
+  /// **'I built NFC card verification for E-Health Gate and live ECG streaming for NatRing.'**
   String get studyNatBuilt;
 
   /// No description provided for @studyNatResult.
   ///
   /// In en, this message translates to:
-  /// **'Instant contactless card verification, unified NatRing screens under CI guardrails, hardware-bound security, and coordinated clients on one architecture.'**
+  /// **'Clinics could verify a health card instantly with a tap, even on budget phones.'**
   String get studyNatResult;
 
   /// No description provided for @studyNatOutcome1.
@@ -1426,19 +1444,19 @@ abstract class AppLocalizations {
   /// No description provided for @studyEskChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Legacy monolithic hospital and university apps stuttered on dense records and crashed on low-spec ward tablets during long shifts.'**
+  /// **'Large patient records slowed screens and crashed older ward tablets during long shifts.'**
   String get studyEskChallenge;
 
   /// No description provided for @studyEskBuilt.
   ///
   /// In en, this message translates to:
-  /// **'An incremental MVVM refactor into decoupled feature packages with cached repositories and typed contracts, profiled with DevTools, with zero downtime.'**
+  /// **'I split features into independent modules and cached frequently used records.'**
   String get studyEskBuilt;
 
   /// No description provided for @studyEskResult.
   ///
   /// In en, this message translates to:
-  /// **'Smooth rendering on dense clinical tables, stronger stability across long ward shifts, and modular enterprise platforms deployed.'**
+  /// **'Staff could scroll smoothly through patient records, with fewer crashes on long shifts.'**
   String get studyEskResult;
 
   /// No description provided for @studyEskOutcome1.
@@ -1462,25 +1480,25 @@ abstract class AppLocalizations {
   /// No description provided for @studySolIntro.
   ///
   /// In en, this message translates to:
-  /// **'High-throughput consumer iOS and Android applications: a real-time loyalty redemption engine and a Snapchat-style ephemeral video/story camera platform. Built with hardware-accelerated video pipelines and an internal reusable design system.'**
+  /// **'I built two apps for iOS and Android, one for redeeming rewards and one for sharing short video stories.'**
   String get studySolIntro;
 
   /// No description provided for @studySolChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.'**
+  /// **'With both launches approaching, the camera leaked memory and distorted video on some Android phones.'**
   String get studySolChallenge;
 
   /// No description provided for @studySolBuilt.
   ///
   /// In en, this message translates to:
-  /// **'A hardware-accelerated camera and video engine, background isolates that compress media before S3 upload, and a shared design-token library for both apps.'**
+  /// **'I built a hardware-accelerated video pipeline and a shared Flutter component library.'**
   String get studySolBuilt;
 
   /// No description provided for @studySolResult.
   ///
   /// In en, this message translates to:
-  /// **'Both apps launched on schedule with strong store reception, faster feature turnaround via a shared design system, and smooth story playback.'**
+  /// **'Both apps launched on time. Stories played smoothly and shared components sped up later releases.'**
   String get studySolResult;
 
   /// No description provided for @studySolOutcome1.
@@ -1510,25 +1528,25 @@ abstract class AppLocalizations {
   /// No description provided for @studyFaisIntro.
   ///
   /// In en, this message translates to:
-  /// **'An m-commerce checkout and a fitness and media-streaming app, built around checkout requests that are safe to retry, defensive network handling and playback that survives interruptions.'**
+  /// **'I built checkout for a shopping app and streaming for a fitness app.'**
   String get studyFaisIntro;
 
   /// No description provided for @studyFaisChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Checkout drops on flaky networks caused duplicate charges and abandoned carts, and OEM battery savers killed streaming playback.'**
+  /// **'Weak connections led to duplicate charges. Battery saving modes interrupted playback.'**
   String get studyFaisChallenge;
 
   /// No description provided for @studyFaisBuilt.
   ///
   /// In en, this message translates to:
-  /// **'Idempotent checkout with client-side state reconciliation, defensive network interceptors, and a foreground-service streaming buffer manager.'**
+  /// **'I made checkout safe to retry and kept streams playing in the background.'**
   String get studyFaisBuilt;
 
   /// No description provided for @studyFaisResult.
   ///
   /// In en, this message translates to:
-  /// **'Higher checkout completion, fewer support tickets for failed orders, and live issues fixed from production data.'**
+  /// **'More shoppers completed checkout and fewer needed help with failed orders.'**
   String get studyFaisResult;
 
   /// No description provided for @studyFaisOutcome1.
@@ -1954,7 +1972,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutStoryShort.
   ///
   /// In en, this message translates to:
-  /// **'Since 2021, I’ve built mobile apps for healthcare, education and commerce. Today I focus on hardware-bound security, NFC smart-card claims, and BLE biometric telemetry.'**
+  /// **'I’ve built apps for healthcare, education and commerce since 2021. Today I connect phones to health cards and smart rings.'**
   String get aboutStoryShort;
 
   /// No description provided for @projectCopyCaseStudyLink.

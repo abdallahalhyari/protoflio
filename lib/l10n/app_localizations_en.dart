@@ -43,19 +43,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleNatHealth =>
-      'Led ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing BLE telemetry.';
+      'Replaced paper claims with instant NFC card checks and brought live NatRing readings to mobile.';
 
   @override
   String get roleEskadenia =>
-      'Refactored hospital and university Flutter apps into modular MVVM packages.';
+      'Made clinical screens smoother and rebuilt hospital and university apps without downtime.';
 
   @override
   String get roleSolutions =>
-      'Built a reusable Flutter design system and hardware-accelerated video stories.';
+      'Launched the rewards and video apps on time with a shared Flutter design system.';
 
   @override
   String get roleFais =>
-      'Improved checkout completion and resolved streaming issues.';
+      'Helped more shoppers complete checkout and reduced support requests for failed orders.';
 
   @override
   String get navResume => 'CV';
@@ -183,6 +183,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previousSection => 'Previous section';
 
   @override
+  String get engineeringTopic => 'Topic';
+
+  @override
+  String get previousTopic => 'Previous topic';
+
+  @override
+  String get nextTopic => 'Next topic';
+
+  @override
   String get nextSection => 'Next section';
 
   @override
@@ -217,7 +226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'I build secure mobile systems for NFC smart cards and BLE wearables.';
+      'I build secure apps for NFC smart cards and BLE wearables.';
 
   @override
   String get introAvailability =>
@@ -721,15 +730,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatChallenge =>
-      'Paper claims slowed reimbursement and exposed Jordan\'s largest health-insurance TPA to fraud, while continuous wearable streams risked local database contention.';
+      'Paper claims delayed reimbursements and increased the risk of fraud.';
 
   @override
   String get studyNatBuilt =>
-      'A multi-app healthcare suite: a native Kotlin ISO-7816 APDU NFC bridge for E-Health Gate, NatRing\'s BLE smart-ring telemetry & live ECG TelemetryBloc pipeline with batched SQLCipher ingestion (ADR-0001) and CI-enforced AppScreen templates (ADR-0003), plus WorkManager background sync and hardware-bound JWTs.';
+      'I built NFC card verification for E-Health Gate and live ECG streaming for NatRing.';
 
   @override
   String get studyNatResult =>
-      'Instant contactless card verification, unified NatRing screens under CI guardrails, hardware-bound security, and coordinated clients on one architecture.';
+      'Clinics could verify a health card instantly with a tap, even on budget phones.';
 
   @override
   String get studyNatOutcome1 =>
@@ -753,15 +762,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyEskChallenge =>
-      'Legacy monolithic hospital and university apps stuttered on dense records and crashed on low-spec ward tablets during long shifts.';
+      'Large patient records slowed screens and crashed older ward tablets during long shifts.';
 
   @override
   String get studyEskBuilt =>
-      'An incremental MVVM refactor into decoupled feature packages with cached repositories and typed contracts, profiled with DevTools, with zero downtime.';
+      'I split features into independent modules and cached frequently used records.';
 
   @override
   String get studyEskResult =>
-      'Smooth rendering on dense clinical tables, stronger stability across long ward shifts, and modular enterprise platforms deployed.';
+      'Staff could scroll smoothly through patient records, with fewer crashes on long shifts.';
 
   @override
   String get studyEskOutcome1 =>
@@ -777,19 +786,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolIntro =>
-      'High-throughput consumer iOS and Android applications: a real-time loyalty redemption engine and a Snapchat-style ephemeral video/story camera platform. Built with hardware-accelerated video pipelines and an internal reusable design system.';
+      'I built two apps for iOS and Android, one for redeeming rewards and one for sharing short video stories.';
 
   @override
   String get studySolChallenge =>
-      'Consumer apps (loyalty rewards and ephemeral video stories) on compressed deadlines, with camera pipelines that leaked and distorted across Android OEMs.';
+      'With both launches approaching, the camera leaked memory and distorted video on some Android phones.';
 
   @override
   String get studySolBuilt =>
-      'A hardware-accelerated camera and video engine, background isolates that compress media before S3 upload, and a shared design-token library for both apps.';
+      'I built a hardware-accelerated video pipeline and a shared Flutter component library.';
 
   @override
   String get studySolResult =>
-      'Both apps launched on schedule with strong store reception, faster feature turnaround via a shared design system, and smooth story playback.';
+      'Both apps launched on time. Stories played smoothly and shared components sped up later releases.';
 
   @override
   String get studySolOutcome1 =>
@@ -809,19 +818,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyFaisIntro =>
-      'An m-commerce checkout and a fitness and media-streaming app, built around checkout requests that are safe to retry, defensive network handling and playback that survives interruptions.';
+      'I built checkout for a shopping app and streaming for a fitness app.';
 
   @override
   String get studyFaisChallenge =>
-      'Checkout drops on flaky networks caused duplicate charges and abandoned carts, and OEM battery savers killed streaming playback.';
+      'Weak connections led to duplicate charges. Battery saving modes interrupted playback.';
 
   @override
   String get studyFaisBuilt =>
-      'Idempotent checkout with client-side state reconciliation, defensive network interceptors, and a foreground-service streaming buffer manager.';
+      'I made checkout safe to retry and kept streams playing in the background.';
 
   @override
   String get studyFaisResult =>
-      'Higher checkout completion, fewer support tickets for failed orders, and live issues fixed from production data.';
+      'More shoppers completed checkout and fewer needed help with failed orders.';
 
   @override
   String get studyFaisOutcome1 =>
@@ -1059,7 +1068,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutStoryShort =>
-      'Since 2021, I’ve built mobile apps for healthcare, education and commerce. Today I focus on hardware-bound security, NFC smart-card claims, and BLE biometric telemetry.';
+      'I’ve built apps for healthcare, education and commerce since 2021. Today I connect phones to health cards and smart rings.';
 
   @override
   String projectCopyCaseStudyLink(String project) {

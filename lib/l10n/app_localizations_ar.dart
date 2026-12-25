@@ -43,18 +43,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleNatHealth =>
-      'قدت دمج بطاقات NFC (E-Health Gate) وقياس NatRing عبر BLE.';
+      'استبدلت المطالبات الورقية بتحقّق فوري من البطاقة عبر NFC، وأتحت قراءات NatRing المباشرة على الهاتف.';
 
   @override
   String get roleEskadenia =>
-      'أعدت هيكلة تطبيقات المستشفيات والجامعات إلى حزم MVVM معيارية.';
+      'حسّنت سلاسة عرض السجلات الطبية وأعدت بناء تطبيقات المستشفيات والجامعات دون انقطاع الخدمة.';
 
   @override
   String get roleSolutions =>
-      'طوّرت نظام تصميم مشترك في Flutter ومسارات قصص فيديو مسرّعة بالعتاد.';
+      'أطلقت تطبيقَي المكافآت والفيديو في موعدهما باستخدام نظام تصميم مشترك في Flutter.';
 
   @override
-  String get roleFais => 'حسّنت معدل إتمام الشراء وعالجت مشاكل البث.';
+  String get roleFais =>
+      'ساعدت مزيدًا من المتسوقين على إتمام الشراء وقلّلت طلبات الدعم المتعلقة بالطلبات الفاشلة.';
 
   @override
   String get navResume => 'السيرة الذاتية';
@@ -181,6 +182,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get previousSection => 'القسم السابق';
 
   @override
+  String get engineeringTopic => 'الموضوع';
+
+  @override
+  String get previousTopic => 'الموضوع السابق';
+
+  @override
+  String get nextTopic => 'الموضوع التالي';
+
+  @override
   String get nextSection => 'القسم التالي';
 
   @override
@@ -215,7 +225,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'أبني أنظمة هواتف آمنة لبطاقات NFC الذكية وأجهزة BLE القابلة للارتداء.';
+      'أطوّر تطبيقات آمنة لبطاقات NFC الذكية وأجهزة BLE القابلة للارتداء.';
 
   @override
   String get introAvailability => 'في عمّان. متاح الآن للعمل عن بُعد وبعقود.';
@@ -718,15 +728,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatChallenge =>
-      'كانت المطالبات الورقية تُبطئ التعويضات وتعرّض أكبر جهة لإدارة التأمين الصحي في الأردن للاحتيال، بينما هدد تدفق الخاتم الذكي المستمر بتضارب الكتابة في قاعدة البيانات.';
+      'أخّرت المطالبات الورقية صرف التعويضات وزادت مخاطر الاحتيال.';
 
   @override
   String get studyNatBuilt =>
-      'مجموعة تطبيقات صحية: جسر NFC APDU أصلي بلغة Kotlin لـ E-Health Gate، ومسار NatRing عبر BLE وTelemetryBloc وتخطيط ECG المباشر مع إدخال SQLCipher المجمّع (ADR-0001) وقوالب AppScreen مضمونة في CI (ADR-0003)، بالإضافة إلى مزامنة WorkManager ورموز JWT المرتبطة بالعتاد.';
+      'طوّرت التحقّق من البطاقات عبر NFC في E-Health Gate والبث المباشر لتخطيط القلب في NatRing.';
 
   @override
   String get studyNatResult =>
-      'تحقّق لاتلامسي فوري من البطاقة، وتوحيد شاشات NatRing بضوابط CI، وأمان مرتبط بالعتاد، وتطبيقات متناسقة على بنية واحدة.';
+      'أصبح بإمكان العيادات التحقّق من بطاقة التأمين فورًا بلمسة واحدة، حتى على الهواتف الاقتصادية.';
 
   @override
   String get studyNatOutcome1 =>
@@ -750,15 +760,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyEskChallenge =>
-      'كانت تطبيقات المستشفيات والجامعات القديمة الأحادية تتلعثم مع السجلات الكثيفة وتنهار على الأجهزة اللوحية الضعيفة في الأجنحة خلال المناوبات الطويلة.';
+      'تسببت السجلات الطبية الكبيرة في بطء العرض وتعطّل التطبيقات على الأجهزة اللوحية القديمة خلال المناوبات الطويلة.';
 
   @override
   String get studyEskBuilt =>
-      'إعادة هيكلة تدريجية إلى MVVM بحزم ميزات منفصلة ومستودعات مخزّنة مؤقتًا وعقود بيانات محددة الأنواع، مع قياس الأداء عبر DevTools ودون أي توقف.';
+      'فصلت المزايا في وحدات مستقلة وأضفت تخزينًا مؤقتًا للسجلات كثيرة الاستخدام.';
 
   @override
   String get studyEskResult =>
-      'أداء سلس على جداول البيانات الكثيفة، واستقرار أعلى خلال المناوبات الطويلة، ونشر منصات مؤسسية معيارية.';
+      'أصبح تمرير الجداول الطبية سلسًا وتحسّن استقرار التطبيقات خلال المناوبات الطويلة.';
 
   @override
   String get studyEskOutcome1 =>
@@ -774,19 +784,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studySolIntro =>
-      'تطبيقات استهلاكية عالية الأداء لنظامي iOS وAndroid: محرّك استبدال مكافآت ولاء في الوقت الفعلي ومنصة كاميرا لقصص فيديو مؤقتة على غرار Snapchat. مبنية على معالجة فيديو مسرّعة بالعتاد ونظام تصميم داخلي قابل لإعادة الاستخدام.';
+      'طوّرت تطبيقَين لنظامَي iOS وAndroid، أحدهما لاستبدال المكافآت والآخر لمشاركة قصص الفيديو القصيرة.';
 
   @override
   String get studySolChallenge =>
-      'تطبيقان استهلاكيان (مكافآت الولاء وقصص الفيديو المؤقتة) بمواعيد نهائية ضيقة، مع معالجة كاميرا تسرّب الذاكرة وتشوّه الصورة عبر أجهزة Android المختلفة.';
+      'مع اقتراب موعد الإطلاق، تسببت الكاميرا بتسرّب الذاكرة وتشويه الفيديو على بعض هواتف Android.';
 
   @override
   String get studySolBuilt =>
-      'محرّك كاميرا وفيديو مسرّع بالعتاد، وعمليات isolate في الخلفية تضغط الوسائط قبل رفعها إلى S3، ومكتبة design tokens مشتركة للتطبيقين.';
+      'طوّرت نظامًا لمعالجة الفيديو بتسريع عتادي ومكتبة مكوّنات مشتركة في Flutter.';
 
   @override
   String get studySolResult =>
-      'أُطلق التطبيقان في الموعد باستقبال قوي في المتاجر، وتسليم أسرع للميزات بفضل نظام التصميم المشترك، وتصفّح سلس للقصص.';
+      'أُطلق التطبيقان في موعدهما. أصبح تشغيل القصص سلسًا وسرّعت المكوّنات المشتركة تطوير المزايا اللاحقة.';
 
   @override
   String get studySolOutcome1 =>
@@ -806,19 +816,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyFaisIntro =>
-      'مسار دفع للتجارة عبر الجوال وتطبيق لياقة لبث الوسائط، مبنيان على طلبات دفع آمنة عند إعادة المحاولة، ومعالجة دفاعية للشبكة، وتشغيل يصمد أمام الانقطاعات.';
+      'طوّرت خطوات الدفع في تطبيق للتسوّق وبثّ الوسائط في تطبيق للياقة البدنية.';
 
   @override
   String get studyFaisChallenge =>
-      'كان انقطاع الدفع على الشبكات غير المستقرة يسبب خصومات مكررة وسلال تسوق متروكة، وكانت أنظمة توفير البطارية لدى الشركات المصنّعة توقف تشغيل البث.';
+      'أدى ضعف الاتصال إلى تكرار الخصم، وتسببت أوضاع توفير البطارية في انقطاع التشغيل.';
 
   @override
   String get studyFaisBuilt =>
-      'دفع idempotent مع مواءمة الحالة لدى العميل، ومعترضات شبكة دفاعية، ومدير ذاكرة تخزين مؤقت للبث يعمل كخدمة في المقدّمة.';
+      'أتحت إعادة محاولة الدفع بأمان وحافظت على استمرار البث في الخلفية.';
 
   @override
   String get studyFaisResult =>
-      'نسبة أعلى لإتمام الدفع، وطلبات دعم أقل بسبب الطلبات الفاشلة، وإصلاح مشكلات الإنتاج اعتماداً على بياناته.';
+      'أتمّ مزيد من المتسوقين الشراء وانخفضت طلبات الدعم بشأن الطلبات الفاشلة.';
 
   @override
   String get studyFaisOutcome1 =>
@@ -1054,7 +1064,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutStoryShort =>
-      'أطوّر تطبيقات للصحة والتعليم والتجارة منذ 2021. أركّز اليوم على الأمان المرتبط بالعتاد ومطالبات NFC وقياس BLE الحيوي.';
+      'منذ عام 2021، أُطوّر تطبيقات للصحة والتعليم والتجارة. واليوم أربط الهواتف ببطاقات التأمين الصحي والخواتم الذكية.';
 
   @override
   String projectCopyCaseStudyLink(String project) {

@@ -7,7 +7,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reveal.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-/// The whole case study in three lines — challenge, what was built, result
+/// The whole case study in three lines — result, challenge, what was built
 /// — right under the masthead, for readers who decide in seconds whether
 /// to go deeper. Links straight to the full outcomes.
 class CaseStudyAtAGlance extends StatelessWidget {
@@ -44,9 +44,9 @@ class CaseStudyAtAGlance extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
     final steps = [
-      _Step(index: '01', label: l10n.studyChallenge, text: challenge),
-      _Step(index: '02', label: l10n.studyBuilt, text: built),
-      _Step(index: '03', label: l10n.studyResult, text: result),
+      _Step(index: '01', label: l10n.studyResult, text: result),
+      _Step(index: '02', label: l10n.studyChallenge, text: challenge),
+      _Step(index: '03', label: l10n.studyBuilt, text: built),
     ];
 
     return Semantics(

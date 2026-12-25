@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
@@ -30,8 +31,7 @@ void main() {
       expect(find.text('Engineering'), findsOneWidget);
     });
 
-    testWidgets(
-        'ArchitectureTopicTabs renders all topics and triggers selection',
+    testWidgets('Narrow topic menu and stepper share selection and wrap around',
         (tester) async {
       int selected = 0;
       await tester.pumpWidget(_wrap(
@@ -47,6 +47,10 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      expect(find.textContaining('Offline-first sync'), findsNothing);
+      expect(find.textContaining('01 / 07'), findsOneWidget);
+      await tester.tap(find.text('Topic'));
+      await tester.pumpAndSettle();
       expect(find.textContaining('Clean architecture'), findsOneWidget);
       expect(find.textContaining('Offline-first sync'), findsOneWidget);
 
@@ -54,7 +58,58 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(selected, 1);
+      expect(find.textContaining('02 / 07'), findsOneWidget);
+      expect(find.textContaining('Offline-first sync'), findsNothing);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byTooltip('Previous topic'));
+        await tester.pumpAndSettle();
+      }
+      expect(selected, kArchitectureTopics.length - 1);
+      await tester.tap(find.byTooltip('Next topic'));
+      await tester.pumpAndSettle();
+      expect(selected, 0);
     });
+
+    for (final code in ['ar', 'cs']) {
+      testWidgets('Topic menu works at 320px with larger text in $code',
+          (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(320, 568);
+        tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final locale = Locale(code);
+        final l10n = await AppLocalizations.delegate.load(locale);
+        await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.light(),
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(20),
+              child: ArchitectureTopicTabs(
+                topics: kArchitectureTopics,
+                selectedIndex: 0,
+                onSelectTopic: (_) {},
+              ),
+            ),
+          ),
+        ));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.engineeringTopic), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.archTopicKeystore), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.archTopicKeystore), findsNothing);
+      });
+    }
 
     testWidgets('LayerStack lists each layer in order and reveals its details',
         (tester) async {

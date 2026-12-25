@@ -96,7 +96,8 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     Widget buildStageCard(ArchitectureTopic topic) => SpecularSpotlight(
           tint: context.sequenceLine,
           child: Container(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding:
+                EdgeInsets.all(useMasterDetail ? AppSpacing.lg : AppSpacing.md),
             decoration: BoxDecoration(
               color: context.cardGlass,
               gradient: isDark

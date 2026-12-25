@@ -8,7 +8,7 @@ import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-/// The portrait sits over the nested copper turns of a contactless card.
+/// The portrait sits over the fine arcs of the contactless signature.
 class ProfilePanel extends StatelessWidget {
   const ProfilePanel({super.key, required this.isWide, required this.reveal});
 
@@ -18,7 +18,7 @@ class ProfilePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    final radiusValue = isWide ? 28.0 : 18.0;
+    final radiusValue = isWide ? AppRadius.container : AppRadius.control;
     final radius = BorderRadius.circular(radiusValue);
     final cardFace = Container(
       decoration: BoxDecoration(
@@ -29,7 +29,7 @@ class ProfilePanel extends StatelessWidget {
         borderRadius: radius,
         border: Border.all(
           color: isDark
-              ? Colors.white.withValues(alpha: 0.18)
+              ? AppColors.goldSoft.withValues(alpha: 0.42)
               : AppColors.ink900.withValues(alpha: 0.10),
         ),
       ),
@@ -38,7 +38,7 @@ class ProfilePanel extends StatelessWidget {
         borderRadius: radiusValue,
         tint: Colors.white,
         radius: 300,
-        intensity: isDark ? 0.16 : 0.22,
+        intensity: isDark ? 0.10 : 0.12,
         child: CustomPaint(
           painter: const _Antenna(),
           child: RetryingAssetImage(
@@ -164,27 +164,11 @@ class ProfileFacts extends StatelessWidget {
                     fontSize: AppTypography.body,
                     fontWeight: FontWeight.w600,
                     color: context.onSurface)),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: context.sequenceLine,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(l.coverBrno,
-                      style: TextStyle(
-                          fontSize: AppTypography.body,
-                          height: 1.45,
-                          color: context.mutedText)),
-                ),
-              ],
-            ),
+            Text(l.coverBrno,
+                style: TextStyle(
+                    fontSize: AppTypography.body,
+                    height: 1.45,
+                    color: context.mutedText)),
           ],
         ),
       ),
@@ -198,54 +182,32 @@ class _Antenna extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
-    // Brushed studio champagne-gold plate with soft directional lighting.
+    // Keep the warmest light behind the head. The fine concentric arcs
+    // echo the two strokes of the signature in the header.
     final stock = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+      ..shader = const RadialGradient(
+        center: Alignment(-0.35, -0.48),
+        radius: 0.82,
         colors: [
           AppColors.portraitStockLight,
           AppColors.portraitStock,
           AppColors.portraitStockDeep,
         ],
-        stops: [0.0, 0.52, 1.0],
+        stops: [0, 0.52, 1],
       ).createShader(bounds);
     canvas.drawRect(bounds, stock);
 
     final unit = size.shortestSide;
-    canvas.save();
-    canvas.translate(size.width * 0.53, size.height * 0.58);
-    canvas.rotate(-0.42);
-    final coil = Rect.fromCenter(
-        center: Offset.zero,
-        width: size.width * 1.32,
-        height: size.height * 0.92);
-    for (var i = 0; i < 6; i++) {
-      final inset = unit * i * 0.035;
-      final trace = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = unit * (i.isEven ? 0.0068 : 0.0046)
-        ..color =
-            AppColors.portraitTrace.withValues(alpha: i.isEven ? 0.85 : 0.55);
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              coil.deflate(inset), Radius.circular(unit * 0.24 - inset)),
-          trace);
+    final center = Offset(size.width * .44, size.height * .68);
+    final stroke = Paint()..style = PaintingStyle.stroke;
+    for (final radius in const [.445, .465, .59]) {
+      stroke
+        ..strokeWidth = unit > 250 ? 1 : .65
+        ..color = AppColors.portraitTrace.withValues(
+          alpha: radius == .445 ? .7 : .34,
+        );
+      canvas.drawCircle(center, unit * radius, stroke);
     }
-    canvas.restore();
-
-    // Subtle bottom grounding vignette so the subject sits naturally on stock.
-    final vignette = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          Colors.transparent,
-          AppColors.ink950.withValues(alpha: 0.14),
-        ],
-        stops: const [0.76, 1.0],
-      ).createShader(bounds);
-    canvas.drawRect(bounds, vignette);
   }
 
   @override

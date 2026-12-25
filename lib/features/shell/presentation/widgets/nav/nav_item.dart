@@ -32,10 +32,6 @@ class _NavItemState extends State<NavItem> {
     final scheme = Theme.of(context).colorScheme;
     final reduceMotion = AppMedia.reduceMotion(context);
 
-    final isDark = context.isDarkMode;
-    final activeBg = scheme.primary.withValues(alpha: isDark ? 0.15 : 0.11);
-    final activeBorder = scheme.primary.withValues(alpha: isDark ? 0.34 : 0.26);
-
     return MergeSemantics(
       child: Semantics(
         selected: widget.active,
@@ -66,30 +62,51 @@ class _NavItemState extends State<NavItem> {
                 minimumSize: const Size(44, 44),
                 foregroundColor:
                     widget.active ? context.accentText : context.onSurface,
-                backgroundColor: widget.active ? activeBg : Colors.transparent,
                 visualDensity: VisualDensity.standard,
                 padding: EdgeInsets.symmetric(
                     horizontal:
                         widget.dense ? AppSpacing.sm + 2 : AppSpacing.md),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.smd)),
                 textStyle: TextStyle(
                   fontSize: widget.dense
                       ? AppTypography.body
                       : AppTypography.body + 1,
-                  fontWeight: widget.active ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: FontWeight.w500,
                 ),
               ).copyWith(
                 side: WidgetStateProperty.resolveWith((states) {
                   if (states.contains(WidgetState.focused)) {
                     return BorderSide(color: scheme.primary, width: 2);
                   }
-                  if (widget.active) {
-                    return BorderSide(color: activeBorder);
-                  }
                   return BorderSide.none;
                 }),
               ),
-              child: Text(widget.label),
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                    child: Text(widget.label),
+                  ),
+                  PositionedDirectional(
+                    start: 0,
+                    end: 0,
+                    bottom: 0,
+                    child: AnimatedScale(
+                      scale: widget.active ? 1 : 0,
+                      curve: AppMotion.easeOutSnappy,
+                      duration:
+                          reduceMotion ? Duration.zero : AppMotion.chipHover,
+                      child: ColoredBox(
+                        color: context.accentText,
+                        child: const SizedBox(height: 2),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -25,17 +25,16 @@ class HeroStatement extends StatelessWidget {
     final short = size.height < 800;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final nameSize = isWide
-        ? (size.width * .081).clamp(70.0, short ? 92.0 : 112.0)
-        : (size.width * .127).clamp(38.0, 86.0);
+        ? (size.width * .096).clamp(84.0, short ? 108.0 : 136.0)
+        : (size.width * .152).clamp(42.0, 100.0);
     final nameStyle = TextStyle(
-      fontFamily: AppTypography.displayFont,
-      fontSize: nameSize,
-      fontWeight: FontWeight.w700,
-      letterSpacing: rtl ? 0 : -0.058 * nameSize,
-      height: rtl ? 1.22 : 1.02,
+      fontFamily: AppTypography.headingFamily(rtl: rtl),
+      fontSize: rtl ? nameSize * 0.80 : nameSize,
+      fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+      letterSpacing: rtl ? 0 : -0.028 * nameSize,
+      height: rtl ? 1.22 : 0.98,
       color: context.onSurface,
     );
-    final isDark = context.isDarkMode;
     final nameColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -62,21 +61,7 @@ class HeroStatement extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: AlignmentDirectional.centerStart,
-        child: isDark
-            ? ShaderMask(
-                blendMode: BlendMode.srcIn,
-                shaderCallback: (bounds) => LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.white,
-                    Colors.white.withValues(alpha: 0.80),
-                  ],
-                  stops: const [0.35, 1.0],
-                ).createShader(bounds),
-                child: nameColumn,
-              )
-            : nameColumn,
+        child: nameColumn,
       ),
     );
     return Column(
@@ -110,50 +95,39 @@ class HeroStatement extends StatelessWidget {
                               : 24,
                       letterSpacing: rtl ? 0 : -0.65,
                       height: 1.25,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: context.accentText,
                     )),
                 const SizedBox(height: AppSpacing.smd),
                 ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
+                  constraints: BoxConstraints(maxWidth: isWide ? 428 : 460),
                   child: Text(l.introSummary,
                       style: TextStyle(
-                        fontSize: isWide ? 19 : AppTypography.lead,
+                        fontSize: isWide ? 18 : AppTypography.lead,
                         height: 1.48,
                         color: context.onSurface,
                       )),
                 ),
                 SizedBox(height: short ? AppSpacing.sm + 2 : AppSpacing.lg),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: short ? AppSpacing.smd : AppSpacing.smd + 2,
-                    vertical: short ? 6 : AppSpacing.sm,
-                  ),
-                  decoration: BoxDecoration(
-                    color: context.tonalSurface,
-                    borderRadius: BorderRadius.circular(AppRadius.card),
-                    border: Border.all(color: context.glassBorder),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: PulsingDot(color: context.statusPositive)),
-                      const SizedBox(width: AppSpacing.sm + 2),
-                      Flexible(
-                        child: Text(l.introAvailability,
-                            style: TextStyle(
-                              fontSize: isWide
-                                  ? AppTypography.listTitle
-                                  : AppTypography.body,
-                              height: 1.45,
-                              color: context.mutedText,
-                            )),
-                      ),
-                    ],
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: PulsingDot(color: context.statusPositive),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Flexible(
+                      child: Text(l.introAvailability,
+                          style: TextStyle(
+                            fontSize: isWide
+                                ? AppTypography.listTitle
+                                : AppTypography.body,
+                            height: 1.45,
+                            color: context.mutedText,
+                          )),
+                    ),
+                  ],
                 ),
               ],
             ),

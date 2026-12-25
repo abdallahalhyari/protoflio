@@ -44,7 +44,9 @@ class BottomActions extends StatelessWidget {
                 backgroundColor: scheme.primary,
                 foregroundColor: scheme.onPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                ),
               ),
             ),
           ),
@@ -112,7 +114,7 @@ class _SheetPreferencesRow extends StatelessWidget {
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       color: context.tonalSurface,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                       border: Border.all(color: context.glassBorder),
                     ),
                     child: Row(
@@ -126,7 +128,7 @@ class _SheetPreferencesRow extends StatelessWidget {
                               excludeSemantics: true,
                               child: InkWell(
                                 borderRadius:
-                                    BorderRadius.circular(AppRadius.pill),
+                                    BorderRadius.circular(AppRadius.sm),
                                 onTap: active == code
                                     ? null
                                     : () {
@@ -148,7 +150,7 @@ class _SheetPreferencesRow extends StatelessWidget {
                                             alpha: isDark ? 0.18 : 0.12)
                                         : Colors.transparent,
                                     borderRadius:
-                                        BorderRadius.circular(AppRadius.pill),
+                                        BorderRadius.circular(AppRadius.sm),
                                     border: active == code
                                         ? Border.all(
                                             color: scheme.primary.withValues(

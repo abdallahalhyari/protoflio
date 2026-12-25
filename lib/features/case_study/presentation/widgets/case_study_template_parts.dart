@@ -21,6 +21,7 @@ class CaseStudyMasthead extends StatelessWidget {
     required this.slug,
     required this.heroImagePath,
     required this.intro,
+    required this.summary,
     required this.techStack,
     required this.company,
     required this.websiteUrl,
@@ -35,6 +36,7 @@ class CaseStudyMasthead extends StatelessWidget {
   final String slug;
   final String heroImagePath;
   final String intro;
+  final Widget summary;
   final List<String> techStack;
   final String company;
   final String websiteUrl;
@@ -52,20 +54,9 @@ class CaseStudyMasthead extends StatelessWidget {
             : 180.0)
         : 130.0;
 
-    final titleWidget = Text(
-      title,
-      style: TextStyle(
-        fontFamily: AppTypography.displayFont,
-        fontSize: isDesktop ? AppTypography.hero : AppTypography.display,
-        fontWeight: FontWeight.w900,
-        height: 1.04,
-        letterSpacing: Directionality.of(context) == TextDirection.rtl
-            ? 0
-            : (isDesktop ? -1.8 : -1.0),
-        color: scheme.onSurface,
-      ),
-    );
-
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final titleSize =
+        isDesktop ? AppTypography.studyTitle : AppTypography.projectTitle;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -79,19 +70,20 @@ class CaseStudyMasthead extends StatelessWidget {
                   fontSize: AppTypography.label,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
-                  color: context.sequenceLine,
+                  color: context.accentText,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
             ),
             const SizedBox(width: 10),
-            Container(width: 24, height: 1, color: context.guillocheRule),
+            Container(
+                width: 24,
+                height: 1,
+                color: context.accentText.withValues(alpha: .45)),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 rolePeriod,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: AppTypography.label,
                   fontWeight: FontWeight.w700,
@@ -102,21 +94,20 @@ class CaseStudyMasthead extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        isDark
-            ? ShaderMask(
-                blendMode: BlendMode.srcIn,
-                shaderCallback: (bounds) => LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.white,
-                    Colors.white.withValues(alpha: 0.80),
-                  ],
-                  stops: const [0.35, 1.0],
-                ).createShader(bounds),
-                child: titleWidget,
-              )
-            : titleWidget,
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontFamily: AppTypography.headingFamily(rtl: rtl),
+              fontSize: titleSize * (rtl ? 1 : 1.16),
+              fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+              height: rtl ? 1.22 : 1.08,
+              letterSpacing: rtl ? 0 : -0.018 * titleSize,
+              color: scheme.onSurface,
+            ),
+          ),
+        ),
         const SizedBox(height: AppSpacing.md),
         Container(
           height: heroHeight,
@@ -151,6 +142,8 @@ class CaseStudyMasthead extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
+        summary,
+        const SizedBox(height: AppSpacing.lg),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
@@ -193,7 +186,6 @@ class CaseStudyFooterCta extends StatelessWidget {
           PrimaryButton(
             label: l10n.studyBackToPortfolio,
             icon: Icons.arrow_back_rounded,
-            isPill: true,
             onPressed: () {
               Analytics.event('case_study_cta',
                   params: {'study': slug, 'cta': 'back'});
@@ -217,7 +209,6 @@ class CaseStudyFooterCta extends StatelessWidget {
                 vertical: AppSpacing.sm + 4,
               ),
               side: BorderSide(color: context.glassBorderStrong),
-              shape: const StadiumBorder(),
               textStyle: const TextStyle(
                 fontSize: AppTypography.body,
                 fontWeight: FontWeight.w700,

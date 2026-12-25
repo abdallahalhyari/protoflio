@@ -12,17 +12,19 @@ class MobileFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final isDark = context.isDarkMode;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final wordmark = FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(
         '${l.cardGivenName} ${l.cardSurname}',
         style: TextStyle(
-            fontSize: AppTypography.display,
-            fontWeight: FontWeight.w700,
-            letterSpacing:
-                Directionality.of(context) == TextDirection.rtl ? 0 : -1.6,
-            color: context.onSurface),
+          fontFamily: AppTypography.headingFamily(rtl: rtl),
+          fontSize: rtl ? AppTypography.display : 48,
+          fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+          letterSpacing: rtl ? 0 : -0.8,
+          height: 1.08,
+          color: context.onSurface,
+        ),
       ),
     );
     return Padding(
@@ -33,21 +35,7 @@ class MobileFooter extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           const SignatureMark(),
           const SizedBox(height: AppSpacing.md),
-          isDark
-              ? ShaderMask(
-                  blendMode: BlendMode.srcIn,
-                  shaderCallback: (bounds) => LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.white,
-                      Colors.white.withValues(alpha: 0.78),
-                    ],
-                    stops: const [0.35, 1.0],
-                  ).createShader(bounds),
-                  child: wordmark,
-                )
-              : wordmark,
+          wordmark,
           const SizedBox(height: 8),
           Text(
             l.introRoleLine,

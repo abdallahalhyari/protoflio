@@ -117,8 +117,10 @@ class _Reach extends StatelessWidget {
           'Tech Advisory' => l10n.contactAdviceDraft,
           _ => track.title,
         };
-    final headingSize = isDesktop ? AppTypography.heading : AppTypography.title;
-    final gold = _tapGold(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final headingSize = isDesktop
+        ? (rtl ? AppTypography.heading : 36.0)
+        : (rtl ? AppTypography.title : 28.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,25 +130,23 @@ class _Reach extends StatelessWidget {
           child: Text(
             l10n.contactHeaderTitle,
             style: TextStyle(
+              fontFamily: AppTypography.headingFamily(rtl: rtl),
               fontSize: headingSize,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.02 * headingSize,
-              height: 1.15,
+              fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+              letterSpacing: rtl ? 0 : -0.018 * headingSize,
+              height: rtl ? 1.2 : 1.08,
               color: context.onSurface,
             ),
           ),
         ),
         const SizedBox(height: AppSpacing.smd),
-        SelectableText(
-          ltrAlways(context, ProfileLinks.email),
-          style: TextStyle(
-            fontSize: isDesktop ? 32 : AppTypography.title,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
-            color: gold,
-          ),
+        _EmailAddress(
+          isDesktop: isDesktop,
+          copied: copied,
+          animateCheck: animateCheck,
+          onCopy: onCopyEmail,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.smd),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
@@ -160,8 +160,8 @@ class _Reach extends StatelessWidget {
                 backgroundColor: scheme.primary,
                 foregroundColor: scheme.onPrimary,
                 minimumSize: const Size(0, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                shape: const StadiumBorder(),
+                visualDensity: VisualDensity.standard,
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 textStyle: const TextStyle(
                   fontSize: AppTypography.body,
                   fontWeight: FontWeight.w600,
@@ -188,7 +188,7 @@ class _Reach extends StatelessWidget {
                       ? controller.close
                       : () => controller.open(),
                   style: OutlinedButton.styleFrom(
-                      shape: const StadiumBorder(),
+                      visualDensity: VisualDensity.standard,
                       minimumSize: const Size(0, 48)),
                   icon: AnimatedRotation(
                     turns: controller.isOpen ? 0.5 : 0,
@@ -201,57 +201,20 @@ class _Reach extends StatelessWidget {
                   label: Text(l10n.contactTemplates),
                 ),
               ),
-            TextButton.icon(
-              onPressed: onCopyEmail,
-              icon: !copied
-                  ? const Icon(Icons.content_copy_rounded, size: 16)
-                  : animateCheck && !AppMedia.reduceMotion(context)
-                      ? Animate(
-                          effects: [
-                            ScaleEffect(
-                              begin: const Offset(0.8, 0.8),
-                              end: const Offset(1, 1),
-                              duration: AppMotion.chipHover,
-                              curve: AppMotion.spring,
-                            ),
-                          ],
-                          child: const Icon(Icons.check_rounded, size: 16),
-                        )
-                      : const Icon(Icons.check_rounded, size: 16),
-              // Reserve both label widths so the surrounding actions never move.
-              label: IndexedStack(
-                alignment: AlignmentDirectional.centerStart,
-                index: copied ? 1 : 0,
-                children: [
-                  Text(l10n.contactCopyAddressBtn),
-                  Text(l10n.contactCopied)
-                ],
-              ),
-              style: TextButton.styleFrom(
-                foregroundColor: copied
-                    ? context.adaptiveAccentText(context.statusPositive)
-                    : gold,
-                minimumSize: const Size(0, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                shape: const StadiumBorder(),
-                textStyle: const TextStyle(
-                  fontSize: AppTypography.body,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
           l10n.contactReplyWindow,
           style: TextStyle(
-            fontSize: AppTypography.label,
-            height: 1.4,
+            fontSize: AppTypography.body,
+            height: 1.45,
             color: context.mutedText,
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
+        Divider(height: 1, color: context.divider),
+        const SizedBox(height: AppSpacing.smd),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.xs,
@@ -262,7 +225,6 @@ class _Reach extends StatelessWidget {
               label: Text(l10n.navResume),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 44),
-                shape: const StadiumBorder(),
               ),
             ),
             TextButton.icon(
@@ -320,6 +282,102 @@ class _Reach extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Keep the copy control beside the address. When text is enlarged,
+/// wrap the labelled action onto the next line instead of shrinking text.
+class _EmailAddress extends StatelessWidget {
+  const _EmailAddress({
+    required this.isDesktop,
+    required this.copied,
+    required this.animateCheck,
+    required this.onCopy,
+  });
+
+  final bool isDesktop;
+  final bool copied;
+  final bool animateCheck;
+  final VoidCallback onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final color = copied
+        ? context.adaptiveAccentText(context.statusPositive)
+        : _tapGold(context);
+    final icon = Icon(copied ? Icons.check_rounded : Icons.content_copy_rounded,
+        size: 19);
+    final feedback = copied && animateCheck && !AppMedia.reduceMotion(context)
+        ? Animate(
+            effects: [
+              ScaleEffect(
+                begin: const Offset(0.8, 0.8),
+                end: const Offset(1, 1),
+                duration: AppMotion.chipHover,
+                curve: AppMotion.spring,
+              ),
+            ],
+            child: icon,
+          )
+        : icon;
+    return LayoutBuilder(builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      final largeText = MediaQuery.textScalerOf(context).scale(16) > 18;
+      final compact = width < 600 && !largeText;
+      final fontSize = isDesktop && width >= 540
+          ? AppTypography.projectTitle
+          : width < 330
+              ? AppTypography.lead + 2
+              : AppTypography.title;
+      final address = SelectableText(
+        ltrAlways(context, ProfileLinks.email),
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.5,
+          color: context.onSurface,
+        ),
+      );
+      if (compact) {
+        return Row(children: [
+          Flexible(child: address),
+          const SizedBox(width: AppSpacing.sm),
+          IconButton(
+            tooltip: copied ? l.contactCopied : l.contactCopyAddressBtn,
+            onPressed: onCopy,
+            style: IconButton.styleFrom(
+              minimumSize: const Size.square(48),
+              visualDensity: VisualDensity.standard,
+              foregroundColor: color,
+              backgroundColor: context.tonalSurface,
+            ),
+            icon: feedback,
+          )
+        ]);
+      }
+      return Wrap(
+        spacing: AppSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          address,
+          TextButton.icon(
+            onPressed: onCopy,
+            icon: feedback,
+            label: IndexedStack(
+              alignment: AlignmentDirectional.centerStart,
+              index: copied ? 1 : 0,
+              children: [Text(l.contactCopyAddressBtn), Text(l.contactCopied)],
+            ),
+            style: TextButton.styleFrom(
+              foregroundColor: color,
+              minimumSize: const Size(0, 48),
+              visualDensity: VisualDensity.standard,
+            ),
+          ),
+        ],
+      );
+    });
   }
 }
 
@@ -396,8 +454,23 @@ class _Holder extends StatelessWidget {
                   children: [
                     Text('${l10n.cardGivenName} ${l10n.cardSurname}',
                         style: TextStyle(
-                            fontSize: AppTypography.title,
-                            fontWeight: FontWeight.w700,
+                            fontFamily: AppTypography.headingFamily(
+                              rtl: Directionality.of(context) ==
+                                  TextDirection.rtl,
+                            ),
+                            fontSize:
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? AppTypography.title
+                                    : 26,
+                            fontWeight:
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                            letterSpacing:
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? 0
+                                    : -0.35,
+                            height: 1.1,
                             color: context.onSurface)),
                     const SizedBox(height: 4),
                     Text(
@@ -445,7 +518,10 @@ class _Holder extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(start: AppSpacing.smd),
               decoration: BoxDecoration(
                 border: BorderDirectional(
-                  start: BorderSide(color: context.guillocheRule, width: 2),
+                  start: BorderSide(
+                    color: context.accentText.withValues(alpha: 0.55),
+                    width: 2,
+                  ),
                 ),
               ),
               child: Text(
@@ -453,7 +529,7 @@ class _Holder extends StatelessWidget {
                 style: TextStyle(
                   color: context.onSurface,
                   fontSize: AppTypography.lead,
-                  height: 1.5,
+                  height: 1.55,
                 ),
               ),
             ),

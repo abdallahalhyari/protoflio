@@ -68,7 +68,7 @@ class _AppBarMenuPillState extends State<AppBarMenuPill> {
           child: InkWell(
             onTap: _activate,
             onFocusChange: (focused) => setState(() => _focused = focused),
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             hoverColor: Colors.transparent,
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
@@ -90,7 +90,7 @@ class _AppBarMenuPillState extends State<AppBarMenuPill> {
                     ),
                     decoration: BoxDecoration(
                       color: active ? context.cardGlass : context.glassRaised,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.control),
                       border: Border.all(
                         color: _focused
                             ? scheme.primary

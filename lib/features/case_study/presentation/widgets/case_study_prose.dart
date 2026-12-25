@@ -12,10 +12,11 @@ class ChapterHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Container(
       // The rule spans the column even inside a start-aligned Column.
       width: double.infinity,
-      padding: const EdgeInsets.only(top: AppSpacing.md),
+      padding: const EdgeInsets.only(top: AppSpacing.md + 4),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: context.divider)),
       ),
@@ -24,9 +25,11 @@ class ChapterHeading extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            fontSize: AppTypography.title,
-            fontWeight: FontWeight.w700,
-            height: 1.3,
+            fontFamily: AppTypography.headingFamily(rtl: rtl),
+            fontSize: rtl ? AppTypography.title + 2 : 30,
+            fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+            letterSpacing: rtl ? 0 : -0.45,
+            height: rtl ? 1.25 : 1.12,
             color: context.onSurface,
           ),
         ),

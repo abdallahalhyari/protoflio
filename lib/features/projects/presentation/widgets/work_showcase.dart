@@ -21,10 +21,8 @@ import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-/// Desktop master-detail Work showcase: a calm, numbered project index rail
-/// paired with an always-readable editorial reading stage. Eliminates hover
-/// traps so artwork, Problem / My role / System, stack chips, and the live
-/// Jordan ERP demo stay effortless to scan and switch between.
+/// Keep the project outcome, challenge and role visible. The system design
+/// and stack are available on demand with a pointer, keyboard or touch.
 class WorkShowcase extends StatefulWidget {
   const WorkShowcase({
     super.key,
@@ -670,29 +668,38 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
                                       isDark: isDark,
                                       caseStudySlug: caseStudySlug,
                                     ),
-                              Positioned(
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                height: 56,
-                                child: IgnorePointer(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        colors: [
-                                          Colors.transparent,
-                                          context.cardGlass
-                                              .withValues(alpha: 0.72),
-                                          context.cardGlass,
-                                        ],
-                                        stops: const [0.0, 0.65, 1.0],
+                              if (isDark)
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  height: 56,
+                                  child: IgnorePointer(
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                            Colors.transparent,
+                                            context.cardGlass
+                                                .withValues(alpha: 0.72),
+                                            context.cardGlass,
+                                          ],
+                                          stops: const [0.0, 0.65, 1.0],
+                                        ),
                                       ),
                                     ),
                                   ),
+                                )
+                              else
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  height: 1,
+                                  child: ColoredBox(color: context.divider),
                                 ),
-                              ),
                             ],
                           ),
                         ),
@@ -730,14 +737,26 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
                                 Text(
                                   name,
                                   style: TextStyle(
-                                    fontFamily: AppTypography.displayFont,
-                                    fontSize: AppTypography.projectTitle,
-                                    fontWeight: FontWeight.w600,
+                                    fontFamily: AppTypography.headingFamily(
+                                      rtl: Directionality.of(context) ==
+                                          TextDirection.rtl,
+                                    ),
+                                    fontSize: Directionality.of(context) ==
+                                            TextDirection.rtl
+                                        ? AppTypography.projectTitle
+                                        : 38,
+                                    fontWeight: Directionality.of(context) ==
+                                            TextDirection.rtl
+                                        ? FontWeight.w500
+                                        : FontWeight.w400,
                                     letterSpacing: Directionality.of(context) ==
                                             TextDirection.rtl
                                         ? 0
-                                        : -1,
-                                    height: 1.12,
+                                        : -0.6,
+                                    height: Directionality.of(context) ==
+                                            TextDirection.rtl
+                                        ? 1.2
+                                        : 1.08,
                                     color: context.onSurface,
                                   ),
                                 ),
@@ -795,6 +814,7 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
                       ProjectImplementation(
                         project: project,
                         inline: true,
+                        collapseTechnicalDetails: true,
                       ),
                     ],
                   ),

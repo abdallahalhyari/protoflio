@@ -10,7 +10,7 @@ import 'package:profile/shared/widgets/directional_icon.dart';
 
 /// Architecture topic selector: renders as a numbered Master-Detail vertical
 /// index rail on desktop (matching the Work showcase template) and compact
-/// wrapping pills on mobile / narrow screens.
+/// topic menu on mobile / narrow screens.
 class ArchitectureTopicTabs extends StatelessWidget {
   final List<ArchitectureTopic> topics;
   final int selectedIndex;
@@ -30,71 +30,107 @@ class ArchitectureTopicTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (vertical) {
-      final total = topics.length;
-      final safe = selectedIndex.clamp(0, total - 1);
-      final pos = ltrAlways(
-        context,
-        '${(safe + 1).toString().padLeft(2, '0')} / '
-        '${total.toString().padLeft(2, '0')}',
-      );
-      final l10n = AppLocalizations.of(context)!;
+    if (topics.isEmpty) return const SizedBox.shrink();
+    final total = topics.length;
+    final safe = selectedIndex.clamp(0, total - 1);
+    final pos = ltrAlways(
+      context,
+      '${(safe + 1).toString().padLeft(2, '0')} / '
+      '${total.toString().padLeft(2, '0')}',
+    );
+    final l10n = AppLocalizations.of(context)!;
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (int i = 0; i < topics.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
-            _ArchitectureRailRow(
-              index: i,
-              topic: topics[i],
-              isSelected: safe == i,
-              onTap: () => onSelectTopic(i),
-            ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  pos,
-                  style: TextStyle(
-                    fontFamily: AppTypography.monoFont,
-                    fontSize: AppTypography.caption,
-                    fontWeight: FontWeight.w600,
-                    color: context.mutedText,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+    final progress = Text(
+      pos,
+      style: TextStyle(
+        fontFamily: AppTypography.monoFont,
+        fontSize: AppTypography.caption,
+        fontWeight: FontWeight.w600,
+        color: context.mutedText,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    final controls = Row(
+      children: [
+        Expanded(
+          child: vertical
+              ? progress
+              : MenuAnchor(
+                  menuChildren: [
+                    for (int i = 0; i < total; i++)
+                      MenuItemButton(
+                        onPressed: () => onSelectTopic(i),
+                        leadingIcon: i == safe
+                            ? Icon(Icons.check_rounded,
+                                color: context.sequenceLine)
+                            : SizedBox(
+                                width: 24,
+                                child: Center(child: Text('${i + 1}'))),
+                        child:
+                            Text(architectureTopicLabel(l10n, topics[i].title)),
+                      ),
+                  ],
+                  builder: (context, controller, _) => OutlinedButton(
+                    onPressed:
+                        controller.isOpen ? controller.close : controller.open,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                      side: BorderSide(
+                          color: controller.isOpen
+                              ? context.sequenceLine
+                              : context.glassBorderStrong),
+                      shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: Wrap(
+                          spacing: AppSpacing.sm,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [Text(l10n.engineeringTopic), progress],
+                        )),
+                        Icon(controller.isOpen
+                            ? Icons.expand_less_rounded
+                            : Icons.expand_more_rounded),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              _RailStepBtn(
-                tooltip: l10n.previousSection,
-                icon: Icons.arrow_back_rounded,
-                onPressed: () => onSelectTopic((safe - 1 + total) % total),
-              ),
-              const SizedBox(width: AppSpacing.xs + 2),
-              _RailStepBtn(
-                tooltip: l10n.nextSection,
-                icon: Icons.arrow_forward_rounded,
-                onPressed: () => onSelectTopic((safe + 1) % total),
-              ),
-            ],
-          ),
-        ],
-      );
-    }
+        ),
+        if (!vertical) const SizedBox(width: AppSpacing.sm),
+        _RailStepBtn(
+          tooltip: l10n.previousTopic,
+          icon: Icons.arrow_back_rounded,
+          onPressed: () => onSelectTopic((safe - 1 + total) % total),
+        ),
+        const SizedBox(width: AppSpacing.xs + 2),
+        _RailStepBtn(
+          tooltip: l10n.nextTopic,
+          icon: Icons.arrow_forward_rounded,
+          onPressed: () => onSelectTopic((safe + 1) % total),
+        ),
+      ],
+    );
+    if (!vertical) return controls;
 
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (int i = 0; i < topics.length; i++)
-          _ArchitectureTabPill(
+        for (int i = 0; i < topics.length; i++) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.xs + 2),
+          _ArchitectureRailRow(
             index: i,
             topic: topics[i],
-            isSelected: selectedIndex == i,
+            isSelected: safe == i,
             onTap: () => onSelectTopic(i),
           ),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        controls,
       ],
     );
   }
@@ -331,138 +367,6 @@ class _RailStepBtnState extends State<_RailStepBtn> {
                   widget.icon,
                   size: 18,
                   color: context.onSurface,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ArchitectureTabPill extends StatefulWidget {
-  const _ArchitectureTabPill({
-    required this.index,
-    required this.topic,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final int index;
-  final ArchitectureTopic topic;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  State<_ArchitectureTabPill> createState() => _ArchitectureTabPillState();
-}
-
-class _ArchitectureTabPillState extends State<_ArchitectureTabPill> {
-  bool _hovered = false;
-  bool _focused = false;
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final reduceMotion = AppMedia.reduceMotion(context);
-    final label = architectureTopicLabel(
-      AppLocalizations.of(context)!,
-      widget.topic.title,
-    );
-    final numLabel = (widget.index + 1).toString().padLeft(2, '0');
-    final isSelected = widget.isSelected;
-
-    return Semantics(
-      button: true,
-      selected: isSelected,
-      label: label,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (e) {
-          if (e.kind == PointerDeviceKind.mouse) {
-            setState(() => _hovered = true);
-          }
-        },
-        onExit: (_) {
-          if (_hovered) setState(() => _hovered = false);
-        },
-        child: AnimatedScale(
-          scale: !reduceMotion && _pressed ? 0.97 : 1.0,
-          duration: reduceMotion
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: widget.onTap,
-              onFocusChange: (f) => setState(() => _focused = f),
-              onTapDown: (_) => setState(() => _pressed = true),
-              onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              hoverColor: Colors.transparent,
-              child: ExcludeSemantics(
-                child: AnimatedContainer(
-                  duration: reduceMotion ? Duration.zero : AppMotion.snap,
-                  curve: AppMotion.easeOutSnappy,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? scheme.primary.withValues(
-                            alpha: context.isDarkMode ? 0.14 : 0.10,
-                          )
-                        : (_hovered
-                            ? context.tonalSurfaceHover
-                            : context.tonalSurface),
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    border: Border.all(
-                      color: _focused
-                          ? scheme.primary
-                          : (isSelected
-                              ? scheme.primary.withValues(
-                                  alpha: context.isDarkMode ? 0.42 : 0.34,
-                                )
-                              : context.glassBorder),
-                      width: _focused ? 1.5 : 1.0,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        numLabel,
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          color: isSelected
-                              ? context.accentText
-                              : context.sequenceLine,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          label,
-                          style: TextStyle(
-                            color: isSelected
-                                ? context.onSurface
-                                : context.mutedText,
-                            fontSize: AppTypography.caption,
-                            fontWeight:
-                                isSelected ? FontWeight.w700 : FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ),

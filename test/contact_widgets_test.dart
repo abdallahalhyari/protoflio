@@ -66,15 +66,15 @@ void main() {
             locale));
         await tester.pumpAndSettle();
         final l10n = lookupAppLocalizations(locale);
-        final copy = find.text(l10n.contactCopyAddressBtn);
-        final confirmed = find.text(l10n.contactCopied);
+        final copy = find.byTooltip(l10n.contactCopyAddressBtn);
+        final confirmed = find.byTooltip(l10n.contactCopied);
         await tester.ensureVisible(copy);
-        final button = find
-            .ancestor(
-                of: copy,
-                matching: find.byWidgetPredicate((w) => w is TextButton))
-            .first;
-        final before = tester.getRect(button);
+        final before = tester.getRect(copy);
+        final address =
+            tester.getRect(find.textContaining(ProfileLinks.email).first);
+        expect(before.center.dy, closeTo(address.center.dy, 1));
+        expect(before.width, greaterThanOrEqualTo(44));
+        expect(before.height, greaterThanOrEqualTo(44));
         await tester.tap(copy);
         await tester.pump();
         expect(values, [ProfileLinks.email]);
@@ -85,13 +85,7 @@ void main() {
                 of: find.byType(CredentialSheet),
                 matching: find.byType(Animate)),
             reduced ? findsNothing : findsOneWidget);
-        expect(
-            tester.getRect(find
-                .ancestor(
-                    of: confirmed,
-                    matching: find.byWidgetPredicate((w) => w is TextButton))
-                .first),
-            before);
+        expect(tester.getRect(confirmed), before);
         await tester.pump(const Duration(seconds: 2));
         await tester.tap(confirmed);
         await tester.pump();

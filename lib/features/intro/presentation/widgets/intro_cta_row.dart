@@ -27,7 +27,6 @@ class IntroCtaRow extends StatelessWidget {
         child: PrimaryButton(
           label: loc.viewMyWork,
           trailingIcon: Icons.arrow_forward_rounded,
-          isPill: true,
           onPressed: () {
             SoundService.instance.playClick();
             onViewWork();
@@ -108,7 +107,6 @@ class _SecondaryCtaButtonState extends State<_SecondaryCtaButton> {
           style: OutlinedButton.styleFrom(
             foregroundColor: context.onSurface,
             backgroundColor: Colors.transparent,
-            shape: const StadiumBorder(),
             textStyle: const TextStyle(
                 fontSize: AppTypography.body, fontWeight: FontWeight.w600),
             minimumSize: const Size(0, 48),

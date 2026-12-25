@@ -79,7 +79,7 @@ class AppTheme {
             primary: seedColor,
             onPrimary: AppColors.onAccent(seedColor),
             surface: AppColors.darkSurface,
-            onSurface: Colors.white,
+            onSurface: AppColors.ivory,
             surfaceContainer: AppColors.darkCard,
             surfaceContainerHigh: AppColors.darkSurfaceElevated,
           )

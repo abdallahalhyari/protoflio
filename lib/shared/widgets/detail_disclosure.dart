@@ -147,10 +147,8 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                         padding: const EdgeInsets.only(top: 2),
                                         child: Text(
                                           widget.subtitle!,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
-                                            fontSize: AppTypography.label,
+                                            fontSize: AppTypography.caption,
                                             color: context.mutedText,
                                             height: 1.35,
                                           ),

@@ -29,45 +29,33 @@ class PrimaryButtonGradientShell extends StatelessWidget {
     final fill = !enabled
         ? base.withValues(alpha: AppAlpha.border)
         : hover
-            ? Color.lerp(base, Colors.black, 0.12)!
+            ? Color.lerp(base, isDark ? Colors.white : Colors.black, 0.12)!
             : base;
-    final topColor =
-        !enabled ? fill : Color.lerp(fill, Colors.white, isDark ? 0.18 : 0.08)!;
-    final bottomColor =
-        !enabled ? fill : Color.lerp(fill, Colors.black, isDark ? 0.06 : 0.08)!;
-
+    final topSheen = enabled && isDark
+        ? Color.lerp(fill, AppColors.ivory, hover ? 0.24 : 0.14)!
+        : null;
     return AnimatedContainer(
       duration: reduceMotion || isFocused ? Duration.zero : AppMotion.xs,
       curve: AppMotion.easeOutSnappy,
       decoration: BoxDecoration(
         color: fill,
-        gradient: enabled
+        gradient: topSheen != null
             ? LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [topColor, bottomColor],
+                colors: [topSheen, fill],
               )
             : null,
         borderRadius:
-            BorderRadius.circular(isPill ? AppRadius.pill : AppRadius.smd),
+            BorderRadius.circular(isPill ? AppRadius.pill : AppRadius.control),
         border: Border.all(
           color: isFocused
               ? scheme.onSurface
               : (enabled && isDark
-                  ? Colors.white.withValues(alpha: 0.24)
+                  ? AppColors.ivory.withValues(alpha: 0.28)
                   : fill),
           width: isFocused ? 2 : 1,
         ),
-        boxShadow: enabled
-            ? [
-                BoxShadow(
-                  color: (isDark ? base : AppColors.ink950)
-                      .withValues(alpha: hover ? 0.26 : 0.16),
-                  blurRadius: hover ? 20 : 14,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : null,
       ),
       child: child,
     );

@@ -52,7 +52,7 @@ class _MobilePagerContent extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         decoration: BoxDecoration(
           color: context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderRadius: BorderRadius.circular(AppRadius.control),
           border: Border.all(color: context.glassBorder),
           boxShadow: AppElevation.floating(isDark),
         ),

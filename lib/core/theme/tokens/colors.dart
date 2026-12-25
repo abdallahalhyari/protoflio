@@ -18,24 +18,25 @@ class AppColors {
   static const Color linkedIn = Color(0xFF0A66C2);
 
   // Light canvas: warm architectural alabaster stock.
-  static const Color paper = Color(0xFFF3F2EC); // warm alabaster canvas
+  static const Color paper = Color(0xFFF6F3EC); // warm alabaster canvas
   static const Color cardStock = Color(0xFFFFFFFF); // crisp card face
   static const Color lightSurface = paper;
 
   // Dark canvas: deeper machined obsidian with crisp surface elevation steps.
-  static const Color darkSurface = Color(0xFF0A0E16);
-  static const Color darkSurfaceElevated = Color(0xFF161E2E);
-  static const Color darkCard = Color(0xFF101622);
-  static const Color darkCardHover = Color(0xFF141B29);
+  static const Color ivory = Color(0xFFFAF6EF);
+  static const Color darkSurface = Color(0xFF101112);
+  static const Color darkSurfaceElevated = Color(0xFF232324);
+  static const Color darkCard = Color(0xFF191A1B);
+  static const Color darkCardHover = Color(0xFF1D1E1F);
 
   // Ambient background stage tokens
   static const Color stageLightStart = Color(0xFFFAF9F5);
-  static const Color stageLightMid = Color(0xFFF3F2EC);
-  static const Color stageLightEnd = Color(0xFFEAE8E0);
+  static const Color stageLightMid = Color(0xFFF6F3EC);
+  static const Color stageLightEnd = Color(0xFFF0ECE3);
 
-  static const Color stageDarkStart = Color(0xFF0C111B);
-  static const Color stageDarkMid = Color(0xFF090D14);
-  static const Color stageDarkEnd = Color(0xFF070A10);
+  static const Color stageDarkStart = Color(0xFF141516);
+  static const Color stageDarkMid = Color(0xFF101112);
+  static const Color stageDarkEnd = Color(0xFF0C0D0E);
 
   // Hat palette — the six perspective cards. Muted so they read as inks
   // printed on the same stock; 90% alpha so the card gradient shows.
@@ -48,17 +49,17 @@ class AppColors {
   static Color hatPurple = const Color(0xFF3F3D6B).withValues(alpha: _hatAlpha);
 
   // Contact gold — brushed champagne gold interactive accent.
-  static const Color gold = Color(0xFFF3C75D);
-  static const Color portraitStock = Color(0xFFF3CE78);
-  static const Color portraitStockLight = Color(0xFFF7DC94);
-  static const Color portraitStockDeep = Color(0xFFE1B252);
-  static const Color portraitTrace = Color(0xFFD7A846);
-  static const Color goldSoft = Color(0xFFF6D789); // on obsidian surfaces
-  static const Color goldDeep = Color(0xFF6E5111); // text on alabaster (7.3:1)
+  static const Color gold = Color(0xFFDEBF8A);
+  static const Color portraitStock = Color(0xFF746252);
+  static const Color portraitStockLight = Color(0xFFB6A18A);
+  static const Color portraitStockDeep = Color(0xFF2A2727);
+  static const Color portraitTrace = Color(0xFFF9DAA5);
+  static const Color goldSoft = Color(0xFFE6CC9E); // on obsidian surfaces
+  static const Color goldDeep = Color(0xFF765323); // text on alabaster
 
   // Guilloche teal — surgical teal for timelines, diagrams, and live status.
   static const Color teal = Color(0xFF267B73);
-  static const Color tealLight = Color(0xFF64CEC0); // on obsidian surfaces
+  static const Color tealLight = Color(0xFF9CC9BA); // on obsidian surfaces
   static const Color tealDeep = Color(0xFF165A54); // text on alabaster (8.0:1)
 
   // Signal red — errors and destructive states only.
@@ -68,9 +69,9 @@ class AppColors {
       Color(0xFF93321F); // text on alabaster (6.6:1)
 
   // Dark bg variants — layered machined obsidian tones.
-  static const Color darkCanvas = Color(0xFF090D14);
-  static const Color darkCanvasElevated = Color(0xFF161E2E);
-  static const Color darkNight = Color(0xFF070A10);
+  static const Color darkCanvas = Color(0xFF101112);
+  static const Color darkCanvasElevated = Color(0xFF232324);
+  static const Color darkNight = Color(0xFF0C0D0E);
 
   // The HTML boot screen's background (web/index.html, #boot-loader).
   // Flutter's own loading screen repeats it so the two never flash
@@ -79,7 +80,7 @@ class AppColors {
   static const Color bootEdge = ink950;
 
   // Modal surface — opaque fill for full-screen dialogs.
-  static const Color darkModal = Color(0xFF0D131E);
+  static const Color darkModal = Color(0xFF171819);
 
   // Semantic status tokens. Aliases to the three hues so a rebrand
   // cascades. Use these for indicators instead of raw accents.
@@ -142,8 +143,8 @@ class AppColors {
   static const Color ink600 = Color(0xFF4D5560);
   static const Color ink700 = Color(0xFF323E54);
   static const Color ink800 = Color(0xFF202B40);
-  static const Color ink900 = Color(0xFF141B29); // deep obsidian ink
-  static const Color ink950 = Color(0xFF070A10);
+  static const Color ink900 = Color(0xFF1D1E1F); // deep obsidian ink
+  static const Color ink950 = Color(0xFF0C0D0E);
 
   // Neutral shadow tokens — `shadowSoft` for resting cards,
   // `shadowMedium` under lifted surfaces. Ink-tinted, never coloured.

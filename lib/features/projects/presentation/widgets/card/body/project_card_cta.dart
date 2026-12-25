@@ -58,7 +58,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
           onTapCancel: () => setState(() => _isPressed = false),
           onTap: widget.onTap,
           onFocusChange: widget.onFocusChange,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderRadius: BorderRadius.circular(AppRadius.control),
           child: AnimatedContainer(
             duration: reduceMotion ? Duration.zero : AppMotion.snap,
             curve: AppMotion.easeOutSnappy,
@@ -69,40 +69,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
             ),
             decoration: BoxDecoration(
               color: activeBg,
-              gradient: filled
-                  ? LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color.lerp(
-                          widget.scheme.primary,
-                          Colors.white,
-                          widget.isDark ? 0.18 : 0.08,
-                        )!,
-                        Color.lerp(
-                          widget.scheme.primary,
-                          Colors.black,
-                          0.06,
-                        )!,
-                      ],
-                    )
-                  : null,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              border: filled && widget.isDark
-                  ? Border.all(color: Colors.white.withValues(alpha: 0.22))
-                  : null,
-              boxShadow: filled
-                  ? [
-                      BoxShadow(
-                        color: (widget.isDark
-                                ? widget.scheme.primary
-                                : AppColors.ink950)
-                            .withValues(alpha: 0.18),
-                        blurRadius: 14,
-                        offset: const Offset(0, 4),
-                      ),
-                    ]
-                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.control),
             ),
             child: ExcludeSemantics(
               child: AnimatedScale(
@@ -122,7 +89,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
                         style: TextStyle(
                           color: fg,
                           fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),

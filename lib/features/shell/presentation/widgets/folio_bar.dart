@@ -122,7 +122,7 @@ class _NextStepState extends State<_NextStep> {
                         .withValues(alpha: context.isDarkMode ? 0.16 : 0.10)
                     : context.cardGlass
                         .withValues(alpha: context.isDarkMode ? 0.84 : 0.92),
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.control),
                 border: Border.all(
                   color: _focused
                       ? Theme.of(context).colorScheme.primary
@@ -138,7 +138,7 @@ class _NextStepState extends State<_NextStep> {
               child: InkWell(
                 onFocusChange: (value) => setState(() => _focused = value),
                 onTap: () => widget.onGoTo(target),
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.control),
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

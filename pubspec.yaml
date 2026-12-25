@@ -38,8 +38,12 @@ flutter:
     - assets/
     - assets/images/projects/
     - assets/data/
+    - fonts/OFL-InstrumentSerif.txt
 
   fonts:
+    - family: InstrumentSerif
+      fonts:
+        - asset: fonts/InstrumentSerif-Regular.ttf
     - family: ReadexPro
       fonts:
         - asset: fonts/ReadexPro.ttf

@@ -46,21 +46,23 @@ void main() {
         (tester) async {
       await _open(tester, entry.value, const Size(1280, 800));
       final glance = find.byKey(const Key('case_study_at_a_glance'));
-      // The issued-credential type scale (64px titles, 12px chips) puts
-      // the summary just under a 1280x800 fold on three studies; one
-      // short scroll reaches it.
-      if (glance.evaluate().isEmpty) {
-        await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
-        for (int i = 0; i < 5; i++) {
-          await tester.pump(const Duration(milliseconds: 100));
-        }
-      }
       expect(glance, findsOneWidget);
       expect(find.text('Challenge'), findsOneWidget);
       expect(find.text('What I built'), findsOneWidget);
       expect(find.text('Result'), findsOneWidget);
-      // Right under the masthead: on screen after at most that scroll.
-      expect(tester.getRect(glance).top, lessThan(800));
+      expect(tester.getRect(find.text('Result')).bottom, lessThan(800));
+      expect(tester.getRect(find.text('Result')).left,
+          lessThan(tester.getRect(find.text('Challenge')).left));
+    });
+
+    testWidgets('${entry.key}: result leads on a phone', (tester) async {
+      await _open(tester, entry.value, const Size(390, 844));
+      final result = tester.getRect(find.text('Result'));
+      expect(result.bottom, lessThan(844));
+      expect(
+          result.bottom, lessThan(tester.getRect(find.text('Challenge')).top));
+      expect(tester.getRect(find.text('What I built')).bottom,
+          lessThan(tester.getRect(find.text('Flutter').first).top));
     });
   }
 

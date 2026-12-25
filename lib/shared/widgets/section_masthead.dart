@@ -81,10 +81,10 @@ class _SectionMastheadState extends State<SectionMasthead>
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final titleSize = widget.isDesktop
-        ? (MediaQuery.sizeOf(context).height >= 850 ? 52.0 : 44.0)
-        : 32.0;
+        ? (MediaQuery.sizeOf(context).height >= 850 ? 60.0 : 50.0)
+        : 40.0;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,19 +98,19 @@ class _SectionMastheadState extends State<SectionMasthead>
                   Text(
                     chapter,
                     style: TextStyle(
-                      fontFamily: AppTypography.monoFont,
+                      fontFamily: AppTypography.bodyFont,
                       fontSize: AppTypography.label,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1.4,
-                      color: context.sequenceLine,
+                      color: context.accentText,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                   const SizedBox(width: 10),
                   Container(
-                    width: 28,
+                    width: 48,
                     height: 1,
-                    color: context.guillocheRule,
+                    color: context.accentText.withValues(alpha: .45),
                   ),
                 ],
               ),
@@ -125,13 +125,12 @@ class _SectionMastheadState extends State<SectionMasthead>
               child: Text(
                 widget.title,
                 style: TextStyle(
-                  color: scheme.onSurface,
-                  fontSize: titleSize,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: Directionality.of(context) == TextDirection.rtl
-                      ? 0
-                      : -0.045 * titleSize,
-                  height: 1.08,
+                  color: context.onSurface,
+                  fontFamily: AppTypography.headingFamily(rtl: rtl),
+                  fontSize: rtl ? titleSize * .85 : titleSize,
+                  fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+                  letterSpacing: rtl ? 0 : -0.018 * titleSize,
+                  height: rtl ? 1.22 : 1.05,
                 ),
               ),
             )),
