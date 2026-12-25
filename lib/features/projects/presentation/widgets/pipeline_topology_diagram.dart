@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// A project's pipeline as its stages in order, joined by arrows: a row
 /// where they fit, a column on narrow screens.
@@ -50,20 +52,40 @@ class PipelineTopologyDiagram extends StatelessWidget {
 
     final line = isDark ? AppColors.tealLight : AppColors.tealDeep;
 
-    Widget stage(String label) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    Widget stage(int index, String label) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
           decoration: BoxDecoration(
-            color: context.cardGlass,
-            borderRadius: BorderRadius.circular(AppRadius.hairlineWide),
-            border: Border.all(color: context.divider),
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.035)
+                : AppColors.paper.withValues(alpha: 0.75),
+            borderRadius: BorderRadius.circular(AppRadius.smd),
+            border: Border.all(color: context.glassBorder),
           ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: context.onSurface.withValues(alpha: 0.9),
-              fontSize: AppTypography.label,
-              fontWeight: FontWeight.w600,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                (index + 1).toString().padLeft(2, '0'),
+                style: TextStyle(
+                  fontFamily: AppTypography.monoFont,
+                  color: line,
+                  fontSize: AppTypography.label,
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              const SizedBox(width: 7),
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: context.onSurface.withValues(alpha: 0.9),
+                    fontSize: AppTypography.label,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
           ),
         );
 
@@ -71,69 +93,101 @@ class PipelineTopologyDiagram extends StatelessWidget {
       container: true,
       label:
           'Pipeline architecture for ${project.name}: stages: ${pipeline.join(" to ")}',
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: EdgeInsets.symmetric(
-          horizontal: isDesktop ? 10 : 8,
-          vertical: showTitle ? 6 : 10,
-        ),
-        decoration: BoxDecoration(
-          color: context.onSurface.withValues(alpha: isDark ? 0.03 : 0.02),
-          borderRadius: BorderRadius.circular(AppRadius.chip),
-          border: Border.all(color: context.divider),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (showTitle) ...[
-              Text(
-                'Production pipeline topology',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: context.mutedText,
-                  fontSize: AppTypography.label,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 5),
-            ],
-            LayoutBuilder(builder: (context, c) {
-              // A row while every stage fits; a column on narrow screens
-              // rather than a row that hides stages off the edge.
-              if (c.maxWidth < _rowMinWidth) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (int i = 0; i < pipeline.length; i++) ...[
-                      stage(pipeline[i]),
-                      if (i < pipeline.length - 1)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          child: Icon(Icons.arrow_downward_rounded,
-                              size: 14, color: line),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SpecularSpotlight(
+          borderRadius: AppRadius.card,
+          tint: line,
+          child: Container(
+            padding:
+                EdgeInsets.all(isDesktop ? AppSpacing.md + 2 : AppSpacing.smd),
+            decoration: BoxDecoration(
+              color: context.cardGlass,
+              gradient: isDark
+                  ? const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.darkCardHover, AppColors.darkCard],
+                      stops: [0.0, 0.5],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              border: Border.all(color: context.glassBorder),
+              boxShadow: isDark
+                  ? AppElevation.floating(true)
+                  : AppElevation.subtle(false),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (showTitle) ...[
+                  Row(
+                    children: [
+                      Container(
+                        width: 3,
+                        height: 13,
+                        decoration: BoxDecoration(
+                          color: line,
+                          borderRadius: BorderRadius.circular(AppRadius.xxs),
                         ),
-                    ],
-                  ],
-                );
-              }
-              return Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                runSpacing: 6,
-                children: [
-                  for (int i = 0; i < pipeline.length; i++) ...[
-                    stage(pipeline[i]),
-                    if (i < pipeline.length - 1)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Icon(Icons.arrow_forward_rounded,
-                            size: 14, color: line),
                       ),
-                  ],
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Production pipeline topology',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: AppTypography.monoFont,
+                            color: context.mutedText,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                 ],
-              );
-            }),
-          ],
+                LayoutBuilder(builder: (context, c) {
+                  // A row while every stage fits; a column on narrow screens
+                  // rather than a row that hides stages off the edge.
+                  if (c.maxWidth < _rowMinWidth) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (int i = 0; i < pipeline.length; i++) ...[
+                          stage(i, pipeline[i]),
+                          if (i < pipeline.length - 1)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Icon(Icons.arrow_downward_rounded,
+                                  size: 16, color: line),
+                            ),
+                        ],
+                      ],
+                    );
+                  }
+                  return Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 4,
+                    runSpacing: 8,
+                    children: [
+                      for (int i = 0; i < pipeline.length; i++) ...[
+                        stage(i, pipeline[i]),
+                        if (i < pipeline.length - 1)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: DirIcon(Icons.arrow_forward_rounded,
+                                size: 15, color: line),
+                          ),
+                      ],
+                    ],
+                  );
+                }),
+              ],
+            ),
+          ),
         ),
       ),
     );

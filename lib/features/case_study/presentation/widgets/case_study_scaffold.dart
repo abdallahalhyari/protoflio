@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
@@ -95,7 +96,6 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isDesktop = AppBreakpoints.isDesktop(context);
     final hPad = CaseStudyLayout.horizontalPadding(context);
 
@@ -112,10 +112,14 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
             slivers: [
               SliverAppBar(
                 pinned: true,
-                backgroundColor: isDark
-                    ? AppColors.darkSurface.withValues(alpha: 0.94)
-                    : Colors.white.withValues(alpha: 0.94),
+                backgroundColor: context.glassSurface,
+                surfaceTintColor: Colors.transparent,
                 elevation: 0,
+                bottom: PreferredSize(
+                  preferredSize: const Size.fromHeight(1),
+                  child:
+                      Divider(height: 1, thickness: 1, color: context.divider),
+                ),
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back_rounded),
                   tooltip: AppLocalizations.of(context)!.studyBackToPortfolio,
@@ -128,9 +132,9 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                 title: Text(
                   widget.appBarTitle,
                   style: TextStyle(
-                    fontSize: AppTypography.label,
-                    fontWeight: FontWeight.w800,
-                    color: scheme.onSurface.withValues(alpha: 0.8),
+                    fontSize: AppTypography.body,
+                    fontWeight: FontWeight.w700,
+                    color: scheme.onSurface.withValues(alpha: 0.85),
                   ),
                 ),
                 actions: [

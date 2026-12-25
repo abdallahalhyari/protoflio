@@ -7,6 +7,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Bottom-of-page navigation: shows the three sibling case studies with
 /// tap-to-navigate cards. Encourages recruiters to keep reading after
@@ -119,72 +120,91 @@ class _RelatedCardState extends State<_RelatedCard> {
               ? Duration.zero
               : (_pressed ? AppMotion.micro : AppMotion.xs),
           curve: AppMotion.easeOutSnappy,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTapDown: (_) => setState(() => _pressed = true),
-              onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
-              onTap: () => CaseStudyRouter.replace(context, widget.slug),
-              onFocusChange: (focused) => setState(() => _hovered = focused),
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              child: AnimatedContainer(
-                duration: reduceMotion ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                padding: const EdgeInsets.all(AppSpacing.md),
-                decoration: BoxDecoration(
-                  color: _hovered
-                      ? scheme.primary.withValues(alpha: isDark ? 0.10 : 0.08)
-                      : (isDark
-                          ? Colors.white.withValues(alpha: 0.03)
-                          : Colors.white.withValues(alpha: 0.7)),
-                  borderRadius: BorderRadius.circular(AppRadius.card),
-                  // Constant width avoids border jitter on hover.
-                  border: Border.all(
-                    color: scheme.primary.withValues(
-                        alpha: _hovered ? 0.6 : (isDark ? 0.18 : 0.22)),
-                    width: 1.5,
+          child: SpecularSpotlight(
+            borderRadius: AppRadius.card,
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTapDown: (_) => setState(() => _pressed = true),
+                onTapUp: (_) => setState(() => _pressed = false),
+                onTapCancel: () => setState(() => _pressed = false),
+                onTap: () => CaseStudyRouter.replace(context, widget.slug),
+                onFocusChange: (focused) => setState(() => _hovered = focused),
+                borderRadius: BorderRadius.circular(AppRadius.card),
+                child: AnimatedContainer(
+                  duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  decoration: BoxDecoration(
+                    color:
+                        _hovered ? context.cardGlassHover : context.cardGlass,
+                    gradient: isDark && !_hovered
+                        ? const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              AppColors.darkCardHover,
+                              AppColors.darkCard,
+                            ],
+                            stops: [0.0, 0.55],
+                          )
+                        : null,
+                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    border: Border.all(
+                      color: _hovered
+                          ? scheme.primary.withValues(alpha: 0.55)
+                          : context.glassBorder,
+                    ),
+                    boxShadow: _hovered
+                        ? AppElevation.lifted(isDark)
+                        : (isDark
+                            ? AppElevation.floating(true)
+                            : AppElevation.subtle(false)),
                   ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            widget.data.title,
-                            style: TextStyle(
-                              fontFamily: AppTypography.displayFont,
-                              fontSize: AppTypography.lead + 2,
-                              fontWeight: FontWeight.w900,
-                              color: scheme.onSurface,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.data.title,
+                              style: TextStyle(
+                                fontFamily: AppTypography.displayFont,
+                                fontSize: AppTypography.lead + 1,
+                                fontWeight: FontWeight.w700,
+                                color: scheme.onSurface,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            widget.data.subtitle,
-                            style: TextStyle(
-                              fontSize: AppTypography.body,
-                              color: scheme.onSurface.withValues(alpha: 0.7),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.data.subtitle,
+                              style: TextStyle(
+                                fontSize: AppTypography.caption,
+                                height: 1.4,
+                                color: context.mutedText,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    AnimatedSlide(
-                      offset: _hovered && !reduceMotion
-                          ? Offset(isRtl ? -0.18 : 0.18, 0)
-                          : Offset.zero,
-                      duration: reduceMotion ? Duration.zero : AppMotion.snap,
-                      curve: AppMotion.easeOutSnappy,
-                      child: DirIcon(
-                        Icons.arrow_forward_rounded,
-                        color: scheme.primary,
-                        size: 20,
+                      const SizedBox(width: AppSpacing.sm),
+                      AnimatedSlide(
+                        offset: _hovered && !reduceMotion
+                            ? Offset(isRtl ? -0.18 : 0.18, 0)
+                            : Offset.zero,
+                        duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                        curve: AppMotion.easeOutSnappy,
+                        child: DirIcon(
+                          Icons.arrow_forward_rounded,
+                          color: _hovered
+                              ? context.accentText
+                              : context.sequenceLine,
+                          size: 18,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -109,17 +109,30 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                     : AppMotion.snap,
                 curve: AppMotion.easeOutSnappy,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  borderRadius: BorderRadius.circular(AppRadius.container),
                   color: context.cardGlass,
+                  gradient: isDark
+                      ? const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [AppColors.darkCardHover, AppColors.darkCard],
+                          stops: [0.0, 0.45],
+                        )
+                      : null,
                   border: Border.all(
                     color: isActive
-                        ? widget.scheme.primary.withValues(alpha: 0.7)
-                        : context.glassBorderStrong,
-                    width: 1.5,
+                        ? widget.scheme.primary.withValues(alpha: 0.65)
+                        : context.glassBorder,
+                    width: isActive ? 1.5 : 1.0,
                   ),
+                  boxShadow: isActive
+                      ? AppElevation.lifted(isDark)
+                      : (isDark
+                          ? AppElevation.floating(true)
+                          : AppElevation.subtle(false)),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  borderRadius: BorderRadius.circular(AppRadius.container),
                   child: Material(
                     type: MaterialType.transparency,
                     child: InkWell(

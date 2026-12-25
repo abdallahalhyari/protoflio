@@ -259,6 +259,7 @@ class NatHealthCaseStudy extends StatelessWidget {
                 PrimaryButton(
                   label: l10n.studyBackToPortfolio,
                   icon: Icons.arrow_back_rounded,
+                  isPill: true,
                   onPressed: () {
                     Analytics.event('case_study_cta',
                         params: {'study': 'nathealth', 'cta': 'back'});
@@ -283,9 +284,7 @@ class NatHealthCaseStudy extends StatelessWidget {
                       vertical: AppSpacing.sm + 4,
                     ),
                     side: BorderSide(color: context.glassBorderStrong),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                    ),
+                    shape: const StadiumBorder(),
                     textStyle: const TextStyle(
                       fontSize: AppTypography.body,
                       fontWeight: FontWeight.w700,
@@ -342,29 +341,26 @@ class _Masthead extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          child: Container(
-            height: isDesktop ? 180 : 130,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: AppColors.darkNight,
-              borderRadius: BorderRadius.circular(AppRadius.card),
-            ),
-            foregroundDecoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              border: Border.all(
-                color: scheme.primary.withValues(alpha: 0.3),
-              ),
-            ),
-            child: Hero(
-              tag: 'project_hero_nathealth',
-              child: RetryingAssetImage(
-                'assets/images/projects/nathealth.webp',
-                fit: BoxFit.cover,
-                cacheWidth: 1200,
-                excludeFromSemantics: true,
-              ),
+        Container(
+          height: isDesktop ? 180 : 130,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.darkNight,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            boxShadow: AppElevation.floating(context.isDarkMode),
+          ),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            border: Border.all(color: context.glassBorder),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Hero(
+            tag: 'project_hero_nathealth',
+            child: RetryingAssetImage(
+              'assets/images/projects/nathealth.webp',
+              fit: BoxFit.cover,
+              cacheWidth: 1200,
+              excludeFromSemantics: true,
             ),
           ),
         ),

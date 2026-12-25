@@ -56,35 +56,27 @@ class _ScrollToTopButtonState extends State<ScrollToTopButton> {
                   SoundService.instance.playClick();
                   widget.onPressed();
                 },
-                borderRadius: BorderRadius.circular(AppRadius.control),
+                customBorder: const CircleBorder(),
                 child: AnimatedContainer(
                   duration: reduceMotion ? Duration.zero : AppMotion.snap,
                   curve: AppMotion.easeOutSnappy,
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: context.glassRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.control),
+                    color: context.cardGlass
+                        .withValues(alpha: isDark ? 0.90 : 0.95),
+                    shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppColors.teal.withValues(
-                        alpha: _hovered ? 0.85 : (isDark ? 0.5 : 0.4),
-                      ),
-                      width: 1.2,
+                      color: _hovered
+                          ? context.sequenceLine.withValues(alpha: 0.75)
+                          : context.glassBorder,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: isDark
-                            ? AppColors.shadowMedium
-                            : AppColors.shadowSoft,
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    boxShadow: AppElevation.floating(isDark),
                   ),
                   child: Icon(
                     Icons.keyboard_arrow_up_rounded,
-                    color: isDark ? Colors.white : AppColors.teal,
-                    size: 24,
+                    color: _hovered ? context.sequenceLine : context.onSurface,
+                    size: 22,
                   ),
                 ),
               ),

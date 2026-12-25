@@ -110,36 +110,15 @@ class _ProjectCaseStudyModal extends StatelessWidget {
             ),
             child: RepaintBoundary(
               child: ConditionalBlur(
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderRadius: BorderRadius.circular(AppRadius.container),
                 sigma: 16,
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 800),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.03)
-                        : Colors.white.withValues(alpha: 0.92),
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    border: Border.all(
-                      color: isDark
-                          ? scheme.primary.withValues(alpha: 0.5)
-                          : AppColors.ink300,
-                      width: isDark ? 1.5 : 1.0,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: isDark
-                            ? Colors.black.withValues(alpha: 0.5)
-                            : AppColors.ink900
-                                .withValues(alpha: AppAlpha.whisper),
-                        blurRadius: 22,
-                        offset: const Offset(0, 6),
-                      ),
-                      BoxShadow(
-                        color: scheme.primary
-                            .withValues(alpha: isDark ? 0.15 : 0.08),
-                        blurRadius: 20,
-                      ),
-                    ],
+                    color: context.modalSurface,
+                    borderRadius: BorderRadius.circular(AppRadius.container),
+                    border: Border.all(color: context.glassBorderStrong),
+                    boxShadow: AppElevation.modal(isDark),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

@@ -79,9 +79,10 @@ class TechStepEntry extends StatelessWidget {
       child: Text(
         step.layer,
         style: TextStyle(
+          fontFamily: AppTypography.monoFont,
           fontSize: AppTypography.label,
           fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
+          letterSpacing: 0.6,
           height: 1.3,
           color: context.sequenceLine,
         ),

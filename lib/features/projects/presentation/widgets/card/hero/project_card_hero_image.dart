@@ -42,27 +42,28 @@ class CardHeroImage extends StatelessWidget {
               excludeFromSemantics: true,
             ),
           ),
-          if (isDark)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 36,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        context.cardGlass.withValues(alpha: 0),
-                        context.cardGlass,
-                      ],
-                    ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 52,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      context.cardGlass.withValues(alpha: 0.72),
+                      context.cardGlass,
+                    ],
+                    stops: const [0.0, 0.65, 1.0],
                   ),
                 ),
               ),
             ),
+          ),
         ],
       ),
     );
