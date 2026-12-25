@@ -174,7 +174,7 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                width: 318,
+                width: kMasterRailWidth,
                 child: buildTopicSelector(vertical: true),
               ),
               const SizedBox(width: AppSpacing.xl),

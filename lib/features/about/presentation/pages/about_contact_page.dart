@@ -136,6 +136,7 @@ class _AboutContactPageState extends State<AboutContactPage>
       focusNode: _focusNode,
       child: ScrollableAppScreenShell(
         maxWidth: kSectionMaxWidth,
+        verticalPadding: AppSpacing.md,
         isContinuousMobile: widget.isContinuousMobile,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

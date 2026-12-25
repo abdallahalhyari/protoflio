@@ -101,7 +101,7 @@ class ExperienceDesktopGrid extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.xl),
           Expanded(
             flex: 4,
             child: StaggeredEntrance(

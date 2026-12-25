@@ -7,6 +7,7 @@ import 'package:profile/features/skills/presentation/utils/skill_category_labels
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
+import 'package:profile/shared/widgets/editorial_chip.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Skill names grouped by domain, with scannable inline tag previews and
@@ -94,10 +95,17 @@ class SkillList extends StatelessWidget {
                         child: Row(
                           children: [
                             Container(
-                              width: 3,
+                              width: 2.5,
                               height: 20,
                               decoration: BoxDecoration(
-                                color: context.accentText,
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    context.accentText,
+                                    context.accentText.withValues(alpha: 0.25),
+                                  ],
+                                ),
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.xxs),
                               ),
@@ -129,16 +137,30 @@ class SkillList extends StatelessWidget {
                               ),
                             ),
                             ExcludeSemantics(
-                              child: Text(
-                                '${entries[idx].value.length}',
-                                style: TextStyle(
-                                  fontFamily: AppTypography.monoFont,
-                                  fontSize: AppTypography.label,
-                                  fontWeight: FontWeight.w600,
-                                  color: context.mutedText,
-                                  fontFeatures: const [
-                                    FontFeature.tabularFigures(),
-                                  ],
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: context.tonalSurface,
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.control - 2,
+                                  ),
+                                  border:
+                                      Border.all(color: context.glassBorder),
+                                ),
+                                child: Text(
+                                  '${entries[idx].value.length}',
+                                  style: TextStyle(
+                                    fontFamily: AppTypography.monoFont,
+                                    fontSize: AppTypography.label,
+                                    fontWeight: FontWeight.w600,
+                                    color: context.mutedText,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -265,21 +287,37 @@ class _SkillRowState extends State<_SkillRow> {
             ),
             children: [
               const SizedBox(height: AppSpacing.xs),
-              Container(
-                padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
-                decoration: BoxDecoration(
-                  border: BorderDirectional(
-                    start: BorderSide(color: context.sequenceLine, width: 2),
-                  ),
-                ),
-                child: Text(
-                  ltrContent(context, skill.provenIn),
-                  style: TextStyle(
-                    color: context.onSurface,
-                    fontSize: AppTypography.body,
-                    fontWeight: FontWeight.w600,
-                    height: 1.4,
-                  ),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      width: 2.5,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppRadius.xxs),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            context.sequenceLine,
+                            context.sequenceLine.withValues(alpha: 0.25),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        ltrContent(context, skill.provenIn),
+                        style: TextStyle(
+                          color: context.onSurface,
+                          fontSize: AppTypography.body,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -297,25 +335,10 @@ class _SkillRowState extends State<_SkillRow> {
                 runSpacing: 6,
                 children: [
                   for (final tag in skill.tags)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.tonalSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.chip),
-                        border: Border.all(color: context.divider),
-                      ),
-                      child: Text(
-                        tag,
-                        textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w500,
-                          color: context.mutedText,
-                        ),
-                      ),
+                    EditorialChip(
+                      label: tag,
+                      tone: ChipTone.neutral,
+                      variant: ChipVariant.outline,
                     ),
                 ],
               ),

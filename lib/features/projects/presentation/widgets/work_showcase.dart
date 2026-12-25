@@ -19,6 +19,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
+import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Keep the project outcome, challenge and role visible. The system design
@@ -111,7 +112,7 @@ class _WorkShowcaseState extends State<WorkShowcase> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: 318,
+          width: kMasterRailWidth,
           child: CallbackShortcuts(
             bindings: <ShortcutActivator, VoidCallback>{
               const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
@@ -753,13 +754,46 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  project.company,
-                                  style: TextStyle(
-                                    fontSize: AppTypography.body,
-                                    fontWeight: FontWeight.w600,
-                                    color: context.mutedText,
-                                  ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ExcludeSemantics(
+                                      child: Text(
+                                        (widget.index + 1)
+                                            .toString()
+                                            .padLeft(2, '0'),
+                                        style: TextStyle(
+                                          fontFamily: AppTypography.monoFont,
+                                          fontSize: AppTypography.label,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 0.6,
+                                          color: context.accentText,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      width: 12,
+                                      height: 1,
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      color: context.accentText
+                                          .withValues(alpha: 0.45),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        project.company,
+                                        style: TextStyle(
+                                          fontSize: AppTypography.body,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.mutedText,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 Text(

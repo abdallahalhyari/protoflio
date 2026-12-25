@@ -69,7 +69,7 @@ class CredentialSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(flex: 3, child: reach),
-            const SizedBox(width: AppSpacing.xxl),
+            const SizedBox(width: AppSpacing.xl),
             Expanded(flex: 2, child: holder),
           ],
         );
@@ -319,62 +319,59 @@ class _Reach extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: DetailDisclosure(
-            label: l10n.contactMore,
-            children: [
-              const SizedBox(height: AppSpacing.xs),
-              SelectableText(
-                ltrAlways(context, ProfileLinks.phoneDisplay),
-                style: TextStyle(
-                  fontFamily: AppTypography.monoFont,
-                  fontSize: AppTypography.lead,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.4,
-                  color: context.onSurface,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+        DetailDisclosure(
+          label: l10n.contactMore,
+          children: [
+            const SizedBox(height: AppSpacing.xs),
+            SelectableText(
+              ltrAlways(context, ProfileLinks.phoneDisplay),
+              style: TextStyle(
+                fontFamily: AppTypography.monoFont,
+                fontSize: AppTypography.lead,
+                fontWeight: FontWeight.w500,
+                letterSpacing: 0.4,
+                color: context.onSurface,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => onOpenUrl(ProfileLinks.whatsApp),
+                  icon: Icon(
+                    Icons.chat_rounded,
+                    size: 16,
+                    color: context.sequenceLine,
+                  ),
+                  label: Text(l10n.contactWhatsapp),
+                  style: utilityBtnStyle,
                 ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () => onOpenUrl(ProfileLinks.whatsApp),
-                    icon: Icon(
-                      Icons.chat_rounded,
-                      size: 16,
-                      color: context.sequenceLine,
-                    ),
-                    label: Text(l10n.contactWhatsapp),
-                    style: utilityBtnStyle,
+                OutlinedButton.icon(
+                  onPressed: () => onOpenUrl('tel:${ProfileLinks.phoneRaw}'),
+                  icon: Icon(
+                    Icons.call_rounded,
+                    size: 16,
+                    color: context.mutedText,
                   ),
-                  OutlinedButton.icon(
-                    onPressed: () => onOpenUrl('tel:${ProfileLinks.phoneRaw}'),
-                    icon: Icon(
-                      Icons.call_rounded,
-                      size: 16,
-                      color: context.mutedText,
-                    ),
-                    label: Text(l10n.contactCall),
-                    style: utilityBtnStyle,
+                  label: Text(l10n.contactCall),
+                  style: utilityBtnStyle,
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => VCardQrDialog.show(context),
+                  icon: Icon(
+                    Icons.qr_code_2_rounded,
+                    size: 17,
+                    color: context.accentText,
                   ),
-                  OutlinedButton.icon(
-                    onPressed: () => VCardQrDialog.show(context),
-                    icon: Icon(
-                      Icons.qr_code_2_rounded,
-                      size: 17,
-                      color: context.accentText,
-                    ),
-                    label: Text(l10n.contactVcard),
-                    style: utilityBtnStyle,
-                  ),
-                ],
-              ),
-            ],
-          ),
+                  label: Text(l10n.contactVcard),
+                  style: utilityBtnStyle,
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     );

@@ -60,10 +60,17 @@ class CredentialsBentoCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
-                              width: 3,
-                              height: 18,
+                              width: 2.5,
+                              height: 20,
                               decoration: BoxDecoration(
-                                color: context.accentText,
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    context.accentText,
+                                    context.accentText.withValues(alpha: 0.25),
+                                  ],
+                                ),
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.xxs),
                               ),

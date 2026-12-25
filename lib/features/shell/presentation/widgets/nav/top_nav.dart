@@ -85,107 +85,137 @@ class _TopNavState extends State<TopNav> {
 
     final resumeStyle = OutlinedButton.styleFrom(
       minimumSize: Size(compactResume ? 50 : 56, 44),
+      backgroundColor: context.tonalSurface,
       foregroundColor: context.accentText,
       side: BorderSide(color: context.glassBorderStrong),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
       padding:
           EdgeInsets.symmetric(horizontal: compactResume ? 8 : 16, vertical: 8),
       visualDensity: VisualDensity.standard,
     );
+
+    final navCluster = RepaintBoundary(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: EdgeFadeScroller(
+                child: Builder(
+                  builder: (context) {
+                    final labels = TopNav.getLabels(context);
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < labels.length; i++)
+                          KeyedSubtree(
+                            key: _itemKeys[i],
+                            child: NavItem(
+                              label: labels[i],
+                              active: current == i,
+                              dense: denseLinks,
+                              onTap: () {
+                                if (i == current) return;
+                                HapticFeedback.selectionClick();
+                                SoundService.instance.playSelection();
+                                HomeController.of(context).goTo(i);
+                              },
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm + 2),
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              label: l10n.downloadResumePdf,
+              child: compactResume
+                  ? Tooltip(
+                      message: resumeLabel,
+                      excludeFromSemantics: true,
+                      child: OutlinedButton(
+                        onPressed: onResume,
+                        style: resumeStyle,
+                        child: const Icon(Icons.download_rounded, size: 16),
+                      ),
+                    )
+                  : OutlinedButton.icon(
+                      onPressed: onResume,
+                      icon: const Icon(Icons.download_rounded, size: 15),
+                      label: Text(
+                        resumeLabel,
+                        semanticsLabel: '',
+                        style: const TextStyle(
+                          fontSize: AppTypography.body,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      style: resumeStyle,
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final brandMark = IconButton(
+      tooltip: l10n.brandBackToTop,
+      icon: const SignatureMark(),
+      onPressed: () => HomeController.of(context).goTo(0),
+    );
+
+    // On wide desktops (>= 1280px), give the nav cluster symmetric horizontal
+    // insets (232px each side) so it sits on the true geometric center of the
+    // viewport while sharing the exact 52px vertical centerline with
+    // DesktopToolbar (top: 12, end: 24).
+    final symmetricCenter = isDesktop && width >= AppBreakpoints.desktopWide;
 
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: l10n.sectionNavigationLabel,
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(
-            isDesktop ? 24 : 16, 12, isDesktop ? 232 : 16, 0),
-        child: Row(
-          children: [
-            if (isDesktop) ...[
-              IconButton(
-                tooltip: l10n.brandBackToTop,
-                icon: const SignatureMark(),
-                onPressed: () => HomeController.of(context).goTo(0),
-              ),
-              SizedBox(width: denseLinks ? 10 : 18),
-            ],
-            Expanded(
-              child: Center(
-                child: RepaintBoundary(
+        padding: const EdgeInsets.only(top: 12),
+        child: SizedBox(
+          height: 52,
+          child: symmetricCenter
+              ? Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 24),
+                        child: brandMark,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 232),
+                      child: Center(child: navCluster),
+                    ),
+                  ],
+                )
+              : Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                      isDesktop ? 24 : 16, 0, isDesktop ? 232 : 16, 0),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Flexible(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: EdgeFadeScroller(
-                            child: Builder(
-                              builder: (context) {
-                                final labels = TopNav.getLabels(context);
-                                return Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    for (var i = 0; i < labels.length; i++)
-                                      KeyedSubtree(
-                                        key: _itemKeys[i],
-                                        child: NavItem(
-                                          label: labels[i],
-                                          active: current == i,
-                                          dense: denseLinks,
-                                          onTap: () {
-                                            if (i == current) return;
-                                            HapticFeedback.selectionClick();
-                                            SoundService.instance
-                                                .playSelection();
-                                            HomeController.of(context).goTo(i);
-                                          },
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm + 2),
-                      MergeSemantics(
-                        child: Semantics(
-                          button: true,
-                          label: l10n.downloadResumePdf,
-                          child: compactResume
-                              ? Tooltip(
-                                  message: resumeLabel,
-                                  excludeFromSemantics: true,
-                                  child: OutlinedButton(
-                                    onPressed: onResume,
-                                    style: resumeStyle,
-                                    child: const Icon(Icons.download_rounded,
-                                        size: 16),
-                                  ),
-                                )
-                              : OutlinedButton.icon(
-                                  onPressed: onResume,
-                                  icon: const Icon(Icons.download_rounded,
-                                      size: 15),
-                                  label: Text(
-                                    resumeLabel,
-                                    semanticsLabel: '',
-                                    style: const TextStyle(
-                                      fontSize: AppTypography.body,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  style: resumeStyle,
-                                ),
-                        ),
-                      ),
+                      if (isDesktop) ...[
+                        brandMark,
+                        SizedBox(width: denseLinks ? 10 : 18),
+                      ],
+                      Expanded(child: Center(child: navCluster)),
                     ],
                   ),
                 ),
-              ),
-            ),
-          ],
         ),
       ),
     );

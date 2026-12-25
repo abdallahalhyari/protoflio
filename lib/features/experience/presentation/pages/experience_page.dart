@@ -122,9 +122,7 @@ class _ExperiencePageState extends State<ExperiencePage>
               // Timeline Grid
               if (widget.isContinuousMobile)
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AppSpacing.sm,
-                  ),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                   child: BlocBuilder<ExperienceTimelineBloc,
                       ExperienceTimelineState>(
                     buildWhen: (prev, curr) =>
@@ -143,9 +141,7 @@ class _ExperiencePageState extends State<ExperiencePage>
               else
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.sm,
-                    ),
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                     child: BlocBuilder<ExperienceTimelineBloc,
                         ExperienceTimelineState>(
                       buildWhen: (prev, curr) =>

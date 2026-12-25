@@ -9,6 +9,7 @@ import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/features/projects/presentation/pages/project_modal.dart';
 import 'package:profile/features/projects/presentation/widgets/card/project_card_hero.dart';
 import 'package:profile/features/projects/presentation/widgets/card/project_card_body.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 class InteractiveProjectCard extends StatefulWidget {
   final Project project;
@@ -103,66 +104,72 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
               onExit: (_) {
                 if (_isHovered) setState(() => _isHovered = false);
               },
-              child: AnimatedContainer(
-                duration: AppMedia.reduceMotion(context)
-                    ? Duration.zero
-                    : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  color: context.cardGlass,
-                  gradient: isDark
-                      ? const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [AppColors.darkCardHover, AppColors.darkCard],
-                          stops: [0.0, 0.45],
-                        )
-                      : null,
-                  border: Border.all(
-                    color: isActive
-                        ? widget.scheme.primary.withValues(alpha: 0.65)
-                        : context.glassBorder,
-                    width: isActive ? 1.5 : 1.0,
+              child: SpecularSpotlight(
+                child: AnimatedContainer(
+                  duration: AppMedia.reduceMotion(context)
+                      ? Duration.zero
+                      : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadius.container),
+                    color: context.cardGlass,
+                    gradient: isDark
+                        ? const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              AppColors.darkCardHover,
+                              AppColors.darkCard,
+                            ],
+                            stops: [0.0, 0.45],
+                          )
+                        : null,
+                    border: Border.all(
+                      color: isActive
+                          ? widget.scheme.primary.withValues(alpha: 0.65)
+                          : context.glassBorder,
+                      width: isActive ? 1.5 : 1.0,
+                    ),
+                    boxShadow: isActive
+                        ? AppElevation.lifted(isDark)
+                        : (isDark
+                            ? AppElevation.floating(true)
+                            : AppElevation.subtle(false)),
                   ),
-                  boxShadow: isActive
-                      ? AppElevation.lifted(isDark)
-                      : (isDark
-                          ? AppElevation.floating(true)
-                          : AppElevation.subtle(false)),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: InkWell(
-                      canRequestFocus: false,
-                      excludeFromSemantics: true,
-                      // The gold border and title mark hover; no tint over
-                      // the whole card on top of them.
-                      hoverColor: Colors.transparent,
-                      onTap: _openStudy,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: widget.isDesktop ? 300 : 270,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (widget.isDesktop)
-                              _ProjectPreview(
-                                active: isActive,
-                                artwork: art,
-                                details: Padding(
-                                  padding: const EdgeInsets.all(AppSpacing.md),
-                                  child: ProjectImplementation(
-                                      project: widget.project),
-                                ),
-                              )
-                            else
-                              art,
-                            if (pinFoot) Expanded(child: body) else body,
-                          ],
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.container),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(
+                        canRequestFocus: false,
+                        excludeFromSemantics: true,
+                        // The gold border and title mark hover; no tint over
+                        // the whole card on top of them.
+                        hoverColor: Colors.transparent,
+                        onTap: _openStudy,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: widget.isDesktop ? 300 : 270,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (widget.isDesktop)
+                                _ProjectPreview(
+                                  active: isActive,
+                                  artwork: art,
+                                  details: Padding(
+                                    padding:
+                                        const EdgeInsets.all(AppSpacing.md),
+                                    child: ProjectImplementation(
+                                        project: widget.project),
+                                  ),
+                                )
+                              else
+                                art,
+                              if (pinFoot) Expanded(child: body) else body,
+                            ],
+                          ),
                         ),
                       ),
                     ),

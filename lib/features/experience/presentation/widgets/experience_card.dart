@@ -9,6 +9,7 @@ import 'package:profile/features/experience/presentation/utils/experience_period
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_content.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// One role on the career timeline: the period in a date gutter (desktop),
 /// a node on the guilloche teal spine, and the role itself on an unboxed
@@ -186,51 +187,54 @@ class _ExperienceCardState extends State<ExperienceCard> {
                               ? Duration.zero
                               : (_pressed ? AppMotion.micro : AppMotion.xs),
                           curve: AppMotion.easeOutSnappy,
-                          child: AnimatedContainer(
-                            duration:
-                                reduceMotion ? Duration.zero : AppMotion.snap,
-                            curve: AppMotion.easeOutSnappy,
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                              isDesktop ? 18 : 14,
-                              _bandTop,
-                              isDesktop ? 18 : 14,
-                              isDesktop ? 14 : 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: cardFill,
-                              gradient: isDark && isCurrent
-                                  ? const LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [
-                                        AppColors.darkCardHover,
-                                        AppColors.darkCard,
-                                      ],
-                                    )
-                                  : null,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.card),
-                              border: Border.all(
-                                color: widget.isSelected
-                                    ? widget.scheme.primary
-                                        .withValues(alpha: 0.55)
-                                    : (isCurrent || _hover
-                                        ? context.glassBorder
-                                        : Colors.transparent),
+                          child: SpecularSpotlight(
+                            showTopRim: isCurrent || widget.isSelected,
+                            child: AnimatedContainer(
+                              duration:
+                                  reduceMotion ? Duration.zero : AppMotion.snap,
+                              curve: AppMotion.easeOutSnappy,
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                isDesktop ? 20 : 14,
+                                _bandTop,
+                                isDesktop ? 20 : 14,
+                                isDesktop ? 16 : 12,
                               ),
-                              boxShadow: isCurrent
-                                  ? (isDark
-                                      ? AppElevation.floating(true)
-                                      : AppElevation.subtle(false))
-                                  : null,
-                            ),
-                            child: CardContent(
-                              exp: exp,
-                              scheme: widget.scheme,
-                              isDesktop: isDesktop,
-                              period: isDesktop ? null : period,
-                              isCurrent: isCurrent,
-                              isDark: isDark,
+                              decoration: BoxDecoration(
+                                color: cardFill,
+                                gradient: isDark && isCurrent
+                                    ? const LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          AppColors.darkCardHover,
+                                          AppColors.darkCard,
+                                        ],
+                                      )
+                                    : null,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.container),
+                                border: Border.all(
+                                  color: widget.isSelected
+                                      ? widget.scheme.primary
+                                          .withValues(alpha: 0.55)
+                                      : (isCurrent || _hover
+                                          ? context.glassBorder
+                                          : Colors.transparent),
+                                ),
+                                boxShadow: isCurrent
+                                    ? (isDark
+                                        ? AppElevation.floating(true)
+                                        : AppElevation.subtle(false))
+                                    : null,
+                              ),
+                              child: CardContent(
+                                exp: exp,
+                                scheme: widget.scheme,
+                                isDesktop: isDesktop,
+                                period: isDesktop ? null : period,
+                                isCurrent: isCurrent,
+                                isDark: isDark,
+                              ),
                             ),
                           ),
                         ),

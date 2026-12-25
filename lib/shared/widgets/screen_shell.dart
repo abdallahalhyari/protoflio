@@ -33,6 +33,11 @@ const double kSideRailReserve = 48;
 /// compositions keep their narrower widths.
 const double kSectionMaxWidth = 1280;
 
+/// Canonical left index rail width shared across master-detail desktop
+/// sections (Work, Skills, Engineering) so the rail-to-stage vertical split
+/// stays locked on the same horizontal gridline as you page.
+const double kMasterRailWidth = 318;
+
 /// Shared screen shell: SafeArea + centered content column + capped
 /// max-width + top-nav reserve. (backdrop system removed).
 class AppScreenShell extends StatelessWidget {

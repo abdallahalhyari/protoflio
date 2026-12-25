@@ -137,11 +137,17 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                       child: Divider(
                           height: 1, thickness: 1, color: context.divider),
                     ),
-                    leading: IconButton(
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      tooltip:
-                          AppLocalizations.of(context)!.studyBackToPortfolio,
-                      onPressed: _handleBack,
+                    leadingWidth: isDesktop ? 72 : 56,
+                    leading: Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        start: isDesktop ? 16 : 4,
+                      ),
+                      child: IconButton(
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        tooltip:
+                            AppLocalizations.of(context)!.studyBackToPortfolio,
+                        onPressed: _handleBack,
+                      ),
                     ),
                     title: Text(
                       widget.appBarTitle,
@@ -156,7 +162,7 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                         slug: widget.slug,
                         title: widget.shareTitle,
                       ),
-                      const SizedBox(width: AppSpacing.sm),
+                      SizedBox(width: isDesktop ? 24 : AppSpacing.sm),
                     ],
                   ),
                   SliverPadding(

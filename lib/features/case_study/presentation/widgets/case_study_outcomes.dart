@@ -3,6 +3,7 @@ import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// A single outcome figure: the number, its caption under it, a rule
 /// above. Not a card: nothing here is tappable.
@@ -14,57 +15,77 @@ class OutcomeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
     return Semantics(
       container: true,
       label:
           AppLocalizations.of(context)!.studyOutcomeSemantics(headline, body),
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: context.glassBorder),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 28,
-              height: 2,
-              margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-              decoration: BoxDecoration(
-                color: context.accentText,
-                borderRadius: BorderRadius.circular(AppRadius.hairline),
-              ),
-            ),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                headline,
-                // Metrics ("< 1s", "-35%") are left-to-right tokens; inside
-                // an Arabic line the sign would jump to the wrong end.
-                textDirection: TextDirection.ltr,
-                style: TextStyle(
-                  fontFamily: AppTypography.editorialFont,
-                  fontSize: AppTypography.studyTitle - 2,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.8,
-                  color: context.onSurface,
-                  height: 1.05,
+      child: SpecularSpotlight(
+        borderRadius: AppRadius.card,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: context.cardGlass,
+            gradient: isDark
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.darkCardHover, AppColors.darkCard],
+                    stops: [0.0, 0.55],
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            border: Border.all(color: context.glassBorder),
+            boxShadow: isDark
+                ? AppElevation.floating(true)
+                : AppElevation.subtle(false),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 30,
+                height: 2,
+                margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      context.accentText,
+                      context.accentText.withValues(alpha: 0.25),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.hairline),
                 ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              body,
-              style: TextStyle(
-                fontSize: AppTypography.body,
-                height: 1.45,
-                color: context.mutedText,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  headline,
+                  // Metrics ("< 1s", "-35%") are left-to-right tokens; inside
+                  // an Arabic line the sign would jump to the wrong end.
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                    fontFamily: AppTypography.editorialFont,
+                    fontSize: AppTypography.studyTitle - 2,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.8,
+                    color: context.onSurface,
+                    height: 1.05,
+                  ),
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                body,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 1.45,
+                  color: context.mutedText,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -90,18 +111,20 @@ class OutcomeGrid extends StatelessWidget {
     for (var i = 0; i < items.length; i += cols) {
       final row = items.skip(i).take(cols).toList();
       if (rows.isNotEmpty) rows.add(const SizedBox(height: AppSpacing.lg));
-      rows.add(Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var j = 0; j < cols; j++) ...[
-            if (j > 0) const SizedBox(width: AppSpacing.lg),
-            Expanded(
-              child: j < row.length
-                  ? OutcomeCard(headline: row[j].$1, body: row[j].$2)
-                  : const SizedBox.shrink(),
-            ),
+      rows.add(IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var j = 0; j < cols; j++) ...[
+              if (j > 0) const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: j < row.length
+                    ? OutcomeCard(headline: row[j].$1, body: row[j].$2)
+                    : const SizedBox.shrink(),
+              ),
+            ],
           ],
-        ],
+        ),
       ));
     }
     return Column(

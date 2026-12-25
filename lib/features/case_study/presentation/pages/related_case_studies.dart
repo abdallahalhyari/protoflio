@@ -193,18 +193,39 @@ class _RelatedCardState extends State<_RelatedCard> {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      AnimatedSlide(
-                        offset: _hovered && !reduceMotion
-                            ? Offset(isRtl ? -0.18 : 0.18, 0)
-                            : Offset.zero,
+                      AnimatedContainer(
                         duration: reduceMotion ? Duration.zero : AppMotion.snap,
                         curve: AppMotion.easeOutSnappy,
-                        child: DirIcon(
-                          Icons.arrow_forward_rounded,
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
                           color: _hovered
                               ? context.accentText
-                              : context.sequenceLine,
-                          size: 18,
+                                  .withValues(alpha: isDark ? 0.14 : 0.10)
+                              : context.tonalSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: _hovered
+                                ? context.accentText
+                                    .withValues(alpha: isDark ? 0.42 : 0.32)
+                                : context.divider,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: AnimatedSlide(
+                          offset: _hovered && !reduceMotion
+                              ? Offset(isRtl ? -0.14 : 0.14, 0)
+                              : Offset.zero,
+                          duration:
+                              reduceMotion ? Duration.zero : AppMotion.snap,
+                          curve: AppMotion.easeOutSnappy,
+                          child: DirIcon(
+                            Icons.arrow_forward_rounded,
+                            color: _hovered
+                                ? context.accentText
+                                : context.sequenceLine,
+                            size: 16,
+                          ),
                         ),
                       ),
                     ],

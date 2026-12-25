@@ -6,12 +6,14 @@ class ScrollableAppScreenShell extends StatelessWidget {
   final Widget child;
   final bool isContinuousMobile;
   final double maxWidth;
+  final double? verticalPadding;
 
   const ScrollableAppScreenShell({
     super.key,
     required this.child,
     this.isContinuousMobile = false,
     this.maxWidth = 1040,
+    this.verticalPadding,
   });
 
   @override
@@ -24,7 +26,8 @@ class ScrollableAppScreenShell extends StatelessWidget {
 
     return AppScreenShell(
       maxWidth: maxWidth,
-      verticalPadding: isContinuousMobile ? AppSpacing.md : AppSpacing.lg,
+      verticalPadding: verticalPadding ??
+          (isContinuousMobile ? AppSpacing.md : AppSpacing.lg),
       reserveBottomNav: !isContinuousMobile,
       reserveMobileTop: !isContinuousMobile,
       child: isContinuousMobile
