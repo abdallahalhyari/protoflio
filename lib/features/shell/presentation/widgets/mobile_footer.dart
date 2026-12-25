@@ -27,13 +27,40 @@ class MobileFooter extends StatelessWidget {
         ),
       ),
     );
+    Widget colophonRule({required bool flip}) => Container(
+          width: 44,
+          height: 1,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: flip
+                  ? [
+                      context.accentText.withValues(alpha: 0.45),
+                      Colors.transparent,
+                    ]
+                  : [
+                      Colors.transparent,
+                      context.accentText.withValues(alpha: 0.45),
+                    ],
+            ),
+          ),
+        );
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
       child: Column(
         children: [
           Divider(height: 1, color: context.divider),
           const SizedBox(height: AppSpacing.xl),
-          const SignatureMark(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              colophonRule(flip: false),
+              const SizedBox(width: AppSpacing.md),
+              const SignatureMark(),
+              const SizedBox(width: AppSpacing.md),
+              colophonRule(flip: true),
+            ],
+          ),
           const SizedBox(height: AppSpacing.md),
           wordmark,
           const SizedBox(height: 8),

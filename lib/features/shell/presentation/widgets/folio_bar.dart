@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
@@ -73,6 +74,9 @@ class _NextStepState extends State<_NextStep> {
         context.adaptiveAccentText(Theme.of(context).colorScheme.primary);
     final reduce = AppMedia.reduceMotion(context);
 
+    final isDark = context.isDarkMode;
+    final radius = BorderRadius.circular(AppRadius.control);
+
     return Semantics(
       button: true,
       label: label,
@@ -110,77 +114,116 @@ class _NextStepState extends State<_NextStep> {
                 ? Duration.zero
                 : (_pressed ? AppMotion.micro : AppMotion.snap),
             curve: AppMotion.easeOutSnappy,
-            child: AnimatedContainer(
-              constraints: const BoxConstraints(minHeight: 44),
-              duration: reduce ? Duration.zero : AppMotion.xs,
-              curve: AppMotion.easeOutSnappy,
+            child: DecoratedBox(
               decoration: BoxDecoration(
-                color: _hovered
-                    ? Theme.of(context)
-                        .colorScheme
-                        .primary
-                        .withValues(alpha: context.isDarkMode ? 0.16 : 0.10)
-                    : context.cardGlass
-                        .withValues(alpha: context.isDarkMode ? 0.84 : 0.92),
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                border: Border.all(
-                  color: _focused
-                      ? Theme.of(context).colorScheme.primary
-                      : (_hovered
-                          ? Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withValues(alpha: 0.40)
-                          : context.glassBorder),
-                ),
-                boxShadow: AppElevation.floating(context.isDarkMode),
+                borderRadius: radius,
+                boxShadow: AppElevation.floating(isDark),
               ),
-              child: InkWell(
-                onFocusChange: (value) => setState(() => _focused = value),
-                onTap: () => widget.onGoTo(target),
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Publish only the next destination, even during a fast turn.
-                      Text(
-                        label,
-                        style: TextStyle(
-                          color: (_hovered || _focused)
-                              ? accent
-                              : context.onSurface,
-                          fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w700,
-                        ),
+              child: ConditionalBlur(
+                sigma: 14,
+                borderRadius: radius,
+                child: AnimatedContainer(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  duration: reduce ? Duration.zero : AppMotion.xs,
+                  curve: AppMotion.easeOutSnappy,
+                  decoration: BoxDecoration(
+                    color: _hovered
+                        ? Theme.of(context)
+                            .colorScheme
+                            .primary
+                            .withValues(alpha: isDark ? 0.16 : 0.10)
+                        : context.cardGlass
+                            .withValues(alpha: isDark ? 0.86 : 0.92),
+                    borderRadius: radius,
+                    border: Border.all(
+                      color: _focused
+                          ? Theme.of(context).colorScheme.primary
+                          : (_hovered
+                              ? Theme.of(context)
+                                  .colorScheme
+                                  .primary
+                                  .withValues(alpha: 0.42)
+                              : context.glassBorder),
+                    ),
+                  ),
+                  child: InkWell(
+                    onFocusChange: (value) => setState(() => _focused = value),
+                    onTap: () => widget.onGoTo(target),
+                    borderRadius: radius,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
                       ),
-                      const SizedBox(width: 8),
-                      AnimatedSlide(
-                        offset: _hovered && !reduce
-                            ? Offset(
-                                isLast
-                                    ? 0
-                                    : (Directionality.of(context) ==
-                                            TextDirection.rtl
-                                        ? -0.22
-                                        : 0.22),
-                                isLast ? -0.22 : 0)
-                            : Offset.zero,
-                        duration: reduce
-                            ? Duration.zero
-                            : (_hovered
-                                ? AppMotion.chipHover
-                                : AppMotion.micro),
-                        curve: AppMotion.easeOutSnappy,
-                        child: isLast
-                            ? Icon(Icons.arrow_upward_rounded,
-                                size: 16, color: accent)
-                            : DirIcon(Icons.arrow_forward_rounded,
-                                size: 16, color: accent),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isLast)
+                            Text(
+                              label,
+                              style: TextStyle(
+                                color: (_hovered || _focused)
+                                    ? accent
+                                    : context.onSurface,
+                                fontSize: AppTypography.body,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            )
+                          else
+                            Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: '${l10n.folioNext}: ',
+                                    style: TextStyle(
+                                      color: (_hovered || _focused)
+                                          ? accent.withValues(alpha: 0.85)
+                                          : context.mutedText,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: widget.labels[target],
+                                    style: TextStyle(
+                                      color: (_hovered || _focused)
+                                          ? accent
+                                          : context.onSurface,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              style: const TextStyle(
+                                fontSize: AppTypography.body,
+                              ),
+                            ),
+                          const SizedBox(width: 8),
+                          AnimatedSlide(
+                            offset: _hovered && !reduce
+                                ? Offset(
+                                    isLast
+                                        ? 0
+                                        : (Directionality.of(context) ==
+                                                TextDirection.rtl
+                                            ? -0.22
+                                            : 0.22),
+                                    isLast ? -0.22 : 0)
+                                : Offset.zero,
+                            duration: reduce
+                                ? Duration.zero
+                                : (_hovered
+                                    ? AppMotion.chipHover
+                                    : AppMotion.micro),
+                            curve: AppMotion.easeOutSnappy,
+                            child: isLast
+                                ? Icon(Icons.arrow_upward_rounded,
+                                    size: 16, color: accent)
+                                : DirIcon(Icons.arrow_forward_rounded,
+                                    size: 16, color: accent),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

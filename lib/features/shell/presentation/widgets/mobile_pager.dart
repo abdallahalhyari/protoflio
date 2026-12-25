@@ -5,6 +5,7 @@ import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/utils/bidi.dart';
@@ -46,99 +47,110 @@ class _MobilePagerContent extends StatelessWidget {
     final canNext = page < pageCount - 1;
     final reduce = AppMedia.reduceMotion(context);
 
+    final radius = BorderRadius.circular(AppRadius.control);
+
     return Material(
       color: Colors.transparent,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      child: DecoratedBox(
         decoration: BoxDecoration(
-          color: context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),
-          borderRadius: BorderRadius.circular(AppRadius.control),
-          border: Border.all(color: context.glassBorder),
+          borderRadius: radius,
           boxShadow: AppElevation.floating(isDark),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _PagerArrowButton(
-              icon: Icons.chevron_left_rounded,
-              label: l10n.previousSection,
-              color: !canPrev
-                  ? context.glassBorderStrong
-                  : (isDark ? Colors.white : AppColors.ink700),
-              onTap: canPrev
-                  ? () {
-                      SoundService.instance.playPageTurn();
-                      controller.scrollToMobileSection(page - 1);
-                    }
-                  : null,
+        child: ConditionalBlur(
+          sigma: 14,
+          borderRadius: radius,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            decoration: BoxDecoration(
+              color: context.cardGlass.withValues(alpha: isDark ? 0.88 : 0.94),
+              borderRadius: radius,
+              border: Border.all(color: context.glassBorder),
             ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: AnimatedSwitcher(
-                duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
-                switchInCurve: AppMotion.easeOutSnappy,
-                switchOutCurve: AppMotion.easeOutSnappy,
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: reduce
-                      ? child
-                      : SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(0, 0.14),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
-                        ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _PagerArrowButton(
+                  icon: Icons.chevron_left_rounded,
+                  label: l10n.previousSection,
+                  color: !canPrev
+                      ? context.glassBorderStrong
+                      : (isDark ? Colors.white : AppColors.ink700),
+                  onTap: canPrev
+                      ? () {
+                          SoundService.instance.playPageTurn();
+                          controller.scrollToMobileSection(page - 1);
+                        }
+                      : null,
                 ),
-                child: Column(
-                  key: ValueKey<int>(page),
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (page < sections.length)
-                      Text(
-                        sections[page],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: AppTypography.body,
-                          color: context.onSurface,
-                        ),
-                      ),
-                    Text(
-                      // Isolated: under RTL "06 / 07" otherwise renders "07 / 06".
-                      ltrAlways(
-                        context,
-                        '${(page + 1).toString().padLeft(2, '0')} / '
-                        '${pageCount.toString().padLeft(2, '0')}',
-                      ),
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontFamily: AppTypography.monoFont,
-                        fontSize: AppTypography.label,
-                        fontWeight: FontWeight.w800,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: AnimatedSwitcher(
+                    duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+                    switchInCurve: AppMotion.easeOutSnappy,
+                    switchOutCurve: AppMotion.easeOutSnappy,
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: reduce
+                          ? child
+                          : SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0, 0.14),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
+                            ),
                     ),
-                  ],
+                    child: Column(
+                      key: ValueKey<int>(page),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (page < sections.length)
+                          Text(
+                            sections[page],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: AppTypography.body,
+                              color: context.onSurface,
+                            ),
+                          ),
+                        Text(
+                          // Isolated: under RTL "06 / 07" otherwise renders "07 / 06".
+                          ltrAlways(
+                            context,
+                            '${(page + 1).toString().padLeft(2, '0')} / '
+                            '${pageCount.toString().padLeft(2, '0')}',
+                          ),
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontFamily: AppTypography.monoFont,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w800,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(width: 6),
+                _PagerArrowButton(
+                  icon: Icons.chevron_right_rounded,
+                  label: l10n.nextSection,
+                  color: !canNext
+                      ? context.glassBorderStrong
+                      : (isDark ? Colors.white : AppColors.ink700),
+                  onTap: canNext
+                      ? () {
+                          SoundService.instance.playPageTurn();
+                          controller.scrollToMobileSection(page + 1);
+                        }
+                      : null,
+                ),
+              ],
             ),
-            const SizedBox(width: 6),
-            _PagerArrowButton(
-              icon: Icons.chevron_right_rounded,
-              label: l10n.nextSection,
-              color: !canNext
-                  ? context.glassBorderStrong
-                  : (isDark ? Colors.white : AppColors.ink700),
-              onTap: canNext
-                  ? () {
-                      SoundService.instance.playPageTurn();
-                      controller.scrollToMobileSection(page + 1);
-                    }
-                  : null,
-            ),
-          ],
+          ),
         ),
       ),
     );

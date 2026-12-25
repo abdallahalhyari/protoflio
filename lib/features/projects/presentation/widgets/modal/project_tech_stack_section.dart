@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/core/theme/surface_tone.dart';
+import 'package:profile/shared/widgets/editorial_chip.dart';
 
 class ProjectTechStackSection extends StatelessWidget {
   const ProjectTechStackSection({
@@ -19,27 +18,15 @@ class ProjectTechStackSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 5,
-      runSpacing: 5,
+      spacing: 6,
+      runSpacing: 6,
       children: [
         for (final tech in stack)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                  : AppColors.ink100,
-              borderRadius: BorderRadius.circular(AppRadius.xs),
-              border: Border.all(color: context.divider),
-            ),
-            child: Text(
-              tech,
-              style: TextStyle(
-                color: scheme.primary,
-                fontSize: isDesktop ? AppTypography.label : AppTypography.label,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+          EditorialChip(
+            label: tech,
+            tone: ChipTone.neutral,
+            variant: ChipVariant.outline,
+            dense: true,
           ),
       ],
     );

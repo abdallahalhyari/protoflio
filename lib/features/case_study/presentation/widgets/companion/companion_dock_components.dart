@@ -48,7 +48,7 @@ class _CompanionChapterPillState extends State<CompanionChapterPill> {
     final isDark = widget.isDark;
     final isActive = widget.isActive;
     final reduceMotion = AppMedia.reduceMotion(context);
-    final activeTone = isDark ? AppColors.tealLight : AppColors.tealDeep;
+    final activeTone = context.accentText;
 
     final label =
         widget.isCompact ? widget.chapter.shortLabel : widget.chapter.label;
@@ -93,13 +93,16 @@ class _CompanionChapterPillState extends State<CompanionChapterPill> {
                 ),
                 decoration: BoxDecoration(
                   color: isActive
-                      ? activeTone.withValues(alpha: isDark ? 0.18 : 0.12)
+                      ? activeTone.withValues(alpha: isDark ? 0.16 : 0.10)
                       : (_hovered
-                          ? (isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.ink100)
+                          ? context.tonalSurfaceHover
                           : Colors.transparent),
-                  borderRadius: BorderRadius.circular(AppRadius.smd),
+                  borderRadius: BorderRadius.circular(AppRadius.control - 2),
+                  border: Border.all(
+                    color: isActive
+                        ? activeTone.withValues(alpha: isDark ? 0.36 : 0.28)
+                        : Colors.transparent,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -204,10 +207,13 @@ class _CompanionBackToTopPillState extends State<CompanionBackToTopPill> {
                 decoration: BoxDecoration(
                   color: _hovered
                       ? accent.withValues(alpha: isDark ? 0.16 : 0.10)
-                      : (isDark
-                          ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                          : AppColors.ink100),
-                  borderRadius: BorderRadius.circular(AppRadius.smd),
+                      : context.tonalSurface,
+                  borderRadius: BorderRadius.circular(AppRadius.control - 2),
+                  border: Border.all(
+                    color: _hovered
+                        ? accent.withValues(alpha: 0.35)
+                        : context.divider,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/features/projects/presentation/widgets/project_dossier_card.dart';
@@ -17,6 +18,7 @@ class ProjectOutcomesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accent = context.sequenceLine;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -28,16 +30,24 @@ class ProjectOutcomesSection extends StatelessWidget {
             isDark: isDark,
           ),
         if (project.results != null && project.results!.isNotEmpty) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 1.5),
-                child: Icon(Icons.check_circle_outline_rounded,
-                    color: AppColors.teal, size: isDesktop ? 13 : 11),
+              Container(
+                width: 18,
+                height: 18,
+                margin: const EdgeInsetsDirectional.only(top: 1, end: 8),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: isDark ? 0.14 : 0.10),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: accent.withValues(alpha: isDark ? 0.30 : 0.24),
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: Icon(Icons.check_rounded, color: accent, size: 11),
               ),
-              const SizedBox(width: 5),
               Expanded(
                 child: Text.rich(
                   TextSpan(
@@ -45,19 +55,15 @@ class ProjectOutcomesSection extends StatelessWidget {
                       TextSpan(
                         text: 'Measurable outcome: ',
                         style: TextStyle(
-                          color: AppColors.teal,
-                          fontSize: isDesktop
-                              ? AppTypography.label
-                              : AppTypography.label,
-                          fontWeight: FontWeight.w800,
+                          color: accent,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       TextSpan(
                         text: project.results!.first,
                         style: TextStyle(
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.9)
-                              : AppColors.ink800,
+                          color: context.onSurface,
                           fontSize: AppTypography.label,
                         ),
                       ),
