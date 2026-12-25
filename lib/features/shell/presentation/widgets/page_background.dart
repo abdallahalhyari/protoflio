@@ -58,30 +58,30 @@ class _StudioAtmospherePainter extends CustomPainter {
 
     final maxSide = size.longestSide;
 
-    // Key light: warm champagne-gold reflection top-right behind the portrait.
+    // Key light: luminous champagne-gold reflection top-right behind the portrait.
     final keyCenter = Offset(size.width * 0.78, size.height * 0.16);
-    final keyColor = isDark ? AppColors.gold : AppColors.cardStock;
+    final keyColor = isDark ? AppColors.gold : AppColors.gold;
     final keyPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          keyColor.withValues(alpha: isDark ? 0.08 : 0.68),
+          keyColor.withValues(alpha: isDark ? 0.105 : 0.095),
           keyColor.withValues(alpha: 0),
         ],
       ).createShader(
           Rect.fromCircle(center: keyCenter, radius: maxSide * 0.58));
     canvas.drawRect(Offset.zero & size, keyPaint);
 
-    // Subtle counter-fill: quiet guilloche-teal depth bottom-left.
+    // Subtle counter-fill: jewel emerald-teal depth bottom-left.
     final fillCenter = Offset(size.width * 0.12, size.height * 0.88);
-    final fillColor = isDark ? AppColors.teal : AppColors.gold;
+    final fillColor = isDark ? AppColors.teal : AppColors.teal;
     final fillPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          fillColor.withValues(alpha: isDark ? 0.036 : 0.032),
+          fillColor.withValues(alpha: isDark ? 0.085 : 0.048),
           fillColor.withValues(alpha: 0),
         ],
       ).createShader(
-          Rect.fromCircle(center: fillCenter, radius: maxSide * 0.48));
+          Rect.fromCircle(center: fillCenter, radius: maxSide * 0.50));
     canvas.drawRect(Offset.zero & size, fillPaint);
 
     // Whisper-fine architectural guilloche arcs echoing the credential plate.
@@ -90,7 +90,7 @@ class _StudioAtmospherePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85
       ..color = (isDark ? AppColors.gold : AppColors.goldDeep)
-          .withValues(alpha: isDark ? 0.045 : 0.045);
+          .withValues(alpha: isDark ? 0.055 : 0.050);
     for (final factor in const [0.34, 0.46, 0.58]) {
       canvas.drawCircle(arcOrigin, maxSide * factor, arcPaint);
     }

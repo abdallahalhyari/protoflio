@@ -11,7 +11,7 @@
   <meta name="description" content="Abdallah Alhyari builds Flutter and Android mobile systems: ISO-7816 NFC smart-card claims, NatRing BLE telemetry, and modular hospital apps.">
   <meta name="author" content="Abdallah Alhyari">
   <meta name="keywords" content="Abdallah Alhyari, Senior Flutter Engineer, Senior Android Developer, Kotlin, BLE Wearable Telemetry, Live ECG, NFC ISO-7816 APDU, SQLCipher, Offline-First Architecture, WorkManager, BLoC, JWT Security, Mobile Solutions Architect, Amman Jordan, Brno Czech Republic">
-  <meta name="theme-color" content="#101112">
+  <meta name="theme-color" content="#0D1117">
   <meta name="color-scheme" content="dark light">
 
   <!-- Search Engine Directives -->
@@ -263,10 +263,10 @@
     /* The boot screen's and the page's midnight (AppColors.darkNight): the
        canvas can present a frame or two after the boot screen starts to
        fade, and the body showing through must not flash a different dark. */
-    html, body { margin: 0; padding: 0; height: 100%; background: #0C0D0E; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #090C11; }
     .skip-link {
       position: fixed; left: -9999px; top: 8px;
-      background: #DEBF8A; color: #101112; padding: 10px 14px;
+      background: #E7C078; color: #0D1117; padding: 10px 14px;
       border-radius: 4px; font-family: system-ui, sans-serif;
       font-size: 14px; text-decoration: none; z-index: 10000;
     }
@@ -277,13 +277,13 @@
        follows IntroPage / HeroStatement / AppScreenShell; colours follow
        the theme the app will open in (dark unless light was chosen). */
     #boot-loader {
-      --boot-bg: #101112;
-      --boot-ink: #FAF6EF;
+      --boot-bg: #0D1117;
+      --boot-ink: #F8F6F1;
       --boot-muted: rgba(255, 255, 255, 0.80);
-      --boot-accent: #DEBF8A;
-      --boot-role: #E6CC9E;
+      --boot-accent: #E7C078;
+      --boot-role: #F2D291;
       --boot-on-accent: #000000;
-      --boot-line: #9CC9BA;
+      --boot-line: #5CD6C0;
       --boot-ghost: rgba(255, 255, 255, 0.24);
       position: fixed; inset: 0;
       display: flex; flex-direction: column; justify-content: flex-start;
@@ -297,14 +297,14 @@
       box-sizing: border-box;
     }
     #boot-loader.light {
-      --boot-bg: #F6F3EC;
-      --boot-ink: #1D1E1F;
-      --boot-muted: #4D5560;
-      --boot-accent: #765323;
-      --boot-role: #765323;
+      --boot-bg: #F7F5F0;
+      --boot-ink: #111827;
+      --boot-muted: #475569;
+      --boot-accent: #825517;
+      --boot-role: #825517;
       --boot-on-accent: #FFFFFF;
-      --boot-line: #165A54;
-      --boot-ghost: #949894;
+      --boot-line: #0D6459;
+      --boot-ghost: #8B95A5;
     }
     .boot-cover {
       width: 100%; max-width: 1280px; margin: auto;
@@ -328,13 +328,13 @@
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
       width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
-      background: radial-gradient(ellipse 80% 82% at 32.5% 26%, #B6A18A, #746252 52%, #2A2727);
+      background: radial-gradient(ellipse 80% 82% at 32.5% 26%, #A6907C, #5D4F44 52%, #1B222C);
       overflow: hidden; border-radius: 16px;
-      border: 1px solid rgba(230, 204, 158, 0.42);
+      border: 1px solid rgba(242, 210, 145, 0.42);
       position: relative; margin-bottom: 42px;
     }
     #boot-loader.light .boot-photo {
-      border-color: rgba(29, 30, 31, 0.10);
+      border-color: rgba(17, 24, 39, 0.10);
     }
     .boot-photo img, .boot-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     @keyframes cover-rise {
