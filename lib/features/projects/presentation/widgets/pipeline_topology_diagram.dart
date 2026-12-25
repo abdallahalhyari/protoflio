@@ -68,7 +68,7 @@ class PipelineTopologyDiagram extends StatelessWidget {
                 (index + 1).toString().padLeft(2, '0'),
                 style: TextStyle(
                   fontFamily: AppTypography.monoFont,
-                  color: line,
+                  color: context.accentText,
                   fontSize: AppTypography.label,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -127,7 +127,7 @@ class PipelineTopologyDiagram extends StatelessWidget {
                         width: 3,
                         height: 13,
                         decoration: BoxDecoration(
-                          color: line,
+                          color: context.accentText,
                           borderRadius: BorderRadius.circular(AppRadius.xxs),
                         ),
                       ),
@@ -138,10 +138,10 @@ class PipelineTopologyDiagram extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: AppTypography.monoFont,
-                            color: context.mutedText,
+                            color: context.accentText,
                             fontSize: AppTypography.label,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.4,
+                            letterSpacing: 0.6,
                           ),
                         ),
                       ),

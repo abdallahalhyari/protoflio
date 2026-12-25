@@ -89,7 +89,7 @@ class NatRingTelemetryDiagram extends StatelessWidget {
                           width: 3,
                           height: 13,
                           decoration: BoxDecoration(
-                            color: line,
+                            color: context.accentText,
                             borderRadius: BorderRadius.circular(AppRadius.xxs),
                           ),
                         ),
@@ -100,10 +100,10 @@ class NatRingTelemetryDiagram extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontFamily: AppTypography.monoFont,
-                              color: context.mutedText,
+                              color: context.accentText,
                               fontSize: AppTypography.label,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 0.4,
+                              letterSpacing: 0.6,
                             ),
                           ),
                         ),
@@ -184,11 +184,14 @@ class NatRingTelemetryDiagram extends StatelessWidget {
       ),
     );
     final iconWell = Container(
-      width: 28,
-      height: 28,
+      width: 30,
+      height: 30,
       decoration: BoxDecoration(
         color: line.withValues(alpha: isDark ? 0.14 : 0.10),
         shape: BoxShape.circle,
+        border: Border.all(
+          color: line.withValues(alpha: isDark ? 0.28 : 0.22),
+        ),
       ),
       alignment: Alignment.center,
       child: Icon(icon, size: 15, color: line),

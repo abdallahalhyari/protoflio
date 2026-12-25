@@ -44,7 +44,7 @@ class SkillSearchBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           decoration: BoxDecoration(
             color: context.cardGlass,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.control),
             border: Border.all(
               color: isFiltered
                   ? scheme.primary.withValues(alpha: 0.75)
@@ -118,7 +118,7 @@ class SkillSearchBar extends StatelessWidget {
                     color: isFiltered
                         ? scheme.primary.withValues(alpha: isDark ? 0.18 : 0.12)
                         : context.tonalSurface,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

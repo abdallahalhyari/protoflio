@@ -14,6 +14,7 @@ class SpecularSpotlight extends StatefulWidget {
     this.tint,
     this.radius = 280,
     this.intensity,
+    this.showTopRim = true,
   });
 
   final Widget child;
@@ -21,6 +22,7 @@ class SpecularSpotlight extends StatefulWidget {
   final Color? tint;
   final double radius;
   final double? intensity;
+  final bool showTopRim;
 
   @override
   State<SpecularSpotlight> createState() => _SpecularSpotlightState();
@@ -43,6 +45,9 @@ class _SpecularSpotlightState extends State<SpecularSpotlight> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final tint = widget.tint ?? (isDark ? AppColors.goldSoft : AppColors.gold);
     final alpha = widget.intensity ?? (isDark ? 0.085 : 0.11);
+    final rimColor = isDark
+        ? AppColors.goldSoft.withValues(alpha: 0.34)
+        : AppColors.goldDeep.withValues(alpha: 0.18);
 
     return MouseRegion(
       opaque: false,
@@ -60,6 +65,7 @@ class _SpecularSpotlightState extends State<SpecularSpotlight> {
             tint: tint,
             radius: widget.radius,
             alpha: alpha,
+            rimColor: widget.showTopRim ? rimColor : null,
           ),
           child: widget.child,
         ),
@@ -74,17 +80,36 @@ class _SpecularPainter extends CustomPainter {
     required this.tint,
     required this.radius,
     required this.alpha,
+    required this.rimColor,
   }) : super(repaint: pointer);
 
   final ValueNotifier<Offset?> pointer;
   final Color tint;
   final double radius;
   final double alpha;
+  final Color? rimColor;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+
+    // Chamfered horological catch-light centered along the top edge.
+    if (rimColor case final rim?) {
+      final rimRect = Rect.fromLTWH(size.width * 0.12, 0, size.width * 0.76, 1);
+      final rimPaint = Paint()
+        ..shader = LinearGradient(
+          colors: [
+            rim.withValues(alpha: 0),
+            rim,
+            rim.withValues(alpha: 0),
+          ],
+          stops: const [0.0, 0.5, 1.0],
+        ).createShader(rimRect);
+      canvas.drawRect(rimRect, rimPaint);
+    }
+
     final pos = pointer.value;
-    if (pos == null || size.isEmpty) return;
+    if (pos == null) return;
 
     final paint = Paint()
       ..shader = RadialGradient(
@@ -103,5 +128,6 @@ class _SpecularPainter extends CustomPainter {
   bool shouldRepaint(_SpecularPainter oldDelegate) =>
       oldDelegate.tint != tint ||
       oldDelegate.radius != radius ||
-      oldDelegate.alpha != alpha;
+      oldDelegate.alpha != alpha ||
+      oldDelegate.rimColor != rimColor;
 }

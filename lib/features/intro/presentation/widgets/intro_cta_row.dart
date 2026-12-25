@@ -76,45 +76,64 @@ class _SecondaryCtaButton extends StatefulWidget {
 }
 
 class _SecondaryCtaButtonState extends State<_SecondaryCtaButton> {
+  bool _hovered = false;
   bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
-    return Listener(
-      behavior: HitTestBehavior.translucent,
-      onPointerDown: (e) {
-        if (e.kind == PointerDeviceKind.mouse ||
-            e.kind == PointerDeviceKind.touch) {
-          setState(() => _pressed = true);
-        }
+    final accent = context.accentText;
+    return MouseRegion(
+      onEnter: (e) {
+        if (e.kind == PointerDeviceKind.mouse) setState(() => _hovered = true);
       },
-      onPointerUp: (_) {
-        if (_pressed) setState(() => _pressed = false);
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
       },
-      onPointerCancel: (_) {
-        if (_pressed) setState(() => _pressed = false);
-      },
-      child: AnimatedScale(
-        scale: !reduce && _pressed ? 0.97 : 1.0,
-        duration: reduce
-            ? Duration.zero
-            : (_pressed ? AppMotion.micro : AppMotion.snap),
-        curve: AppMotion.easeOutSnappy,
-        child: OutlinedButton.icon(
-          icon: const Icon(Icons.mail_outline_rounded, size: 18),
-          label: Text(widget.label),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: context.onSurface,
-            backgroundColor: Colors.transparent,
-            textStyle: const TextStyle(
-                fontSize: AppTypography.body, fontWeight: FontWeight.w600),
-            minimumSize: const Size(0, 48),
-            visualDensity: VisualDensity.standard,
-            side: BorderSide(color: context.onSurface.withValues(alpha: 0.35)),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      child: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (e) {
+          if (e.kind == PointerDeviceKind.mouse ||
+              e.kind == PointerDeviceKind.touch) {
+            setState(() => _pressed = true);
+          }
+        },
+        onPointerUp: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        onPointerCancel: (_) {
+          if (_pressed) setState(() => _pressed = false);
+        },
+        child: AnimatedScale(
+          scale: !reduce && _pressed ? 0.97 : 1.0,
+          duration: reduce
+              ? Duration.zero
+              : (_pressed ? AppMotion.micro : AppMotion.snap),
+          curve: AppMotion.easeOutSnappy,
+          child: OutlinedButton.icon(
+            icon: Icon(
+              Icons.mail_outline_rounded,
+              size: 18,
+              color: _hovered ? accent : context.onSurface,
+            ),
+            label: Text(widget.label),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: _hovered ? accent : context.onSurface,
+              backgroundColor:
+                  _hovered ? context.tonalSurface : Colors.transparent,
+              textStyle: const TextStyle(
+                  fontSize: AppTypography.body, fontWeight: FontWeight.w600),
+              minimumSize: const Size(0, 48),
+              visualDensity: VisualDensity.standard,
+              side: BorderSide(
+                color: _hovered
+                    ? accent.withValues(alpha: 0.65)
+                    : context.onSurface.withValues(alpha: 0.35),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            ),
+            onPressed: widget.onPressed,
           ),
-          onPressed: widget.onPressed,
         ),
       ),
     );
