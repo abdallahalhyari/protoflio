@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// The NatHealth system as a flow: NFC hardware, the native Kotlin APDU
 /// channel, the Flutter UI, background WorkManager sync and encrypted cache
@@ -47,36 +48,71 @@ class NfcArchitectureDiagram extends StatelessWidget {
       label: 'NatHealth architecture: NFC hardware to native Kotlin APDU '
           'channel to Flutter UI, then WorkManager background sync and '
           'encrypted SQLCipher cache, to the TPA backend',
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: EdgeInsets.all(isDesktop ? AppSpacing.md : AppSpacing.smd),
-        decoration: BoxDecoration(
-          color: context.onSurface.withValues(alpha: isDark ? 0.03 : 0.02),
-          borderRadius: BorderRadius.circular(AppRadius.smd),
-          border: Border.all(color: context.divider),
-        ),
-        child: ExcludeSemantics(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (showTitle) ...[
-                Text(
-                  'System architecture topology',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.mutedText,
-                    fontSize: AppTypography.label,
-                    fontWeight: FontWeight.w700,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SpecularSpotlight(
+          borderRadius: AppRadius.card,
+          tint: line,
+          child: Container(
+            padding:
+                EdgeInsets.all(isDesktop ? AppSpacing.md + 2 : AppSpacing.smd),
+            decoration: BoxDecoration(
+              color: context.cardGlass,
+              gradient: isDark
+                  ? const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.darkCardHover, AppColors.darkCard],
+                      stops: [0.0, 0.5],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              border: Border.all(color: context.glassBorder),
+              boxShadow: isDark
+                  ? AppElevation.floating(true)
+                  : AppElevation.subtle(false),
+            ),
+            child: ExcludeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (showTitle) ...[
+                    Row(
+                      children: [
+                        Container(
+                          width: 3,
+                          height: 13,
+                          decoration: BoxDecoration(
+                            color: line,
+                            borderRadius: BorderRadius.circular(AppRadius.xxs),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'System architecture topology',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: AppTypography.monoFont,
+                              color: context.mutedText,
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                  LayoutBuilder(
+                    builder: (context, c) => c.maxWidth >= _rowMinWidth
+                        ? _row(context, line)
+                        : _column(context, line),
                   ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-              ],
-              LayoutBuilder(
-                builder: (context, c) => c.maxWidth >= _rowMinWidth
-                    ? _row(context, line)
-                    : _column(context, line),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -161,17 +197,29 @@ class NfcArchitectureDiagram extends StatelessWidget {
         height: 1.3,
       ),
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    final iconWell = Container(
+      width: 28,
+      height: 28,
       decoration: BoxDecoration(
-        color: context.cardGlass,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(color: context.divider),
+        color: line.withValues(alpha: isDark ? 0.14 : 0.10),
+        shape: BoxShape.circle,
+      ),
+      alignment: Alignment.center,
+      child: Icon(icon, size: 15, color: line),
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.035)
+            : AppColors.paper.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(AppRadius.smd),
+        border: Border.all(color: context.glassBorder),
       ),
       child: inline
           ? Row(
               children: [
-                Icon(icon, size: 16, color: line),
+                iconWell,
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(child: text),
               ],
@@ -179,8 +227,8 @@ class NfcArchitectureDiagram extends StatelessWidget {
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 16, color: line),
-                const SizedBox(height: 4),
+                iconWell,
+                const SizedBox(height: 6),
                 text,
               ],
             ),

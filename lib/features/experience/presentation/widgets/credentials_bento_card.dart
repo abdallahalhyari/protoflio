@@ -102,10 +102,19 @@ class CredentialsBentoCard extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                                top: 3, end: 10),
-                            child: Icon(icon, size: 16, color: iconColor),
+                          Container(
+                            width: 28,
+                            height: 28,
+                            margin: const EdgeInsetsDirectional.only(
+                                top: 1, end: 12),
+                            decoration: BoxDecoration(
+                              color: iconColor.withValues(
+                                alpha: context.isDarkMode ? 0.14 : 0.10,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(icon, size: 15, color: iconColor),
                           ),
                           Expanded(
                             child: Column(
@@ -150,6 +159,10 @@ class CredentialsBentoCard extends StatelessWidget {
                       : BoxDecoration(
                           color: context.cardGlass,
                           borderRadius: BorderRadius.circular(AppRadius.card),
+                          border: Border.all(color: context.glassBorder),
+                          boxShadow: context.isDarkMode
+                              ? AppElevation.floating(true)
+                              : AppElevation.subtle(false),
                         ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

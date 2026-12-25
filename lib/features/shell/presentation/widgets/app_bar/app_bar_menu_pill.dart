@@ -98,6 +98,7 @@ class _AppBarMenuPillState extends State<AppBarMenuPill> {
                                 ? scheme.primary.withValues(alpha: 0.45)
                                 : context.glassBorderStrong),
                       ),
+                      boxShadow: AppElevation.floating(widget.isDark),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -114,6 +115,10 @@ class _AppBarMenuPillState extends State<AppBarMenuPill> {
                             color: context.onSurface,
                             fontSize: AppTypography.label,
                             fontWeight: FontWeight.w700,
+                            letterSpacing:
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? 0
+                                    : 0.6,
                           ),
                         ),
                       ],

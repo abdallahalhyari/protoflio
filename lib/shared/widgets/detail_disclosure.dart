@@ -167,6 +167,7 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                           Text(
                             widget.trailingBadge!,
                             style: TextStyle(
+                              fontFamily: AppTypography.monoFont,
                               fontSize: AppTypography.label,
                               fontWeight: FontWeight.w600,
                               color: context.mutedText,
@@ -177,16 +178,31 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                           ),
                         ],
                         const SizedBox(width: AppSpacing.sm),
-                        AnimatedRotation(
-                          turns: _open ? .5 : 0,
-                          duration: instant
-                              ? Duration.zero
-                              : (_open ? AppMotion.snap : AppMotion.xs),
+                        AnimatedContainer(
+                          duration: instant ? Duration.zero : AppMotion.snap,
                           curve: AppMotion.easeOutSnappy,
-                          child: Icon(
-                            Icons.expand_more_rounded,
-                            size: 22,
-                            color: _open ? context.accentText : color,
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: _open
+                                ? context.accentText.withValues(
+                                    alpha: context.isDarkMode ? 0.14 : 0.10,
+                                  )
+                                : Colors.transparent,
+                          ),
+                          alignment: Alignment.center,
+                          child: AnimatedRotation(
+                            turns: _open ? .5 : 0,
+                            duration: instant
+                                ? Duration.zero
+                                : (_open ? AppMotion.snap : AppMotion.xs),
+                            curve: AppMotion.easeOutSnappy,
+                            child: Icon(
+                              Icons.expand_more_rounded,
+                              size: 20,
+                              color: _open ? context.accentText : color,
+                            ),
                           ),
                         ),
                       ],

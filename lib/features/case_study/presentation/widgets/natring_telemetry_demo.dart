@@ -3,6 +3,7 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 enum _TelemetryStage { stream, mapper, batch, bloc }
 
@@ -53,6 +54,12 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
     ),
   ];
 
+  void _select(_TelemetryStage target) {
+    if (_stage == target) return;
+    SoundService.instance.playClick();
+    setState(() => _stage = target);
+  }
+
   void _advance() {
     SoundService.instance.playClick();
     final nextIndex = (_stage.index + 1) % _stages.length;
@@ -69,6 +76,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
   @override
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
+    final isDark = context.isDarkMode;
     final scheme = Theme.of(context).colorScheme;
     final (_, indexLabel, title, icon, detail, nextAction) =
         _stages[_stage.index];
@@ -76,13 +84,23 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
 
     final header = Row(
       children: [
-        Icon(icon, size: 17, color: context.sequenceLine),
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: context.sequenceLine.withValues(alpha: isDark ? 0.16 : 0.12),
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Icon(icon, size: 16, color: context.sequenceLine),
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             'Interactive trace · $indexLabel / 04 · $title',
             style: TextStyle(
-              fontSize: AppTypography.body,
+              fontFamily: AppTypography.monoFont,
+              fontSize: AppTypography.caption,
               fontWeight: FontWeight.w700,
               color: context.onSurface,
               fontFeatures: const [FontFeature.tabularFigures()],
@@ -110,89 +128,165 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.control),
-        ),
+        shape: const StadiumBorder(),
       ),
     );
 
-    return Container(
-      key: const Key('natring_telemetry_demo'),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: context.cardGlass,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: context.glassBorderStrong),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final inline = constraints.maxWidth >= 560 &&
-                  MediaQuery.textScalerOf(context).scale(14) <= 18;
-              if (inline) {
-                return Row(
+    return SpecularSpotlight(
+      borderRadius: AppRadius.card,
+      tint: context.sequenceLine,
+      child: Container(
+        key: const Key('natring_telemetry_demo'),
+        padding: const EdgeInsets.all(AppSpacing.md + 2),
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.5],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: context.glassBorderStrong),
+          boxShadow:
+              isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final inline = constraints.maxWidth >= 560 &&
+                    MediaQuery.textScalerOf(context).scale(14) <= 18;
+                if (inline) {
+                  return Row(
+                    children: [
+                      Expanded(child: header),
+                      const SizedBox(width: AppSpacing.sm),
+                      actionButton,
+                    ],
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: header),
-                    const SizedBox(width: AppSpacing.sm),
+                    header,
+                    const SizedBox(height: AppSpacing.sm),
                     actionButton,
                   ],
                 );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  header,
-                  const SizedBox(height: AppSpacing.sm),
-                  actionButton,
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.xs),
-            child: ColoredBox(
-              color: context.glassBorder,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween<double>(end: progress),
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                builder: (_, factor, bar) => FractionallySizedBox(
-                  alignment: AlignmentDirectional.centerStart,
-                  widthFactor: factor,
-                  child: bar,
-                ),
-                child: ColoredBox(
-                  color: context.sequenceLine,
-                  child: const SizedBox(height: 4),
-                ),
-              ),
+              },
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Semantics(
-            liveRegion: true,
-            child: AnimatedSwitcher(
-              duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
-              switchInCurve: AppMotion.easeOutSnappy,
-              switchOutCurve: AppMotion.easeOutSnappy,
-              child: Align(
-                key: ValueKey<_TelemetryStage>(_stage),
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  detail,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    height: 1.5,
-                    color: context.mutedText,
+            const SizedBox(height: AppSpacing.sm + 2),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final (stage, num, label, _, _, _) in _stages)
+                  InkWell(
+                    onTap: () => _select(stage),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    child: AnimatedContainer(
+                      duration: reduce ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: stage == _stage
+                            ? context.sequenceLine.withValues(
+                                alpha: isDark ? 0.18 : 0.12,
+                              )
+                            : context.tonalSurface,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        border: Border.all(
+                          color: stage == _stage
+                              ? context.sequenceLine.withValues(alpha: 0.50)
+                              : context.divider,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            num,
+                            style: TextStyle(
+                              fontFamily: AppTypography.monoFont,
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w700,
+                              color: stage == _stage
+                                  ? context.sequenceLine
+                                  : context.mutedText,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              label,
+                              style: TextStyle(
+                                fontSize: AppTypography.label,
+                                fontWeight: stage == _stage
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: stage == _stage
+                                    ? context.onSurface
+                                    : context.mutedText,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm + 2),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.xs),
+              child: ColoredBox(
+                color: context.glassBorder,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween<double>(end: progress),
+                  duration: reduce ? Duration.zero : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  builder: (_, factor, bar) => FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: factor,
+                    child: bar,
+                  ),
+                  child: ColoredBox(
+                    color: context.sequenceLine,
+                    child: const SizedBox(height: 4),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.sm),
+            Semantics(
+              liveRegion: true,
+              child: AnimatedSwitcher(
+                duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+                switchInCurve: AppMotion.easeOutSnappy,
+                switchOutCurve: AppMotion.easeOutSnappy,
+                child: Align(
+                  key: ValueKey<_TelemetryStage>(_stage),
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    detail,
+                    style: TextStyle(
+                      fontSize: AppTypography.body,
+                      height: 1.5,
+                      color: context.mutedText,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

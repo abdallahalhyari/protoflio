@@ -72,7 +72,7 @@ class EditorialChip extends StatelessWidget {
       case ChipVariant.outline:
         if (tone == ChipTone.neutral && onTap == null) {
           bg = context.tonalSurface;
-          border = Colors.transparent;
+          border = context.divider;
           fg = context.mutedText;
         } else {
           bg = Colors.transparent;
@@ -103,7 +103,8 @@ class EditorialChip extends StatelessWidget {
             style: TextStyle(
               color: fg,
               fontSize: fontSize,
-              fontWeight: FontWeight.w800,
+              fontWeight:
+                  tone == ChipTone.neutral ? FontWeight.w600 : FontWeight.w700,
             ),
           ),
         ),
