@@ -51,7 +51,6 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
         if (_hovered) setState(() => _hovered = false);
       },
       child: SpecularSpotlight(
-        borderRadius: AppRadius.container,
         child: AnimatedContainer(
           duration: reduceMotion ? Duration.zero : AppMotion.chipHover,
           curve: AppMotion.easeOutSnappy,

@@ -52,6 +52,8 @@ class AppScreenShell extends StatelessWidget {
     this.reserveTopNav = true,
     this.reserveBottomNav = true,
     this.reserveMobileTop = true,
+    this.scrollable = false,
+    this.centerVertically = false,
   });
 
   final Widget child;
@@ -69,6 +71,14 @@ class AppScreenShell extends StatelessWidget {
   final bool reserveTopNav;
   final bool reserveBottomNav;
   final bool reserveMobileTop;
+
+  /// When true, wraps the full viewport width in a [SingleChildScrollView] so
+  /// mouse wheel scrolling works anywhere on the screen (including wide side
+  /// margins on 1440px/4K displays) and the scrollbar hugs the outer edge.
+  final bool scrollable;
+
+  /// Vertically center short content inside the scrollable viewport (e.g. Cover).
+  final bool centerVertically;
 
   static double horizontalPadding(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -95,8 +105,18 @@ class AppScreenShell extends StatelessWidget {
     return math.max(side, kSideRailReserve - freeEachSide);
   }
 
-  @override
-  Widget build(BuildContext context) {
+  /// Canonical shell padding shared by [AppScreenShell] and
+  /// [ScrollableAppScreenShell] so masthead baselines and side gutters stay
+  /// pixel-identical across paged and scrollable screens.
+  static EdgeInsetsGeometry resolvePadding(
+    BuildContext context, {
+    required double maxWidth,
+    required double verticalPadding,
+    double? hPad,
+    bool reserveTopNav = true,
+    bool reserveBottomNav = true,
+    bool reserveMobileTop = true,
+  }) {
     final wide = AppBreakpoints.isDesktop(context);
     final topExtra = wide
         ? (reserveTopNav ? kTopNavReserve : 0.0)
@@ -115,23 +135,55 @@ class AppScreenShell extends StatelessWidget {
         !wide && MediaQuery.sizeOf(context).width >= AppBreakpoints.mobile;
     // On portrait tablets the page-progress rail floats at the trailing edge;
     // phones omit the rail so both margins stay symmetrical.
+    return EdgeInsetsDirectional.fromSTEB(
+      side,
+      verticalPadding + topExtra,
+      hasProgressRail ? side + 8 : side,
+      bottom,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final shellPadding = padding ??
-        EdgeInsetsDirectional.fromSTEB(
-          side,
-          verticalPadding + topExtra,
-          hasProgressRail ? side + 8 : side,
-          bottom,
+        resolvePadding(
+          context,
+          maxWidth: maxWidth,
+          verticalPadding: verticalPadding,
+          hPad: hPad,
+          reserveTopNav: reserveTopNav,
+          reserveBottomNav: reserveBottomNav,
+          reserveMobileTop: reserveMobileTop,
         );
 
-    Widget content = Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: Padding(
-          padding: shellPadding,
-          child: child,
-        ),
+    final constrained = ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: Padding(
+        padding: shellPadding,
+        child: child,
       ),
     );
+
+    Widget content = scrollable
+        ? LayoutBuilder(
+            builder: (context, viewport) => SingleChildScrollView(
+              primary: false,
+              physics: const ClampingScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: viewport.hasBoundedWidth ? viewport.maxWidth : 0.0,
+                  minHeight:
+                      viewport.hasBoundedHeight ? viewport.maxHeight : 0.0,
+                ),
+                child: Align(
+                  alignment:
+                      centerVertically ? Alignment.center : Alignment.topCenter,
+                  child: constrained,
+                ),
+              ),
+            ),
+          )
+        : Center(child: constrained);
 
     if (safeArea) content = SafeArea(child: content);
     return Semantics(

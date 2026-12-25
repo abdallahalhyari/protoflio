@@ -63,4 +63,25 @@ void main() {
     await _wheel(tester, 200);
     expect(turns, 1);
   });
+
+  testWidgets('horizontal trackpad swipes never trigger vertical page turns',
+      (tester) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final pages = PageController();
+    var turns = 0;
+    await tester.pumpWidget(_harness(pages, () => turns++));
+
+    for (var i = 0; i < 6; i++) {
+      await tester.sendEventToBinding(const PointerScrollEvent(
+        position: Offset(400, 300),
+        scrollDelta: Offset(160, 40),
+      ));
+      await tester.pump();
+    }
+    expect(turns, 0);
+  });
 }

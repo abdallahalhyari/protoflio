@@ -2,11 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/core/theme/tokens.dart';
 
+/// Full-viewport scrollable shell for desktop paged sections and continuous
+/// mobile feeds.
+///
+/// On desktop (`!isContinuousMobile`), [SingleChildScrollView] spans the full
+/// viewport width with the centered [maxWidth] column inside it — so mouse
+/// wheel scrolling works smoothly even in wide side margins on 1440px/4K
+/// monitors, and the scrollbar sits at the outer edge of the viewport.
 class ScrollableAppScreenShell extends StatelessWidget {
   final Widget child;
   final bool isContinuousMobile;
   final double maxWidth;
   final double? verticalPadding;
+
+  /// Vertically center short pages (e.g. Cover/Intro) within the viewport.
+  final bool centerVertically;
 
   const ScrollableAppScreenShell({
     super.key,
@@ -14,29 +24,23 @@ class ScrollableAppScreenShell extends StatelessWidget {
     this.isContinuousMobile = false,
     this.maxWidth = 1040,
     this.verticalPadding,
+    this.centerVertically = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    // The entire content is wrapped in a RepaintBoundary. This guarantees
-    // 60fps scrolling on the web by converting the page into a single texture
-    // and moving the texture during scroll, completely avoiding CanvasKit
-    // re-rasterizing heavy shadows or gradients on every frame.
     final cachedChild = RepaintBoundary(child: child);
+    final vPad =
+        verticalPadding ?? (isContinuousMobile ? AppSpacing.md : AppSpacing.lg);
 
     return AppScreenShell(
       maxWidth: maxWidth,
-      verticalPadding: verticalPadding ??
-          (isContinuousMobile ? AppSpacing.md : AppSpacing.lg),
+      verticalPadding: vPad,
       reserveBottomNav: !isContinuousMobile,
       reserveMobileTop: !isContinuousMobile,
-      child: isContinuousMobile
-          ? cachedChild
-          : SingleChildScrollView(
-              primary: false,
-              physics: const ClampingScrollPhysics(),
-              child: cachedChild,
-            ),
+      scrollable: !isContinuousMobile,
+      centerVertically: centerVertically,
+      child: cachedChild,
     );
   }
 }

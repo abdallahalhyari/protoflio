@@ -8,6 +8,7 @@ import 'package:profile/features/skills/presentation/bloc/skills_filter_state.da
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
@@ -89,27 +90,21 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                 },
               );
 
-        return AppScreenShell(
+        return ScrollableAppScreenShell(
           maxWidth: kSectionMaxWidth,
           verticalPadding: AppSpacing.md,
-          reserveBottomNav: !widget.isContinuousMobile,
-          reserveMobileTop: !widget.isContinuousMobile,
+          isContinuousMobile: widget.isContinuousMobile,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SkillsHeader(isDesktop: isDesktop),
               const SizedBox(height: AppSpacing.sectionContent),
-              if (widget.isContinuousMobile)
-                studio
-              else
-                Expanded(
-                  child: StaggeredEntrance(
-                    isVisible: widget.isContinuousMobile ||
-                        PageActivity.isActiveOf(context),
-                    delayMs: 50,
-                    child: studio,
-                  ),
-                ),
+              StaggeredEntrance(
+                isVisible: widget.isContinuousMobile ||
+                    PageActivity.isActiveOf(context),
+                delayMs: 50,
+                child: studio,
+              ),
             ],
           ),
         );

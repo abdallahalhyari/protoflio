@@ -222,9 +222,7 @@ class CredentialsBentoCard extends StatelessWidget {
                   ),
                 );
 
-                return isDesktop
-                    ? SingleChildScrollView(primary: false, child: content)
-                    : content;
+                return content;
               },
             ),
           ),

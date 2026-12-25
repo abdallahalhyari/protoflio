@@ -19,6 +19,7 @@ import 'package:profile/features/projects/presentation/pages/projects_page.dart'
 import 'package:profile/features/skills/presentation/pages/skills_page.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -329,6 +330,25 @@ void main() {
   group('4K Ultra-Wide Viewport (3840x2160) Content Containment Audit', () {
     const ultraWideSize = Size(3840, 2160);
 
+    void expectCenteredMaxWidth(WidgetTester tester) {
+      final boxFinder = find
+          .descendant(
+            of: find.byType(ScrollableAppScreenShell),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is ConstrainedBox &&
+                  w.constraints.maxWidth == kSectionMaxWidth,
+            ),
+          )
+          .first;
+      final constrainedBox = tester.widget<ConstrainedBox>(boxFinder);
+      expect(constrainedBox.constraints.maxWidth, equals(kSectionMaxWidth));
+      final renderBox = tester.renderObject<RenderBox>(boxFinder);
+      expect(renderBox.size.width, lessThanOrEqualTo(kSectionMaxWidth));
+      expect(
+          tester.getCenter(boxFinder).dx, closeTo(ultraWideSize.width / 2, 1));
+    }
+
     testWidgets('IntroPage centers and constrains maxWidth on 4K display',
         (tester) async {
       _setViewport(tester, ultraWideSize);
@@ -339,22 +359,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      final constrainedBox = tester.widget<ConstrainedBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(constrainedBox.constraints.maxWidth, equals(kSectionMaxWidth));
-      final renderBox = tester.renderObject<RenderBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(renderBox.size.width, lessThanOrEqualTo(kSectionMaxWidth));
+      expectCenteredMaxWidth(tester);
     });
 
     testWidgets('ProjectsPage centers and constrains maxWidth on 4K display',
@@ -367,22 +372,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      final constrainedBox = tester.widget<ConstrainedBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(constrainedBox.constraints.maxWidth, equals(kSectionMaxWidth));
-      final renderBox = tester.renderObject<RenderBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(renderBox.size.width, lessThanOrEqualTo(kSectionMaxWidth));
+      expectCenteredMaxWidth(tester);
     });
 
     testWidgets('ExperiencePage centers and constrains maxWidth on 4K display',
@@ -395,22 +385,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      final constrainedBox = tester.widget<ConstrainedBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(constrainedBox.constraints.maxWidth, equals(kSectionMaxWidth));
-      final renderBox = tester.renderObject<RenderBox>(
-        find
-            .descendant(
-                of: find.byType(AppScreenShell),
-                matching: find.byType(ConstrainedBox))
-            .first,
-      );
-      expect(renderBox.size.width, lessThanOrEqualTo(kSectionMaxWidth));
+      expectCenteredMaxWidth(tester);
     });
   });
 

@@ -70,7 +70,8 @@ class ExperienceContinuousMobileList extends StatelessWidget {
 }
 
 /// Desktop: the timeline beside the academic and certification card. The
-/// page scrolls (like About), so every role shows its full text.
+/// outer [ScrollableAppScreenShell] scrolls the full viewport so wheel events
+/// anywhere on the screen move smoothly.
 class ExperienceDesktopGrid extends StatelessWidget {
   final ExperienceTimelineState state;
   final Function(int) onSelect;
@@ -83,84 +84,34 @@ class ExperienceDesktopGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      primary: false,
-      physics: const ClampingScrollPhysics(),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 7,
-            child: StaggeredEntrance(
-              isVisible: state.isVisible,
-              child: _Timeline(
-                key: const Key('experience_chronology'),
-                state: state,
-                onSelect: onSelect,
-                isDesktop: true,
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.xl),
-          Expanded(
-            flex: 4,
-            child: StaggeredEntrance(
-              isVisible: state.isVisible,
-              delayMs: 60,
-              child: CredentialsBentoCard(
-                isVisible: state.isVisible,
-                isDesktop: true,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class ExperienceMobileList extends StatelessWidget {
-  final ExperienceTimelineState state;
-  final Function(int) onSelect;
-
-  const ExperienceMobileList({
-    super.key,
-    required this.state,
-    required this.onSelect,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final experiences = state.experiences;
-    return ListView.builder(
-      padding: EdgeInsets.zero,
-      primary: false,
-      physics: const ClampingScrollPhysics(),
-      itemCount: experiences.length + 1,
-      itemBuilder: (context, index) {
-        if (index == experiences.length) {
-          return CredentialsBentoCard(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 7,
+          child: StaggeredEntrance(
             isVisible: state.isVisible,
-            isDesktop: false,
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AnimatedExperienceNode(
-              exp: experiences[index],
-              isVisible: state.isVisible,
-              isSelected: state.selectedIndex == index,
-              onSelect: () => onSelect(index),
-              isDesktop: false,
-              isFirst: index == 0,
-              isLast: index == experiences.length - 1,
+            child: _Timeline(
+              key: const Key('experience_chronology'),
+              state: state,
+              onSelect: onSelect,
+              isDesktop: true,
             ),
-            if (index == experiences.length - 1)
-              const SizedBox(height: AppSpacing.md),
-          ],
-        );
-      },
+          ),
+        ),
+        const SizedBox(width: AppSpacing.xl),
+        Expanded(
+          flex: 4,
+          child: StaggeredEntrance(
+            isVisible: state.isVisible,
+            delayMs: 60,
+            child: CredentialsBentoCard(
+              isVisible: state.isVisible,
+              isDesktop: true,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

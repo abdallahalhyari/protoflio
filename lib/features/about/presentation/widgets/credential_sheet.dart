@@ -129,7 +129,7 @@ class _Reach extends StatelessWidget {
         };
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final headingSize = isDesktop
-        ? (rtl ? AppTypography.heading : AppTypography.display)
+        ? (rtl ? AppTypography.heading : AppTypography.projectTitle)
         : (rtl ? AppTypography.title : AppTypography.heading);
     final controlShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.control),
@@ -155,7 +155,6 @@ class _Reach extends StatelessWidget {
         children: [
           StaggeredEntrance(
             isVisible: entranceVisible,
-            delayMs: 0,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -164,55 +163,37 @@ class _Reach extends StatelessWidget {
                     final showSeal = constraints.maxWidth >= 280 &&
                         MediaQuery.textScalerOf(context).scale(16) <= 22;
                     return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  l10n.contactHeaderTitle,
-                                  style: TextStyle(
-                                    fontFamily:
-                                        AppTypography.headingFamily(rtl: rtl),
-                                    fontSize: headingSize,
-                                    fontWeight:
-                                        rtl ? FontWeight.w500 : FontWeight.w400,
-                                    letterSpacing:
-                                        rtl ? 0 : -0.018 * headingSize,
-                                    height: rtl ? 1.2 : 1.06,
-                                    color: context.onSurface,
-                                  ),
-                                ),
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.contactHeaderTitle,
+                              style: TextStyle(
+                                fontFamily:
+                                    AppTypography.headingFamily(rtl: rtl),
+                                fontSize: headingSize,
+                                fontWeight:
+                                    rtl ? FontWeight.w500 : FontWeight.w400,
+                                letterSpacing: rtl ? 0 : -0.018 * headingSize,
+                                height: rtl ? 1.2 : 1.08,
+                                color: context.onSurface,
                               ),
-                              const SizedBox(height: AppSpacing.xs),
-                              Text(
-                                l10n.contactHeaderSubtitle,
-                                style: TextStyle(
-                                  fontSize: isDesktop
-                                      ? AppTypography.lead
-                                      : AppTypography.body,
-                                  height: 1.5,
-                                  color: context.mutedText,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                         if (showSeal) ...[
                           const SizedBox(width: AppSpacing.md),
                           ContactlessChipEmblem(
                             copied: copied,
-                            size: isDesktop ? 46 : 40,
+                            size: isDesktop ? 44 : 40,
                           ),
                         ],
                       ],
                     );
                   },
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.smd),
                 _EmailAddress(
                   isDesktop: isDesktop,
                   copied: copied,
@@ -222,7 +203,7 @@ class _Reach extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.smd),
           StaggeredEntrance(
             isVisible: entranceVisible,
             delayMs: 50,
@@ -360,8 +341,7 @@ class _Reach extends StatelessWidget {
                         style: utilityBtnStyle.copyWith(
                           side: WidgetStatePropertyAll(
                             BorderSide(
-                              color:
-                                  context.accentText.withValues(alpha: 0.42),
+                              color: context.accentText.withValues(alpha: 0.42),
                             ),
                           ),
                         ),
@@ -624,7 +604,6 @@ class _Holder extends StatelessWidget {
     final rtl = Directionality.of(context) == TextDirection.rtl;
 
     return SpecularSpotlight(
-      borderRadius: AppRadius.container,
       child: Container(
         padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
         decoration: BoxDecoration(

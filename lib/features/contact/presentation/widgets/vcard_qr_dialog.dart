@@ -1,16 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:profile/l10n/app_localizations.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/contact/presentation/widgets/contact_dispatch_art.dart';
+import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
-/// Interactive Recruiter vCard Modal. Renders an ultra-clean, high-precision
-/// scannable vCard QR code with sleek cards, clear metadata, and one-tap copy.
-class VCardQrDialog extends StatelessWidget {
+/// Interactive Recruiter vCard Modal. Renders a high-precision scannable vCard
+/// QR pass framed by flat optical reticles, contactless smart-card emblem,
+/// localized RTL-safe metadata, and tactile one-tap copy confirmation.
+class VCardQrDialog extends StatefulWidget {
   const VCardQrDialog({super.key});
 
   static const String vCardData = '''BEGIN:VCARD
@@ -33,19 +38,48 @@ END:VCARD''';
   }
 
   @override
+  State<VCardQrDialog> createState() => _VCardQrDialogState();
+}
+
+class _VCardQrDialogState extends State<VCardQrDialog> {
+  Timer? _resetTimer;
+  bool _copied = false;
+
+  @override
+  void dispose() {
+    _resetTimer?.cancel();
+    super.dispose();
+  }
+
+  void _copyVCard(BuildContext context, AppLocalizations l10n) {
+    HapticFeedback.lightImpact();
+    Clipboard.setData(const ClipboardData(text: VCardQrDialog.vCardData));
+    _resetTimer?.cancel();
+    setState(() => _copied = true);
+    _resetTimer = Timer(AppMotion.toast, () {
+      if (!mounted) return;
+      setState(() => _copied = false);
+    });
+    AppToast.show(context, message: l10n.vcardCopied);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final theme = Theme.of(context);
-    final accent = theme.colorScheme.primary;
+    final accent = context.accentText;
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final reticleColor = _copied
+        ? context.statusPositive
+        : (isDark ? AppColors.goldSoft : AppColors.goldDeep);
 
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Container(
-        width: 380,
-        padding: const EdgeInsets.all(24),
+        width: 388,
+        padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           color: context.modalSurface,
           borderRadius: BorderRadius.circular(AppRadius.container),
@@ -61,18 +95,8 @@ END:VCARD''';
               // Header Bar
               Row(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: AppAlpha.hover),
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(Icons.qr_code_scanner_rounded,
-                        color: accent, size: 18),
-                  ),
-                  const SizedBox(width: 12),
+                  ContactlessChipEmblem(copied: _copied, size: 38),
+                  const SizedBox(width: AppSpacing.smd),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,149 +105,191 @@ END:VCARD''';
                           l10n.vcardDialogTitle,
                           style: TextStyle(
                             fontFamily: AppTypography.headingFamily(rtl: rtl),
-                            fontSize: rtl ? AppTypography.lead + 2 : 24,
+                            fontSize:
+                                rtl ? AppTypography.lead : AppTypography.title,
                             fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                            letterSpacing: rtl ? 0 : -0.35,
-                            height: 1.12,
+                            letterSpacing: rtl ? 0 : -0.3,
+                            height: 1.15,
                             color: context.onSurface,
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           l10n.vcardScanHint,
                           style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: AppTypography.caption,
                             color: context.mutedText,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    constraints:
-                        const BoxConstraints(minWidth: 44, minHeight: 44),
-                    style: IconButton.styleFrom(
-                      backgroundColor: context.tonalSurface,
-                      shape: const CircleBorder(),
-                      side: BorderSide(color: context.glassBorder),
+                  const SizedBox(width: AppSpacing.xs),
+                  TactilePressWrapper(
+                    child: IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
+                      style: IconButton.styleFrom(
+                        backgroundColor: context.tonalSurface,
+                        shape: const CircleBorder(),
+                        side: BorderSide(color: context.glassBorder),
+                      ),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: context.onSurface,
+                      ),
+                      tooltip: l10n.closeTooltip,
                     ),
-                    icon: Icon(Icons.close_rounded,
-                        size: 18, color: context.onSurface),
-                    tooltip: l10n.closeTooltip,
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.md + 4),
 
-              // Crisp White QR Card with champagne-gold hairline frame
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadius.card),
-                  border: Border.all(
-                    color: AppColors.gold.withValues(alpha: 0.55),
+              // Flat Optical QR Plate with precision vector corner reticles
+              CustomPaint(
+                foregroundPainter: _QrReticlePainter(color: reticleColor),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Container(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardStock,
+                      borderRadius: BorderRadius.circular(AppRadius.card),
+                      border: Border.all(
+                        color: reticleColor.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: QrImageView(
+                      data: VCardQrDialog.vCardData,
+                      size: 196,
+                      padding: const EdgeInsets.all(4),
+                      eyeStyle: const QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: AppColors.ink950,
+                      ),
+                      dataModuleStyle: const QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: AppColors.ink950,
+                      ),
+                      errorCorrectionLevel: QrErrorCorrectLevel.M,
+                    ),
                   ),
-                  boxShadow: AppElevation.subtle(false),
-                ),
-                child: QrImageView(
-                  data: vCardData,
-                  size: 200,
-                  padding: const EdgeInsets.all(4),
-                  eyeStyle: const QrEyeStyle(
-                    eyeShape: QrEyeShape.square,
-                    color: AppColors.ink950,
-                  ),
-                  dataModuleStyle: const QrDataModuleStyle(
-                    dataModuleShape: QrDataModuleShape.square,
-                    color: AppColors.ink950,
-                  ),
-                  errorCorrectionLevel: QrErrorCorrectLevel.M,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSpacing.md + 2),
 
-              // Profile Summary Pill
+              // Flat Tonal Credential Summary Plate
               Container(
                 width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.smd,
+                ),
                 decoration: BoxDecoration(
                   color: context.tonalSurface,
                   borderRadius: BorderRadius.circular(AppRadius.control),
-                  border: Border.all(color: context.glassBorder),
                 ),
                 child: Column(
                   children: [
                     Text(
-                      'Abdallah Alhyari',
+                      '${l10n.cardGivenName} ${l10n.cardSurname}',
                       style: TextStyle(
-                        fontFamily: AppTypography.editorialFont,
-                        fontSize: AppTypography.title + 2,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: -0.3,
+                        fontFamily: AppTypography.headingFamily(rtl: rtl),
+                        fontSize: AppTypography.title,
+                        fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                        letterSpacing: rtl ? 0 : -0.3,
                         height: 1.15,
                         color: context.onSurface,
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
                       l10n.introRoleLine,
-                      style: theme.textTheme.bodySmall?.copyWith(
+                      style: TextStyle(
+                        fontSize: AppTypography.caption,
                         color: accent,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 5),
                     Text(
-                      '${ProfileLinks.email} · ${ProfileLinks.phoneDisplay}',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        fontFamily: AppTypography.monoFont,
+                      '${ltrAlways(context, ProfileLinks.email)} · '
+                      '${ltrAlways(context, ProfileLinks.phoneDisplay)}',
+                      style: TextStyle(
+                        fontFamily: AppTypography.bodyFont,
+                        fontSize: AppTypography.label,
                         color: context.mutedText,
+                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                       textAlign: TextAlign.center,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSpacing.md + 2),
 
               // Action Buttons
               Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        HapticFeedback.lightImpact();
-                        Clipboard.setData(const ClipboardData(text: vCardData));
-                        AppToast.show(context, message: l10n.vcardCopied);
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.control),
+                    child: TactilePressWrapper(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _copyVCard(context, l10n),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 44),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 12,
+                          ),
+                          foregroundColor: _copied
+                              ? context
+                                  .adaptiveAccentText(context.statusPositive)
+                              : context.onSurface,
+                          backgroundColor: context.tonalSurface,
+                          side: BorderSide(
+                            color: _copied
+                                ? context.statusPositive.withValues(alpha: 0.50)
+                                : context.glassBorder,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.control),
+                          ),
                         ),
+                        icon: Icon(
+                          _copied ? Icons.check_rounded : Icons.copy_rounded,
+                          size: 16,
+                        ),
+                        label: Text(l10n.vcardCopyText),
                       ),
-                      icon: const Icon(Icons.copy_rounded, size: 16),
-                      label: Text(l10n.vcardCopyText),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.sm + 2),
                   Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () {
-                        HapticFeedback.lightImpact();
-                        Navigator.of(context).pop();
-                      },
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.control),
+                    child: TactilePressWrapper(
+                      child: FilledButton.icon(
+                        onPressed: () {
+                          HapticFeedback.lightImpact();
+                          Navigator.of(context).pop();
+                        },
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 44),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 12,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.control),
+                          ),
                         ),
+                        icon: const Icon(Icons.check_rounded, size: 16),
+                        label: Text(l10n.done),
                       ),
-                      icon: const Icon(Icons.check_rounded, size: 16),
-                      label: Text(l10n.done),
                     ),
                   ),
                 ],
@@ -234,4 +300,60 @@ END:VCARD''';
       ),
     );
   }
+}
+
+class _QrReticlePainter extends CustomPainter {
+  const _QrReticlePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.72)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 1.6;
+
+    const arm = 12.0;
+    const r = 5.0;
+    final w = size.width;
+    final h = size.height;
+
+    // Top-left bracket
+    final tl = Path()
+      ..moveTo(0, arm)
+      ..lineTo(0, r)
+      ..quadraticBezierTo(0, 0, r, 0)
+      ..lineTo(arm, 0);
+    canvas.drawPath(tl, paint);
+
+    // Top-right bracket
+    final tr = Path()
+      ..moveTo(w - arm, 0)
+      ..lineTo(w - r, 0)
+      ..quadraticBezierTo(w, 0, w, r)
+      ..lineTo(w, arm);
+    canvas.drawPath(tr, paint);
+
+    // Bottom-left bracket
+    final bl = Path()
+      ..moveTo(0, h - arm)
+      ..lineTo(0, h - r)
+      ..quadraticBezierTo(0, h, r, h)
+      ..lineTo(arm, h);
+    canvas.drawPath(bl, paint);
+
+    // Bottom-right bracket
+    final br = Path()
+      ..moveTo(w - arm, h)
+      ..lineTo(w - r, h)
+      ..quadraticBezierTo(w, h, w, h - r)
+      ..lineTo(w, h - arm);
+    canvas.drawPath(br, paint);
+  }
+
+  @override
+  bool shouldRepaint(_QrReticlePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

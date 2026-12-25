@@ -7,6 +7,8 @@ import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/features/about/presentation/pages/about_contact_page.dart';
 import 'package:profile/features/about/presentation/widgets/credential_sheet.dart';
+import 'package:profile/features/contact/presentation/widgets/contact_dispatch_art.dart';
+import 'package:profile/features/contact/presentation/widgets/vcard_qr_dialog.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 Widget _wrap(
@@ -231,6 +233,97 @@ void main() {
       await _showMore(tester);
       expect(find.text('واتساب'), findsOneWidget);
       expect(find.textContaining('الحياري'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'ContactDispatchCard & ContactlessChipEmblem react to email copy state',
+        (tester) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+          SystemChannels.platform, (call) async => null);
+      addTearDown(() =>
+          messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+      await tester.pumpWidget(_wrap(const AboutContactPage()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ContactDispatchCard), findsOneWidget);
+      expect(find.byType(ContactlessChipEmblem), findsOneWidget);
+      expect(find.byType(ContactPortraitPlate), findsOneWidget);
+      expect(
+        tester
+            .widget<ContactDispatchCard>(find.byType(ContactDispatchCard))
+            .copied,
+        isFalse,
+      );
+
+      await tester.tap(find.text('Copy address'));
+      await tester.pump();
+      expect(
+        tester
+            .widget<ContactDispatchCard>(find.byType(ContactDispatchCard))
+            .copied,
+        isTrue,
+      );
+      expect(
+        tester
+            .widget<ContactlessChipEmblem>(find.byType(ContactlessChipEmblem))
+            .copied,
+        isTrue,
+      );
+
+      await tester.pump(AppMotion.toast);
+      expect(
+        tester
+            .widget<ContactDispatchCard>(find.byType(ContactDispatchCard))
+            .copied,
+        isFalse,
+      );
+    });
+
+    testWidgets(
+        'VCardQrDialog localizes holder name in Arabic RTL and confirms copy',
+        (tester) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      String? clipboardText;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          clipboardText = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      });
+      addTearDown(() =>
+          messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+      final l10n = lookupAppLocalizations(const Locale('ar'));
+      await tester.pumpWidget(
+        _wrap(
+          const VCardQrDialog(),
+          const Size(390, 844),
+          const Locale('ar'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('${l10n.cardGivenName} ${l10n.cardSurname}'),
+        findsOneWidget,
+      );
+      expect(find.byType(ContactlessChipEmblem), findsOneWidget);
+
+      await tester.tap(find.text(l10n.vcardCopyText));
+      await tester.pump();
+      expect(clipboardText, VCardQrDialog.vCardData);
+      expect(
+        tester
+            .widget<ContactlessChipEmblem>(find.byType(ContactlessChipEmblem))
+            .copied,
+        isTrue,
+      );
+
+      await tester.pump(AppMotion.toast);
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
   });

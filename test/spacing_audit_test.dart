@@ -14,6 +14,7 @@ import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.d
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
 import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
 
@@ -82,20 +83,20 @@ void main() {
     });
 
     testWidgets(
-        'ExperiencePage does not double-pad horizontally inside AppScreenShell',
+        'ExperiencePage does not double-pad horizontally inside ScrollableAppScreenShell',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(1200, 900));
       await tester.pumpWidget(_wrap(const ExperiencePage()));
       await tester.pumpAndSettle();
 
-      final shellFinder = find.byType(AppScreenShell);
+      final shellFinder = find.byType(ScrollableAppScreenShell);
       expect(shellFinder, findsOneWidget);
 
       // Verify ExperienceHeader has no redundant inner horizontal padding
       final headerFinder = find.byType(ExperienceHeader);
       expect(headerFinder, findsOneWidget);
 
-      // Header is a direct child of Column inside AppScreenShell without an extra Padding wrapper.
+      // Header is a direct child of Column inside ScrollableAppScreenShell without an extra Padding wrapper.
       final directParent = tester.widget<Column>(find
           .ancestor(
             of: headerFinder,

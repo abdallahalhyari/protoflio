@@ -8,6 +8,7 @@ import 'package:profile/features/projects/presentation/widgets/interactive_proje
 import 'package:profile/features/projects/presentation/widgets/work_gallery.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
 
 /// Selected engineering work: four shipped production case studies plus the
@@ -119,18 +120,11 @@ class _ProjectsPageState extends State<ProjectsPage>
       ],
     );
 
-    return AppScreenShell(
+    return ScrollableAppScreenShell(
       maxWidth: kSectionMaxWidth,
       verticalPadding: AppSpacing.md,
-      reserveBottomNav: !widget.isContinuousMobile,
-      reserveMobileTop: !widget.isContinuousMobile,
-      child: widget.isContinuousMobile
-          ? content
-          : SingleChildScrollView(
-              primary: false,
-              physics: const ClampingScrollPhysics(),
-              child: content,
-            ),
+      isContinuousMobile: widget.isContinuousMobile,
+      child: content,
     );
   }
 }

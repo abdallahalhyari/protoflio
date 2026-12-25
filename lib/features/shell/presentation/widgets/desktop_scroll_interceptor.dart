@@ -78,7 +78,13 @@ class _DesktopScrollInterceptorState extends State<DesktopScrollInterceptor> {
     final timeSinceLastWheel = now.difference(_lastWheelAt);
     _lastWheelAt = now;
 
+    final dx = event.scrollDelta.dx;
     final dy = event.scrollDelta.dy;
+
+    // Ignore predominantly horizontal trackpad swipes (e.g. scrolling the
+    // Engineering topic strip, Skills domain filter bar, or TopNav) so they
+    // never accidentally turn the vertical page.
+    if (dx.abs() > dy.abs()) return;
 
     // Detect new interaction intent to break out of burst ignore:
     // 1. Time gap (user paused)

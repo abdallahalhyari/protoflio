@@ -8,6 +8,7 @@ import 'package:profile/features/experience/domain/repositories/experience_repos
 import 'package:profile/features/experience/presentation/bloc/experience_timeline_bloc.dart';
 import 'package:profile/features/experience/presentation/widgets/experience_header.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/features/experience/presentation/widgets/experience_layouts.dart';
 
 class ExperiencePage extends StatefulWidget {
@@ -107,11 +108,10 @@ class _ExperiencePageState extends State<ExperiencePage>
       value: _bloc,
       child: Focus(
         onKeyEvent: _handleKeyEvent,
-        child: AppScreenShell(
+        child: ScrollableAppScreenShell(
           maxWidth: kSectionMaxWidth,
           verticalPadding: AppSpacing.md,
-          reserveBottomNav: !widget.isContinuousMobile,
-          reserveMobileTop: !widget.isContinuousMobile,
+          isContinuousMobile: widget.isContinuousMobile,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -120,50 +120,29 @@ class _ExperiencePageState extends State<ExperiencePage>
               const SizedBox(height: AppSpacing.sectionContent),
 
               // Timeline Grid
-              if (widget.isContinuousMobile)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: BlocBuilder<ExperienceTimelineBloc,
-                      ExperienceTimelineState>(
-                    buildWhen: (prev, curr) =>
-                        prev.selectedIndex != curr.selectedIndex ||
-                        prev.isVisible != curr.isVisible ||
-                        prev.experiences != curr.experiences,
-                    builder: (context, state) {
-                      return ExperienceContinuousMobileList(
-                        state: state,
-                        onSelect: (idx) =>
-                            _bloc.add(ExperienceNodeSelected(idx)),
-                      );
-                    },
-                  ),
-                )
-              else
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: BlocBuilder<ExperienceTimelineBloc,
-                        ExperienceTimelineState>(
-                      buildWhen: (prev, curr) =>
-                          prev.selectedIndex != curr.selectedIndex ||
-                          prev.isVisible != curr.isVisible ||
-                          prev.experiences != curr.experiences,
-                      builder: (context, state) {
-                        return isDesktop
-                            ? ExperienceDesktopGrid(
-                                state: state,
-                                onSelect: (idx) =>
-                                    _bloc.add(ExperienceNodeSelected(idx)),
-                              )
-                            : ExperienceMobileList(
-                                state: state,
-                                onSelect: (idx) =>
-                                    _bloc.add(ExperienceNodeSelected(idx)),
-                              );
-                      },
-                    ),
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: BlocBuilder<ExperienceTimelineBloc,
+                    ExperienceTimelineState>(
+                  buildWhen: (prev, curr) =>
+                      prev.selectedIndex != curr.selectedIndex ||
+                      prev.isVisible != curr.isVisible ||
+                      prev.experiences != curr.experiences,
+                  builder: (context, state) {
+                    return isDesktop && !widget.isContinuousMobile
+                        ? ExperienceDesktopGrid(
+                            state: state,
+                            onSelect: (idx) =>
+                                _bloc.add(ExperienceNodeSelected(idx)),
+                          )
+                        : ExperienceContinuousMobileList(
+                            state: state,
+                            onSelect: (idx) =>
+                                _bloc.add(ExperienceNodeSelected(idx)),
+                          );
+                  },
                 ),
+              ),
             ],
           ),
         ),

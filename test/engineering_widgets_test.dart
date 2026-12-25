@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
+import 'package:profile/features/engineering/presentation/pages/engineering_page.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
@@ -159,6 +160,97 @@ void main() {
         expect(topic.cost, isNotEmpty, reason: topic.id);
         expect(topic.whyChosen, isNot(contains('The cost')), reason: topic.id);
       }
+    });
+
+    testWidgets(
+        'LayerStack trace control runs a finite signal trace and interrupts on tap',
+        (tester) async {
+      final topic = kArchitectureTopics.first;
+      await tester.pumpWidget(_wrap(LayerStack(topic: topic)));
+      await tester.pumpAndSettle();
+
+      final traceButton = find.bySemanticsLabel(
+        'Trace layers L1 to L${topic.diagramSteps.length}',
+      );
+      expect(traceButton, findsOneWidget);
+
+      await tester.tap(traceButton);
+      await tester.pump(const Duration(milliseconds: 250));
+      // Finite trace settles cleanly without lingering tickers.
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      // Re-trigger trace and interrupt mid-flight by expanding a layer.
+      await tester.tap(traceButton);
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.text(topic.diagramSteps[1].title));
+      await tester.pumpAndSettle();
+      expect(find.text(topic.diagramSteps[1].details), findsOneWidget);
+    });
+
+    testWidgets(
+        'Desktop topic strip supports ArrowRight, ArrowLeft, End, and Home keys',
+        (tester) async {
+      int selected = 0;
+      await tester.pumpWidget(_wrap(
+        StatefulBuilder(
+          builder: (context, setState) {
+            return ArchitectureTopicTabs(
+              topics: kArchitectureTopics,
+              selectedIndex: selected,
+              horizontalStrip: true,
+              onSelectTopic: (i) => setState(() => selected = i),
+            );
+          },
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(selected, 1);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.end);
+      await tester.pumpAndSettle();
+      expect(selected, kArchitectureTopics.length - 1);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.home);
+      await tester.pumpAndSettle();
+      expect(selected, 0);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pumpAndSettle();
+      expect(selected, kArchitectureTopics.length - 1);
+    });
+
+    testWidgets('EngineeringPage switches instantly on keyboard navigation',
+        (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: EngineeringPage()),
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
+      final switcher = tester.widget<AnimatedSwitcher>(
+        find.byType(AnimatedSwitcher),
+      );
+      expect(switcher.duration, Duration.zero);
     });
   });
 }
