@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/editorial_chip.dart';
@@ -204,8 +204,7 @@ class CaseStudyFooterCta extends StatelessWidget {
             onPressed: () {
               Analytics.event('case_study_cta',
                   params: {'study': slug, 'cta': 'contact'});
-              UrlSyncService.instance.updateHash('contact');
-              Navigator.of(context).maybePop();
+              CaseStudyRouter.popToSection(context, 'contact');
             },
             icon: const Icon(Icons.mail_outline_rounded, size: 18),
             label: Text(l10n.studyDiscussProject),

@@ -92,4 +92,44 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     expect(calls, isEmpty);
   });
+
+  testWidgets('scrolls inner page before turning to next or previous section',
+      (tester) async {
+    final focus = FocusNode();
+    addTearDown(focus.dispose);
+    var canScrollDown = true;
+    var scrollAttempts = 0;
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: DesktopKeyboardNav(
+          focusNode: focus,
+          pageCount: 6,
+          onNext: () => calls.add('next'),
+          onPrev: () => calls.add('prev'),
+          onGoTo: (i) => calls.add('goTo $i'),
+          onShowHelp: () => calls.add('help'),
+          onTryScrollActivePage: (forward, _) {
+            scrollAttempts++;
+            if (forward && canScrollDown) {
+              canScrollDown = false;
+              return true;
+            }
+            return false;
+          },
+          child: const SizedBox.expand(),
+        ),
+      ),
+    ));
+    focus.requestFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+    expect(scrollAttempts, 1);
+    expect(calls, isEmpty);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+    expect(scrollAttempts, 2);
+    expect(calls, ['next']);
+  });
 }

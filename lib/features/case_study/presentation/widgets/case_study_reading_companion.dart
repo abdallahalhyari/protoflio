@@ -138,6 +138,10 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
     _bloc.add(const CaseStudyBackToTopRequested());
     SoundService.instance.playClick();
     Analytics.event('case_study_back_to_top');
+    if (AppMedia.reduceMotion(context)) {
+      widget.scrollController.jumpTo(0.0);
+      return;
+    }
     widget.scrollController.animateTo(
       0.0,
       duration: AppMotion.sectionScroll,

@@ -15,6 +15,11 @@ class DesktopKeyboardNav extends StatelessWidget {
   final void Function(int) onGoTo;
   final VoidCallback onShowHelp;
 
+  /// Optional edge-aware inner scroll callback. Returns `true` when the active
+  /// page still had scrollable content in the requested direction and consumed
+  /// the key; returns `false` at the edge so keyboard navigation turns the page.
+  final bool Function(bool forward, double pageFraction)? onTryScrollActivePage;
+
   const DesktopKeyboardNav({
     super.key,
     required this.child,
@@ -24,6 +29,7 @@ class DesktopKeyboardNav extends StatelessWidget {
     required this.onPrev,
     required this.onGoTo,
     required this.onShowHelp,
+    this.onTryScrollActivePage,
   });
 
   KeyEventResult _handleKey(BuildContext context, KeyEvent event) {
@@ -84,13 +90,25 @@ class DesktopKeyboardNav extends StatelessWidget {
       return KeyEventResult.handled;
     }
 
-    if (k == LogicalKeyboardKey.arrowDown ||
-        k == LogicalKeyboardKey.pageDown ||
-        k == LogicalKeyboardKey.space) {
+    if (k == LogicalKeyboardKey.pageDown || k == LogicalKeyboardKey.space) {
+      if (onTryScrollActivePage?.call(true, 0.72) ?? false) {
+        return KeyEventResult.handled;
+      }
       onNext();
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.pageUp) {
+    if (k == LogicalKeyboardKey.pageUp) {
+      if (onTryScrollActivePage?.call(false, 0.72) ?? false) {
+        return KeyEventResult.handled;
+      }
+      onPrev();
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowDown) {
+      onNext();
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowUp) {
       onPrev();
       return KeyEventResult.handled;
     }

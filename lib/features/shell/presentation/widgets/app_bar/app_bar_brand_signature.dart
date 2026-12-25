@@ -6,6 +6,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
+import 'package:profile/shared/utils/bidi.dart';
 
 class AppBarBrandSignature extends StatelessWidget {
   final bool tight;
@@ -87,11 +88,13 @@ class AppBarBrandSignature extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '$ordinal$denom',
+              ltrAlways(context, '$ordinal$denom'),
               style: TextStyle(
+                fontFamily: AppTypography.monoFont,
                 color: context.sequenceLine,
                 fontSize: AppTypography.label,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
             const SizedBox(width: 6),

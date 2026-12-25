@@ -219,7 +219,8 @@ class MobileHomeLayout extends StatelessWidget {
             ),
           ),
 
-          if (MediaQuery.sizeOf(context).height >= 420)
+          if (MediaQuery.sizeOf(context).width >= AppBreakpoints.mobile &&
+              MediaQuery.sizeOf(context).height >= 420)
             const PositionedDirectional(
               top: 60,
               bottom: 0,

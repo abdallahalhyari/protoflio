@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/services/analytics_service.dart';
@@ -8,6 +9,7 @@ import 'package:profile/features/shell/presentation/widgets/page_background.dart
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reading_companion.dart';
+import 'package:profile/shared/widgets/conditional_blur.dart';
 
 /// Encapsulates the GlobalKeys for standard case study chapters.
 class CaseStudyChapterKeys {
@@ -93,6 +95,11 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
     super.dispose();
   }
 
+  void _handleBack() {
+    Analytics.event('case_study_back', params: {'study': widget.slug});
+    Navigator.of(context).maybePop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -101,65 +108,75 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
 
     final chapters = _keys.buildStandardChapters(AppLocalizations.of(context)!);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: PageBackground(
-        child: CaseStudyReadingCompanion(
-          scrollController: _scrollController,
-          chapters: chapters,
-          child: CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              SliverAppBar(
-                pinned: true,
-                backgroundColor: context.glassSurface,
-                surfaceTintColor: Colors.transparent,
-                elevation: 0,
-                bottom: PreferredSize(
-                  preferredSize: const Size.fromHeight(1),
-                  child:
-                      Divider(height: 1, thickness: 1, color: context.divider),
-                ),
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  tooltip: AppLocalizations.of(context)!.studyBackToPortfolio,
-                  onPressed: () {
-                    Analytics.event('case_study_back',
-                        params: {'study': widget.slug});
-                    Navigator.of(context).maybePop();
-                  },
-                ),
-                title: Text(
-                  widget.appBarTitle,
-                  style: TextStyle(
-                    fontSize: AppTypography.body,
-                    fontWeight: FontWeight.w700,
-                    color: scheme.onSurface.withValues(alpha: 0.85),
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape): _handleBack,
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: PageBackground(
+            child: CaseStudyReadingCompanion(
+              scrollController: _scrollController,
+              chapters: chapters,
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    backgroundColor: context.glassSurface,
+                    surfaceTintColor: Colors.transparent,
+                    elevation: 0,
+                    flexibleSpace: const ConditionalBlur(
+                      sigma: 16,
+                      child: SizedBox.expand(),
+                    ),
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(1),
+                      child: Divider(
+                          height: 1, thickness: 1, color: context.divider),
+                    ),
+                    leading: IconButton(
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      tooltip:
+                          AppLocalizations.of(context)!.studyBackToPortfolio,
+                      onPressed: _handleBack,
+                    ),
+                    title: Text(
+                      widget.appBarTitle,
+                      style: TextStyle(
+                        fontSize: AppTypography.body,
+                        fontWeight: FontWeight.w700,
+                        color: scheme.onSurface.withValues(alpha: 0.85),
+                      ),
+                    ),
+                    actions: [
+                      CaseStudyToolbarShareButton(
+                        slug: widget.slug,
+                        title: widget.shareTitle,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                    ],
                   ),
-                ),
-                actions: [
-                  CaseStudyToolbarShareButton(
-                    slug: widget.slug,
-                    title: widget.shareTitle,
+                  SliverPadding(
+                    // Bottom clears the floating reading dock (≈44px pill, 16–24px
+                    // off the edge) so the closing "Back to portfolio" CTA isn't
+                    // tucked under it.
+                    padding: EdgeInsets.fromLTRB(
+                      hPad,
+                      AppSpacing.xl,
+                      hPad,
+                      AppSpacing.xl + 72 + MediaQuery.paddingOf(context).bottom,
+                    ),
+                    sliver: SliverList.list(
+                      children:
+                          widget.sliversBuilder(context, _keys, isDesktop),
+                    ),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
                 ],
               ),
-              SliverPadding(
-                // Bottom clears the floating reading dock (≈44px pill, 16–24px
-                // off the edge) so the closing "Back to portfolio" CTA isn't
-                // tucked under it.
-                padding: EdgeInsets.fromLTRB(
-                  hPad,
-                  AppSpacing.xl,
-                  hPad,
-                  AppSpacing.xl + 72 + MediaQuery.paddingOf(context).bottom,
-                ),
-                sliver: SliverList.list(
-                  children: widget.sliversBuilder(context, _keys, isDesktop),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

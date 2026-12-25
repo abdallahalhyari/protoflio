@@ -16,7 +16,7 @@ class ExperienceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return SectionMasthead(
-      chapter: '02',
+      chapter: isDesktop ? '02' : '03',
       title: loc.navExperience,
       isDesktop: isDesktop,
     );

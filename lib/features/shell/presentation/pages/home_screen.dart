@@ -68,6 +68,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   late final PageController _controller;
   late final ScrollController _mobileScrollController;
+  final List<GlobalKey> _desktopPageKeys =
+      List.generate(_pageCount, (_) => GlobalKey());
   final List<GlobalKey> _sectionKeys =
       List.generate(_mobilePageCount, (_) => GlobalKey());
   final ValueNotifier<bool> _showScrollToTop = ValueNotifier<bool>(false);
@@ -161,6 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _mobileScrollController.addListener(_onMobileScroll);
 
     _schedulePrefetch();
+    CaseStudyRouter.pendingSectionRequest.addListener(_onCaseStudySectionJump);
 
     _cancelHashListener = UrlSyncService.instance.listenToHashChanges((hash) {
       final section = _sectionFromHash(hash);
@@ -371,7 +374,73 @@ class _HomeScreenState extends State<HomeScreen> {
         prompt.closed.then((_) => _pageIndex.removeListener(dismissOnLeave)));
   }
 
-  void _scheduleSettle(int page) {
+  void _onCaseStudySectionJump() {
+    final section = CaseStudyRouter.pendingSectionRequest.value;
+    if (section == null || !mounted) return;
+    CaseStudyRouter.pendingSectionRequest.value = null;
+    if (section == 'perspectives' || section == 'about') {
+      aboutTabRequest.value = AboutTabs.profile;
+    } else if (section == 'contact') {
+      aboutTabRequest.value = AboutTabs.contact;
+    }
+    final target = UrlSyncService.instance
+        .hashToIndex(section)
+        .clamp(0, _activePageCount - 1);
+    _goTo(target, syncUrl: false);
+  }
+
+  /// Scrolls the active desktop page's inner vertical scrollable before
+  /// allowing keyboard arrows/PageDown/Space to turn the page.
+  bool _tryScrollActiveDesktopPage(bool forward, double pageFraction) {
+    if (!mounted || !AppBreakpoints.isDesktop(context)) return false;
+    final page = _pageIndex.value;
+    if (page < 0 || page >= _desktopPageKeys.length) return false;
+    final rootCtx = _desktopPageKeys[page].currentContext;
+    if (rootCtx == null || !rootCtx.mounted) return false;
+
+    ScrollableState? candidate;
+    void search(Element element) {
+      if (element is StatefulElement && element.state is ScrollableState) {
+        final state = element.state as ScrollableState;
+        final vertical = state.axisDirection == AxisDirection.down ||
+            state.axisDirection == AxisDirection.up;
+        final pos = state.position;
+        if (vertical && pos.hasContentDimensions && pos.maxScrollExtent > 2) {
+          final canMove = forward
+              ? pos.pixels < pos.maxScrollExtent - 2
+              : pos.pixels > pos.minScrollExtent + 2;
+          if (canMove) {
+            candidate = state;
+            return;
+          }
+        }
+      }
+      element.visitChildElements(search);
+    }
+
+    (rootCtx as Element).visitChildElements(search);
+    final scrollable = candidate;
+    if (scrollable == null) return false;
+
+    final pos = scrollable.position;
+    final step =
+        pageFraction <= 0 ? 140.0 : pos.viewportDimension * pageFraction;
+    final target = (pos.pixels + (forward ? step : -step))
+        .clamp(pos.minScrollExtent, pos.maxScrollExtent);
+    if ((target - pos.pixels).abs() < 1) return false;
+    if (AppMedia.reduceMotion(context)) {
+      pos.jumpTo(target);
+    } else {
+      pos.animateTo(
+        target,
+        duration: AppMotion.xs,
+        curve: AppMotion.easeOutSnappy,
+      );
+    }
+    return true;
+  }
+
+  void _scheduleSettle(int page, {bool pushHistory = false}) {
     _settleTimer?.cancel();
     _settleTimer = Timer(AppMotion.sm, () {
       if (!mounted) return;
@@ -381,7 +450,13 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       // A case study owns the URL while open; replacing it would clobber
       // the `#work/<slug>` entry Back relies on.
-      if (!CaseStudyRouter.hasOpen) UrlSyncService.instance.updateHash(hash);
+      if (!CaseStudyRouter.hasOpen) {
+        if (pushHistory) {
+          UrlSyncService.instance.pushHash(hash);
+        } else {
+          UrlSyncService.instance.updateHash(hash);
+        }
+      }
       unawaited(_rememberSection(page));
       final labels = TopNav.getLabels(context);
       if (page >= 0 && page < labels.length) {
@@ -416,6 +491,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _settleTimer?.cancel();
     _idlePrecacheTimer?.cancel();
+    CaseStudyRouter.pendingSectionRequest
+        .removeListener(_onCaseStudySectionJump);
     _cancelHashListener?.call();
     _controller.removeListener(_onScroll);
     _controller.dispose();
@@ -497,7 +574,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // reclaims focus once it becomes active (see ActivePageFocusMixin).
     _focusNode.requestFocus();
     if (syncUrl) {
-      _scheduleSettle(target);
+      _scheduleSettle(target, pushHistory: true);
     } else {
       // Deep-link / Back jumps skip settle: the URL already names this
       // section. Drop any settle an earlier jump left queued, or it would
@@ -614,10 +691,10 @@ class _HomeScreenState extends State<HomeScreen> {
     // Hand keys back to section navigation; a page with its own shortcuts
     // reclaims focus once it becomes active (see ActivePageFocusMixin).
     _focusNode.requestFocus();
-    // Settle regardless of [syncUrl]: `updateHash` is idempotent
-    // (replaceState + dedupe), and settle also drives the title, analytics,
-    // and the screen-reader announcement for back/forward navigation.
-    _scheduleSettle(target);
+    // Settle regardless of [syncUrl]: push history on explicit section jumps
+    // so browser Back steps cleanly through visited sections; replace on
+    // URL-driven jumps so Back/Forward never loops.
+    _scheduleSettle(target, pushHistory: syncUrl);
 
     if (_controller.hasClients && _controller.positions.length == 1) {
       final wasTransitioning = _isPageTransitioning.value;
@@ -704,12 +781,14 @@ class _HomeScreenState extends State<HomeScreen> {
           onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
           onGoTo: (page) => _goTo(page, instant: true),
           onShowHelp: _showShortcutHelp,
+          onTryScrollActivePage: _tryScrollActiveDesktopPage,
           child: PageBackground(
             child: isDesktop
                 ? DesktopHomeLayout(
                     controller: _controller,
                     pageIndex: _pageIndex,
                     pageCount: _pageCount,
+                    desktopPageKeys: _desktopPageKeys,
                     isPageTransitioning: _isPageTransitioning,
                     lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
                     onNext: _next,

@@ -43,11 +43,26 @@ class CaseStudyRouter {
   static String? _openSlug;
   static Route<void>? _openRoute;
 
+  /// Pending top-level section navigation requested while closing a case study
+  /// (e.g. "Discuss a similar project" -> `'contact'`). Consumed by HomeScreen
+  /// because `history.replaceState` does not fire `hashchange`.
+  static final ValueNotifier<String?> pendingSectionRequest =
+      ValueNotifier<String?>(null);
+
   /// True while any case study is on screen.
   static bool get hasOpen => _openSlug != null;
 
   /// True while the case study for [slug] is on screen.
   static bool isOpen(String slug) => _openSlug == slug;
+
+  /// Close the active case study and navigate the underlying portfolio shell
+  /// to [sectionSlug] (e.g. `'contact'`). Replaces the `#work/<slug>` history
+  /// entry with `#[sectionSlug]` so browser Back returns cleanly to `#work`.
+  static void popToSection(BuildContext context, String sectionSlug) {
+    UrlSyncService.instance.updateHash(sectionSlug);
+    pendingSectionRequest.value = sectionSlug;
+    Navigator.of(context).maybePop();
+  }
 
   /// Push the case-study page for [slug] onto the root navigator.
   ///

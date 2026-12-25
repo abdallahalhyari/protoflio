@@ -106,13 +106,15 @@ class AppScreenShell extends StatelessWidget {
             : verticalPadding + kBottomNavReserve;
 
     final side = sideInset(context, maxWidth, hPad: hPad);
-    // On phones the page-progress rail floats at the trailing edge; a few
-    // extra pixels there keep body copy from running underneath it.
+    final hasProgressRail =
+        !wide && MediaQuery.sizeOf(context).width >= AppBreakpoints.mobile;
+    // On portrait tablets the page-progress rail floats at the trailing edge;
+    // phones omit the rail so both margins stay symmetrical.
     final shellPadding = padding ??
         EdgeInsetsDirectional.fromSTEB(
           side,
           verticalPadding + topExtra,
-          wide ? side : side + 8,
+          hasProgressRail ? side + 8 : side,
           bottom,
         );
 

@@ -66,6 +66,7 @@ class UrlSyncServiceWeb extends UrlSyncService {
   @override
   void pushHash(String hash) {
     updateTitle(titleForHash(hash));
+    if (hash == _lastReportedHash) return;
     _lastReportedHash = hash;
     try {
       final history = _window.getProperty('history'.toJS) as JSObject;

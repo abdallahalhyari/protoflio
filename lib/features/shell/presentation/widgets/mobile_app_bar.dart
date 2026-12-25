@@ -70,7 +70,6 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(width: 6),
               ],
               const AppBarThemeToggle(),
-              const SizedBox(width: 6),
               if (!ultraTight) ...[
                 const SizedBox(width: 6),
                 const AppBarAudioToggle(),

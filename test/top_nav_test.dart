@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
@@ -223,5 +225,41 @@ void main() {
 
     await tester.tap(find.text('Skills'));
     expect(selected, 3);
+  });
+
+  testWidgets(
+      'phone menu exposes EN / العربية / CS switcher when LocaleBloc is provided',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final localeBloc = LocaleBloc();
+    addTearDown(localeBloc.close);
+
+    await tester.pumpWidget(BlocProvider<LocaleBloc>.value(
+      value: localeBloc,
+      child: MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: MobileNavSheet(
+            activeIndex: 0,
+            onSelectSection: (_) {},
+            onDownloadResume: () {},
+          ),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('EN'), findsOneWidget);
+    expect(find.text('العربية'), findsOneWidget);
+    expect(find.text('CS'), findsOneWidget);
+
+    await tester.tap(find.text('CS'));
+    await tester.pumpAndSettle();
+    expect(localeBloc.state.locale.languageCode, 'cs');
   });
 }

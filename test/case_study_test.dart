@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,6 +7,7 @@ import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
@@ -281,6 +283,79 @@ void main() {
 
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(null);
+    });
+
+    testWidgets('Escape key closes an open case study route', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: RepositoryProvider<ProjectRepository>(
+          create: (_) => TestProjectRepository(),
+          child: Builder(
+            builder: (ctx) => Scaffold(
+              body: ElevatedButton(
+                onPressed: () => Navigator.of(ctx).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const EskadeniaCaseStudy(),
+                  ),
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(find.text('ESKADENIA case study'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('ESKADENIA case study'), findsNothing);
+      expect(find.text('Open'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Discuss a similar project CTA pops and publishes contact section request',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 900));
+      addTearDown(() {
+        CaseStudyRouter.pendingSectionRequest.value = null;
+        tester.binding.setSurfaceSize(null);
+      });
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (ctx) => Scaffold(
+            body: ElevatedButton(
+              onPressed: () => Navigator.of(ctx).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const Scaffold(
+                    body: CaseStudyFooterCta(slug: 'eskadenia'),
+                  ),
+                ),
+              ),
+              child: const Text('Open CTA'),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('Open CTA'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Discuss a similar project'));
+      await tester.pumpAndSettle();
+
+      expect(CaseStudyRouter.pendingSectionRequest.value, 'contact');
+      expect(find.text('Open CTA'), findsOneWidget);
     });
   });
 }

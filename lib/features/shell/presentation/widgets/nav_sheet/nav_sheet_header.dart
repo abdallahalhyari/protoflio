@@ -27,25 +27,22 @@ class SheetHeader extends StatelessWidget {
               ),
             ),
           ),
-          InkWell(
-            onTap: () {
+          IconButton(
+            tooltip: AppLocalizations.of(context)!.closeTooltip,
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            style: IconButton.styleFrom(
+              backgroundColor: context.tonalSurface,
+              shape: const CircleBorder(),
+              side: BorderSide(color: context.glassBorder),
+            ),
+            onPressed: () {
               SoundService.instance.playClick();
               Navigator.of(context).pop();
             },
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.ink100,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-              ),
-              child: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: isDark ? Colors.white70 : AppColors.ink900,
-              ),
+            icon: Icon(
+              Icons.close_rounded,
+              size: 18,
+              color: context.onSurface,
             ),
           ),
         ],

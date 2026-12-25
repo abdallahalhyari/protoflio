@@ -14,7 +14,7 @@ import 'package:profile/features/shell/presentation/widgets/nav/nav_item.dart';
 
 const double kDenseNavBelow = 1200;
 
-class TopNav extends StatelessWidget {
+class TopNav extends StatefulWidget {
   static List<String> getLabels(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final labels = [
@@ -33,10 +33,39 @@ class TopNav extends StatelessWidget {
   const TopNav({super.key});
 
   @override
+  State<TopNav> createState() => _TopNavState();
+}
+
+class _TopNavState extends State<TopNav> {
+  final List<GlobalKey> _itemKeys =
+      List.generate(7, (i) => GlobalKey(debugLabel: 'top_nav_$i'));
+  int? _lastRevealed;
+
+  void _ensureActiveVisible(int current) {
+    if (_lastRevealed == current) return;
+    _lastRevealed = current;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || current < 0 || current >= _itemKeys.length) return;
+      final ctx = _itemKeys[current].currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      final reduce = AppMedia.reduceMotion(context);
+      Scrollable.ensureVisible(
+        ctx,
+        alignment: 0.5,
+        duration: reduce ? Duration.zero : AppMotion.snap,
+        curve: AppMotion.easeOutSnappy,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: HomeController.of(context).pageIndex,
-      builder: (context, current, _) => _build(context, current),
+      builder: (context, current, _) {
+        _ensureActiveVisible(current);
+        return _build(context, current);
+      },
     );
   }
 
@@ -54,20 +83,21 @@ class TopNav extends StatelessWidget {
       CvService.open(context);
     }
 
-    final resumeStyle = OutlinedButton.styleFrom(
-      minimumSize: const Size(48, 44),
-      backgroundColor: context.tonalSurface,
-      foregroundColor: context.accentText,
-      side: BorderSide(color: context.glassBorderStrong),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      shape: const StadiumBorder(),
-      visualDensity: VisualDensity.standard,
-    );
-
     final isDark = context.isDarkMode;
     final dockFill = isDark
         ? context.cardGlass.withValues(alpha: 0.82)
         : context.cardGlass.withValues(alpha: 0.90);
+
+    final resumeStyle = OutlinedButton.styleFrom(
+      minimumSize: Size(compactResume ? 50 : 56, 50),
+      backgroundColor: dockFill,
+      foregroundColor: context.accentText,
+      side: BorderSide(color: context.glassBorderStrong),
+      padding:
+          EdgeInsets.symmetric(horizontal: compactResume ? 8 : 16, vertical: 8),
+      shape: const StadiumBorder(),
+      visualDensity: VisualDensity.standard,
+    );
 
     return Semantics(
       container: true,
@@ -75,7 +105,7 @@ class TopNav extends StatelessWidget {
       label: l10n.sectionNavigationLabel,
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(
-            isDesktop ? 32 : 16, 12, isDesktop ? 232 : 16, 0),
+            isDesktop ? 24 : 16, 12, isDesktop ? 232 : 16, 0),
         child: Row(
           children: [
             if (isDesktop) ...[
@@ -84,7 +114,7 @@ class TopNav extends StatelessWidget {
                 icon: const SignatureMark(),
                 onPressed: () => HomeController.of(context).goTo(0),
               ),
-              SizedBox(width: denseLinks ? 10 : 20),
+              SizedBox(width: denseLinks ? 10 : 18),
             ],
             Expanded(
               child: Align(
@@ -108,21 +138,25 @@ class TopNav extends StatelessWidget {
                           child: EdgeFadeScroller(
                             child: Builder(
                               builder: (context) {
-                                final labels = getLabels(context);
+                                final labels = TopNav.getLabels(context);
                                 return Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     for (var i = 0; i < labels.length; i++)
-                                      NavItem(
-                                        label: labels[i],
-                                        active: current == i,
-                                        dense: denseLinks,
-                                        onTap: () {
-                                          if (i == current) return;
-                                          HapticFeedback.selectionClick();
-                                          SoundService.instance.playSelection();
-                                          HomeController.of(context).goTo(i);
-                                        },
+                                      KeyedSubtree(
+                                        key: _itemKeys[i],
+                                        child: NavItem(
+                                          label: labels[i],
+                                          active: current == i,
+                                          dense: denseLinks,
+                                          onTap: () {
+                                            if (i == current) return;
+                                            HapticFeedback.selectionClick();
+                                            SoundService.instance
+                                                .playSelection();
+                                            HomeController.of(context).goTo(i);
+                                          },
+                                        ),
                                       ),
                                   ],
                                 );
@@ -131,41 +165,42 @@ class TopNav extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm + 4),
-                      MergeSemantics(
-                        child: Semantics(
-                          button: true,
-                          label: l10n.downloadResumePdf,
-                          child: compactResume
-                              ? Tooltip(
-                                  message: resumeLabel,
-                                  excludeFromSemantics: true,
-                                  child: OutlinedButton(
+                      const SizedBox(width: AppSpacing.sm + 2),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                          boxShadow: AppElevation.floating(isDark),
+                        ),
+                        child: MergeSemantics(
+                          child: Semantics(
+                            button: true,
+                            label: l10n.downloadResumePdf,
+                            child: compactResume
+                                ? Tooltip(
+                                    message: resumeLabel,
+                                    excludeFromSemantics: true,
+                                    child: OutlinedButton(
+                                      onPressed: onResume,
+                                      style: resumeStyle,
+                                      child: const Icon(Icons.download_rounded,
+                                          size: 16),
+                                    ),
+                                  )
+                                : OutlinedButton.icon(
                                     onPressed: onResume,
-                                    style: resumeStyle.copyWith(
-                                      padding: const WidgetStatePropertyAll(
-                                          EdgeInsets.all(6)),
-                                      minimumSize: const WidgetStatePropertyAll(
-                                          Size(44, 44)),
+                                    icon: const Icon(Icons.download_rounded,
+                                        size: 15),
+                                    label: Text(
+                                      resumeLabel,
+                                      semanticsLabel: '',
+                                      style: const TextStyle(
+                                        fontSize: AppTypography.body,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                     ),
-                                    child: const Icon(Icons.download_rounded,
-                                        size: 16),
+                                    style: resumeStyle,
                                   ),
-                                )
-                              : OutlinedButton.icon(
-                                  onPressed: onResume,
-                                  icon: const Icon(Icons.download_rounded,
-                                      size: 14),
-                                  label: Text(
-                                    resumeLabel,
-                                    semanticsLabel: '',
-                                    style: const TextStyle(
-                                      fontSize: AppTypography.body,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  style: resumeStyle,
-                                ),
+                          ),
                         ),
                       ),
                     ],

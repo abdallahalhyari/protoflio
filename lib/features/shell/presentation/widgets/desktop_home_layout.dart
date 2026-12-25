@@ -13,6 +13,7 @@ class DesktopHomeLayout extends StatelessWidget {
     required this.controller,
     required this.pageIndex,
     required this.pageCount,
+    required this.desktopPageKeys,
     required this.isPageTransitioning,
     required this.lastPageTurnCompletedAt,
     required this.onNext,
@@ -23,6 +24,7 @@ class DesktopHomeLayout extends StatelessWidget {
   final PageController controller;
   final ValueNotifier<int> pageIndex;
   final int pageCount;
+  final List<GlobalKey> desktopPageKeys;
   final ValueNotifier<bool> isPageTransitioning;
   final ValueNotifier<DateTime> lastPageTurnCompletedAt;
   final VoidCallback onNext;
@@ -65,7 +67,10 @@ class DesktopHomeLayout extends StatelessWidget {
                             ),
                             child: RepaintBoundary(
                               key: ValueKey('desktop_page_repaint_$index'),
-                              child: buildDesktopPage(index),
+                              child: KeyedSubtree(
+                                key: desktopPageKeys[index],
+                                child: buildDesktopPage(index),
+                              ),
                             ),
                           ),
                         );
@@ -132,8 +137,8 @@ class DesktopHomeLayout extends StatelessWidget {
             ),
           ),
           const PositionedDirectional(
-            bottom: 12,
-            start: 16,
+            bottom: 14,
+            start: 24,
             child: SafeArea(
               child: RepaintBoundary(child: FolioBar()),
             ),

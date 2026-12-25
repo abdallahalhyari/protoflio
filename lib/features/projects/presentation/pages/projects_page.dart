@@ -53,7 +53,7 @@ class _ProjectsPageState extends State<ProjectsPage>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionMasthead(
-          chapter: '01',
+          chapter: isDesktop ? '01' : '02',
           title: loc.navWork,
           subtitle: isDesktop
               ? loc.workHeaderSubtitle
