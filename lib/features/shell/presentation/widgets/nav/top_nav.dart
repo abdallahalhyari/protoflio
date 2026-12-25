@@ -56,12 +56,18 @@ class TopNav extends StatelessWidget {
 
     final resumeStyle = OutlinedButton.styleFrom(
       minimumSize: const Size(48, 44),
+      backgroundColor: context.tonalSurface,
       foregroundColor: context.accentText,
-      side: BorderSide(color: context.resumeBorder, width: 1.2),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      side: BorderSide(color: context.glassBorderStrong),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       shape: const StadiumBorder(),
       visualDensity: VisualDensity.standard,
     );
+
+    final isDark = context.isDarkMode;
+    final dockFill = isDark
+        ? context.cardGlass.withValues(alpha: 0.82)
+        : context.cardGlass.withValues(alpha: 0.90);
 
     return Semantics(
       container: true,
@@ -69,7 +75,7 @@ class TopNav extends StatelessWidget {
       label: l10n.sectionNavigationLabel,
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(
-            isDesktop ? 32 : 16, 12, isDesktop ? 216 : 16, 0),
+            isDesktop ? 32 : 16, 12, isDesktop ? 232 : 16, 0),
         child: Row(
           children: [
             if (isDesktop) ...[
@@ -78,7 +84,7 @@ class TopNav extends StatelessWidget {
                 icon: const SignatureMark(),
                 onPressed: () => HomeController.of(context).goTo(0),
               ),
-              SizedBox(width: denseLinks ? 10 : 28),
+              SizedBox(width: denseLinks ? 10 : 20),
             ],
             Expanded(
               child: Align(
@@ -88,32 +94,44 @@ class TopNav extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
-                        child: EdgeFadeScroller(
-                          child: Builder(
-                            builder: (context) {
-                              final labels = getLabels(context);
-                              return Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  for (var i = 0; i < labels.length; i++)
-                                    NavItem(
-                                      label: labels[i],
-                                      active: current == i,
-                                      dense: denseLinks,
-                                      onTap: () {
-                                        if (i == current) return;
-                                        HapticFeedback.selectionClick();
-                                        SoundService.instance.playSelection();
-                                        HomeController.of(context).goTo(i);
-                                      },
-                                    ),
-                                ],
-                              );
-                            },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: dockFill,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                            border: Border.all(color: context.glassBorder),
+                            boxShadow: AppElevation.floating(isDark),
+                          ),
+                          child: EdgeFadeScroller(
+                            child: Builder(
+                              builder: (context) {
+                                final labels = getLabels(context);
+                                return Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    for (var i = 0; i < labels.length; i++)
+                                      NavItem(
+                                        label: labels[i],
+                                        active: current == i,
+                                        dense: denseLinks,
+                                        onTap: () {
+                                          if (i == current) return;
+                                          HapticFeedback.selectionClick();
+                                          SoundService.instance.playSelection();
+                                          HomeController.of(context).goTo(i);
+                                        },
+                                      ),
+                                  ],
+                                );
+                              },
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.md),
+                      const SizedBox(width: AppSpacing.sm + 4),
                       MergeSemantics(
                         child: Semantics(
                           button: true,

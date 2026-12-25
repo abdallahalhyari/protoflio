@@ -26,17 +26,23 @@ class DesktopToolbar extends StatelessWidget {
       buildWhen: (prev, curr) => prev.mode != curr.mode,
       builder: (context, themeState) {
         final dark = themeState.isDark;
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+        final dockFill = dark
+            ? context.cardGlass.withValues(alpha: 0.82)
+            : context.cardGlass.withValues(alpha: 0.90);
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+          decoration: BoxDecoration(
+            color: dockFill,
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            border: Border.all(color: context.glassBorder),
+            boxShadow: AppElevation.floating(dark),
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               _LanguagePickerPuck(dark: dark),
-              const SizedBox(width: 2),
               _ThemeTogglePuck(dark: dark),
-              const SizedBox(width: 2),
               _AudioTogglePuck(dark: dark),
-              const SizedBox(width: 2),
               _ShortcutsPuck(dark: dark),
             ],
           ),
@@ -94,7 +100,7 @@ class _PuckState extends State<_Puck> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.smd),
+              shape: BoxShape.circle,
               color: _hovered ? context.tonalSurfaceHover : Colors.transparent,
             ),
             child: Center(child: widget.child),

@@ -50,6 +50,8 @@ class AppColors {
   // Contact gold — brushed champagne gold interactive accent.
   static const Color gold = Color(0xFFF3C75D);
   static const Color portraitStock = Color(0xFFF3CE78);
+  static const Color portraitStockLight = Color(0xFFF7DC94);
+  static const Color portraitStockDeep = Color(0xFFE1B252);
   static const Color portraitTrace = Color(0xFFD7A846);
   static const Color goldSoft = Color(0xFFF6D789); // on obsidian surfaces
   static const Color goldDeep = Color(0xFF6E5111); // text on alabaster (7.3:1)

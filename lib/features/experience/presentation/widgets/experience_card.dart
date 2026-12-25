@@ -75,17 +75,33 @@ class _ExperienceCardState extends State<ExperienceCard> {
     // Level with the company name on desktop, the period line on mobile.
     final nodeTop = _bandTop + (isDesktop ? 9 : 3);
 
-    final node = Container(
-      width: _nodeSize,
-      height: _nodeSize,
-      decoration: BoxDecoration(
-        color: isCurrent ? plate : context.cardGlass,
-        borderRadius: BorderRadius.circular(
-          isCurrent ? AppRadius.xxs : _nodeSize / 2,
-        ),
-        border: Border.all(color: isCurrent ? plate : spine, width: 1.5),
-      ),
-    );
+    final node = isCurrent
+        ? Container(
+            width: _nodeSize + 6,
+            height: _nodeSize + 6,
+            decoration: BoxDecoration(
+              color: plate.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: Container(
+              width: _nodeSize - 1,
+              height: _nodeSize - 1,
+              decoration: BoxDecoration(
+                color: plate,
+                shape: BoxShape.circle,
+              ),
+            ),
+          )
+        : Container(
+            width: _nodeSize,
+            height: _nodeSize,
+            decoration: BoxDecoration(
+              color: context.cardGlass,
+              shape: BoxShape.circle,
+              border: Border.all(color: spine, width: 1.5),
+            ),
+          );
 
     final reduceMotion = AppMedia.reduceMotion(context);
     return Semantics(
@@ -182,14 +198,31 @@ class _ExperienceCardState extends State<ExperienceCard> {
                             ),
                             decoration: BoxDecoration(
                               color: cardFill,
+                              gradient: isDark && isCurrent
+                                  ? const LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        AppColors.darkCardHover,
+                                        AppColors.darkCard,
+                                      ],
+                                    )
+                                  : null,
                               borderRadius:
                                   BorderRadius.circular(AppRadius.card),
                               border: Border.all(
                                 color: widget.isSelected
                                     ? widget.scheme.primary
                                         .withValues(alpha: 0.55)
-                                    : Colors.transparent,
+                                    : (isCurrent || _hover
+                                        ? context.glassBorder
+                                        : Colors.transparent),
                               ),
+                              boxShadow: isCurrent
+                                  ? (isDark
+                                      ? AppElevation.floating(true)
+                                      : AppElevation.subtle(false))
+                                  : null,
                             ),
                             child: CardContent(
                               exp: exp,

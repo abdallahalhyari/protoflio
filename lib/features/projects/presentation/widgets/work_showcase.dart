@@ -253,9 +253,13 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
     final active = widget.selected;
 
     final bgColor = active
-        ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.105 : 0.075)
+        ? context.cardGlass
         : (_hovered ? context.tonalSurface : Colors.transparent);
-    final borderColor = _focused ? scheme.primary : Colors.transparent;
+    final borderColor = _focused
+        ? scheme.primary
+        : (active
+            ? scheme.primary.withValues(alpha: context.isDarkMode ? 0.34 : 0.28)
+            : Colors.transparent);
 
     return Semantics(
       button: true,
@@ -342,6 +346,7 @@ class _WorkIndexRowState extends State<_WorkIndexRow> {
                                   child: Text(
                                     widget.indexLabel!,
                                     style: TextStyle(
+                                      fontFamily: AppTypography.monoFont,
                                       fontSize: AppTypography.caption,
                                       fontWeight: FontWeight.w700,
                                       color: active
@@ -461,6 +466,7 @@ class _WorkStepperBar extends StatelessWidget {
           child: Text(
             pos,
             style: TextStyle(
+              fontFamily: AppTypography.monoFont,
               fontSize: AppTypography.caption,
               fontWeight: FontWeight.w600,
               color: context.mutedText,
@@ -604,7 +610,22 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
         child: Container(
           decoration: BoxDecoration(
             color: context.cardGlass,
+            gradient: isDark
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.darkCardHover, AppColors.darkCard],
+                    stops: [0.0, 0.45],
+                  )
+                : null,
             borderRadius: BorderRadius.circular(AppRadius.container),
+            boxShadow: isDark
+                ? AppElevation.floating(true)
+                : AppElevation.subtle(false),
+          ),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadius.container),
+            border: Border.all(color: context.glassBorder),
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -619,36 +640,59 @@ class _ProjectStageCardState extends State<_ProjectStageCard> {
                 child: GestureDetector(
                   excludeFromSemantics: true,
                   onTap: _openStudy,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.darkNight,
-                      border: Border(
-                        bottom: BorderSide(color: context.divider),
-                      ),
-                    ),
+                  child: ColoredBox(
+                    color: AppColors.darkNight,
                     child: ClipRect(
                       child: SizedBox(
-                        height: (MediaQuery.sizeOf(context).height * .21)
-                            .clamp(116.0, 216.0),
+                        height: (MediaQuery.sizeOf(context).height * .185)
+                            .clamp(116.0, 204.0),
                         width: double.infinity,
-                        child: project.heroImagePath != null
-                            ? Hero(
-                                tag: heroTag,
-                                child: RetryingAssetImage(
-                                  project.heroImagePath!,
-                                  fit: BoxFit.cover,
-                                  cacheWidth: 1000,
-                                  gaplessPlayback: true,
-                                  excludeFromSemantics: true,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            project.heroImagePath != null
+                                ? Hero(
+                                    tag: heroTag,
+                                    child: RetryingAssetImage(
+                                      project.heroImagePath!,
+                                      fit: BoxFit.cover,
+                                      cacheWidth: 1000,
+                                      gaplessPlayback: true,
+                                      excludeFromSemantics: true,
+                                    ),
+                                  )
+                                : CardFallbackPlaceholder(
+                                    project: project,
+                                    scheme: scheme,
+                                    isDesktop: true,
+                                    isDark: isDark,
+                                    caseStudySlug: caseStudySlug,
+                                  ),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: 56,
+                              child: IgnorePointer(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.transparent,
+                                        context.cardGlass
+                                            .withValues(alpha: 0.72),
+                                        context.cardGlass,
+                                      ],
+                                      stops: const [0.0, 0.65, 1.0],
+                                    ),
+                                  ),
                                 ),
-                              )
-                            : CardFallbackPlaceholder(
-                                project: project,
-                                scheme: scheme,
-                                isDesktop: true,
-                                isDark: isDark,
-                                caseStudySlug: caseStudySlug,
                               ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

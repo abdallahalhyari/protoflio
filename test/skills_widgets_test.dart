@@ -32,12 +32,14 @@ void main() {
       expect(find.text('No skills in this category yet'), findsOneWidget);
     });
 
-    testWidgets('SkillsHeader leads with the section name', (tester) async {
+    testWidgets('SkillsHeader leads with the chapter index and section name',
+        (tester) async {
       await tester.pumpWidget(_wrap(const SkillsHeader(isDesktop: true)));
       await tester.pumpAndSettle();
 
+      expect(find.text('03'), findsOneWidget);
       expect(find.text('Skills'), findsOneWidget);
-      expect(find.byType(Text), findsOneWidget);
+      expect(find.byType(Text), findsNWidgets(2));
     });
 
     testWidgets('SkillList shows each skill\'s evidence on demand',

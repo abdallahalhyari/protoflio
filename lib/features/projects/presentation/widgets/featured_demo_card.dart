@@ -51,7 +51,22 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
         key: const Key('featured_demo_jordan_erp'),
         decoration: BoxDecoration(
           color: context.cardGlass,
+          gradient: context.isDarkMode
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.45],
+                )
+              : null,
           borderRadius: BorderRadius.circular(AppRadius.container),
+          boxShadow: context.isDarkMode
+              ? AppElevation.floating(true)
+              : AppElevation.subtle(false),
+        ),
+        foregroundDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          border: Border.all(color: context.glassBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(

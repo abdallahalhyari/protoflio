@@ -56,8 +56,19 @@ class CaseStudyAtAGlance extends StatelessWidget {
         padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
         decoration: BoxDecoration(
           color: context.cardGlass,
+          gradient: context.isDarkMode
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.darkCardHover, AppColors.darkCard],
+                  stops: [0.0, 0.5],
+                )
+              : null,
           borderRadius: BorderRadius.circular(AppRadius.card),
           border: Border.all(color: context.glassBorder),
+          boxShadow: context.isDarkMode
+              ? AppElevation.floating(true)
+              : AppElevation.subtle(false),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,6 +148,7 @@ class _Step extends StatelessWidget {
             Text(
               index,
               style: TextStyle(
+                fontFamily: AppTypography.monoFont,
                 fontSize: AppTypography.label,
                 fontWeight: FontWeight.w700,
                 color: context.sequenceLine,

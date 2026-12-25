@@ -32,6 +32,10 @@ class _NavItemState extends State<NavItem> {
     final scheme = Theme.of(context).colorScheme;
     final reduceMotion = AppMedia.reduceMotion(context);
 
+    final isDark = context.isDarkMode;
+    final activeBg = scheme.primary.withValues(alpha: isDark ? 0.15 : 0.11);
+    final activeBorder = scheme.primary.withValues(alpha: isDark ? 0.34 : 0.26);
+
     return MergeSemantics(
       child: Semantics(
         selected: widget.active,
@@ -62,43 +66,30 @@ class _NavItemState extends State<NavItem> {
                 minimumSize: const Size(44, 44),
                 foregroundColor:
                     widget.active ? context.accentText : context.onSurface,
-                backgroundColor: Colors.transparent,
+                backgroundColor: widget.active ? activeBg : Colors.transparent,
                 visualDensity: VisualDensity.standard,
                 padding: EdgeInsets.symmetric(
-                    horizontal: widget.dense ? AppSpacing.sm : AppSpacing.smd),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.smd),
-                ),
+                    horizontal:
+                        widget.dense ? AppSpacing.sm + 2 : AppSpacing.md),
+                shape: const StadiumBorder(),
                 textStyle: TextStyle(
-                  fontSize:
-                      widget.dense ? AppTypography.body : AppTypography.lead,
-                  fontWeight: FontWeight.w500,
+                  fontSize: widget.dense
+                      ? AppTypography.body
+                      : AppTypography.body + 1,
+                  fontWeight: widget.active ? FontWeight.w700 : FontWeight.w500,
                 ),
               ).copyWith(
-                side: WidgetStateProperty.resolveWith((states) =>
-                    states.contains(WidgetState.focused)
-                        ? BorderSide(color: scheme.primary, width: 2)
-                        : BorderSide.none),
+                side: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.focused)) {
+                    return BorderSide(color: scheme.primary, width: 2);
+                  }
+                  if (widget.active) {
+                    return BorderSide(color: activeBorder);
+                  }
+                  return BorderSide.none;
+                }),
               ),
-              child: Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Text(widget.label)),
-                  PositionedDirectional(
-                      start: 0,
-                      end: 0,
-                      bottom: 0,
-                      child: AnimatedOpacity(
-                        opacity: widget.active ? 1 : 0,
-                        duration:
-                            reduceMotion ? Duration.zero : AppMotion.chipHover,
-                        curve: AppMotion.easeOutSnappy,
-                        child: Container(height: 2, color: scheme.primary),
-                      )),
-                ],
-              ),
+              child: Text(widget.label),
             ),
           ),
         ),

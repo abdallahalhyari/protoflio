@@ -317,7 +317,10 @@
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
       width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
-      background: #F3CE78; overflow: hidden; border-radius: 28px;
+      background: linear-gradient(135deg, #F7DC94 0%, #F3CE78 52%, #E1B252 100%);
+      overflow: hidden; border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(7, 10, 16, 0.36);
       position: relative; margin-bottom: 42px;
     }
     .boot-photo img, .boot-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -403,24 +406,41 @@
     }
     #boot-loader.slow .boot-slow { display: block; }
     #consent-banner {
-      position: fixed; inset: auto 0 0;
-      z-index: 9998; display: flex; align-items: center; gap: 10px;
+      position: fixed; bottom: calc(14px + env(safe-area-inset-bottom));
+      inset-inline-end: 20px;
+      z-index: 9998; display: flex; align-items: center; gap: 8px;
       flex-wrap: wrap; justify-content: center;
-      box-sizing: border-box; padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
-      background: #131B26; color: rgba(255, 255, 255, 0.86);
-      font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: calc(100vw - 32px);
+      box-sizing: border-box; padding: 6px 8px 6px 16px;
+      background: rgba(16, 22, 34, 0.92); color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(7, 10, 16, 0.45);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      font: 500 13px/1.4 'ReadexPro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+    #consent-banner span { padding-inline-end: 4px; }
     #consent-banner button {
       font: inherit; font-weight: 600; cursor: pointer;
-      padding: 6px 12px; min-height: 44px; border-radius: 8px;
-      border: none;
-      background: #2A3543; color: #fff;
+      padding: 6px 14px; min-height: 40px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.90);
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
-    #consent-banner button.primary { background: #B08D3C; border-color: #B08D3C; color: #0B1018; }
-    #consent-banner button:focus-visible { outline: 2px solid #E3CB8E; outline-offset: 2px; }
-    @media (max-width: 560px) {
-      #consent-banner { gap: 4px 12px; }
-      #consent-banner span { width: 100%; text-align: center; }
+    #consent-banner button:hover { background: rgba(255, 255, 255, 0.12); }
+    #consent-banner button:active { transform: scale(0.97); }
+    #consent-banner button.primary {
+      background: #F3C75D; border-color: #F3C75D; color: #070A10;
+    }
+    #consent-banner button.primary:hover { background: #F6D789; border-color: #F6D789; }
+    #consent-banner button:focus-visible { outline: 2px solid #F3C75D; outline-offset: 2px; }
+    @media (max-width: 640px) {
+      #consent-banner {
+        inset-inline: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+        border-radius: 18px; padding: 10px 14px; gap: 6px 10px;
+      }
+      #consent-banner span { width: 100%; text-align: center; padding-inline-end: 0; }
+      #consent-banner button { min-height: 44px; }
     }
     /* Screen reader & crawler accessible semantic layout (never blocks visual Canvas) */
     .sr-only {

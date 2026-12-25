@@ -22,25 +22,18 @@ class ArchitectureTopicTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: context.divider)),
-      ),
-      child: Wrap(
-        spacing: 4,
-        runSpacing: 4,
-        children: [
-          for (int i = 0; i < topics.length; i++)
-            _ArchitectureTabPill(
-              index: i,
-              topic: topics[i],
-              isSelected: selectedIndex == i,
-              onTap: () => onSelectTopic(i),
-            ),
-        ],
-      ),
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (int i = 0; i < topics.length; i++)
+          _ArchitectureTabPill(
+            index: i,
+            topic: topics[i],
+            isSelected: selectedIndex == i,
+            onTap: () => onSelectTopic(i),
+          ),
+      ],
     );
   }
 }
@@ -106,76 +99,62 @@ class _ArchitectureTabPillState extends State<_ArchitectureTabPill> {
               onTapDown: (_) => setState(() => _pressed = true),
               onTapUp: (_) => setState(() => _pressed = false),
               onTapCancel: () => setState(() => _pressed = false),
-              borderRadius: BorderRadius.circular(AppRadius.sm),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               hoverColor: Colors.transparent,
               child: ExcludeSemantics(
                 child: AnimatedContainer(
                   duration: reduceMotion ? Duration.zero : AppMotion.snap,
                   curve: AppMotion.easeOutSnappy,
-                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
                   decoration: BoxDecoration(
-                    color: _hovered && !isSelected
-                        ? context.tonalSurface
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    color: isSelected
+                        ? scheme.primary.withValues(
+                            alpha: context.isDarkMode ? 0.14 : 0.10,
+                          )
+                        : (_hovered
+                            ? context.tonalSurfaceHover
+                            : context.tonalSurface),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     border: Border.all(
-                      color: _focused ? scheme.primary : Colors.transparent,
-                      width: 1.5,
+                      color: _focused
+                          ? scheme.primary
+                          : (isSelected
+                              ? scheme.primary.withValues(
+                                  alpha: context.isDarkMode ? 0.42 : 0.34,
+                                )
+                              : context.glassBorder),
+                      width: _focused ? 1.5 : 1.0,
                     ),
                   ),
-                  child: Stack(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 7),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              numLabel,
-                              style: TextStyle(
-                                color: isSelected
-                                    ? context.accentText
-                                    : context.mutedText,
-                                fontSize: AppTypography.label,
-                                fontWeight: FontWeight.w700,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures()
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: Text(
-                                label,
-                                style: TextStyle(
-                                  color: isSelected
-                                      ? context.accentText
-                                      : context.mutedText,
-                                  fontSize: AppTypography.label + 1,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ],
+                      Text(
+                        numLabel,
+                        style: TextStyle(
+                          fontFamily: AppTypography.monoFont,
+                          color: isSelected
+                              ? context.accentText
+                              : context.sequenceLine,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: AnimatedContainer(
-                          duration:
-                              reduceMotion ? Duration.zero : AppMotion.snap,
-                          curve: AppMotion.easeOutSnappy,
-                          height: 2,
-                          decoration: BoxDecoration(
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          label,
+                          style: TextStyle(
                             color: isSelected
-                                ? scheme.primary
-                                : Colors.transparent,
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.hairline),
+                                ? context.onSurface
+                                : context.mutedText,
+                            fontSize: AppTypography.caption,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
                           ),
                         ),
                       ),

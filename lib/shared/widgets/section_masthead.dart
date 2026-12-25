@@ -6,17 +6,19 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 
-/// A section title with an optional navigation hint.
+/// A section title with an optional editorial chapter index and subtitle.
 class SectionMasthead extends StatefulWidget {
   const SectionMasthead({
     super.key,
     required this.title,
     this.subtitle,
+    this.chapter,
     required this.isDesktop,
   });
 
   final String title;
   final String? subtitle;
+  final String? chapter;
   final bool isDesktop;
 
   @override
@@ -87,8 +89,37 @@ class _SectionMastheadState extends State<SectionMasthead>
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _line(
+        if (widget.chapter case final chapter?) ...[
+          _line(
             0,
+            ExcludeSemantics(
+              child: Row(
+                children: [
+                  Text(
+                    chapter,
+                    style: TextStyle(
+                      fontFamily: AppTypography.monoFont,
+                      fontSize: AppTypography.label,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1.4,
+                      color: context.sequenceLine,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Container(
+                    width: 28,
+                    height: 1,
+                    color: context.guillocheRule,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs + 2),
+        ],
+        _line(
+            0.04,
             Semantics(
               header: true,
               child: Text(
@@ -96,18 +127,18 @@ class _SectionMastheadState extends State<SectionMasthead>
                 style: TextStyle(
                   color: scheme.onSurface,
                   fontSize: titleSize,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: Directionality.of(context) == TextDirection.rtl
                       ? 0
                       : -0.045 * titleSize,
-                  height: 1.1,
+                  height: 1.08,
                 ),
               ),
             )),
         if (widget.subtitle case final subtitle?) ...[
           const SizedBox(height: AppSpacing.sm),
           _line(
-              0.13,
+              0.14,
               ConstrainedBox(
                 // ~65 characters at lead size.
                 constraints: const BoxConstraints(maxWidth: 560),

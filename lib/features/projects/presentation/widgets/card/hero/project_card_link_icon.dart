@@ -98,7 +98,7 @@ class _ProjectCardLinkIconState extends State<ProjectCardLinkIcon> {
               type: MaterialType.transparency,
               child: InkWell(
                 onTap: _handleTap,
-                borderRadius: BorderRadius.circular(AppRadius.smd),
+                customBorder: const CircleBorder(),
                 onFocusChange: (focused) => setState(() => _hovered = focused),
                 child: ExcludeSemantics(
                     child: AnimatedScale(
@@ -118,7 +118,14 @@ class _ProjectCardLinkIconState extends State<ProjectCardLinkIcon> {
                           : (isDark
                               ? Colors.white.withValues(alpha: AppAlpha.whisper)
                               : AppColors.ink100),
-                      borderRadius: BorderRadius.circular(AppRadius.smd),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: _hovered
+                            ? activeColor
+                            : (isDark
+                                ? Colors.white.withValues(alpha: 0.14)
+                                : AppColors.ink200),
+                      ),
                     ),
                     alignment: Alignment.center,
                     child: widget.isLinkedIn

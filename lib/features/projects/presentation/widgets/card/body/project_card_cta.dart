@@ -69,7 +69,40 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
             ),
             decoration: BoxDecoration(
               color: activeBg,
+              gradient: filled
+                  ? LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color.lerp(
+                          widget.scheme.primary,
+                          Colors.white,
+                          widget.isDark ? 0.18 : 0.08,
+                        )!,
+                        Color.lerp(
+                          widget.scheme.primary,
+                          Colors.black,
+                          0.06,
+                        )!,
+                      ],
+                    )
+                  : null,
               borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: filled && widget.isDark
+                  ? Border.all(color: Colors.white.withValues(alpha: 0.22))
+                  : null,
+              boxShadow: filled
+                  ? [
+                      BoxShadow(
+                        color: (widget.isDark
+                                ? widget.scheme.primary
+                                : AppColors.ink950)
+                            .withValues(alpha: 0.18),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
             ),
             child: ExcludeSemantics(
               child: AnimatedScale(

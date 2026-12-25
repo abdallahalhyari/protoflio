@@ -12,10 +12,11 @@ class CardTechTagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: context.tonalSurface,
         borderRadius: BorderRadius.circular(AppRadius.chip),
+        border: Border.all(color: context.divider),
       ),
       child: Text(
         tag,

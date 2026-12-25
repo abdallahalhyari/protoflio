@@ -330,11 +330,23 @@ class _Holder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isDark = context.isDarkMode;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: context.cardGlass,
+        gradient: isDark
+            ? const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.darkCardHover, AppColors.darkCard],
+                stops: [0.0, 0.5],
+              )
+            : null,
         borderRadius: BorderRadius.circular(AppRadius.container),
+        border: Border.all(color: context.glassBorder),
+        boxShadow:
+            isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,19 +356,36 @@ class _Holder extends StatelessWidget {
             runSpacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                child: Container(
-                  width: 74,
-                  height: 88,
-                  color: AppColors.portraitStock,
-                  child: RetryingAssetImage(
-                    'assets/my_image.webp',
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    cacheWidth: 180,
-                    semanticLabel: l10n.semanticPortrait,
+              Container(
+                width: 74,
+                height: 88,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      AppColors.portraitStockLight,
+                      AppColors.portraitStock,
+                      AppColors.portraitStockDeep,
+                    ],
                   ),
+                ),
+                foregroundDecoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  border: Border.all(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.16)
+                        : AppColors.ink900.withValues(alpha: 0.10),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: RetryingAssetImage(
+                  'assets/my_image.webp',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  cacheWidth: 180,
+                  semanticLabel: l10n.semanticPortrait,
                 ),
               ),
               Column(

@@ -36,8 +36,19 @@ class LayerStack extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           decoration: BoxDecoration(
             color: context.cardGlass,
+            gradient: context.isDarkMode
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.darkCardHover, AppColors.darkCard],
+                    stops: [0.0, 0.45],
+                  )
+                : null,
             borderRadius: BorderRadius.circular(AppRadius.card),
             border: Border.all(color: context.glassBorder),
+            boxShadow: context.isDarkMode
+                ? AppElevation.floating(true)
+                : AppElevation.subtle(false),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -56,8 +67,10 @@ class LayerStack extends StatelessWidget {
                   Text(
                     l10n.engTiers(steps.length),
                     style: TextStyle(
+                      fontFamily: AppTypography.monoFont,
                       fontSize: AppTypography.label,
                       fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
                       color: context.mutedText,
                     ),
                   ),
@@ -66,6 +79,7 @@ class LayerStack extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               for (var i = 0; i < steps.length; i++)
                 _LayerRow(
+                  index: i + 1,
                   step: steps[i],
                   line: line,
                   isFirst: i == 0,
@@ -81,12 +95,14 @@ class LayerStack extends StatelessWidget {
 
 class _LayerRow extends StatelessWidget {
   const _LayerRow({
+    required this.index,
     required this.step,
     required this.line,
     required this.isFirst,
     required this.isLast,
   });
 
+  final int index;
   final DiagramStep step;
   final Color line;
   final bool isFirst;
@@ -100,7 +116,7 @@ class _LayerRow extends StatelessWidget {
     Widget segment(bool visible) => Center(
           child: Container(
             width: 2,
-            color: visible ? line.withValues(alpha: 0.55) : Colors.transparent,
+            color: visible ? line.withValues(alpha: 0.48) : Colors.transparent,
           ),
         );
 
@@ -114,11 +130,20 @@ class _LayerRow extends StatelessWidget {
               children: [
                 SizedBox(height: _nodeTop, child: segment(!isFirst)),
                 Container(
-                  width: LayerStack._node,
-                  height: LayerStack._node,
+                  width: LayerStack._node + 6,
+                  height: LayerStack._node + 6,
                   decoration: BoxDecoration(
-                    color: line,
+                    color: line.withValues(alpha: 0.16),
                     shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Container(
+                    width: LayerStack._node - 2,
+                    height: LayerStack._node - 2,
+                    decoration: BoxDecoration(
+                      color: line,
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 ),
                 Expanded(child: segment(!isLast)),
@@ -142,8 +167,19 @@ class _LayerRow extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(step.icon, size: 15, color: line),
+                      Text(
+                        'L$index',
+                        style: TextStyle(
+                          fontFamily: AppTypography.monoFont,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
+                          color: line,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
                       const SizedBox(width: 8),
+                      Icon(step.icon, size: 15, color: line),
+                      const SizedBox(width: 6),
                       Flexible(
                         child: Text(
                           step.layer,

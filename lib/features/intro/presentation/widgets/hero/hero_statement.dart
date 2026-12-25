@@ -35,6 +35,25 @@ class HeroStatement extends StatelessWidget {
       height: rtl ? 1.22 : 1.02,
       color: context.onSurface,
     );
+    final isDark = context.isDarkMode;
+    final nameColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        HeroStep(
+            animation: reveal,
+            begin: 0.08,
+            end: 0.5,
+            mask: true,
+            child: Text(l.cardGivenName, style: nameStyle)),
+        HeroStep(
+            animation: reveal,
+            begin: 0.2,
+            end: 0.62,
+            mask: true,
+            child: Text(l.cardSurname, style: nameStyle)),
+      ],
+    );
     final name = Semantics(
       header: true,
       headingLevel: 1,
@@ -43,24 +62,21 @@ class HeroStatement extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: AlignmentDirectional.centerStart,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            HeroStep(
-                animation: reveal,
-                begin: 0.08,
-                end: 0.5,
-                mask: true,
-                child: Text(l.cardGivenName, style: nameStyle)),
-            HeroStep(
-                animation: reveal,
-                begin: 0.2,
-                end: 0.62,
-                mask: true,
-                child: Text(l.cardSurname, style: nameStyle)),
-          ],
-        ),
+        child: isDark
+            ? ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) => LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white,
+                    Colors.white.withValues(alpha: 0.80),
+                  ],
+                  stops: const [0.35, 1.0],
+                ).createShader(bounds),
+                child: nameColumn,
+              )
+            : nameColumn,
       ),
     );
     return Column(
@@ -107,20 +123,38 @@ class HeroStatement extends StatelessWidget {
                         color: context.onSurface,
                       )),
                 ),
-                SizedBox(height: short ? AppSpacing.smd : AppSpacing.lg),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: PulsingDot(color: context.statusPositive)),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                      child: Text(l.introAvailability,
-                          style: TextStyle(
-                            fontSize: isWide ? 15 : AppTypography.body,
-                            height: 1.5,
-                            color: context.mutedText,
-                          ))),
-                ]),
+                SizedBox(height: short ? AppSpacing.sm + 2 : AppSpacing.lg),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: short ? AppSpacing.smd : AppSpacing.smd + 2,
+                    vertical: short ? 6 : AppSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.tonalSurface,
+                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    border: Border.all(color: context.glassBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: PulsingDot(color: context.statusPositive)),
+                      const SizedBox(width: AppSpacing.sm + 2),
+                      Flexible(
+                        child: Text(l.introAvailability,
+                            style: TextStyle(
+                              fontSize: isWide
+                                  ? AppTypography.listTitle
+                                  : AppTypography.body,
+                              height: 1.45,
+                              color: context.mutedText,
+                            )),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

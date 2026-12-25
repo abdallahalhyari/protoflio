@@ -146,6 +146,7 @@ class _AboutContactPageState extends State<AboutContactPage>
               // Desktop shows both halves under the nav's own name; the
               // phone column's About section is the holder half alone.
               SectionMasthead(
+                chapter: '05',
                 title: part == CredentialSheetPart.full
                     ? aboutAndContactLabel(l10n)
                     : l10n.aboutTitle,
