@@ -167,6 +167,8 @@ class NatHealthCaseStudy extends StatelessWidget {
                 fit: BoxFit.cover,
                 alignment: Alignment(0, 0.12),
                 cacheWidth: 1000,
+                filterQuality: FilterQuality.high,
+                gaplessPlayback: true,
                 excludeFromSemantics: true,
               ),
             ),
@@ -215,9 +217,9 @@ class NatHealthCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Governance',
                 title:
-                    'Canonical AppScreen templates & CI guardrails (ADR-0003)',
+                    'Glass-dark UI & canonical AppScreen templates (ADR-0003)',
                 body:
-                    'Unified NatRing feature screens onto AppScreen, AppImmersiveScreen, and AppFlowScreen with AppStateSliver, enforced by a CI guardrail test alongside an ordered DI graph and strict BLoC / Cubit state boundaries.',
+                    'Dark-glass dashboard with semantic vitals coding, TripleHealthRing readiness, streak/milestone badges, and CI-enforced AppScreen templates behind an ordered DI graph and BLoC/Cubit state boundaries.',
               ),
               TechStep(
                 layer: 'A11y & Tests',

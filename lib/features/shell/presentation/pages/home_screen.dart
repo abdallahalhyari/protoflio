@@ -310,12 +310,17 @@ class _HomeScreenState extends State<HomeScreen> {
       _idlePrecacheTimer?.cancel();
       _idlePrecacheTimer = Timer(AppMotion.idleMount, () {
         if (!mounted) return;
-        for (final path in const [
+        final isAr = Localizations.localeOf(context).languageCode == 'ar';
+        for (final path in [
           'assets/images/projects/nathealth.webp',
           'assets/images/projects/natring.webp',
           'assets/images/projects/eskadenia.webp',
           'assets/images/projects/solutions.webp',
           'assets/images/projects/fais.webp',
+          if (isAr)
+            'assets/images/projects/mizan_ar.webp'
+          else
+            'assets/images/projects/mizan_en.webp',
         ]) {
           precacheImage(AssetImage(path), context);
         }

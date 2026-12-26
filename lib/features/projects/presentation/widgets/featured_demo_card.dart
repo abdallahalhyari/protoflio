@@ -425,6 +425,10 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
                                         const RetryingAssetImage(
                                           'assets/images/projects/mizan_en.webp',
                                           fit: BoxFit.contain,
+                                          cacheWidth: 960,
+                                          gaplessPlayback: true,
+                                          filterQuality: FilterQuality.high,
+                                          excludeFromSemantics: true,
                                         ),
                                         AnimatedOpacity(
                                           key: const Key('preview_ar_layer'),
@@ -436,6 +440,10 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
                                           child: const RetryingAssetImage(
                                             'assets/images/projects/mizan_ar.webp',
                                             fit: BoxFit.contain,
+                                            cacheWidth: 960,
+                                            gaplessPlayback: true,
+                                            filterQuality: FilterQuality.high,
+                                            excludeFromSemantics: true,
                                           ),
                                         ),
                                       ],

@@ -36,6 +36,7 @@ class CardHeroImage extends StatelessWidget {
               project.heroImagePath!,
               fit: BoxFit.cover,
               cacheWidth: 800,
+              filterQuality: FilterQuality.high,
               gaplessPlayback: true,
               // The card names the project in text below; the hero art
               // is decorative branding, so keep it off the a11y tree.

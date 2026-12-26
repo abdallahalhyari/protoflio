@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_nav_sheet.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
 
 /// One section in the menu: its number, title and what's in it. The
 /// section on screen is marked in teal, the site's colour for position.
@@ -148,7 +149,7 @@ class _NavSectionRowState extends State<NavSectionRow> {
                                 ),
                               )
                             else
-                              Icon(
+                              DirIcon(
                                 Icons.chevron_right_rounded,
                                 size: 16,
                                 color: context.mutedText.withValues(alpha: 0.5),

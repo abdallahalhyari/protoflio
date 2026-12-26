@@ -260,5 +260,30 @@ void main() {
       expect(urls, contains('./#contact'));
       expect(urls, contains('./cv.pdf'));
     });
+
+    test('Brand favicons, PWA icons, and optimized og-image.png exist', () {
+      expect(File('web/favicon.svg').existsSync(), isTrue);
+      expect(File('web/favicon.png').existsSync(), isTrue);
+      expect(File('web/icons/apple-touch-icon.png').existsSync(), isTrue);
+      expect(
+          File('web/og-image.png').lengthSync(), lessThanOrEqualTo(150 * 1024));
+
+      final html = File('web/index.html').readAsStringSync();
+      expect(
+        html.contains(
+            '<link rel="icon" type="image/svg+xml" href="favicon.svg"/>'),
+        isTrue,
+      );
+
+      final icons =
+          (manifest['icons'] as List<dynamic>).cast<Map<String, dynamic>>();
+      for (final icon in icons) {
+        final src = icon['src'] as String;
+        expect(File('web/$src').existsSync(), isTrue,
+            reason: 'web/$src missing');
+        expect(icon['purpose'], anyOf('any', 'maskable'),
+            reason: '$src must declare an explicit purpose');
+      }
+    });
   });
 }

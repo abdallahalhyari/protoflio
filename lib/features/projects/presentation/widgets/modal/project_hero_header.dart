@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
+import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 class ProjectHeroHeader extends StatelessWidget {
   const ProjectHeroHeader({
@@ -31,42 +33,59 @@ class ProjectHeroHeader extends StatelessWidget {
           ),
         ),
         if (project.heroImagePath != null)
-          Container(
+          SizedBox(
             width: double.infinity,
             height: isDesktop ? 300 : 200,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                // Decode to the banner's render width, not the webp's full
-                // resolution — the modal hero is at most 800px wide.
-                image: ResizeImage(
-                  AssetImage(project.heroImagePath!),
-                  width: 800,
-                  policy: ResizeImagePolicy.fit,
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    isDark
-                        ? Colors.black.withValues(alpha: 0.5)
-                        : Colors.white.withValues(alpha: 0.5),
-                  ],
-                ),
-              ),
-              alignment: Alignment.topRight,
-              padding: const EdgeInsets.all(AppSpacing.smd),
-              child: IconButton(
-                icon: const Icon(Icons.close_rounded, color: Colors.white),
-                onPressed: () => Navigator.of(context).pop(),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.black45,
-                ),
+            child: ColoredBox(
+              color: AppColors.darkNight,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  RetryingAssetImage(
+                    project.heroImagePath!,
+                    fit: BoxFit.cover,
+                    // Decode to the banner's render width, not the webp's full
+                    // resolution — the modal hero is at most 800px wide.
+                    cacheWidth: 800,
+                    filterQuality: FilterQuality.high,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                  ),
+                  IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            isDark
+                                ? Colors.black.withValues(alpha: 0.5)
+                                : Colors.white.withValues(alpha: 0.5),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  PositionedDirectional(
+                    top: AppSpacing.smd,
+                    end: AppSpacing.smd,
+                    child: IconButton(
+                      icon: const Icon(Icons.close_rounded),
+                      tooltip: AppLocalizations.of(context)?.closeTooltip,
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: IconButton.styleFrom(
+                        backgroundColor:
+                            AppColors.darkNight.withValues(alpha: 0.68),
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.18),
+                        ),
+                        minimumSize: const Size(44, 44),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

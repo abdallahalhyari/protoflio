@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/tokens.dart';
 
 /// `Image.asset` that survives a transient fetch failure.
 ///
@@ -71,6 +72,7 @@ class _RetryingAssetImageState extends State<RetryingAssetImage> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = AppMedia.reduceMotion(context);
     return RepaintBoundary(
       child: Image.asset(
         widget.path,
@@ -83,6 +85,17 @@ class _RetryingAssetImageState extends State<RetryingAssetImage> {
         semanticLabel: widget.semanticLabel,
         excludeFromSemantics: widget.excludeFromSemantics,
         gaplessPlayback: widget.gaplessPlayback,
+        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+          if (wasSynchronouslyLoaded || reduceMotion) {
+            return child;
+          }
+          return AnimatedOpacity(
+            opacity: frame == null ? 0.0 : 1.0,
+            duration: AppMotion.chipHover,
+            curve: AppMotion.easeOutSnappy,
+            child: child,
+          );
+        },
         errorBuilder: (context, error, stackTrace) {
           _scheduleRetry();
           return const SizedBox.expand();

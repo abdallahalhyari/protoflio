@@ -165,7 +165,14 @@ def home_card():
         y += 36
     d.text((x, H - 72), 'alhyari.web.app', font=sans(24, 'Medium'),
            fill=MUTED)
-    img.convert('RGB').save('web/og-image.png', optimize=True)
+    # Quantize to 256 adaptive colors so og-image.png stays crisp (~120-160 KB
+    # vs ~460 KB 24-bit RGB) for fast link-preview crawler fetches.
+    optimized = img.convert('RGB').quantize(
+        colors=256,
+        method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.FLOYDSTEINBERG,
+    )
+    optimized.save('web/og-image.png', optimize=True)
 
 
 SUMMARIES = {

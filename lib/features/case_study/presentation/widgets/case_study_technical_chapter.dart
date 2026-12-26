@@ -117,8 +117,8 @@ class TechStepEntry extends StatelessWidget {
           step.body,
           style: TextStyle(
             fontSize: AppTypography.body,
-            height: 1.6,
-            color: context.mutedText,
+            height: 1.58,
+            color: context.onSurface.withValues(alpha: 0.88),
           ),
         ),
       ],

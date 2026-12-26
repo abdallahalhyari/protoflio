@@ -131,6 +131,8 @@ class CaseStudyMasthead extends StatelessWidget {
                   heroImagePath,
                   fit: BoxFit.cover,
                   cacheWidth: 1200,
+                  filterQuality: FilterQuality.high,
+                  gaplessPlayback: true,
                   excludeFromSemantics: true,
                 ),
               ),

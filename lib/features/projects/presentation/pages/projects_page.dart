@@ -7,18 +7,17 @@ import 'package:profile/features/projects/presentation/widgets/featured_demo_car
 import 'package:profile/features/projects/presentation/widgets/interactive_project_card.dart';
 import 'package:profile/features/projects/presentation/widgets/work_gallery.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
 
 /// Selected engineering work: four shipped production case studies plus the
-/// live Jordan ERP Flutter Web prototype.
+/// live Mizan ERP Flutter Web prototype.
 ///
-/// On desktop viewports this renders as a calm master-detail split showcase
-/// (numbered index rail on the left, full always-readable reading stage on
-/// the right) so visitors can read Problem / My role / System, stack chips,
-/// and impact figures without hover traps or long vertical scrolling.
-/// On mobile and compact viewports it stacks into one breathable column.
+/// On desktop viewports this renders as an equal-height 2x2 editorial gallery
+/// followed by the interactive Mizan ERP showcase. On mobile and compact
+/// viewports it stacks cleanly into one breathable column.
 class ProjectsPage extends StatefulWidget {
   final bool isContinuousMobile;
 
@@ -68,7 +67,11 @@ class _ProjectsPageState extends State<ProjectsPage>
                 MediaQuery.textScalerOf(context).scale(14) <= 21;
 
             if (useGallery) {
-              return WorkGallery(projects: projects);
+              return WorkGallery(
+                projects: projects,
+                revealVisible: widget.isContinuousMobile ||
+                    PageActivity.isActiveOf(context),
+              );
             }
 
             return Column(

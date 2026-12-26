@@ -123,7 +123,9 @@
   </script>
 
   <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png"/>
   <link rel="manifest" href="manifest.json">
 
   <!-- JSON-LD Structured Data: ProfilePage, Person, Occupation, SoftwareApplication & WebSite -->
@@ -164,7 +166,7 @@
           "@type": "Occupation",
           "name": "Mobile Engineer",
           "occupationalCategory": "15-1252.00",
-          "skills": "Flutter, Dart, Android, Java, Kotlin, BLE Wearable Telemetry, Live ECG, ISO-7816 APDU NFC, SQLCipher, Cryptography, Offline-First Architecture, WorkManager, BLoC, GoRouter, JWT Security, SQLite"
+          "skills": "Flutter, Dart, Android, Java, Kotlin, BLE Wearable Telemetry, Live ECG, ISO-7816 APDU NFC, SQLCipher, Cryptography, Clean Architecture, WorkManager, BLoC, GoRouter, JWT Security, SQLite"
         },
         "description": "Senior mobile engineer building secure enterprise Flutter and Android systems, including NFC healthcare applications, NatRing BLE telemetry, and modular hospital platforms.",
         "email": "mailto:alhyariabdallh@gmail.com",
@@ -199,7 +201,7 @@
         "knowsAbout": [
           "Flutter", "Android", "Dart", "Kotlin", "ISO-7816 APDU NFC",
           "BLE Wearable Telemetry", "Biometric ECG Pipelines", "SQLCipher",
-          "Offline-First Architecture", "WorkManager", "JWT Security",
+          "WorkManager", "JWT Security",
           "Clean Architecture", "BLoC", "GoRouter", "SQLite", "REST APIs",
           "Biometric Authentication", "QR Code Scanning", "QR Code Generation",
           "1D/2D Barcode Systems"
@@ -325,8 +327,8 @@
     .boot-name {
       grid-column: 1; align-self: end; margin: 0;
       --name-size: clamp(84px,9.6vw,136px);
-      font: 400 var(--name-size)/.98 'InstrumentSerif', Georgia, serif;
-      letter-spacing: -.028em;
+      font: 400 var(--name-size)/1.02 'InstrumentSerif', Georgia, serif;
+      letter-spacing: -.008em;
     }
     [dir="rtl"] .boot-name {
       font: 500 calc(var(--name-size) * .8)/1.22 'ReadexPro', system-ui, sans-serif;
@@ -355,9 +357,9 @@
       .boot-name span + span { animation-delay: 60ms; }
       .boot-info { animation: cover-rise 220ms 100ms cubic-bezier(.23,1,.32,1) backwards; }
     }
-    .boot-role { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; color: var(--boot-role); }
-    .boot-summary { max-width: 428px; margin: 12px 0 0; font-size: 18px; line-height: 1.48; }
-    .boot-availability { max-width: 540px; margin: 24px 0 0; display: flex; gap: 11px; font-size: 15px; line-height: 1.45; color: var(--boot-muted); }
+    .boot-role { margin: 0; font-size: 26px; line-height: 1.28; letter-spacing: -.25px; font-weight: 500; color: var(--boot-role); }
+    .boot-summary { max-width: 540px; margin: 12px 0 0; font-size: 18px; line-height: 1.56; }
+    .boot-availability { max-width: 540px; margin: 24px 0 0; display: flex; gap: 11px; font-size: 15px; line-height: 1.5; color: var(--boot-muted); }
     .boot-availability::before { content: ""; flex: none; width: 7px; height: 7px; margin: 7px 0 0 4px; border-radius: 100%; background: var(--boot-line); }
     .boot-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 24px; }
     .boot-actions a {
@@ -670,14 +672,14 @@
         <p><strong>Technologies:</strong> Flutter, Dart, MVVM, REST APIs, SQL Server, Performance Profiling.</p>
         <p><strong>Problem:</strong> Frame drops and tightly coupled monolithic state in hospital information systems and university portals.</p>
         <p><strong>Solution:</strong> Rebuilt into decoupled, testable packages with memory profiling and lazy-loaded viewports.</p>
-        <p><strong>Outcome:</strong> Sustained 60fps rendering and 35% reduction in client crash rates.</p>
+        <p><strong>Outcome:</strong> Sustained smooth frame pacing across dense hospital and university rosters while reducing runtime crashes.</p>
       </article>
 
       <article id="case-study-solutions">
         <h3><a href="work/solutions/">Loyalty Rewards &amp; Ephemeral Social Media Apps — case study</a></h3>
         <p><strong>Role:</strong> Mobile developer (Solutions Now IT)</p>
         <p><strong>Technologies:</strong> Flutter, REST APIs, AWS S3, Camera Engine, Design System.</p>
-        <p><strong>Outcome:</strong> Reusable design library reduced feature turnaround by 40% with 4.7+ star store ratings.</p>
+        <p><strong>Outcome:</strong> Reusable design-system library accelerated feature delivery across both consumer applications.</p>
       </article>
 
       <article id="case-study-fais">
@@ -698,7 +700,7 @@
       <h2>Engineering Expertise & Systems Architecture</h2>
       <ul>
         <li><strong>Clean Mobile Architecture:</strong> 3-tier boundary isolation separating Presentation widgets from pure Domain use-cases and Data sources.</li>
-        <li><strong>Offline-First Synchronization:</strong> ACID SQLite transactions paired with Android WorkManager background execution and exponential backoff retry protocols.</li>
+        <li><strong>Offline-First Synchronization:</strong> ACID SQLite transactions paired with resilient background job queues and exponential backoff retry protocols.</li>
         <li><strong>ISO-7816 APDU NFC Pipeline:</strong> Native Kotlin method channels bridging low-level contactless smart-card APDU command chains.</li>
         <li><strong>Hardware Keystore & Security:</strong> Biometric prompts backed by Android Keystore / iOS Keychain, two-tier JWT rotation, hardware GUID device binding, and PII-safe structured logging.</li>
         <li><strong>BLE Smart-Ring Telemetry &amp; ECG Pipeline:</strong> Continuous BLE sensor packets normalized through typed processors into single-writer 2s-batched SQLCipher commits (ADR-0001), live 30s ECG rhythm classification, and PDF/CSV/FHIR medical export.</li>

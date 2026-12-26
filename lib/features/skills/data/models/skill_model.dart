@@ -122,6 +122,7 @@ class SkillModel extends Skill {
     983518: Icons.storage_rounded,
     983521: Icons.storefront_rounded,
     983559: Icons.sync_rounded,
+    983663: Icons.verified_user_rounded,
     983768: Icons.apple_rounded,
     983807: Icons.data_object_rounded,
   };
