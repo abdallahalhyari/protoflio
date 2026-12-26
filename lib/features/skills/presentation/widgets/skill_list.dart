@@ -393,7 +393,10 @@ class _SkillRowState extends State<_SkillRow> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            ltrContent(context, skill.provenIn),
+                            skill.provenIn,
+                            textDirection:
+                                textDirectionFor(context, skill.provenIn),
+                            textAlign: rtlAlignedStart(context, skill.provenIn),
                             style: TextStyle(
                               color: context.onSurface,
                               fontSize: AppTypography.body,
@@ -417,7 +420,9 @@ class _SkillRowState extends State<_SkillRow> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                ltrContent(context, skill.description),
+                skill.description,
+                textDirection: textDirectionFor(context, skill.description),
+                textAlign: rtlAlignedStart(context, skill.description),
                 style: TextStyle(
                   fontSize: AppTypography.body,
                   height: 1.55,

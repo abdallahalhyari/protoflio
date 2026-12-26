@@ -85,9 +85,11 @@ class _MobilePagerContent extends StatelessWidget {
                 const SizedBox(width: 6),
                 Flexible(
                   child: AnimatedSwitcher(
-                    duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+                    duration: reduce ? AppMotion.reducedFade : AppMotion.micro,
                     switchInCurve: AppMotion.easeOutSnappy,
                     switchOutCurve: AppMotion.easeOutSnappy,
+                    layoutBuilder: (currentChild, _) =>
+                        currentChild ?? const SizedBox.shrink(),
                     transitionBuilder: (child, animation) => FadeTransition(
                       opacity: animation,
                       child: reduce

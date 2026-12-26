@@ -26,6 +26,17 @@ String ltrContent(BuildContext context, String text) =>
 String ltrAlways(BuildContext context, String text) =>
     Directionality.of(context) == TextDirection.rtl ? '$kLri$text$kPdi' : text;
 
+/// Paragraph [TextDirection] for [text]: forces LTR when Latin-script content
+/// appears inside an RTL layout so periods and [TextOverflow.ellipsis] stay
+/// on the logical LTR end rather than jumping to the left margin.
+TextDirection? textDirectionFor(BuildContext context, String text) =>
+    needsLtrIsolate(context, text) ? TextDirection.ltr : null;
+
+/// Text alignment that keeps Latin-isolated paragraphs aligned flush with an
+/// RTL container's right margin while honoring LTR punctuation/ellipses.
+TextAlign? rtlAlignedStart(BuildContext context, String text) =>
+    needsLtrIsolate(context, text) ? TextAlign.right : null;
+
 /// Letter spacing for uppercase label styles. Arabic is a joined script:
 /// tracking pulls its letters apart and breaks the joins, so right-to-left
 /// text gets none.

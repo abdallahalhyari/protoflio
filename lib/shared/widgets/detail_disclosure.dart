@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/utils/bidi.dart';
 
 /// State stays local to each row. It never shares a storage key with the
 /// surrounding scroll view, including when switching between page layouts.
@@ -185,6 +186,10 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                             children: [
                               Text(
                                 widget.label,
+                                textDirection:
+                                    textDirectionFor(context, widget.label),
+                                textAlign:
+                                    rtlAlignedStart(context, widget.label),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: widget.primary
@@ -204,6 +209,14 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                         padding: const EdgeInsets.only(top: 2),
                                         child: Text(
                                           widget.subtitle!,
+                                          textDirection: textDirectionFor(
+                                            context,
+                                            widget.subtitle!,
+                                          ),
+                                          textAlign: rtlAlignedStart(
+                                            context,
+                                            widget.subtitle!,
+                                          ),
                                           maxLines: widget.subtitleMaxLines,
                                           overflow:
                                               widget.subtitleMaxLines != null

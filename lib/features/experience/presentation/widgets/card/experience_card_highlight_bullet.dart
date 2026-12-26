@@ -25,7 +25,9 @@ class HighlightBullet extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              ltrContent(context, text),
+              text,
+              textDirection: textDirectionFor(context, text),
+              textAlign: rtlAlignedStart(context, text),
               style: TextStyle(
                 color: context.onSurface,
                 fontSize: AppTypography.body,

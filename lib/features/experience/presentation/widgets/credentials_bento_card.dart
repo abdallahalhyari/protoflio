@@ -146,6 +146,9 @@ class CredentialsBentoCard extends StatelessWidget {
                               children: [
                                 Text(
                                   title,
+                                  textDirection:
+                                      textDirectionFor(context, title),
+                                  textAlign: rtlAlignedStart(context, title),
                                   style: TextStyle(
                                     color: context.onSurface,
                                     fontSize: AppTypography.body,
@@ -155,7 +158,13 @@ class CredentialsBentoCard extends StatelessWidget {
                                 ),
                                 if (lines.isNotEmpty) const SizedBox(height: 2),
                                 for (final line in lines)
-                                  Text(ltrContent(context, line), style: muted),
+                                  Text(
+                                    line,
+                                    textDirection:
+                                        textDirectionFor(context, line),
+                                    textAlign: rtlAlignedStart(context, line),
+                                    style: muted,
+                                  ),
                                 if (footer != null) ...[
                                   const SizedBox(height: AppSpacing.xs),
                                   footer,

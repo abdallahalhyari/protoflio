@@ -234,7 +234,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get introEmailMe => 'تواصل معي';
 
   @override
-  String get introRoleLine => 'مهندس أول لتطبيقات Flutter وAndroid';
+  String get introRoleLine => 'مهندس أول لتطبيقات Flutter و Android';
 
   @override
   String get introWorkEligibility => 'الانتقال إلى برنو في فبراير 2027';

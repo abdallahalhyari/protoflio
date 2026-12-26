@@ -5,6 +5,7 @@ import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/experience/domain/entities/experience.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_company_action_pill.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_highlight_bullet.dart';
@@ -121,6 +122,8 @@ class CardContent extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             exp.role,
+            textDirection: textDirectionFor(context, exp.role),
+            textAlign: rtlAlignedStart(context, exp.role),
             style: TextStyle(
               color: context.onSurface.withValues(alpha: isDark ? 0.86 : 0.82),
               fontSize: AppTypography.listTitle,
@@ -151,6 +154,8 @@ class CardContent extends StatelessWidget {
                   Expanded(
                     child: Text(
                       achievement,
+                      textDirection: textDirectionFor(context, achievement),
+                      textAlign: rtlAlignedStart(context, achievement),
                       style: TextStyle(
                         color: context.onSurface,
                         fontSize: AppTypography.lead,

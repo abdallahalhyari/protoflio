@@ -6,6 +6,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
@@ -680,6 +681,7 @@ class _TraceFlowButtonState extends State<_TraceFlowButton> {
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
+                      textDirection: TextDirection.ltr,
                       children: [
                         Icon(
                           widget.isTracing
@@ -707,6 +709,7 @@ class _TraceFlowButtonState extends State<_TraceFlowButton> {
                             Icons.arrow_forward_rounded,
                             size: 11,
                             color: widget.line,
+                            textDirection: TextDirection.ltr,
                           ),
                         ),
                         Text(
@@ -965,6 +968,10 @@ class _LayerNodeCardState extends State<_LayerNodeCard> {
                     Expanded(
                       child: Text(
                         widget.step.details,
+                        textDirection:
+                            textDirectionFor(context, widget.step.details),
+                        textAlign:
+                            rtlAlignedStart(context, widget.step.details),
                         style: TextStyle(
                           fontSize: AppTypography.listTitle,
                           height: 1.62,

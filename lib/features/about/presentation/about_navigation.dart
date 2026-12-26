@@ -14,5 +14,6 @@ abstract final class AboutTabs {
 
 /// The desktop section's one name, "About & Contact": the top nav item
 /// and the page heading both use it, so they cannot drift apart.
-String aboutAndContactLabel(AppLocalizations l) =>
-    '${l.navAbout} & ${l.navContact}';
+String aboutAndContactLabel(AppLocalizations l) => l.localeName == 'ar'
+    ? '${l.navAbout} و${l.navContact}'
+    : '${l.navAbout} & ${l.navContact}';

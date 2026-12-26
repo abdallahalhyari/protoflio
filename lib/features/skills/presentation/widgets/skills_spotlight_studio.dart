@@ -704,6 +704,10 @@ class _SkillTileState extends State<_SkillTile> {
                                     children: [
                                       Text(
                                         skill.name,
+                                        textDirection: textDirectionFor(
+                                            context, skill.name),
+                                        textAlign: rtlAlignedStart(
+                                            context, skill.name),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -719,6 +723,10 @@ class _SkillTileState extends State<_SkillTile> {
                                         const SizedBox(height: 3),
                                         Text(
                                           preview,
+                                          textDirection: textDirectionFor(
+                                              context, preview),
+                                          textAlign:
+                                              rtlAlignedStart(context, preview),
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
@@ -925,6 +933,8 @@ class _SkillEvidenceDossier extends StatelessWidget {
                 header: true,
                 child: Text(
                   skill.name,
+                  textDirection: textDirectionFor(context, skill.name),
+                  textAlign: rtlAlignedStart(context, skill.name),
                   style: TextStyle(
                     fontFamily: AppTypography.headingFamily(rtl: rtl),
                     fontSize: rtl
@@ -986,7 +996,11 @@ class _SkillEvidenceDossier extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              ltrContent(context, skill.provenIn),
+                              skill.provenIn,
+                              textDirection:
+                                  textDirectionFor(context, skill.provenIn),
+                              textAlign:
+                                  rtlAlignedStart(context, skill.provenIn),
                               style: TextStyle(
                                 color: context.onSurface,
                                 fontSize: AppTypography.body,
@@ -1011,7 +1025,9 @@ class _SkillEvidenceDossier extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                ltrContent(context, skill.description),
+                skill.description,
+                textDirection: textDirectionFor(context, skill.description),
+                textAlign: rtlAlignedStart(context, skill.description),
                 style: TextStyle(
                   fontSize: AppTypography.lead,
                   height: 1.62,
