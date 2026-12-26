@@ -165,7 +165,7 @@ void main() {
       expect(find.text('01 / 03'), findsOneWidget);
 
       // Tap next button and tab into the studio so keyboard focus sits inside it.
-      await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
+      await tester.tap(find.byTooltip('Next section'));
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
 

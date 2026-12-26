@@ -226,7 +226,7 @@ class _DomainFilterBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: context.cardGlass,
         borderRadius: BorderRadius.circular(AppRadius.card),
@@ -251,7 +251,7 @@ class _DomainFilterBar extends StatelessWidget {
           ];
           if (constraints.maxWidth >= 560) {
             return Wrap(
-              spacing: 4,
+              spacing: 2,
               runSpacing: 4,
               children: pills,
             );
@@ -337,7 +337,7 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                 curve: AppMotion.easeOutSnappy,
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
+                  horizontal: 9,
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(

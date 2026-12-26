@@ -6,6 +6,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 
 /// URL slug ↔ case-study page mapping. Slugs live under `#work/<slug>`
@@ -19,6 +20,7 @@ class CaseStudyRouter {
     'eskadenia': 'ESKADENIA Software',
     'solutions': 'Solutions Now IT',
     'fais': 'Future Advanced Internet Solutions',
+    'raqibjo': 'RaqibJo',
   };
 
   static final Map<String, WidgetBuilder> _pages = {
@@ -26,6 +28,7 @@ class CaseStudyRouter {
     'eskadenia': (_) => const EskadeniaCaseStudy(),
     'solutions': (_) => const SolutionsCaseStudy(),
     'fais': (_) => const FaisCaseStudy(),
+    'raqibjo': (_) => const RaqibJoCaseStudy(),
   };
 
   /// Slug for a project. Falls back to null when the company has no

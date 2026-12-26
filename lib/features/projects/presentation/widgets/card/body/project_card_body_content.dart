@@ -23,6 +23,7 @@ class CardBodyContent extends StatelessWidget {
     required this.isHovered,
     required this.isDark,
     required this.pinFoot,
+    this.showNatRing = false,
     required this.onOpenStudy,
   });
 
@@ -31,6 +32,7 @@ class CardBodyContent extends StatelessWidget {
   final bool isDesktop;
   final bool isHovered;
   final bool isDark;
+  final bool showNatRing;
 
   /// Push the "Read case study" row to the bottom of a card that has been
   /// stretched to a grid row's height.
@@ -40,8 +42,13 @@ class CardBodyContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final name = localizedProjectName(loc, project);
-    final outcome = localizedProjectOutcome(loc, project);
+    final isNatHealth = project.company == 'NatHealth';
+    final name = isNatHealth && showNatRing
+        ? loc.projectNameNatRing
+        : localizedProjectName(loc, project);
+    final outcome = isNatHealth && showNatRing
+        ? loc.projectOutcomeNatRing
+        : localizedProjectOutcome(loc, project);
     final figure = localizedProjectFigure(loc, project);
     final caseStudySlug = CaseStudyRouter.slugForCompany(project.company);
 
@@ -117,6 +124,7 @@ class CardBodyContent extends StatelessWidget {
                 isHovered: isHovered,
                 isDesktop: isDesktop,
                 isDark: isDark,
+                solid: true,
                 onTap: onOpenStudy,
               ),
             ),

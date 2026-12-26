@@ -21,10 +21,10 @@ extension SurfaceTone on BuildContext {
   Color get glassSurface {
     final unblurred = kIsWeb || AppMedia.reduceBlur(this);
     return isDarkMode
-        ? AppColors.darkSurface.withValues(alpha: unblurred ? 0.97 : 0.78)
+        ? AppColors.darkSurface.withValues(alpha: unblurred ? 1.0 : 0.92)
         : Theme.of(this)
             .scaffoldBackgroundColor
-            .withValues(alpha: unblurred ? 0.97 : 0.92);
+            .withValues(alpha: unblurred ? 1.0 : 0.96);
   }
 
   /// Slightly denser glass — used for raised toggles (theme puck,
@@ -138,9 +138,12 @@ extension SurfaceTone on BuildContext {
   Color glowSecondary(Color accent) =>
       accent.withValues(alpha: isDarkMode ? 0.6 : 0.4);
 
-  Color get dockSurface => isDarkMode
-      ? AppColors.darkCanvas.withValues(alpha: 0.91)
-      : Colors.white.withValues(alpha: 0.94);
+  Color get dockSurface {
+    final unblurred = kIsWeb || AppMedia.reduceBlur(this);
+    return isDarkMode
+        ? AppColors.darkCanvas.withValues(alpha: unblurred ? 1.0 : 0.98)
+        : Colors.white.withValues(alpha: unblurred ? 1.0 : 0.98);
+  }
 
   Color get dockBorder => glassBorder;
 

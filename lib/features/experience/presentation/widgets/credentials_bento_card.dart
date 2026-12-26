@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/directional_icon.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -102,6 +106,7 @@ class CredentialsBentoCard extends StatelessWidget {
                   required IconData icon,
                   required Color iconColor,
                   bool isLast = false,
+                  Widget? footer,
                 }) =>
                     Container(
                       padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
@@ -151,6 +156,10 @@ class CredentialsBentoCard extends StatelessWidget {
                                 if (lines.isNotEmpty) const SizedBox(height: 2),
                                 for (final line in lines)
                                   Text(ltrContent(context, line), style: muted),
+                                if (footer != null) ...[
+                                  const SizedBox(height: AppSpacing.xs),
+                                  footer,
+                                ],
                               ],
                             ),
                           ),
@@ -198,6 +207,12 @@ class CredentialsBentoCard extends StatelessWidget {
                             icon: Icons.school_rounded,
                             iconColor: accentMark,
                             isLast: i == education.length - 1,
+                            footer:
+                                education[i].institution.contains('Al-Hussein')
+                                    ? _RaqibJoEducationLink(
+                                        label: l10n.raqibEduAction,
+                                      )
+                                    : null,
                           ),
                         const SizedBox(height: AppSpacing.sm),
                         DetailDisclosure(
@@ -238,5 +253,69 @@ class CredentialsBentoCard extends StatelessWidget {
     final i = cert.lastIndexOf(' — ');
     if (i < 0) return entry(cert, const []);
     return entry(cert.substring(0, i), [cert.substring(i + 3)]);
+  }
+}
+
+class _RaqibJoEducationLink extends StatelessWidget {
+  const _RaqibJoEducationLink({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final accent = context.adaptiveAccentText(context.accentText);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const Key('edu_raqibjo_link'),
+          onTap: () {
+            SoundService.instance.playClick();
+            Analytics.event('education_capstone_click', params: {
+              'study': 'raqibjo',
+            });
+            CaseStudyRouter.push(context, 'raqibjo');
+          },
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 36),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: accent.withValues(alpha: isDark ? 0.12 : 0.08),
+                borderRadius: BorderRadius.circular(AppRadius.control),
+                border: Border.all(
+                  color: accent.withValues(alpha: isDark ? 0.34 : 0.26),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.menu_book_rounded, size: 14, color: accent),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: AppTypography.caption,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  DirIcon(Icons.arrow_forward_rounded, size: 14, color: accent),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

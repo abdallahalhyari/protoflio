@@ -50,35 +50,43 @@ class CredentialSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reach = _Reach(
-      isDesktop: isDesktop,
-      onSendEmail: onSendEmail,
-      onCopyEmail: onCopyEmail,
-      copied: copied,
-      animateCheck: animateCheck,
-      onOpenUrl: onOpenUrl,
-      onOpenCv: onOpenCv,
-      entranceVisible: entranceVisible,
-    );
-    final holder = StaggeredEntrance(
-      isVisible: entranceVisible,
-      delayMs: part == CredentialSheetPart.holder ? 0 : 90,
-      child: _Holder(isDesktop: isDesktop, onOpenUrl: onOpenUrl),
-    );
-    if (part == CredentialSheetPart.holder) return holder;
-    if (part == CredentialSheetPart.reach) return reach;
-
     return LayoutBuilder(builder: (context, constraints) {
-      if (isDesktop &&
+      final wideDesktop = isDesktop &&
           constraints.maxWidth >= 760 &&
-          MediaQuery.textScalerOf(context).scale(16) <= 22) {
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(flex: 3, child: reach),
-            const SizedBox(width: AppSpacing.xl),
-            Expanded(flex: 2, child: holder),
-          ],
+          MediaQuery.textScalerOf(context).scale(16) <= 22;
+      final reachWidth = wideDesktop
+          ? (constraints.maxWidth - AppSpacing.xl) * (3 / 5)
+          : constraints.maxWidth;
+      final reach = _Reach(
+        isDesktop: isDesktop,
+        availableWidth: reachWidth,
+        stretchToColumn: wideDesktop && part == CredentialSheetPart.full,
+        onSendEmail: onSendEmail,
+        onCopyEmail: onCopyEmail,
+        copied: copied,
+        animateCheck: animateCheck,
+        onOpenUrl: onOpenUrl,
+        onOpenCv: onOpenCv,
+        entranceVisible: entranceVisible,
+      );
+      final holder = StaggeredEntrance(
+        isVisible: entranceVisible,
+        delayMs: part == CredentialSheetPart.holder ? 0 : 90,
+        child: _Holder(isDesktop: isDesktop, onOpenUrl: onOpenUrl),
+      );
+      if (part == CredentialSheetPart.holder) return holder;
+      if (part == CredentialSheetPart.reach) return reach;
+
+      if (wideDesktop) {
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(flex: 3, child: reach),
+              const SizedBox(width: AppSpacing.xl),
+              Expanded(flex: 2, child: holder),
+            ],
+          ),
         );
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -98,6 +106,8 @@ class _Reach extends StatelessWidget {
     required this.copied,
     required this.animateCheck,
     required this.isDesktop,
+    required this.availableWidth,
+    this.stretchToColumn = false,
     required this.onSendEmail,
     required this.onCopyEmail,
     required this.onOpenUrl,
@@ -106,6 +116,8 @@ class _Reach extends StatelessWidget {
   });
 
   final bool isDesktop;
+  final double availableWidth;
+  final bool stretchToColumn;
   final VoidCallback onSendEmail;
   final VoidCallback onCopyEmail;
   final bool copied;
@@ -147,55 +159,55 @@ class _Reach extends StatelessWidget {
       ),
     );
 
+    final showSeal = availableWidth >= 280 &&
+        MediaQuery.textScalerOf(context).scale(16) <= 22;
+
     return ContactDispatchCard(
       copied: copied,
       padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: stretchToColumn
+            ? MainAxisAlignment.spaceBetween
+            : MainAxisAlignment.start,
         children: [
           StaggeredEntrance(
             isVisible: entranceVisible,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final showSeal = constraints.maxWidth >= 280 &&
-                        MediaQuery.textScalerOf(context).scale(16) <= 22;
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: Semantics(
-                            header: true,
-                            child: Text(
-                              l10n.contactHeaderTitle,
-                              style: TextStyle(
-                                fontFamily:
-                                    AppTypography.headingFamily(rtl: rtl),
-                                fontSize: headingSize,
-                                fontWeight:
-                                    rtl ? FontWeight.w500 : FontWeight.w400,
-                                letterSpacing: 0,
-                                height: rtl ? 1.2 : 1.12,
-                                color: context.onSurface,
-                              ),
-                            ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.contactHeaderTitle,
+                          style: TextStyle(
+                            fontFamily: AppTypography.headingFamily(rtl: rtl),
+                            fontSize: headingSize,
+                            fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+                            letterSpacing: 0,
+                            height: rtl ? 1.2 : 1.12,
+                            color: context.onSurface,
                           ),
                         ),
-                        if (showSeal) ...[
-                          const SizedBox(width: AppSpacing.md),
-                          ContactlessChipEmblem(
-                            copied: copied,
-                            size: isDesktop ? 44 : 40,
-                          ),
-                        ],
-                      ],
-                    );
-                  },
+                      ),
+                    ),
+                    if (showSeal) ...[
+                      const SizedBox(width: AppSpacing.md),
+                      ContactlessChipEmblem(
+                        copied: copied,
+                        size: isDesktop ? 44 : 40,
+                      ),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: AppSpacing.smd),
                 _EmailAddress(
                   isDesktop: isDesktop,
+                  availableWidth: availableWidth -
+                      (isDesktop ? AppSpacing.lg * 2 : AppSpacing.md * 2),
                   copied: copied,
                   animateCheck: animateCheck,
                   onCopy: onCopyEmail,
@@ -472,12 +484,14 @@ class _Reach extends StatelessWidget {
 class _EmailAddress extends StatelessWidget {
   const _EmailAddress({
     required this.isDesktop,
+    required this.availableWidth,
     required this.copied,
     required this.animateCheck,
     required this.onCopy,
   });
 
   final bool isDesktop;
+  final double availableWidth;
   final bool copied;
   final bool animateCheck;
   final VoidCallback onCopy;
@@ -505,94 +519,91 @@ class _EmailAddress extends StatelessWidget {
             child: icon,
           )
         : icon;
-    return LayoutBuilder(builder: (context, constraints) {
-      final width = constraints.maxWidth;
-      final largeText = MediaQuery.textScalerOf(context).scale(16) > 18;
-      final compact = width < 600 && !largeText;
-      final fontSize = isDesktop && width >= 540
-          ? AppTypography.heading
-          : width < 330
-              ? AppTypography.lead
-              : AppTypography.title;
-      final address = SelectableText(
-        ltrAlways(context, ProfileLinks.email),
-        style: TextStyle(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.2,
-          color: context.onSurface,
+    final width = availableWidth;
+    final largeText = MediaQuery.textScalerOf(context).scale(16) > 18;
+    final compact = width < 600 && !largeText;
+    final fontSize = isDesktop && width >= 540
+        ? AppTypography.heading
+        : width < 330
+            ? AppTypography.lead
+            : AppTypography.title;
+    final address = SelectableText(
+      ltrAlways(context, ProfileLinks.email),
+      style: TextStyle(
+        fontSize: fontSize,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+        color: context.onSurface,
+      ),
+    );
+    if (compact) {
+      return Row(children: [
+        Flexible(child: address),
+        const SizedBox(width: AppSpacing.sm),
+        TactilePressWrapper(
+          child: IconButton(
+            tooltip: copied ? l.contactCopied : l.contactCopyAddressBtn,
+            onPressed: onCopy,
+            style: IconButton.styleFrom(
+              minimumSize: const Size.square(48),
+              visualDensity: VisualDensity.standard,
+              foregroundColor: color,
+              backgroundColor: context.tonalSurface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
+              side: BorderSide(
+                color: copied
+                    ? context.statusPositive.withValues(alpha: 0.50)
+                    : context.glassBorder,
+              ),
+            ),
+            icon: feedback,
+          ),
         ),
-      );
-      if (compact) {
-        return Row(children: [
-          Flexible(child: address),
-          const SizedBox(width: AppSpacing.sm),
-          TactilePressWrapper(
-            child: IconButton(
-              tooltip: copied ? l.contactCopied : l.contactCopyAddressBtn,
-              onPressed: onCopy,
-              style: IconButton.styleFrom(
-                minimumSize: const Size.square(48),
-                visualDensity: VisualDensity.standard,
-                foregroundColor: color,
-                backgroundColor: context.tonalSurface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                ),
-                side: BorderSide(
-                  color: copied
-                      ? context.statusPositive.withValues(alpha: 0.50)
-                      : context.glassBorder,
-                ),
-              ),
-              icon: feedback,
+      ]);
+    }
+    return Wrap(
+      spacing: AppSpacing.smd,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        address,
+        TactilePressWrapper(
+          child: OutlinedButton.icon(
+            onPressed: onCopy,
+            icon: feedback,
+            label: IndexedStack(
+              alignment: AlignmentDirectional.centerStart,
+              index: copied ? 1 : 0,
+              children: [
+                Text(l.contactCopyAddressBtn),
+                Text(l.contactCopied),
+              ],
             ),
-          ),
-        ]);
-      }
-      return Wrap(
-        spacing: AppSpacing.smd,
-        runSpacing: AppSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          address,
-          TactilePressWrapper(
-            child: OutlinedButton.icon(
-              onPressed: onCopy,
-              icon: feedback,
-              label: IndexedStack(
-                alignment: AlignmentDirectional.centerStart,
-                index: copied ? 1 : 0,
-                children: [
-                  Text(l.contactCopyAddressBtn),
-                  Text(l.contactCopied),
-                ],
+            style: OutlinedButton.styleFrom(
+              foregroundColor: color,
+              backgroundColor: context.tonalSurface,
+              minimumSize: const Size(0, 44),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              visualDensity: VisualDensity.standard,
+              side: BorderSide(
+                color: copied
+                    ? context.statusPositive.withValues(alpha: 0.50)
+                    : context.glassBorder,
               ),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: color,
-                backgroundColor: context.tonalSurface,
-                minimumSize: const Size(0, 44),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                visualDensity: VisualDensity.standard,
-                side: BorderSide(
-                  color: copied
-                      ? context.statusPositive.withValues(alpha: 0.50)
-                      : context.glassBorder,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: AppTypography.body,
-                  fontWeight: FontWeight.w600,
-                ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
+              textStyle: const TextStyle(
+                fontSize: AppTypography.body,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-        ],
-      );
-    });
+        ),
+      ],
+    );
   }
 }
 

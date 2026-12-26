@@ -26,6 +26,8 @@ STUDIES = {
                   'Shared Flutter design system and hardware-accelerated video stories'),
     'fais': ('M-Commerce & Media-Streaming Clients', None,
              'Checkout that is safe to retry, and streaming that keeps playing'),
+    'raqibjo': ('RaqibJo — Android Family Safety', None,
+                'Foreground GPS tracking, geofence boundary alerts and SOS WebRTC'),
 }
 DISPLAY = 'fonts/Tenada.ttf'  # the name only, as on the site's cover
 SANS = 'fonts/ReadexPro.ttf'     # everything else (variable weight)
@@ -184,6 +186,8 @@ SUMMARIES = {
                  'shared Flutter design system and background media isolates.',
     'fais': 'Safer checkout retries helped more shoppers complete orders and '
             'reduced support tickets. Playback diagnostics helped resolve buffering during live streams.',
+    'raqibjo': 'Native Android graduation project pairing foreground GPS tracking, '
+               'safety-radius boundary alerts, one-tap SOS pushes and WebRTC family calls.',
 }
 
 PAGE = """<!DOCTYPE html>

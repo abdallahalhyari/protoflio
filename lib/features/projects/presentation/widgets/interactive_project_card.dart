@@ -38,6 +38,7 @@ class InteractiveProjectCard extends StatefulWidget {
 class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   bool _isHovered = false;
   bool _isFocused = false;
+  bool _showNatRing = false;
 
   void _openStudy() {
     SoundService.instance.playClick();
@@ -69,6 +70,11 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
             isDesktop: widget.isDesktop,
             isDark: isDark,
             caseStudySlug: caseStudySlug,
+            showNatRing: _showNatRing,
+            onToggleNatRing:
+                !widget.isDesktop && widget.project.company == 'NatHealth'
+                    ? (ring) => setState(() => _showNatRing = ring)
+                    : null,
           )
         : CardFallbackPlaceholder(
             project: widget.project,
@@ -85,6 +91,7 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
       isHovered: isActive,
       isDark: isDark,
       pinFoot: pinFoot,
+      showNatRing: _showNatRing,
       onOpenStudy: _openStudy,
     );
 

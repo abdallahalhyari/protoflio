@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -114,13 +116,20 @@ class _IntroPageState extends State<IntroPage>
               ),
             ],
           )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              statement,
-              const SizedBox(height: AppSpacing.lg),
-              ProfileFacts(reveal: _reveal),
-            ],
+        : ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: widget.isContinuousMobile && size.height >= 580
+                  ? math.max(0.0, size.height - 150)
+                  : 0.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                statement,
+                const SizedBox(height: AppSpacing.lg),
+                ProfileFacts(reveal: _reveal),
+              ],
+            ),
           );
 
     return ScrollableAppScreenShell(

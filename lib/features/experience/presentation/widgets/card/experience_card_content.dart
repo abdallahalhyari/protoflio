@@ -8,7 +8,7 @@ import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_company_action_pill.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_highlight_bullet.dart';
-import 'package:profile/shared/widgets/editorial_chip.dart';
+import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 
 class CardContent extends StatelessWidget {
@@ -165,19 +165,7 @@ class CardContent extends StatelessWidget {
           ],
           if (stack.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm + 2),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final tech in stack)
-                  EditorialChip(
-                    label: tech,
-                    tone: ChipTone.neutral,
-                    variant: ChipVariant.outline,
-                    dense: true,
-                  ),
-              ],
-            ),
+            WorkTechSpecStrip(tags: stack),
           ],
           if (resolveCaseStudyProofs(exp.company).isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm + 2),

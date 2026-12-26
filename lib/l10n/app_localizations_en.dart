@@ -108,16 +108,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keyboardHintTitle => 'Keyboard shortcuts';
 
   @override
-  String get keyboardHintDigits => '1–7   jump to section';
+  String get keyboardHintDigits => '1–7   Jump to section';
 
   @override
   String get keyboardHintArrows => 'Previous or next page';
 
   @override
-  String get keyboardHintHome => 'Home  first page';
+  String get keyboardHintHome => 'Home   First page';
 
   @override
-  String get keyboardHintEnd => 'End   last page';
+  String get keyboardHintEnd => 'End   Last page';
 
   @override
   String get closeTooltip => 'Close';
@@ -1122,7 +1122,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workLiveDemoBadge => 'LIVE';
 
   @override
-  String get workHeaderSubtitle => 'Four case studies and a live demo';
+  String get workHeaderSubtitle =>
+      'Commercial case studies, live demo and capstone';
 
   @override
   String get studyDiscussProject => 'Discuss a similar project';
@@ -1153,4 +1154,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillProvenInLabel => 'Proven in';
+
+  @override
+  String get raqibEyebrow => 'Android Graduation Project';
+
+  @override
+  String get raqibUniversity => 'Al-Hussein Bin Talal University · 2021';
+
+  @override
+  String get raqibTitle => 'RaqibJo';
+
+  @override
+  String get raqibDesc =>
+      'Child-safety and parental control app pairing live foreground GPS tracking, safety-radius geofence alerts, one-tap SOS pushes and family chat/video.';
+
+  @override
+  String get raqibFrameBadge => 'CAPSTONE';
+
+  @override
+  String get raqibEduAction => 'Read RaqibJo graduation case study';
+
+  @override
+  String get studyRaqibIntro =>
+      'I built an Android family safety and parental control app for live child tracking, boundary alerts, SOS help requests and real-time family communication.';
+
+  @override
+  String get studyRaqibChallenge =>
+      'Child devices needed continuous foreground location updates without losing connection to guardians when safety boundaries are crossed or help is triggered.';
+
+  @override
+  String get studyRaqibBuilt =>
+      'I engineered a foreground location service, safety-radius map monitor, one-tap SOS notification pipeline, group chat and WebRTC video calling.';
+
+  @override
+  String get studyRaqibResult =>
+      'Delivered an end-to-end Android capstone uniting real-time Firebase state sync, perimeter alerts and emergency messaging across parent and child devices.';
+
+  @override
+  String get studyRaqibOutcome1 =>
+      'End-to-end parent and child role pairing persisted across Firebase Authentication, Cloud Firestore and Firebase Realtime Database.';
+
+  @override
+  String get studyRaqibOutcome2 =>
+      'Continuous foreground GPS updates rendered on Google Maps with configurable safety-radius overlays and automated boundary alerts.';
+
+  @override
+  String get studyRaqibOutcome3 =>
+      'Direct one-tap SOS alerts, group chat rooms with photo sharing and PeerJS WebRTC audio/video calling built in native Android Java.';
+
+  @override
+  String get workBandClientEyebrow => '01 · Client systems';
+
+  @override
+  String get workBandIndependentEyebrow => '02 · Live prototype & capstone';
+
+  @override
+  String get workSwitchHealthGate => 'Show E-Health Gate NFC preview';
+
+  @override
+  String get workSwitchNatRing => 'Show NatRing wearable preview';
+
+  @override
+  String get projectNameNatRing => 'NatRing smart-ring companion';
+
+  @override
+  String get projectOutcomeNatRing =>
+      'BLE biometric telemetry, continuous ECG waveforms, sleep hypnograms and 3D badges on unified TelemetryBloc pipelines.';
+
+  @override
+  String get raqibPreviewHeader => 'Safety architecture & telemetry';
 }

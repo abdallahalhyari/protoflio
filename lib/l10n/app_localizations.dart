@@ -280,7 +280,7 @@ abstract class AppLocalizations {
   /// No description provided for @keyboardHintDigits.
   ///
   /// In en, this message translates to:
-  /// **'1–7   jump to section'**
+  /// **'1–7   Jump to section'**
   String get keyboardHintDigits;
 
   /// No description provided for @keyboardHintArrows.
@@ -292,13 +292,13 @@ abstract class AppLocalizations {
   /// No description provided for @keyboardHintHome.
   ///
   /// In en, this message translates to:
-  /// **'Home  first page'**
+  /// **'Home   First page'**
   String get keyboardHintHome;
 
   /// No description provided for @keyboardHintEnd.
   ///
   /// In en, this message translates to:
-  /// **'End   last page'**
+  /// **'End   Last page'**
   String get keyboardHintEnd;
 
   /// No description provided for @closeTooltip.
@@ -2074,7 +2074,7 @@ abstract class AppLocalizations {
   /// No description provided for @workHeaderSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Four case studies and a live demo'**
+  /// **'Commercial case studies, live demo and capstone'**
   String get workHeaderSubtitle;
 
   /// No description provided for @studyDiscussProject.
@@ -2136,6 +2136,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proven in'**
   String get skillProvenInLabel;
+
+  /// No description provided for @raqibEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Graduation Project'**
+  String get raqibEyebrow;
+
+  /// No description provided for @raqibUniversity.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Hussein Bin Talal University · 2021'**
+  String get raqibUniversity;
+
+  /// No description provided for @raqibTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RaqibJo'**
+  String get raqibTitle;
+
+  /// No description provided for @raqibDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Child-safety and parental control app pairing live foreground GPS tracking, safety-radius geofence alerts, one-tap SOS pushes and family chat/video.'**
+  String get raqibDesc;
+
+  /// No description provided for @raqibFrameBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'CAPSTONE'**
+  String get raqibFrameBadge;
+
+  /// No description provided for @raqibEduAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Read RaqibJo graduation case study'**
+  String get raqibEduAction;
+
+  /// No description provided for @studyRaqibIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I built an Android family safety and parental control app for live child tracking, boundary alerts, SOS help requests and real-time family communication.'**
+  String get studyRaqibIntro;
+
+  /// No description provided for @studyRaqibChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child devices needed continuous foreground location updates without losing connection to guardians when safety boundaries are crossed or help is triggered.'**
+  String get studyRaqibChallenge;
+
+  /// No description provided for @studyRaqibBuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'I engineered a foreground location service, safety-radius map monitor, one-tap SOS notification pipeline, group chat and WebRTC video calling.'**
+  String get studyRaqibBuilt;
+
+  /// No description provided for @studyRaqibResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered an end-to-end Android capstone uniting real-time Firebase state sync, perimeter alerts and emergency messaging across parent and child devices.'**
+  String get studyRaqibResult;
+
+  /// No description provided for @studyRaqibOutcome1.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end parent and child role pairing persisted across Firebase Authentication, Cloud Firestore and Firebase Realtime Database.'**
+  String get studyRaqibOutcome1;
+
+  /// No description provided for @studyRaqibOutcome2.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous foreground GPS updates rendered on Google Maps with configurable safety-radius overlays and automated boundary alerts.'**
+  String get studyRaqibOutcome2;
+
+  /// No description provided for @studyRaqibOutcome3.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct one-tap SOS alerts, group chat rooms with photo sharing and PeerJS WebRTC audio/video calling built in native Android Java.'**
+  String get studyRaqibOutcome3;
+
+  /// No description provided for @workBandClientEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'01 · Client systems'**
+  String get workBandClientEyebrow;
+
+  /// No description provided for @workBandIndependentEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'02 · Live prototype & capstone'**
+  String get workBandIndependentEyebrow;
+
+  /// No description provided for @workSwitchHealthGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Show E-Health Gate NFC preview'**
+  String get workSwitchHealthGate;
+
+  /// No description provided for @workSwitchNatRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Show NatRing wearable preview'**
+  String get workSwitchNatRing;
+
+  /// No description provided for @projectNameNatRing.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing smart-ring companion'**
+  String get projectNameNatRing;
+
+  /// No description provided for @projectOutcomeNatRing.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE biometric telemetry, continuous ECG waveforms, sleep hypnograms and 3D badges on unified TelemetryBloc pipelines.'**
+  String get projectOutcomeNatRing;
+
+  /// No description provided for @raqibPreviewHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety architecture & telemetry'**
+  String get raqibPreviewHeader;
 }
 
 class _AppLocalizationsDelegate

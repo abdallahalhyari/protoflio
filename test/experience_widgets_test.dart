@@ -44,10 +44,15 @@ void main() {
       expect(find.text('Certifications'), findsOneWidget);
       expect(find.textContaining('Al-Hussein Bin Talal University'),
           findsOneWidget);
+      expect(find.byKey(const Key('edu_raqibjo_link')), findsOneWidget);
       expect(find.textContaining('Udemy'), findsNothing);
       await tester.tap(find.text('Certifications'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Udemy'), findsWidgets);
+
+      await tester.tap(find.byKey(const Key('edu_raqibjo_link')));
+      await tester.pumpAndSettle();
+      expect(find.text('RaqibJo case study'), findsOneWidget);
     });
 
     testWidgets('AnimatedExperienceNode renders experience card content',

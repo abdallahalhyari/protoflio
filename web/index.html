@@ -50,8 +50,6 @@
 
   <!-- Start the loader early, and run it after the handoff hooks are ready. -->
   <script src="flutter_bootstrap.js" defer fetchpriority="high"></script>
-  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/ReadexPro.ttf" as="font" type="font/ttf" crossorigin>
   <!-- Keep speculative WASM downloads off the CanvasKit fallback path.
        These are hints only. Flutter still chooses the actual renderer. -->
   <template id="skwasm-hints">
@@ -86,6 +84,7 @@
     // the engine asks for them.
     (function () {
       var fonts = [
+        "assets/fonts/InstrumentSerif-Regular.ttf",
         "assets/fonts/ReadexPro.ttf",
         "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2"
       ];
@@ -147,7 +146,8 @@
           {"@id": "https://alhyari.web.app/work/nathealth/"},
           {"@id": "https://alhyari.web.app/work/eskadenia/"},
           {"@id": "https://alhyari.web.app/work/solutions/"},
-          {"@id": "https://alhyari.web.app/work/fais/"}
+          {"@id": "https://alhyari.web.app/work/fais/"},
+          {"@id": "https://alhyari.web.app/work/raqibjo/"}
         ]
       },
       {
@@ -687,6 +687,13 @@
         <p><strong>Role:</strong> Mobile developer (Future Advanced Internet Solutions)</p>
         <p><strong>Technologies:</strong> Flutter, Android (Java/Kotlin), REST APIs, SQL, Media Streaming.</p>
         <p><strong>Outcome:</strong> Improved checkout funnel completion, reduced abandonment, resolved live streaming buffering issues via telemetry-driven diagnostics.</p>
+      </article>
+
+      <article id="case-study-raqibjo">
+        <h3><a href="work/raqibjo/">RaqibJo — Android Graduation Project case study</a></h3>
+        <p><strong>Role:</strong> Android Developer (B.Sc. Software Engineering Graduation Project, Al-Hussein Bin Talal University, 2021)</p>
+        <p><strong>Technologies:</strong> Android (Java), FusedLocationProvider, Google Maps SDK, Firebase Auth, Cloud Firestore, Realtime Database, FCM, PeerJS WebRTC.</p>
+        <p><strong>Outcome:</strong> End-to-end child safety and parental monitoring app combining foreground GPS tracking, safety-radius alerts, one-tap SOS pushes and family chat/video.</p>
       </article>
 
       <article id="demo-jordan-erp">

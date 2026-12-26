@@ -15,10 +15,16 @@ Widget _wrap() {
       BlocProvider<ThemeBloc>(create: (_) => ThemeBloc()),
       BlocProvider<LocaleBloc>(create: (_) => LocaleBloc()),
     ],
-    child: const MaterialApp(
+    child: MaterialApp(
+      shortcuts: <ShortcutActivator, Intent>{
+        ...WidgetsApp.defaultShortcuts,
+        const SingleActivator(LogicalKeyboardKey.enter): const ActivateIntent(),
+        const SingleActivator(LogicalKeyboardKey.numpadEnter):
+            const ActivateIntent(),
+      },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: HomeScreen(),
+      home: const HomeScreen(),
     ),
   );
 }
@@ -95,5 +101,52 @@ void main() {
     expect(_folioIndex(tester), 5);
 
     // tearDown registered above resets view state
+  });
+
+  testWidgets('Space on focused theme toggle does not flip page section',
+      (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(1400, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(_wrap());
+    for (int i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(_folioIndex(tester), 1);
+
+    final themeBtn = find.byIcon(Icons.dark_mode_rounded);
+    expect(themeBtn, findsOneWidget);
+    Focus.of(tester.element(themeBtn)).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    for (int i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(_folioIndex(tester), 1);
+    expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+  });
+
+  testWidgets('Enter on focused Work nav item jumps to Work (page 2)',
+      (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(1400, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(_wrap());
+    for (int i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(_folioIndex(tester), 1);
+
+    final workNav = find.text('Work');
+    expect(workNav, findsOneWidget);
+    Focus.of(tester.element(workNav)).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    for (int i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(_folioIndex(tester), 2);
   });
 }

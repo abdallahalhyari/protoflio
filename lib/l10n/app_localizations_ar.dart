@@ -1118,7 +1118,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get workLiveDemoBadge => 'مباشر';
 
   @override
-  String get workHeaderSubtitle => 'أربع دراسات حالة وتجربة تفاعلية';
+  String get workHeaderSubtitle => 'دراسات حالة وتجربة تفاعلية ومشروع تخرّج';
 
   @override
   String get studyDiscussProject => 'ناقش مشروعاً مشابهاً';
@@ -1149,4 +1149,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skillProvenInLabel => 'مُطبّق في';
+
+  @override
+  String get raqibEyebrow => 'مشروع تخرّج Android';
+
+  @override
+  String get raqibUniversity => 'جامعة الحسين بن طلال · 2021';
+
+  @override
+  String get raqibTitle => 'رقيب جو (RaqibJo)';
+
+  @override
+  String get raqibDesc =>
+      'تطبيق أمان عائلي ورقابة أبوية لنظام Android يجمع تتبّع GPS لحظي، وتنبيهات الخروج عن النطاق الآمن، واستغاثة SOS بضغطة واحدة مع المحادثة والفيديو.';
+
+  @override
+  String get raqibFrameBadge => 'مشروع تخرّج';
+
+  @override
+  String get raqibEduAction => 'اقرأ دراسة حالة مشروع التخرّج RaqibJo';
+
+  @override
+  String get studyRaqibIntro =>
+      'بنيتُ تطبيق Android للأمان العائلي والرقابة الأبوية لتتبّع موقع الطفل لحظياً، والتنبيه عند تجاوز النطاق الآمن، وإرسال استغاثة SOS فورية مع تواصل عائلي مباشر.';
+
+  @override
+  String get studyRaqibChallenge =>
+      'احتاجت أجهزة الأطفال إلى تحديث مستمر للموقع في الواجهة الأمامية مع إشعار الأهل فوراً عند تجاوز النطاق الآمن أو طلب المساعدة.';
+
+  @override
+  String get studyRaqibBuilt =>
+      'صمّمتُ خدمة موقع مستمرة في الواجهة الأمامية، ومراقبة نطاق الأمان على الخريطة، وإرسال تنبيهات SOS عبر FCM، مع محادثة ومكالمات فيديو WebRTC.';
+
+  @override
+  String get studyRaqibResult =>
+      'أنجزتُ مشروع تخرّج متكامل يوحّد مزامنة Firebase اللحظية ومراقبة النطاق الآمن ورسائل الطوارئ بين أجهزة الأهل والأبناء.';
+
+  @override
+  String get studyRaqibOutcome1 =>
+      'ربط حسابات الأهل والأبناء بصلاحيات منفصلة عبر Firebase Authentication وCloud Firestore وFirebase Realtime Database.';
+
+  @override
+  String get studyRaqibOutcome2 =>
+      'تحديثات GPS مستمرة في خدمة أمامية مع عرض الخريطة ونطاق أمان قابل للتحديد وتنبيه تلقائي عند تجاوزه.';
+
+  @override
+  String get studyRaqibOutcome3 =>
+      'إشعارات استغاثة SOS بضغطة واحدة وغرف محادثة عائلية ومكالمات صوتية ومرئية عبر PeerJS WebRTC بلغة Java الأصلية.';
+
+  @override
+  String get workBandClientEyebrow => '01 · أنظمة إنتاجية للشركات';
+
+  @override
+  String get workBandIndependentEyebrow => '02 · نموذج تفاعلي ومشروع تخرّج';
+
+  @override
+  String get workSwitchHealthGate => 'عرض معاينة E-Health Gate لتقنية NFC';
+
+  @override
+  String get workSwitchNatRing => 'عرض معاينة الخاتم الذكي NatRing';
+
+  @override
+  String get projectNameNatRing => 'تطبيق الخاتم الذكي NatRing';
+
+  @override
+  String get projectOutcomeNatRing =>
+      'قياس حيوي مستمر عبر BLE ومخطط ECG حي وتتبع النوم وشارات ثلاثية الأبعاد على بنية TelemetryBloc.';
+
+  @override
+  String get raqibPreviewHeader => 'بنية الأمان والقياس اللحظي';
 }

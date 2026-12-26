@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/experience/presentation/bloc/experience_timeline_bloc.dart';
@@ -69,10 +71,11 @@ class ExperienceContinuousMobileList extends StatelessWidget {
   }
 }
 
-/// Desktop: the timeline beside the academic and certification card. The
-/// outer [ScrollableAppScreenShell] scrolls the full viewport so wheel events
-/// anywhere on the screen move smoothly.
-class ExperienceDesktopGrid extends StatelessWidget {
+/// Desktop: the timeline beside the sticky academic and certification card.
+/// As the outer viewport scrolls past long experience timelines, the right
+/// card follows smoothly down to the bottom of the timeline spine so the
+/// right half of the desktop grid never sits empty.
+class ExperienceDesktopGrid extends StatefulWidget {
   final ExperienceTimelineState state;
   final Function(int) onSelect;
 
@@ -83,31 +86,112 @@ class ExperienceDesktopGrid extends StatelessWidget {
   });
 
   @override
+  State<ExperienceDesktopGrid> createState() => _ExperienceDesktopGridState();
+}
+
+class _ExperienceDesktopGridState extends State<ExperienceDesktopGrid> {
+  final GlobalKey _timelineColKey = GlobalKey();
+  final GlobalKey _sideCardKey = GlobalKey();
+  final ValueNotifier<double> _stickyOffset = ValueNotifier<double>(0.0);
+  ScrollPosition? _position;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final nextPos = Scrollable.maybeOf(context)?.position;
+    if (nextPos != _position) {
+      _position?.removeListener(_updateSticky);
+      _position = nextPos;
+      _position?.addListener(_updateSticky);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateSticky();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant ExperienceDesktopGrid oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateSticky();
+    });
+  }
+
+  void _updateSticky() {
+    final pos = _position;
+    if (pos == null || !pos.hasPixels || !mounted) {
+      if (_stickyOffset.value != 0.0) _stickyOffset.value = 0.0;
+      return;
+    }
+    final timelineBox =
+        _timelineColKey.currentContext?.findRenderObject() as RenderBox?;
+    final cardBox =
+        _sideCardKey.currentContext?.findRenderObject() as RenderBox?;
+    if (timelineBox == null ||
+        cardBox == null ||
+        !timelineBox.hasSize ||
+        !cardBox.hasSize) {
+      return;
+    }
+    final maxTravel =
+        math.max(0.0, timelineBox.size.height - cardBox.size.height);
+    if (maxTravel <= 0.0) {
+      if (_stickyOffset.value != 0.0) _stickyOffset.value = 0.0;
+      return;
+    }
+    // Begin tracking once the top ExperienceHeader scrolls out under TopNav.
+    final nextOffset = (pos.pixels - 120.0).clamp(0.0, maxTravel);
+    if ((nextOffset - _stickyOffset.value).abs() >= 0.5) {
+      _stickyOffset.value = nextOffset;
+    }
+  }
+
+  @override
+  void dispose() {
+    _position?.removeListener(_updateSticky);
+    _stickyOffset.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           flex: 7,
-          child: StaggeredEntrance(
-            isVisible: state.isVisible,
-            child: _Timeline(
-              key: const Key('experience_chronology'),
-              state: state,
-              onSelect: onSelect,
-              isDesktop: true,
+          child: KeyedSubtree(
+            key: _timelineColKey,
+            child: StaggeredEntrance(
+              isVisible: widget.state.isVisible,
+              child: _Timeline(
+                key: const Key('experience_chronology'),
+                state: widget.state,
+                onSelect: widget.onSelect,
+                isDesktop: true,
+              ),
             ),
           ),
         ),
         const SizedBox(width: AppSpacing.xl),
         Expanded(
           flex: 4,
-          child: StaggeredEntrance(
-            isVisible: state.isVisible,
-            delayMs: 60,
-            child: CredentialsBentoCard(
-              isVisible: state.isVisible,
-              isDesktop: true,
+          child: ValueListenableBuilder<double>(
+            valueListenable: _stickyOffset,
+            builder: (context, dy, child) => Transform.translate(
+              offset: Offset(0, dy),
+              child: child,
+            ),
+            child: KeyedSubtree(
+              key: _sideCardKey,
+              child: StaggeredEntrance(
+                isVisible: widget.state.isVisible,
+                delayMs: 60,
+                child: CredentialsBentoCard(
+                  isVisible: widget.state.isVisible,
+                  isDesktop: true,
+                ),
+              ),
             ),
           ),
         ),

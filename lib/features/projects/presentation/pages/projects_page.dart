@@ -5,7 +5,9 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/projects/presentation/widgets/featured_demo_card.dart';
 import 'package:profile/features/projects/presentation/widgets/interactive_project_card.dart';
+import 'package:profile/features/projects/presentation/widgets/raqibjo_showcase_card.dart';
 import 'package:profile/features/projects/presentation/widgets/work_gallery.dart';
+import 'package:profile/features/projects/presentation/widgets/work_section_band.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
@@ -45,7 +47,7 @@ class _ProjectsPageState extends State<ProjectsPage>
     final isDesktop = AppBreakpoints.isDesktop(context);
     final loc = AppLocalizations.of(context)!;
     final projects = context.read<ProjectRepository>().getProjects();
-    final total = projects.length + 1;
+    final total = projects.length + 2;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -78,8 +80,15 @@ class _ProjectsPageState extends State<ProjectsPage>
               key: const Key('projects_list'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                WorkSectionBand(label: loc.workBandClientEyebrow),
                 for (int i = 0; i < total; i++) ...[
-                  if (i > 0) const SizedBox(height: AppSpacing.lg),
+                  if (i > 0)
+                    SizedBox(
+                      height:
+                          i == projects.length ? AppSpacing.xl : AppSpacing.lg,
+                    ),
+                  if (i == projects.length)
+                    WorkSectionBand(label: loc.workBandIndependentEyebrow),
                   if (!isDesktop) ...[
                     Text(
                       loc.workPosition(i + 1, total),
@@ -106,6 +115,8 @@ class _ProjectsPageState extends State<ProjectsPage>
                   ],
                   if (i == projects.length)
                     FeaturedDemoCard(isDesktop: isDesktop)
+                  else if (i == projects.length + 1)
+                    RaqibJoShowcaseCard(isDesktop: isDesktop)
                   else
                     InteractiveProjectCard(
                       key: ValueKey('project_card_${projects[i].company}'),

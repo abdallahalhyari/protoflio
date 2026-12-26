@@ -10,6 +10,7 @@ import 'package:profile/features/projects/presentation/widgets/interactive_proje
 import 'package:profile/features/projects/presentation/widgets/card/body/project_card_cta.dart';
 import 'package:profile/features/projects/presentation/widgets/natring_telemetry_diagram.dart';
 import 'package:profile/features/projects/presentation/widgets/nfc_architecture_diagram.dart';
+import 'package:profile/features/projects/presentation/widgets/raqibjo_showcase_card.dart';
 
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -260,11 +261,32 @@ void main() {
       expect(secondRect.left, greaterThan(firstRect.right));
       expect(secondRect.height, closeTo(firstRect.height, 1.0));
 
-      // All four case studies + the full-width Mizan ERP demo are immediately present.
+      // Section bands, all four case studies, and interactive toggles are present.
+      expect(find.text('01 · CLIENT SYSTEMS'), findsOneWidget);
+      expect(find.text('02 · LIVE PROTOTYPE & CAPSTONE'), findsOneWidget);
       expect(find.text('NatHealth'), findsOneWidget);
+      expect(find.byKey(const Key('nathealth_hero_nfc_btn')), findsOneWidget);
+      expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsOneWidget);
+      final ringLayer = find.byKey(const Key('nathealth_natring_hero_layer'));
+      expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 0);
+      await tester.tap(find.byKey(const Key('nathealth_hero_ring_btn')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 1);
+      expect(find.text('NatRing smart-ring companion'), findsOneWidget);
+      expect(find.textContaining('continuous ECG waveforms'), findsOneWidget);
+
       expect(find.text('ESKADENIA Software'), findsOneWidget);
       expect(find.byKey(const Key('featured_demo_jordan_erp')), findsOneWidget);
+      expect(
+          find.byKey(const Key('featured_capstone_raqibjo')), findsOneWidget);
       expect(find.text('Mizan ERP'), findsOneWidget);
+      expect(find.text('RaqibJo'), findsOneWidget);
+      final demoRect =
+          tester.getRect(find.byKey(const Key('featured_demo_jordan_erp')));
+      final capstoneRect =
+          tester.getRect(find.byKey(const Key('featured_capstone_raqibjo')));
+      expect(capstoneRect.left, greaterThan(demoRect.right));
+      expect(capstoneRect.height, closeTo(demoRect.height, 1.0));
       expect(find.byType(ReadCaseStudyCta), findsNWidgets(4));
       expect(tester.takeException(), isNull);
     });
@@ -286,8 +308,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('projects_list')), findsOneWidget);
-      expect(find.text('Project 1 of 5'), findsOneWidget);
-      expect(find.text('Project 5 of 5'), findsOneWidget);
+      expect(find.text('Project 1 of 6'), findsOneWidget);
+      expect(find.text('Project 6 of 6'), findsOneWidget);
       expect(find.text('Swipe up for more projects'), findsOneWidget);
       expect(find.text('My role'), findsNothing);
       await tester.ensureVisible(find.text('How I built it').first);
@@ -383,6 +405,29 @@ void main() {
       expect(find.text('تشغيل العرض المباشر'), findsOneWidget);
       expect(find.text('مستودع GitHub'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'RaqibJoShowcaseCard renders architecture preview and opens RaqibJo study',
+        (tester) async {
+      await tester.pumpWidget(_wrap(
+        const RaqibJoShowcaseCard(isDesktop: true),
+      ));
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(
+          find.byKey(const Key('featured_capstone_raqibjo')), findsOneWidget);
+      expect(find.text('RaqibJo'), findsOneWidget);
+      expect(find.text('raqibjo · android'), findsOneWidget);
+      expect(find.text('Safety architecture & telemetry'), findsOneWidget);
+      expect(find.text('CAPSTONE'), findsOneWidget);
+      expect(find.text('Android (Java)'), findsOneWidget);
+      expect(find.byKey(const Key('raqibjo_read_study_btn')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('raqibjo_read_study_btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('RaqibJo case study'), findsOneWidget);
     });
   });
 }

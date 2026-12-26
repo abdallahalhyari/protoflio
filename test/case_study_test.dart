@@ -7,6 +7,7 @@ import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
@@ -156,6 +157,41 @@ void main() {
           .pumpWidget(_wrap(const FaisCaseStudy(), const Size(390, 844)));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('FAIS case study'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.binding.setSurfaceSize(null);
+    });
+
+    testWidgets(
+        'RaqibJoCaseStudy renders all chapters, interactive safety demo, and omits legacy repo links',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 5000));
+      await tester.pumpWidget(_wrap(const RaqibJoCaseStudy()));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.text('RaqibJo case study'), findsOneWidget);
+      expect(find.text('RaqibJo'), findsOneWidget);
+      expect(find.text('The problem'), findsOneWidget);
+      expect(find.text('My role'), findsOneWidget);
+      expect(find.text('System architecture'), findsOneWidget);
+      expect(find.byKey(const Key('raqibjo_safety_demo')), findsOneWidget);
+      expect(find.byType(CaseStudyCorporateHeader), findsNothing);
+      await tester.tap(find.byKey(const Key('raqibjo_demo_step_btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('MapsActivity'), findsWidgets);
+      expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
+      expect(find.widgetWithText(ChapterHeading, 'Lessons'), findsOneWidget);
+      expect(find.byType(OutcomeNotes), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Back to portfolio'), 800,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.text('Back to portfolio'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Mobile
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      await tester
+          .pumpWidget(_wrap(const RaqibJoCaseStudy(), const Size(390, 844)));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('RaqibJo case study'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(null);
     });

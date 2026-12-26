@@ -4,6 +4,7 @@ import 'package:profile/features/case_study/presentation/widgets/case_study_pros
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/app_theme.dart';
@@ -91,6 +92,7 @@ void main() {
     'eskadenia': EskadeniaCaseStudy(),
     'solutions': SolutionsCaseStudy(),
     'fais': FaisCaseStudy(),
+    'raqibjo': RaqibJoCaseStudy(),
   };
   // Every section, not just the first screen: the article is a lazy list,
   // so scroll to the end while collecting errors. 900-1024 is the desktop

@@ -1127,7 +1127,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workLiveDemoBadge => 'ŽIVĚ';
 
   @override
-  String get workHeaderSubtitle => 'Čtyři případové studie a živá ukázka';
+  String get workHeaderSubtitle =>
+      'Případové studie, živá ukázka a absolventský projekt';
 
   @override
   String get studyDiscussProject => 'Probrat podobný projekt';
@@ -1158,4 +1159,74 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get skillProvenInLabel => 'Ověřeno v';
+
+  @override
+  String get raqibEyebrow => 'Absolventský projekt pro Android';
+
+  @override
+  String get raqibUniversity => 'Univerzita Al-Hussein Bin Talal · 2021';
+
+  @override
+  String get raqibTitle => 'RaqibJo';
+
+  @override
+  String get raqibDesc =>
+      'Rodičovská a bezpečnostní aplikace pro Android spojující živé sledování polohy, geofencingové výstrahy, nouzové SOS upozornění a rodinnou komunikaci.';
+
+  @override
+  String get raqibFrameBadge => 'BAKALÁŘKA';
+
+  @override
+  String get raqibEduAction => 'Přečíst případovou studii RaqibJo';
+
+  @override
+  String get studyRaqibIntro =>
+      'Vytvořil jsem androidovou aplikaci pro rodinnou bezpečnost a rodičovský dohled s živým sledováním polohy, hlídáním bezpečné zóny, nouzovým SOS tlačítkem a komunikací.';
+
+  @override
+  String get studyRaqibChallenge =>
+      'Zařízení dětí vyžadovalo plynulé sledování polohy na popředí se spolehlivým doručením výstrah rodičům při opuštění bezpečné zóny nebo stisknutí SOS.';
+
+  @override
+  String get studyRaqibBuilt =>
+      'Navrhl jsem foreground službu polohy, hlídání bezpečného okruhu na mapě, jednodotykové SOS notifikace přes FCM, rodinný chat a WebRTC videohovory.';
+
+  @override
+  String get studyRaqibResult =>
+      'Dokončil jsem ucelený absolventský projekt propojující synchronizaci přes Firebase, geofencing a nouzové zprávy mezi zařízeními rodičů a dětí.';
+
+  @override
+  String get studyRaqibOutcome1 =>
+      'Párování rolí rodiče a dítěte napříč Firebase Authentication, Cloud Firestore a Firebase Realtime Database.';
+
+  @override
+  String get studyRaqibOutcome2 =>
+      'Nepřetržité GPS aktualizace ve foreground službě vykreslené v Google Maps s nastavitelnou zónou bezpečí a výstrahami.';
+
+  @override
+  String get studyRaqibOutcome3 =>
+      'Jednodotykové SOS výstrahy, rodinný chat se sdílením fotografií a PeerJS WebRTC audio/video hovory v nativní Javě.';
+
+  @override
+  String get workBandClientEyebrow => '01 · Klientské systémy';
+
+  @override
+  String get workBandIndependentEyebrow => '02 · Živý prototyp a bakalářka';
+
+  @override
+  String get workSwitchHealthGate => 'Zobrazit náhled E-Health Gate NFC';
+
+  @override
+  String get workSwitchNatRing => 'Zobrazit náhled chytrého prstenu NatRing';
+
+  @override
+  String get projectNameNatRing =>
+      'Doprovodná aplikace chytrého prstenu NatRing';
+
+  @override
+  String get projectOutcomeNatRing =>
+      'BLE biometrická telemetrie, živé EKG křivky, spánkové hypnogramy a 3D odznaky na jednotném TelemetryBloc.';
+
+  @override
+  String get raqibPreviewHeader => 'Architektura bezpečnosti a telemetrie';
 }

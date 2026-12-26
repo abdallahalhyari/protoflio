@@ -91,6 +91,9 @@ class DesktopKeyboardNav extends StatelessWidget {
     }
 
     if (k == LogicalKeyboardKey.pageDown || k == LogicalKeyboardKey.space) {
+      if (k == LogicalKeyboardKey.space && _focusedControlActive()) {
+        return KeyEventResult.ignored;
+      }
       if (onTryScrollActivePage?.call(true, 0.72) ?? false) {
         return KeyEventResult.handled;
       }
@@ -139,6 +142,11 @@ class DesktopKeyboardNav extends StatelessWidget {
     if (focused == null) return false;
     return focused.widget is EditableText ||
         focused.findAncestorWidgetOfExactType<EditableText>() != null;
+  }
+
+  bool _focusedControlActive() {
+    final primary = FocusManager.instance.primaryFocus;
+    return primary != null && primary != focusNode && primary.context != null;
   }
 
   static bool _modified() {

@@ -239,8 +239,8 @@ class _ProofPillState extends State<_ProofPill> {
                           duration: reduce ? Duration.zero : AppMotion.snap,
                           curve: AppMotion.easeOutSnappy,
                           child: DirIcon(
-                            Icons.chevron_right_rounded,
-                            size: 15,
+                            Icons.arrow_forward_rounded,
+                            size: 14,
                             color: accent,
                           ),
                         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -131,6 +132,13 @@ class PortfolioApp extends StatelessWidget {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
               scrollBehavior: const _SmoothScrollBehavior(),
+              shortcuts: <ShortcutActivator, Intent>{
+                ...WidgetsApp.defaultShortcuts,
+                const SingleActivator(LogicalKeyboardKey.enter):
+                    const ActivateIntent(),
+                const SingleActivator(LogicalKeyboardKey.numpadEnter):
+                    const ActivateIntent(),
+              },
               title:
                   'Abdallah Alhyari — Senior mobile engineer, Flutter & Android',
               themeMode: themeMode,

@@ -4,8 +4,8 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
+import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/editorial_chip.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
@@ -24,10 +24,11 @@ class CaseStudyMasthead extends StatelessWidget {
     required this.summary,
     required this.techStack,
     required this.company,
-    required this.websiteUrl,
-    required this.linkedinUrl,
+    this.websiteUrl,
+    this.linkedinUrl,
     required this.isDesktop,
     this.compactHeroOnShortDesktop = false,
+    this.heroFit = BoxFit.cover,
   });
 
   final String chapter;
@@ -39,10 +40,11 @@ class CaseStudyMasthead extends StatelessWidget {
   final Widget summary;
   final List<String> techStack;
   final String company;
-  final String websiteUrl;
-  final String linkedinUrl;
+  final String? websiteUrl;
+  final String? linkedinUrl;
   final bool isDesktop;
   final bool compactHeroOnShortDesktop;
+  final BoxFit heroFit;
 
   @override
   Widget build(BuildContext context) {
@@ -125,17 +127,71 @@ class CaseStudyMasthead extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Hero(
-                tag: 'project_hero_$slug',
-                child: RetryingAssetImage(
-                  heroImagePath,
-                  fit: BoxFit.cover,
-                  cacheWidth: 1200,
-                  filterQuality: FilterQuality.high,
-                  gaplessPlayback: true,
-                  excludeFromSemantics: true,
+              if (heroFit == BoxFit.contain) ...[
+                Opacity(
+                  opacity: 0.28,
+                  child: RetryingAssetImage(
+                    heroImagePath,
+                    fit: BoxFit.cover,
+                    cacheWidth: 1200,
+                    filterQuality: FilterQuality.low,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                  ),
                 ),
-              ),
+                IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        radius: 1.15,
+                        colors: [
+                          AppColors.darkCard.withValues(alpha: 0.15),
+                          AppColors.darkNight.withValues(alpha: 0.92),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Center(
+                  child: AspectRatio(
+                    aspectRatio: 1440 / 560,
+                    child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (rect) => const LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          Colors.black,
+                          Colors.black,
+                          Colors.transparent,
+                        ],
+                        stops: [0.0, 0.16, 0.84, 1.0],
+                      ).createShader(rect),
+                      child: Hero(
+                        tag: 'project_hero_$slug',
+                        child: RetryingAssetImage(
+                          heroImagePath,
+                          fit: BoxFit.cover,
+                          cacheWidth: 1200,
+                          filterQuality: FilterQuality.high,
+                          gaplessPlayback: true,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ] else
+                Hero(
+                  tag: 'project_hero_$slug',
+                  child: RetryingAssetImage(
+                    heroImagePath,
+                    fit: heroFit,
+                    cacheWidth: 1200,
+                    filterQuality: FilterQuality.high,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                  ),
+                ),
               Positioned(
                 top: 0,
                 left: 0,
@@ -171,25 +227,16 @@ class CaseStudyMasthead extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         summary,
         const SizedBox(height: AppSpacing.lg),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final tech in techStack)
-              EditorialChip(
-                label: tech,
-                tone: ChipTone.neutral,
-                variant: ChipVariant.outline,
-              ),
-          ],
-        ),
-        CaseStudyCorporateHeader(
-          company: company,
-          websiteUrl: websiteUrl,
-          linkedinUrl: linkedinUrl,
-          slug: slug,
-          title: title,
-        ),
+        WorkTechSpecStrip(tags: techStack),
+        if ((websiteUrl != null && websiteUrl!.isNotEmpty) ||
+            (linkedinUrl != null && linkedinUrl!.isNotEmpty))
+          CaseStudyCorporateHeader(
+            company: company,
+            websiteUrl: websiteUrl,
+            linkedinUrl: linkedinUrl,
+            slug: slug,
+            title: title,
+          ),
       ],
     );
   }

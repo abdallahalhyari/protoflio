@@ -29,12 +29,14 @@ class RelatedCaseStudies extends StatelessWidget {
     'eskadenia': 'Modular MVVM refactor, HIS & LMS clients',
     'solutions': 'Shared design system, Camera pipeline, AWS S3',
     'fais': 'Checkout funnel, Idempotent APIs, Media',
+    'raqibjo': 'Child tracking, Geofence safety, SOS & WebRTC',
   };
 
   static String _title(AppLocalizations l10n, String slug) => switch (slug) {
         'nathealth' => l10n.projectNameNatHealth,
         'eskadenia' => l10n.projectNameEskadenia,
         'solutions' => l10n.projectNameSolutions,
+        'raqibjo' => l10n.raqibTitle,
         _ => l10n.projectNameFais,
       };
 
@@ -49,9 +51,37 @@ class RelatedCaseStudies extends StatelessWidget {
       children: [
         ChapterHeading(l10n.studyMore),
         const SizedBox(height: AppSpacing.md),
-        if (isDesktop)
-          // Equal-height cards: titles wrap to one or two lines, which
-          // left the three cards visibly uneven.
+        if (isDesktop && siblings.length > 3)
+          Column(
+            children: [
+              for (int i = 0; i < siblings.length; i += 2) ...[
+                if (i > 0) const SizedBox(height: AppSpacing.md),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _RelatedCard(
+                          slug: siblings[i],
+                          data: data(siblings[i]),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: i + 1 < siblings.length
+                            ? _RelatedCard(
+                                slug: siblings[i + 1],
+                                data: data(siblings[i + 1]),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          )
+        else if (isDesktop)
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
