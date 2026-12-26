@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
@@ -387,14 +388,28 @@ class _SkillRowState extends State<_SkillRow> {
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
-                      child: Text(
-                        ltrContent(context, skill.provenIn),
-                        style: TextStyle(
-                          color: context.onSurface,
-                          fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            ltrContent(context, skill.provenIn),
+                            style: TextStyle(
+                              color: context.onSurface,
+                              fontSize: AppTypography.body,
+                              fontWeight: FontWeight.w600,
+                              height: 1.4,
+                            ),
+                          ),
+                          if (resolveCaseStudyProofs(skill.provenIn)
+                              .isNotEmpty) ...[
+                            const SizedBox(height: AppSpacing.sm),
+                            CaseStudyProofLinks(
+                              source: skill.provenIn,
+                              origin: 'skills_list',
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ],

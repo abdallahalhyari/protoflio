@@ -175,8 +175,8 @@ class _RelatedCardState extends State<_RelatedCard> {
                                 fontSize: isRtl ? AppTypography.lead + 1 : 22,
                                 fontWeight:
                                     isRtl ? FontWeight.w600 : FontWeight.w400,
-                                letterSpacing: isRtl ? 0 : -0.3,
-                                height: 1.15,
+                                letterSpacing: 0,
+                                height: 1.18,
                                 color: scheme.onSurface,
                               ),
                             ),

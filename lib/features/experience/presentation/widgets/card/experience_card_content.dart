@@ -3,6 +3,7 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/experience/domain/entities/experience.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_company_action_pill.dart';
@@ -177,8 +178,16 @@ class CardContent extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: AppSpacing.xs),
           ],
+          if (resolveCaseStudyProofs(exp.company).isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm + 2),
+            CaseStudyProofLinks(
+              source: exp.company,
+              origin: 'experience',
+              readLabelOnly: true,
+            ),
+          ],
+          const SizedBox(height: AppSpacing.xs),
           DetailDisclosure(
             label: l10n.roleDetails,
             subtitle: extraHighlights.length > 1 ? extraHighlights.first : null,

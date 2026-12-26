@@ -5,6 +5,7 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -76,50 +77,64 @@ class ArchitectureDetails extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        MergeSemantics(
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.smd,
-              vertical: AppSpacing.sm + 2,
-            ),
-            decoration: BoxDecoration(
-              color: context.tonalSurface,
-              borderRadius: BorderRadius.circular(AppRadius.control),
-            ),
-            // Wraps cleanly at large text scales and compact widths.
-            child: Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                ExcludeSemantics(
-                  child: Container(
-                    width: 6,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: context.sequenceLine,
-                      shape: BoxShape.circle,
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.smd,
+            vertical: AppSpacing.sm + 2,
+          ),
+          decoration: BoxDecoration(
+            color: context.tonalSurface,
+            borderRadius: BorderRadius.circular(AppRadius.control),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Wraps cleanly at large text scales and compact widths.
+              MergeSemantics(
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    ExcludeSemantics(
+                      child: Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: context.sequenceLine,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
                     ),
-                  ),
+                    Text(
+                      l10n.archUsedAtLabel,
+                      style: TextStyle(
+                        fontSize: AppTypography.caption,
+                        color: context.mutedText,
+                      ),
+                    ),
+                    Text(
+                      topic.usedAt,
+                      style: TextStyle(
+                        fontSize: AppTypography.caption,
+                        fontWeight: FontWeight.w600,
+                        color: context.onSurface,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  l10n.archUsedAtLabel,
-                  style: TextStyle(
-                    fontSize: AppTypography.caption,
-                    color: context.mutedText,
-                  ),
-                ),
-                Text(
-                  topic.usedAt,
-                  style: TextStyle(
-                    fontSize: AppTypography.caption,
-                    fontWeight: FontWeight.w600,
-                    color: context.onSurface,
-                  ),
+              ),
+              if (resolveCaseStudyProofs(topic.usedAt).isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                CaseStudyProofLinks(
+                  source: topic.usedAt,
+                  origin: 'engineering',
+                  useCaseStudyTitle: true,
                 ),
               ],
-            ),
+            ],
           ),
         ),
         if (topic.technicalHighlights.isNotEmpty) ...[

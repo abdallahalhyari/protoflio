@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
@@ -993,6 +994,14 @@ class _SkillEvidenceDossier extends StatelessWidget {
                                 height: 1.48,
                               ),
                             ),
+                            if (resolveCaseStudyProofs(skill.provenIn)
+                                .isNotEmpty) ...[
+                              const SizedBox(height: AppSpacing.sm),
+                              CaseStudyProofLinks(
+                                source: skill.provenIn,
+                                origin: 'skills_dossier',
+                              ),
+                            ],
                           ],
                         ),
                       ),
