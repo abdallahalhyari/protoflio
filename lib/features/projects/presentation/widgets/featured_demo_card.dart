@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:profile/core/config/profile_links.dart';
@@ -6,10 +7,12 @@ import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
+import 'package:profile/shared/widgets/secondary_button.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -46,9 +49,6 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
     final loc = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final inset = widget.isDesktop ? AppSpacing.lg : AppSpacing.md;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.control),
-    );
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -133,35 +133,24 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
                           onPressed: () =>
                               _openUrl(ProfileLinks.jordanErpDemo, 'live_demo'),
                         ),
-                        OutlinedButton.icon(
+                        SecondaryButton(
                           key: const Key('jordan_erp_repo_btn'),
+                          label: loc.demoSourceRepo,
+                          icon: Icons.code_rounded,
                           onPressed: () => _openUrl(
                               ProfileLinks.jordanErpRepo, 'github_repo'),
-                          icon: Icon(
-                            Icons.code_rounded,
-                            size: 18,
-                            color: context.mutedText,
-                          ),
-                          label: Text(loc.demoSourceRepo),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            padding: const EdgeInsets.symmetric(horizontal: 18),
-                            backgroundColor: context.tonalSurface,
-                            foregroundColor: context.onSurface,
-                            side: BorderSide(color: context.glassBorderStrong),
-                            shape: shape,
-                            textStyle: const TextStyle(
-                              fontSize: AppTypography.body,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-              _DashboardPreview(key: ValueKey(loc.localeName), inset: inset),
+              _DashboardPreview(
+                key: ValueKey(loc.localeName),
+                inset: inset,
+                onOpenDemo: () =>
+                    _openUrl(ProfileLinks.jordanErpDemo, 'live_preview_frame'),
+              ),
             ],
           ),
         ),
@@ -171,8 +160,14 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
 }
 
 class _DashboardPreview extends StatefulWidget {
-  const _DashboardPreview({super.key, required this.inset});
+  const _DashboardPreview({
+    super.key,
+    required this.inset,
+    required this.onOpenDemo,
+  });
+
   final double inset;
+  final VoidCallback onOpenDemo;
 
   @override
   State<_DashboardPreview> createState() => _DashboardPreviewState();
@@ -181,12 +176,19 @@ class _DashboardPreview extends StatefulWidget {
 class _DashboardPreviewState extends State<_DashboardPreview> {
   bool? _arabic;
   bool _keyboard = false;
+  bool _previewHovered = false;
+  bool _previewFocused = false;
+  bool _previewPressed = false;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final arabic = _arabic ?? loc.localeName == 'ar';
-    final instant = _keyboard || AppMedia.reduceMotion(context);
+    final reduce = AppMedia.reduceMotion(context);
+    final instant = _keyboard || reduce;
+    final previewActive = _previewHovered || _previewFocused;
+    final isDark = context.isDarkMode;
+
     Widget option(bool ar) {
       final selected = ar == arabic;
       final label = ar ? loc.demoPreviewAr : loc.demoPreviewEn;
@@ -265,43 +267,228 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
           ],
         ),
       ),
-      // Both images have the same pixel bounds. One retargetable opacity
-      // transition keeps rapid toggles in sync with the language control.
-      ExcludeSemantics(
-          child: Padding(
+      // Interactive live web-app preview canvas with subtle window chrome and
+      // clickable hover affordance linking straight to the running Mizan ERP.
+      Padding(
         padding: EdgeInsets.fromLTRB(
             widget.inset, AppSpacing.xs, widget.inset, widget.inset),
-        child: RepaintBoundary(
-            child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.control),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.darkNight,
-              borderRadius: BorderRadius.circular(AppRadius.control),
-            ),
-            foregroundDecoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.control),
-              border: Border.all(color: context.glassBorderStrong),
-            ),
-            child: AspectRatio(
-              aspectRatio: 1280 / 498,
-              child: Stack(fit: StackFit.expand, children: [
-                const RetryingAssetImage('assets/images/projects/mizan_en.webp',
-                    fit: BoxFit.contain),
-                AnimatedOpacity(
-                  key: const Key('preview_ar_layer'),
-                  opacity: arabic ? 1 : 0,
-                  duration: instant ? Duration.zero : AppMotion.chipHover,
-                  curve: AppMotion.easeOutSnappy,
-                  child: const RetryingAssetImage(
-                      'assets/images/projects/mizan_ar.webp',
-                      fit: BoxFit.contain),
+        child: Semantics(
+          button: true,
+          label: '${loc.demoDashboard} — ${loc.demoLaunchLive}',
+          excludeSemantics: true,
+          child: MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (e) {
+              if (e.kind == PointerDeviceKind.mouse) {
+                setState(() => _previewHovered = true);
+              }
+            },
+            onExit: (_) {
+              if (_previewHovered) setState(() => _previewHovered = false);
+            },
+            child: Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (e) {
+                if (e.kind == PointerDeviceKind.mouse ||
+                    e.kind == PointerDeviceKind.touch) {
+                  setState(() => _previewPressed = true);
+                }
+              },
+              onPointerUp: (_) {
+                if (_previewPressed) setState(() => _previewPressed = false);
+              },
+              onPointerCancel: (_) {
+                if (_previewPressed) setState(() => _previewPressed = false);
+              },
+              child: AnimatedScale(
+                scale: !reduce && _previewPressed ? 0.99 : 1.0,
+                duration: reduce
+                    ? Duration.zero
+                    : (_previewPressed ? AppMotion.micro : AppMotion.xs),
+                curve: AppMotion.easeOutSnappy,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: widget.onOpenDemo,
+                    onFocusChange: (f) => setState(() => _previewFocused = f),
+                    borderRadius: BorderRadius.circular(AppRadius.control),
+                    child: AnimatedContainer(
+                      duration: reduce ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      decoration: BoxDecoration(
+                        color: AppColors.darkNight,
+                        borderRadius: BorderRadius.circular(AppRadius.control),
+                      ),
+                      foregroundDecoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppRadius.control),
+                        border: Border.all(
+                          color: previewActive
+                              ? context.accentText
+                                  .withValues(alpha: isDark ? 0.52 : 0.45)
+                              : context.glassBorderStrong,
+                          width: previewActive ? 1.5 : 1.0,
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.smd,
+                              vertical: AppSpacing.xs + 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: context.tonalSurface,
+                              border: Border(
+                                bottom: BorderSide(color: context.divider),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                for (var d = 0; d < 3; d++) ...[
+                                  if (d > 0) const SizedBox(width: 5),
+                                  Container(
+                                    width: 7,
+                                    height: 7,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: context.mutedText
+                                          .withValues(alpha: 0.35),
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(width: AppSpacing.sm),
+                                Expanded(
+                                  child: Text(
+                                    ltrAlways(context, 'mizan-erp.web.app'),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: AppTypography.monoFont,
+                                      fontSize: AppTypography.label,
+                                      color: context.mutedText,
+                                    ),
+                                  ),
+                                ),
+                                Builder(
+                                  builder: (context) {
+                                    final liveTone = context.adaptiveAccentText(
+                                        context.statusPositive);
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: liveTone.withValues(
+                                            alpha: isDark ? 0.14 : 0.10),
+                                        borderRadius:
+                                            BorderRadius.circular(AppRadius.xs),
+                                        border: Border.all(
+                                          color:
+                                              liveTone.withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        loc.workLiveDemoBadge,
+                                        style: TextStyle(
+                                          fontFamily: AppTypography.monoFont,
+                                          fontSize: AppTypography.label,
+                                          fontWeight: FontWeight.w700,
+                                          color: liveTone,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                          RepaintBoundary(
+                            child: AspectRatio(
+                              aspectRatio: 1280 / 498,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  AnimatedScale(
+                                    scale: !reduce && _previewHovered
+                                        ? 1.015
+                                        : 1.0,
+                                    duration: reduce
+                                        ? Duration.zero
+                                        : AppMotion.chipHover,
+                                    curve: AppMotion.easeOutSnappy,
+                                    child: Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        const RetryingAssetImage(
+                                          'assets/images/projects/mizan_en.webp',
+                                          fit: BoxFit.contain,
+                                        ),
+                                        AnimatedOpacity(
+                                          key: const Key('preview_ar_layer'),
+                                          opacity: arabic ? 1 : 0,
+                                          duration: instant
+                                              ? Duration.zero
+                                              : AppMotion.chipHover,
+                                          curve: AppMotion.easeOutSnappy,
+                                          child: const RetryingAssetImage(
+                                            'assets/images/projects/mizan_ar.webp',
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  PositionedDirectional(
+                                    end: AppSpacing.smd,
+                                    bottom: AppSpacing.smd,
+                                    child: IgnorePointer(
+                                      child: AnimatedOpacity(
+                                        opacity: previewActive ? 1.0 : 0.0,
+                                        duration: reduce
+                                            ? Duration.zero
+                                            : AppMotion.snap,
+                                        curve: AppMotion.easeOutSnappy,
+                                        child: Container(
+                                          width: 36,
+                                          height: 36,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.darkNight
+                                                .withValues(alpha: 0.86),
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: AppColors.goldSoft
+                                                  .withValues(alpha: 0.45),
+                                            ),
+                                            boxShadow:
+                                                AppElevation.floating(true),
+                                          ),
+                                          alignment: Alignment.center,
+                                          child: const Icon(
+                                            Icons.open_in_new_rounded,
+                                            size: 16,
+                                            color: AppColors.goldSoft,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ]),
+              ),
             ),
           ),
-        )),
-      )),
+        ),
+      ),
     ]);
   }
 }

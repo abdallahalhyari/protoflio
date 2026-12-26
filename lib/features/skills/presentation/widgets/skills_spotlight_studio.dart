@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -46,6 +47,7 @@ class SkillsSpotlightStudio extends StatefulWidget {
 
 class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
   String? _selectedSkillName;
+  bool _instantSwitch = false;
 
   List<Skill> get _orderedSkills {
     final unordered = <String, List<Skill>>{};
@@ -60,10 +62,15 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
     ];
   }
 
-  void _selectSkill(Skill skill) {
+  void _selectSkill(Skill skill, {bool keyboard = false}) {
     if (_selectedSkillName == skill.name) return;
+    final isKeyboard =
+        keyboard || HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
     SoundService.instance.playSelection();
-    setState(() => _selectedSkillName = skill.name);
+    setState(() {
+      _instantSwitch = isKeyboard;
+      _selectedSkillName = skill.name;
+    });
   }
 
   @override
@@ -75,10 +82,11 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
         ordered.indexWhere((s) => s.name == _selectedSkillName);
     final activeIndex = selectedIndex >= 0 ? selectedIndex : 0;
     final activeSkill = ordered[activeIndex];
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
-    void stepSkill(int delta) {
+    void stepSkill(int delta, {bool keyboard = false}) {
       final next = (activeIndex + delta + ordered.length) % ordered.length;
-      _selectSkill(ordered[next]);
+      _selectSkill(ordered[next], keyboard: keyboard);
     }
 
     final categories = [
@@ -103,6 +111,7 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
       index: activeIndex,
       total: ordered.length,
       isDesktop: widget.isDesktop,
+      instantSwitch: _instantSwitch,
       onPrevious: ordered.length > 1 ? () => stepSkill(-1) : null,
       onNext: ordered.length > 1 ? () => stepSkill(1) : null,
     );
@@ -115,8 +124,9 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
             constraints.maxWidth >= 820 &&
             MediaQuery.textScalerOf(context).scale(16) <= 22;
 
+        final Widget body;
         if (!useSplit) {
-          final stacked = Column(
+          body = Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               filterBar,
@@ -130,58 +140,65 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
                 isDesktop: false,
                 onSelect: _selectSkill,
               ),
+              if (!widget.isContinuousMobile)
+                const SizedBox(height: AppSpacing.lg),
             ],
           );
-          return widget.isContinuousMobile
-              ? stacked
-              : SingleChildScrollView(
-                  primary: false,
-                  physics: const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                  child: stacked,
-                );
-        }
-
-        // Desktop: fixed filter bar at top, scrollable clean capability grid on
-        // the left, pinned Evidence Dossier on the right.
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            filterBar,
-            const SizedBox(height: AppSpacing.lg),
-            Expanded(
-              child: Row(
+        } else {
+          // Desktop: filter bar above, full-height 2-column capability grid on
+          // the left beside the Evidence Dossier on the right — letting the
+          // outer AppScreenShell scroll the entire viewport smoothly.
+          body = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              filterBar,
+              const SizedBox(height: AppSpacing.lg),
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     flex: 7,
-                    child: SingleChildScrollView(
-                      primary: false,
-                      physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                      child: _CapabilityTileGrid(
-                        skills: ordered,
-                        activeSkillName: activeSkill.name,
-                        showGroupHeaders: widget.selectedCategory == 'ALL',
-                        isDesktop: true,
-                        onSelect: _selectSkill,
-                      ),
+                    child: _CapabilityTileGrid(
+                      skills: ordered,
+                      activeSkillName: activeSkill.name,
+                      showGroupHeaders: widget.selectedCategory == 'ALL',
+                      isDesktop: true,
+                      onSelect: _selectSkill,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xl),
                   Expanded(
                     flex: 5,
-                    child: SingleChildScrollView(
-                      primary: false,
-                      physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                      child: dossier,
-                    ),
+                    child: dossier,
                   ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.lg),
+            ],
+          );
+        }
+
+        return Focus(
+          canRequestFocus: false,
+          onKeyEvent: (_, event) {
+            if (event is! KeyDownEvent) return KeyEventResult.ignored;
+            if (ordered.length <= 1) return KeyEventResult.ignored;
+            final primaryFocus = FocusManager.instance.primaryFocus;
+            if (primaryFocus?.context?.widget is EditableText) {
+              return KeyEventResult.ignored;
+            }
+            final k = event.logicalKey;
+            if (k == LogicalKeyboardKey.arrowRight) {
+              stepSkill(isRtl ? -1 : 1, keyboard: true);
+              return KeyEventResult.handled;
+            }
+            if (k == LogicalKeyboardKey.arrowLeft) {
+              stepSkill(isRtl ? 1 : -1, keyboard: true);
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          },
+          child: body,
         );
       },
     );
@@ -687,6 +704,7 @@ class _SkillEvidenceDossier extends StatelessWidget {
     required this.index,
     required this.total,
     required this.isDesktop,
+    this.instantSwitch = false,
     this.onPrevious,
     this.onNext,
   });
@@ -695,6 +713,7 @@ class _SkillEvidenceDossier extends StatelessWidget {
   final int index;
   final int total;
   final bool isDesktop;
+  final bool instantSwitch;
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
 
@@ -730,7 +749,9 @@ class _SkillEvidenceDossier extends StatelessWidget {
               isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
         ),
         child: AnimatedSwitcher(
-          duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
+          duration: instantSwitch
+              ? Duration.zero
+              : (reduce ? AppMotion.reducedFade : AppMotion.snap),
           switchInCurve: AppMotion.easeOutSnappy,
           switchOutCurve: AppMotion.easeOutSnappy,
           child: Column(

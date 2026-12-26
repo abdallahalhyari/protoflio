@@ -10,6 +10,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
+import 'package:profile/shared/widgets/secondary_button.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 /// Interactive Recruiter vCard Modal. Renders a high-precision scannable vCard
@@ -236,36 +237,20 @@ class _VCardQrDialogState extends State<VCardQrDialog> {
               Row(
                 children: [
                   Expanded(
-                    child: TactilePressWrapper(
-                      child: OutlinedButton.icon(
-                        onPressed: () => _copyVCard(context, l10n),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 44),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 12,
-                          ),
-                          foregroundColor: _copied
-                              ? context
-                                  .adaptiveAccentText(context.statusPositive)
-                              : context.onSurface,
-                          backgroundColor: context.tonalSurface,
-                          side: BorderSide(
-                            color: _copied
-                                ? context.statusPositive.withValues(alpha: 0.50)
-                                : context.glassBorder,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.control),
-                          ),
-                        ),
-                        icon: Icon(
-                          _copied ? Icons.check_rounded : Icons.copy_rounded,
-                          size: 16,
-                        ),
-                        label: Text(l10n.vcardCopyText),
+                    child: SecondaryButton(
+                      label: l10n.vcardCopyText,
+                      icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
+                      iconSize: 16,
+                      iconColor: _copied
+                          ? context.adaptiveAccentText(context.statusPositive)
+                          : context.onSurface,
+                      minHeight: 44,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 12,
                       ),
+                      accentForeground: false,
+                      onPressed: () => _copyVCard(context, l10n),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm + 2),

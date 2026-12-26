@@ -94,11 +94,20 @@ class _NavItemState extends State<NavItem> {
                     start: 0,
                     end: 0,
                     bottom: 0,
-                    child: AnimatedScale(
-                      scale: widget.active ? 1 : 0,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(end: widget.active ? 1.0 : 0.0),
                       curve: AppMotion.easeOutSnappy,
                       duration:
                           reduceMotion ? Duration.zero : AppMotion.chipHover,
+                      builder: (_, value, child) => Opacity(
+                        opacity: value,
+                        child: Transform.scale(
+                          scaleX: 0.65 + (0.35 * value),
+                          scaleY: 1.0,
+                          alignment: Alignment.center,
+                          child: child,
+                        ),
+                      ),
                       child: ColoredBox(
                         color: context.accentText,
                         child: const SizedBox(height: 2),

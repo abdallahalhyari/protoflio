@@ -1,11 +1,9 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/theme/surface_tone.dart';
-import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
+import 'package:profile/shared/widgets/secondary_button.dart';
 
 class IntroCtaRow extends StatelessWidget {
   const IntroCtaRow({
@@ -33,8 +31,12 @@ class IntroCtaRow extends StatelessWidget {
           },
         ),
       ),
-      _SecondaryCtaButton(
+      SecondaryButton(
         label: loc.introEmailMe,
+        icon: Icons.mail_outline_rounded,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        tintBackgroundOnRest: false,
+        accentForegroundOnHover: true,
         onPressed: () {
           SoundService.instance.playClick();
           Analytics.ctaStartConversation();
@@ -59,83 +61,5 @@ class IntroCtaRow extends StatelessWidget {
         children: actions,
       );
     });
-  }
-}
-
-class _SecondaryCtaButton extends StatefulWidget {
-  const _SecondaryCtaButton({
-    required this.label,
-    required this.onPressed,
-  });
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  State<_SecondaryCtaButton> createState() => _SecondaryCtaButtonState();
-}
-
-class _SecondaryCtaButtonState extends State<_SecondaryCtaButton> {
-  bool _hovered = false;
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final reduce = AppMedia.reduceMotion(context);
-    final accent = context.accentText;
-    return MouseRegion(
-      onEnter: (e) {
-        if (e.kind == PointerDeviceKind.mouse) setState(() => _hovered = true);
-      },
-      onExit: (_) {
-        if (_hovered) setState(() => _hovered = false);
-      },
-      child: Listener(
-        behavior: HitTestBehavior.translucent,
-        onPointerDown: (e) {
-          if (e.kind == PointerDeviceKind.mouse ||
-              e.kind == PointerDeviceKind.touch) {
-            setState(() => _pressed = true);
-          }
-        },
-        onPointerUp: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        onPointerCancel: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.97 : 1.0,
-          duration: reduce
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.snap),
-          curve: AppMotion.easeOutSnappy,
-          child: OutlinedButton.icon(
-            icon: Icon(
-              Icons.mail_outline_rounded,
-              size: 18,
-              color: _hovered ? accent : context.onSurface,
-            ),
-            label: Text(widget.label),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: _hovered ? accent : context.onSurface,
-              backgroundColor:
-                  _hovered ? context.tonalSurface : Colors.transparent,
-              textStyle: const TextStyle(
-                  fontSize: AppTypography.body, fontWeight: FontWeight.w600),
-              minimumSize: const Size(0, 48),
-              visualDensity: VisualDensity.standard,
-              side: BorderSide(
-                color: _hovered
-                    ? accent.withValues(alpha: 0.65)
-                    : context.onSurface.withValues(alpha: 0.35),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            ),
-            onPressed: widget.onPressed,
-          ),
-        ),
-      ),
-    );
   }
 }

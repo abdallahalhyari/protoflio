@@ -26,16 +26,24 @@ class DesktopToolbar extends StatelessWidget {
       buildWhen: (prev, curr) => prev.mode != curr.mode,
       builder: (context, themeState) {
         final dark = themeState.isDark;
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _LanguagePickerPuck(dark: dark),
-              _ThemeTogglePuck(dark: dark),
-              _AudioTogglePuck(dark: dark),
-              _ShortcutsPuck(dark: dark),
-            ],
+        return TooltipTheme(
+          data: TooltipTheme.of(context).copyWith(
+            waitDuration: AppMotion.tooltipWait,
+            exitDuration: Duration.zero,
+            preferBelow: true,
+            verticalOffset: AppSpacing.md,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _LanguagePickerPuck(dark: dark),
+                _ThemeTogglePuck(dark: dark),
+                _AudioTogglePuck(dark: dark),
+                _ShortcutsPuck(dark: dark),
+              ],
+            ),
           ),
         );
       },

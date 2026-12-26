@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
@@ -6,6 +7,7 @@ import 'package:profile/features/skills/presentation/widgets/skill_search_bar.da
 import 'package:profile/features/skills/presentation/widgets/skill_list.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
+import 'package:profile/features/skills/presentation/widgets/skills_spotlight_studio.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'helpers/test_data.dart';
 
@@ -134,6 +136,47 @@ void main() {
 
       expect(controller.text, '');
       expect(cleared, isTrue);
+    });
+
+    testWidgets(
+        'SkillsSpotlightStudio steps skills with ArrowLeft and ArrowRight',
+        (tester) async {
+      final subset = testSkills.take(3).toList();
+      final counts = <String, int>{};
+      for (final s in subset) {
+        counts[s.category] = (counts[s.category] ?? 0) + 1;
+      }
+
+      await tester.pumpWidget(_wrap(
+        SkillsSpotlightStudio(
+          skills: subset,
+          selectedCategory: 'ALL',
+          categoryCounts: counts,
+          totalCount: subset.length,
+          onSelectCategory: (_) {},
+          isDesktop: true,
+          isContinuousMobile: false,
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('01 / 03'), findsOneWidget);
+
+      // Tap next button and tab into the studio so keyboard focus sits inside it.
+      await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('02 / 03'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(find.text('03 / 03'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pumpAndSettle();
+      expect(find.text('02 / 03'), findsOneWidget);
     });
   });
 }

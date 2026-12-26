@@ -91,6 +91,7 @@ class _WorkGalleryCard extends StatefulWidget {
 class _WorkGalleryCardState extends State<_WorkGalleryCard> {
   bool _hovered = false;
   bool _focused = false;
+  bool _pressed = false;
 
   void _openStudy() {
     SoundService.instance.playClick();
@@ -138,313 +139,345 @@ class _WorkGalleryCardState extends State<_WorkGalleryCard> {
           onExit: (_) {
             if (_hovered) setState(() => _hovered = false);
           },
-          child: RepaintBoundary(
-            child: SpecularSpotlight(
-              child: AnimatedContainer(
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                decoration: BoxDecoration(
-                  color: context.cardGlass,
-                  gradient: isDark
-                      ? const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [AppColors.darkCardHover, AppColors.darkCard],
-                          stops: [0.0, 0.5],
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  boxShadow: active
-                      ? AppElevation.lifted(isDark)
-                      : (isDark
-                          ? AppElevation.floating(true)
-                          : AppElevation.subtle(false)),
-                ),
-                foregroundDecoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  border: Border.all(
-                    color: active
-                        ? context.accentText
-                            .withValues(alpha: isDark ? 0.52 : 0.42)
-                        : context.glassBorder,
-                    width: active ? 1.5 : 1.0,
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    GestureDetector(
-                      excludeFromSemantics: true,
-                      onTap: _openStudy,
-                      child: MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: ColoredBox(
-                          color: AppColors.darkNight,
-                          child: ClipRect(
-                            child: SizedBox(
-                              height: 196,
-                              width: double.infinity,
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  AnimatedScale(
-                                    scale: !reduce && _hovered ? 1.024 : 1.0,
-                                    duration: reduce
-                                        ? Duration.zero
-                                        : (_hovered
-                                            ? AppMotion.chipHover
-                                            : AppMotion.micro),
-                                    curve: AppMotion.easeOutSnappy,
-                                    child: project.heroImagePath != null
-                                        ? Hero(
-                                            tag: heroTag,
-                                            child: RetryingAssetImage(
-                                              project.heroImagePath!,
-                                              fit: BoxFit.cover,
-                                              cacheWidth: 900,
-                                              gaplessPlayback: true,
-                                              excludeFromSemantics: true,
-                                            ),
-                                          )
-                                        : CardFallbackPlaceholder(
-                                            project: project,
-                                            scheme: scheme,
-                                            isDesktop: true,
-                                            isDark: isDark,
-                                            caseStudySlug: caseStudySlug,
-                                          ),
-                                  ),
-                                  if (isDark)
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 0,
-                                      height: 52,
-                                      child: IgnorePointer(
-                                        child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topCenter,
-                                              end: Alignment.bottomCenter,
-                                              colors: [
-                                                Colors.transparent,
-                                                context.cardGlass
-                                                    .withValues(alpha: 0.72),
-                                                context.cardGlass,
-                                              ],
-                                              stops: const [0.0, 0.65, 1.0],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  else
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 0,
-                                      height: 1,
-                                      child: ColoredBox(color: context.divider),
-                                    ),
-                                  PositionedDirectional(
-                                    start: AppSpacing.md,
-                                    top: AppSpacing.md,
-                                    child: IgnorePointer(
-                                      child: ExcludeSemantics(
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: AppColors.darkNight
-                                                .withValues(alpha: 0.76),
-                                            borderRadius: BorderRadius.circular(
-                                              AppRadius.control - 2,
-                                            ),
-                                            border: Border.all(
-                                              color: AppColors.goldSoft
-                                                  .withValues(alpha: 0.36),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            numLabel,
-                                            style: const TextStyle(
-                                              fontFamily:
-                                                  AppTypography.monoFont,
-                                              fontSize: AppTypography.label,
-                                              fontWeight: FontWeight.w700,
-                                              letterSpacing: 0.8,
-                                              color: AppColors.goldSoft,
-                                              fontFeatures: [
-                                                FontFeature.tabularFigures(),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  PositionedDirectional(
-                                    end: AppSpacing.md,
-                                    top: AppSpacing.md,
-                                    child: IgnorePointer(
-                                      child: AnimatedOpacity(
-                                        opacity: !reduce && _hovered ? 1.0 : 0,
-                                        duration: reduce
-                                            ? Duration.zero
-                                            : AppMotion.snap,
-                                        curve: AppMotion.easeOutSnappy,
-                                        child: Container(
-                                          width: 32,
-                                          height: 32,
-                                          decoration: BoxDecoration(
-                                            color: AppColors.darkNight
-                                                .withValues(alpha: 0.78),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                              color: AppColors.goldSoft
-                                                  .withValues(alpha: 0.45),
-                                            ),
-                                          ),
-                                          alignment: Alignment.center,
-                                          child: const Icon(
-                                            Icons.north_east_rounded,
-                                            size: 15,
-                                            color: AppColors.goldSoft,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+          child: Listener(
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: (e) {
+              if (e.kind == PointerDeviceKind.mouse ||
+                  e.kind == PointerDeviceKind.touch) {
+                setState(() => _pressed = true);
+              }
+            },
+            onPointerUp: (_) {
+              if (_pressed) setState(() => _pressed = false);
+            },
+            onPointerCancel: (_) {
+              if (_pressed) setState(() => _pressed = false);
+            },
+            child: AnimatedScale(
+              scale: !reduce && _pressed ? 0.985 : 1.0,
+              duration: reduce
+                  ? Duration.zero
+                  : (_pressed ? AppMotion.micro : AppMotion.xs),
+              curve: AppMotion.easeOutSnappy,
+              child: RepaintBoundary(
+                child: SpecularSpotlight(
+                  child: AnimatedContainer(
+                    duration: reduce ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                    decoration: BoxDecoration(
+                      color: context.cardGlass,
+                      gradient: isDark
+                          ? const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                AppColors.darkCardHover,
+                                AppColors.darkCard
+                              ],
+                              stops: [0.0, 0.5],
+                            )
+                          : null,
+                      borderRadius: BorderRadius.circular(AppRadius.container),
+                      boxShadow: active
+                          ? AppElevation.lifted(isDark)
+                          : (isDark
+                              ? AppElevation.floating(true)
+                              : AppElevation.subtle(false)),
+                    ),
+                    foregroundDecoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.container),
+                      border: Border.all(
+                        color: active
+                            ? context.accentText
+                                .withValues(alpha: isDark ? 0.52 : 0.42)
+                            : context.glassBorder,
+                        width: active ? 1.5 : 1.0,
                       ),
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.lg,
-                          AppSpacing.md,
-                          AppSpacing.lg,
-                          AppSpacing.lg,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        GestureDetector(
+                          excludeFromSemantics: true,
+                          onTap: _openStudy,
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: ColoredBox(
+                              color: AppColors.darkNight,
+                              child: ClipRect(
+                                child: SizedBox(
+                                  height: 196,
+                                  width: double.infinity,
+                                  child: Stack(
+                                    fit: StackFit.expand,
                                     children: [
-                                      Text(
-                                        project.company,
-                                        style: TextStyle(
-                                          fontFamily: AppTypography.monoFont,
-                                          fontSize: AppTypography.label,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 0.4,
-                                          color: context.sequenceLine,
+                                      AnimatedScale(
+                                        scale:
+                                            !reduce && _hovered ? 1.024 : 1.0,
+                                        duration: reduce
+                                            ? Duration.zero
+                                            : (_hovered
+                                                ? AppMotion.chipHover
+                                                : AppMotion.micro),
+                                        curve: AppMotion.easeOutSnappy,
+                                        child: project.heroImagePath != null
+                                            ? Hero(
+                                                tag: heroTag,
+                                                child: RetryingAssetImage(
+                                                  project.heroImagePath!,
+                                                  fit: BoxFit.cover,
+                                                  cacheWidth: 900,
+                                                  gaplessPlayback: true,
+                                                  excludeFromSemantics: true,
+                                                ),
+                                              )
+                                            : CardFallbackPlaceholder(
+                                                project: project,
+                                                scheme: scheme,
+                                                isDesktop: true,
+                                                isDark: isDark,
+                                                caseStudySlug: caseStudySlug,
+                                              ),
+                                      ),
+                                      if (isDark)
+                                        Positioned(
+                                          left: 0,
+                                          right: 0,
+                                          bottom: 0,
+                                          height: 52,
+                                          child: IgnorePointer(
+                                            child: DecoratedBox(
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Colors.transparent,
+                                                    context.cardGlass
+                                                        .withValues(
+                                                            alpha: 0.72),
+                                                    context.cardGlass,
+                                                  ],
+                                                  stops: const [0.0, 0.65, 1.0],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        Positioned(
+                                          left: 0,
+                                          right: 0,
+                                          bottom: 0,
+                                          height: 1,
+                                          child: ColoredBox(
+                                              color: context.divider),
+                                        ),
+                                      PositionedDirectional(
+                                        start: AppSpacing.md,
+                                        top: AppSpacing.md,
+                                        child: IgnorePointer(
+                                          child: ExcludeSemantics(
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 8,
+                                                vertical: 4,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.darkNight
+                                                    .withValues(alpha: 0.76),
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  AppRadius.control - 2,
+                                                ),
+                                                border: Border.all(
+                                                  color: AppColors.goldSoft
+                                                      .withValues(alpha: 0.36),
+                                                ),
+                                              ),
+                                              child: Text(
+                                                numLabel,
+                                                style: const TextStyle(
+                                                  fontFamily:
+                                                      AppTypography.monoFont,
+                                                  fontSize: AppTypography.label,
+                                                  fontWeight: FontWeight.w700,
+                                                  letterSpacing: 0.8,
+                                                  color: AppColors.goldSoft,
+                                                  fontFeatures: [
+                                                    FontFeature
+                                                        .tabularFigures(),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       ),
-                                      const SizedBox(height: AppSpacing.xs),
-                                      Text(
-                                        name,
-                                        style: TextStyle(
-                                          fontFamily:
-                                              AppTypography.headingFamily(
-                                            rtl: rtl,
+                                      PositionedDirectional(
+                                        end: AppSpacing.md,
+                                        top: AppSpacing.md,
+                                        child: IgnorePointer(
+                                          child: AnimatedOpacity(
+                                            opacity: active ? 1.0 : 0.0,
+                                            duration: reduce
+                                                ? Duration.zero
+                                                : AppMotion.snap,
+                                            curve: AppMotion.easeOutSnappy,
+                                            child: Container(
+                                              width: 32,
+                                              height: 32,
+                                              decoration: BoxDecoration(
+                                                color: AppColors.darkNight
+                                                    .withValues(alpha: 0.78),
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: AppColors.goldSoft
+                                                      .withValues(alpha: 0.45),
+                                                ),
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: const Icon(
+                                                Icons.north_east_rounded,
+                                                size: 15,
+                                                color: AppColors.goldSoft,
+                                              ),
+                                            ),
                                           ),
-                                          fontSize: rtl
-                                              ? AppTypography.title + 2
-                                              : AppTypography.heading + 2,
-                                          fontWeight: rtl
-                                              ? FontWeight.w600
-                                              : FontWeight.w400,
-                                          letterSpacing: rtl ? 0 : -0.45,
-                                          height: rtl ? 1.2 : 1.1,
-                                          color: context.onSurface,
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                if (project.url != null ||
-                                    project.linkedinUrl != null ||
-                                    caseStudySlug != null) ...[
-                                  const SizedBox(width: AppSpacing.sm),
-                                  CompanyQuickLinks(
-                                    project: project,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpacing.lg,
+                              AppSpacing.md,
+                              AppSpacing.lg,
+                              AppSpacing.lg,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            project.company,
+                                            style: TextStyle(
+                                              fontFamily:
+                                                  AppTypography.monoFont,
+                                              fontSize: AppTypography.label,
+                                              fontWeight: FontWeight.w700,
+                                              letterSpacing: 0.4,
+                                              color: context.sequenceLine,
+                                            ),
+                                          ),
+                                          const SizedBox(height: AppSpacing.xs),
+                                          Text(
+                                            name,
+                                            style: TextStyle(
+                                              fontFamily:
+                                                  AppTypography.headingFamily(
+                                                rtl: rtl,
+                                              ),
+                                              fontSize: rtl
+                                                  ? AppTypography.title + 2
+                                                  : AppTypography.heading + 2,
+                                              fontWeight: rtl
+                                                  ? FontWeight.w600
+                                                  : FontWeight.w400,
+                                              letterSpacing: rtl ? 0 : -0.45,
+                                              height: rtl ? 1.2 : 1.1,
+                                              color: context.onSurface,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    if (project.url != null ||
+                                        project.linkedinUrl != null ||
+                                        caseStudySlug != null) ...[
+                                      const SizedBox(width: AppSpacing.sm),
+                                      CompanyQuickLinks(
+                                        project: project,
+                                        scheme: scheme,
+                                        caseStudySlug: caseStudySlug,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                                const SizedBox(height: AppSpacing.sm + 2),
+                                if (outcome != null)
+                                  CardFigureLine(
+                                    value: figure?.value,
+                                    label: figure?.label ?? outcome,
                                     scheme: scheme,
-                                    caseStudySlug: caseStudySlug,
+                                    isDark: isDark,
+                                    stacked: MediaQuery.textScalerOf(context)
+                                            .scale(14) >
+                                        18,
+                                  )
+                                else
+                                  Text(
+                                    ltrContent(
+                                      context,
+                                      localizedProjectTagline(loc, project),
+                                    ),
+                                    style: TextStyle(
+                                      fontSize: AppTypography.lead,
+                                      height: 1.5,
+                                      color: context.mutedText,
+                                    ),
+                                  ),
+                                if (project.stack.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacing.md),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 6,
+                                    children: [
+                                      for (final tag in project.stack.take(4))
+                                        EditorialChip(
+                                          label: tag,
+                                          tone: ChipTone.neutral,
+                                          variant: ChipVariant.outline,
+                                          dense: true,
+                                        ),
+                                    ],
                                   ),
                                 ],
+                                const Spacer(),
+                                const SizedBox(height: AppSpacing.md),
+                                Divider(height: 1, color: context.divider),
+                                const SizedBox(height: AppSpacing.md),
+                                ReadCaseStudyCta(
+                                  projectName: name,
+                                  scheme: scheme,
+                                  isHovered: active,
+                                  isDesktop: true,
+                                  isDark: isDark,
+                                  solid: true,
+                                  onTap: _openStudy,
+                                ),
                               ],
                             ),
-                            const SizedBox(height: AppSpacing.sm + 2),
-                            if (outcome != null)
-                              CardFigureLine(
-                                value: figure?.value,
-                                label: figure?.label ?? outcome,
-                                scheme: scheme,
-                                isDark: isDark,
-                                stacked:
-                                    MediaQuery.textScalerOf(context).scale(14) >
-                                        18,
-                              )
-                            else
-                              Text(
-                                ltrContent(
-                                  context,
-                                  localizedProjectTagline(loc, project),
-                                ),
-                                style: TextStyle(
-                                  fontSize: AppTypography.lead,
-                                  height: 1.5,
-                                  color: context.mutedText,
-                                ),
-                              ),
-                            if (project.stack.isNotEmpty) ...[
-                              const SizedBox(height: AppSpacing.md),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  for (final tag in project.stack.take(4))
-                                    EditorialChip(
-                                      label: tag,
-                                      tone: ChipTone.neutral,
-                                      variant: ChipVariant.outline,
-                                      dense: true,
-                                    ),
-                                ],
-                              ),
-                            ],
-                            const Spacer(),
-                            const SizedBox(height: AppSpacing.md),
-                            Divider(height: 1, color: context.divider),
-                            const SizedBox(height: AppSpacing.md),
-                            ReadCaseStudyCta(
-                              projectName: name,
-                              scheme: scheme,
-                              isHovered: _hovered,
-                              isDesktop: true,
-                              isDark: isDark,
-                              solid: true,
-                              onTap: _openStudy,
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),

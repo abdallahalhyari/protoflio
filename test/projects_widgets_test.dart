@@ -16,6 +16,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
 import 'package:profile/features/projects/presentation/pages/projects_page.dart';
 import 'package:profile/features/projects/presentation/widgets/project_dossier_card.dart';
+import 'package:profile/shared/widgets/secondary_button.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
 
@@ -364,6 +365,9 @@ void main() {
       expect(tester.widget<AnimatedOpacity>(layer).opacity, 0);
       expect(find.byKey(const Key('jordan_erp_launch_btn')), findsOneWidget);
       expect(find.byKey(const Key('jordan_erp_repo_btn')), findsOneWidget);
+      expect(find.byType(SecondaryButton), findsOneWidget);
+      expect(find.text('mizan-erp.web.app'), findsOneWidget);
+      expect(find.text('LIVE'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // Mobile RTL Arabic
