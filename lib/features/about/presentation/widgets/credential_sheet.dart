@@ -175,8 +175,8 @@ class _Reach extends StatelessWidget {
                                 fontSize: headingSize,
                                 fontWeight:
                                     rtl ? FontWeight.w500 : FontWeight.w400,
-                                letterSpacing: rtl ? 0 : -0.018 * headingSize,
-                                height: rtl ? 1.2 : 1.08,
+                                letterSpacing: 0,
+                                height: rtl ? 1.2 : 1.12,
                                 color: context.onSurface,
                               ),
                             ),
@@ -396,6 +396,9 @@ class _Reach extends StatelessWidget {
                 const SizedBox(height: AppSpacing.sm),
                 DetailDisclosure(
                   label: l10n.contactMore,
+                  subtitle:
+                      '${l10n.contactWhatsapp} · ${l10n.contactCall} · ${l10n.contactVcard}',
+                  trailingBadge: '3',
                   children: [
                     const SizedBox(height: AppSpacing.xs),
                     SelectableText(
@@ -507,7 +510,7 @@ class _EmailAddress extends StatelessWidget {
       final largeText = MediaQuery.textScalerOf(context).scale(16) > 18;
       final compact = width < 600 && !largeText;
       final fontSize = isDesktop && width >= 540
-          ? AppTypography.projectTitle
+          ? AppTypography.heading
           : width < 330
               ? AppTypography.lead
               : AppTypography.title;
@@ -516,7 +519,7 @@ class _EmailAddress extends StatelessWidget {
         style: TextStyle(
           fontSize: fontSize,
           fontWeight: FontWeight.w600,
-          letterSpacing: -0.4,
+          letterSpacing: -0.2,
           color: context.onSurface,
         ),
       );
@@ -635,8 +638,8 @@ class _Holder extends StatelessWidget {
                         fontSize:
                             rtl ? AppTypography.title : AppTypography.heading,
                         fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                        letterSpacing: rtl ? 0 : -0.4,
-                        height: 1.1,
+                        letterSpacing: 0,
+                        height: 1.15,
                         color: context.onSurface,
                       ),
                     ),
@@ -688,7 +691,7 @@ class _Holder extends StatelessWidget {
               l10n.aboutStoryShort,
               style: TextStyle(
                 fontSize: AppTypography.lead,
-                height: 1.58,
+                height: 1.62,
                 color: context.onSurface,
               ),
             ),

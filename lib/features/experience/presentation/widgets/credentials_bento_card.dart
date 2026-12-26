@@ -86,8 +86,8 @@ class CredentialsBentoCard extends StatelessWidget {
                                   fontSize: rtl ? AppTypography.title : 26,
                                   fontWeight:
                                       rtl ? FontWeight.w500 : FontWeight.w400,
-                                  letterSpacing: rtl ? 0 : -0.35,
-                                  height: 1.12,
+                                  letterSpacing: 0,
+                                  height: 1.15,
                                 ),
                               ),
                             ),

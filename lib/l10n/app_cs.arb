@@ -345,5 +345,6 @@
   "quickProfileSummaryTab": "Přehled",
   "quickProfileCvTab": "Náhled CV",
   "quickProfileEducation": "Vzdělání",
-  "quickProfileCertifications": "Certifikace"
+  "quickProfileCertifications": "Certifikace",
+  "skillProvenInLabel": "Ověřeno v"
 }

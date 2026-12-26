@@ -276,7 +276,8 @@ class _ScrollableViewportChromeState extends State<_ScrollableViewportChrome> {
             return withScrollbar;
           }
 
-          const fadeStop = 0.04;
+          const topFadeStop = 0.035;
+          const bottomFadeStop = 0.075;
           return ShaderMask(
             blendMode: BlendMode.dstIn,
             shaderCallback: (rect) => LinearGradient(
@@ -290,8 +291,8 @@ class _ScrollableViewportChromeState extends State<_ScrollableViewportChrome> {
               ],
               stops: [
                 0.0,
-                _fadeTop ? fadeStop : 0.0,
-                _fadeBottom ? 1.0 - fadeStop : 1.0,
+                _fadeTop ? topFadeStop : 0.0,
+                _fadeBottom ? 1.0 - bottomFadeStop : 1.0,
                 1.0,
               ],
             ).createShader(rect),

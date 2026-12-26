@@ -34,9 +34,9 @@ class CardFigureLine extends StatelessWidget {
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
       style: TextStyle(
-        color: context.onSurface.withValues(alpha: isDark ? 0.9 : 0.85),
+        color: context.onSurface.withValues(alpha: isDark ? 0.92 : 0.88),
         fontSize: AppTypography.lead,
-        height: 1.35,
+        height: 1.50,
       ),
     );
     if (value == null) return text;
@@ -60,9 +60,9 @@ class CardFigureLine extends StatelessWidget {
                       fontFamily: AppTypography.editorialFont,
                       fontSize: AppTypography.projectTitle + 2,
                       fontWeight: FontWeight.w400,
-                      height: 1.05,
+                      height: 1.08,
                       color: figureColor,
-                      letterSpacing: -0.6,
+                      letterSpacing: 0,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),

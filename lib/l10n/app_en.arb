@@ -508,5 +508,6 @@
   "quickProfileSummaryTab": "Summary",
   "quickProfileCvTab": "CV preview",
   "quickProfileEducation": "Education",
-  "quickProfileCertifications": "Certifications"
+  "quickProfileCertifications": "Certifications",
+  "skillProvenInLabel": "Proven in"
 }

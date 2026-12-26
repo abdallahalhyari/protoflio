@@ -131,9 +131,9 @@ class _NextStepState extends State<_NextStep> {
                         ? Theme.of(context)
                             .colorScheme
                             .primary
-                            .withValues(alpha: isDark ? 0.16 : 0.10)
+                            .withValues(alpha: isDark ? 0.22 : 0.14)
                         : context.cardGlass
-                            .withValues(alpha: isDark ? 0.86 : 0.92),
+                            .withValues(alpha: isDark ? 0.94 : 0.96),
                     borderRadius: radius,
                     border: Border.all(
                       color: _focused
@@ -142,8 +142,8 @@ class _NextStepState extends State<_NextStep> {
                               ? Theme.of(context)
                                   .colorScheme
                                   .primary
-                                  .withValues(alpha: 0.42)
-                              : context.glassBorder),
+                                  .withValues(alpha: 0.48)
+                              : context.glassBorderStrong),
                     ),
                   ),
                   child: InkWell(
@@ -152,8 +152,8 @@ class _NextStepState extends State<_NextStep> {
                     borderRadius: radius,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
+                        horizontal: 14,
+                        vertical: 9,
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

@@ -170,8 +170,8 @@ class _Step extends StatelessWidget {
                   fontFamily: AppTypography.headingFamily(rtl: rtl),
                   fontSize: rtl ? AppTypography.lead + 1 : 22,
                   fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                  letterSpacing: rtl ? 0 : -0.3,
-                  height: 1.15,
+                  letterSpacing: 0,
+                  height: 1.18,
                   color: context.onSurface,
                 ),
               ),
@@ -182,9 +182,9 @@ class _Step extends StatelessWidget {
         Text(
           text,
           style: TextStyle(
-            fontSize: AppTypography.body,
+            fontSize: AppTypography.listTitle,
             height: 1.55,
-            color: context.mutedText,
+            color: context.onSurface.withValues(alpha: 0.86),
           ),
         ),
       ],

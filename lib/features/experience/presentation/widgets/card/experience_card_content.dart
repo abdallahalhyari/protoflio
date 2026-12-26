@@ -41,6 +41,11 @@ class CardContent extends StatelessWidget {
       'Future Advanced Internet Solutions' => l10n.roleFais,
       _ => exp.highlights.firstOrNull,
     };
+    final extraHighlights = [
+      for (final h in exp.highlights)
+        if (h != achievement) h,
+    ];
+    final stack = _stackForCompany(exp.company);
     return ConstrainedBox(
       // Keeps highlight lines near 80 characters at body size.
       constraints: const BoxConstraints(maxWidth: 620),
@@ -75,10 +80,8 @@ class CardContent extends StatelessWidget {
                   fontWeight: Directionality.of(context) == TextDirection.rtl
                       ? FontWeight.w500
                       : FontWeight.w400,
-                  letterSpacing: Directionality.of(context) == TextDirection.rtl
-                      ? 0
-                      : -0.4,
-                  height: 1.12,
+                  letterSpacing: 0,
+                  height: 1.14,
                 ),
               ),
               if (isCurrent)
@@ -114,17 +117,17 @@ class CardContent extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             exp.role,
             style: TextStyle(
-              color: context.mutedText,
-              fontSize: AppTypography.body,
-              fontWeight: FontWeight.w500,
+              color: context.onSurface.withValues(alpha: isDark ? 0.86 : 0.82),
+              fontSize: AppTypography.listTitle,
+              fontWeight: FontWeight.w600,
             ),
           ),
           if (achievement != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.sm + 2),
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,7 +154,7 @@ class CardContent extends StatelessWidget {
                         color: context.onSurface,
                         fontSize: AppTypography.lead,
                         fontWeight: FontWeight.w500,
-                        height: 1.4,
+                        height: 1.5,
                       ),
                     ),
                   ),
@@ -159,8 +162,27 @@ class CardContent extends StatelessWidget {
               ),
             ),
           ],
+          if (stack.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm + 2),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final tech in stack)
+                  EditorialChip(
+                    label: tech,
+                    tone: ChipTone.neutral,
+                    variant: ChipVariant.outline,
+                    dense: true,
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+          ],
           DetailDisclosure(
             label: l10n.roleDetails,
+            trailingBadge:
+                extraHighlights.isNotEmpty ? '${extraHighlights.length}' : null,
             children: [
               if (exp.websiteUrl != null || exp.linkedinUrl != null) ...[
                 const SizedBox(height: 10),
@@ -195,21 +217,7 @@ class CardContent extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 14),
-              for (final h in exp.highlights)
-                if (h != achievement) HighlightBullet(text: h),
-              const SizedBox(height: 4),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final tech in _stackForCompany(exp.company))
-                    EditorialChip(
-                      label: tech,
-                      tone: ChipTone.neutral,
-                      variant: ChipVariant.outline,
-                    ),
-                ],
-              ),
+              for (final h in extraHighlights) HighlightBullet(text: h),
             ],
           ),
         ],

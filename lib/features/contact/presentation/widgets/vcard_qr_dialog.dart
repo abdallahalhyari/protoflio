@@ -249,7 +249,6 @@ class _VCardQrDialogState extends State<VCardQrDialog> {
                         horizontal: 10,
                         vertical: 12,
                       ),
-                      accentForeground: false,
                       onPressed: () => _copyVCard(context, l10n),
                     ),
                   ),

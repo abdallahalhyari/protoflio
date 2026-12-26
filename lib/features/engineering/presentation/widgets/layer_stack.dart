@@ -966,9 +966,9 @@ class _LayerNodeCardState extends State<_LayerNodeCard> {
                       child: Text(
                         widget.step.details,
                         style: TextStyle(
-                          fontSize: AppTypography.body,
-                          height: 1.55,
-                          color: context.onSurface,
+                          fontSize: AppTypography.listTitle,
+                          height: 1.62,
+                          color: context.onSurface.withValues(alpha: 0.92),
                         ),
                       ),
                     ),

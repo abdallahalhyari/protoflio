@@ -345,5 +345,6 @@
   "quickProfileSummaryTab": "الملخّص",
   "quickProfileCvTab": "معاينة السيرة",
   "quickProfileEducation": "التعليم",
-  "quickProfileCertifications": "الشهادات"
+  "quickProfileCertifications": "الشهادات",
+  "skillProvenInLabel": "مُطبّق في"
 }

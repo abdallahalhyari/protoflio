@@ -1146,4 +1146,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickProfileCertifications => 'الشهادات';
+
+  @override
+  String get skillProvenInLabel => 'مُطبّق في';
 }

@@ -2130,6 +2130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Certifications'**
   String get quickProfileCertifications;
+
+  /// No description provided for @skillProvenInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Proven in'**
+  String get skillProvenInLabel;
 }
 
 class _AppLocalizationsDelegate

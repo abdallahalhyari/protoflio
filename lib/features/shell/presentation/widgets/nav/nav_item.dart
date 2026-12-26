@@ -104,7 +104,6 @@ class _NavItemState extends State<NavItem> {
                         child: Transform.scale(
                           scaleX: 0.65 + (0.35 * value),
                           scaleY: 1.0,
-                          alignment: Alignment.center,
                           child: child,
                         ),
                       ),

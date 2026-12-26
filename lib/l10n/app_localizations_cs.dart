@@ -1155,4 +1155,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get quickProfileCertifications => 'Certifikace';
+
+  @override
+  String get skillProvenInLabel => 'Ověřeno v';
 }

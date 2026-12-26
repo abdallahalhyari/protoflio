@@ -13,6 +13,7 @@ class DetailDisclosure extends StatefulWidget {
     required this.children,
     this.primary = false,
     this.subtitle,
+    this.subtitleMaxLines,
     this.leading,
     this.trailingBadge,
     this.expanded,
@@ -27,6 +28,7 @@ class DetailDisclosure extends StatefulWidget {
 
   /// Optional muted preview line shown below [label] while collapsed.
   final String? subtitle;
+  final int? subtitleMaxLines;
 
   /// Optional leading icon or badge beside [label].
   final Widget? leading;
@@ -202,10 +204,15 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                         padding: const EdgeInsets.only(top: 2),
                                         child: Text(
                                           widget.subtitle!,
+                                          maxLines: widget.subtitleMaxLines,
+                                          overflow:
+                                              widget.subtitleMaxLines != null
+                                                  ? TextOverflow.ellipsis
+                                                  : null,
                                           style: TextStyle(
                                             fontSize: AppTypography.caption,
                                             color: context.mutedText,
-                                            height: 1.35,
+                                            height: 1.4,
                                           ),
                                         ),
                                       ),

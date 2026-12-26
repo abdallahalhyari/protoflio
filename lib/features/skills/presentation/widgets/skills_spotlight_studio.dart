@@ -232,28 +232,41 @@ class _DomainFilterBar extends StatelessWidget {
         border: Border.all(color: context.glassBorder),
         boxShadow: AppElevation.subtle(context.isDarkMode),
       ),
-      child: EdgeFadeScroller(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < categories.length; i++) ...[
-              if (i > 0) const SizedBox(width: 4),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final pills = [
+            for (final category in categories)
               _DomainFilterPill(
-                label: categories[i] == 'ALL'
+                label: category == 'ALL'
                     ? l10n.skillCatAll
-                    : skillCategoryLabel(l10n, categories[i]),
-                icon: categories[i] == 'ALL'
+                    : skillCategoryLabel(l10n, category),
+                icon: category == 'ALL'
                     ? Icons.grid_view_rounded
-                    : SkillStackIndex.iconForCategory(categories[i]),
-                count: categories[i] == 'ALL'
-                    ? totalCount
-                    : (counts[categories[i]] ?? 0),
-                active: selectedCategory == categories[i],
-                onTap: () => onSelect(categories[i]),
+                    : SkillStackIndex.iconForCategory(category),
+                count: category == 'ALL' ? totalCount : (counts[category] ?? 0),
+                active: selectedCategory == category,
+                onTap: () => onSelect(category),
               ),
-            ],
-          ],
-        ),
+          ];
+          if (constraints.maxWidth >= 560) {
+            return Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              children: pills,
+            );
+          }
+          return EdgeFadeScroller(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < pills.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  pills[i],
+                ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -323,7 +336,7 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                 curve: AppMotion.easeOutSnappy,
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 13,
+                  horizontal: 11,
                   vertical: 9,
                 ),
                 decoration: BoxDecoration(
@@ -353,16 +366,21 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                               : context.sequenceLine),
                     ),
                     const SizedBox(width: 7),
-                    Text(
-                      widget.label,
-                      style: TextStyle(
-                        fontSize: AppTypography.body,
-                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                        color: active
-                            ? context.onSurface
-                            : (_hovered
-                                ? context.onSurface
-                                : context.mutedText),
+                    Flexible(
+                      child: Text(
+                        widget.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: AppTypography.body,
+                          fontWeight:
+                              active ? FontWeight.w700 : FontWeight.w500,
+                          color: active
+                              ? context.onSurface
+                              : (_hovered
+                                  ? context.onSurface
+                                  : context.mutedText),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -463,23 +481,65 @@ class _CapabilityTileGrid extends StatelessWidget {
                   ),
                 ),
               ],
-              Wrap(
-                spacing: gap,
-                runSpacing: gap,
-                children: [
-                  for (final skill in entries[g].value)
-                    SizedBox(
-                      key: ValueKey('skill_tile_${skill.name}'),
-                      width: tileWidth,
-                      child: _SkillTile(
-                        skill: skill,
-                        selected: skill.name == activeSkillName,
-                        showTrailingArrow: isDesktop,
-                        onTap: () => onSelect(skill),
-                      ),
+              if (twoCols)
+                for (var i = 0; i < entries[g].value.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: gap),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: KeyedSubtree(
+                            key: ValueKey(
+                                'skill_tile_${entries[g].value[i].name}'),
+                            child: _SkillTile(
+                              skill: entries[g].value[i],
+                              selected:
+                                  entries[g].value[i].name == activeSkillName,
+                              showTrailingArrow: isDesktop,
+                              onTap: () => onSelect(entries[g].value[i]),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: gap),
+                        Expanded(
+                          child: i + 1 < entries[g].value.length
+                              ? KeyedSubtree(
+                                  key: ValueKey(
+                                      'skill_tile_${entries[g].value[i + 1].name}'),
+                                  child: _SkillTile(
+                                    skill: entries[g].value[i + 1],
+                                    selected: entries[g].value[i + 1].name ==
+                                        activeSkillName,
+                                    showTrailingArrow: isDesktop,
+                                    onTap: () =>
+                                        onSelect(entries[g].value[i + 1]),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
                     ),
-                ],
-              ),
+                  ),
+                ]
+              else
+                Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final skill in entries[g].value)
+                      SizedBox(
+                        key: ValueKey('skill_tile_${skill.name}'),
+                        width: tileWidth,
+                        child: _SkillTile(
+                          skill: skill,
+                          selected: skill.name == activeSkillName,
+                          showTrailingArrow: isDesktop,
+                          onTap: () => onSelect(skill),
+                        ),
+                      ),
+                  ],
+                ),
             ],
           ],
         );
@@ -643,7 +703,7 @@ class _SkillTileState extends State<_SkillTile> {
                                     children: [
                                       Text(
                                         skill.name,
-                                        maxLines: 1,
+                                        maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontSize: AppTypography.body,
@@ -651,19 +711,19 @@ class _SkillTileState extends State<_SkillTile> {
                                               ? FontWeight.w700
                                               : FontWeight.w600,
                                           color: context.onSurface,
-                                          height: 1.25,
+                                          height: 1.3,
                                         ),
                                       ),
                                       if (preview != null) ...[
-                                        const SizedBox(height: 2),
+                                        const SizedBox(height: 3),
                                         Text(
                                           preview,
-                                          maxLines: 1,
+                                          maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             fontSize: AppTypography.label,
                                             color: context.mutedText,
-                                            height: 1.3,
+                                            height: 1.35,
                                           ),
                                         ),
                                       ],
@@ -674,8 +734,8 @@ class _SkillTileState extends State<_SkillTile> {
                                     (selected || _hovered)) ...[
                                   const SizedBox(width: 6),
                                   DirIcon(
-                                    Icons.arrow_forward_rounded,
-                                    size: 14,
+                                    Icons.chevron_right_rounded,
+                                    size: 16,
                                     color: selected
                                         ? context.accentText
                                         : context.mutedText,
@@ -759,73 +819,105 @@ class _SkillEvidenceDossier extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: context.accentText
-                          .withValues(alpha: isDark ? 0.14 : 0.10),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: context.accentText
-                            .withValues(alpha: isDark ? 0.40 : 0.30),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      skill.icon,
-                      size: 20,
-                      color: context.accentText,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.smd),
-                  Expanded(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.sequenceLine
-                              .withValues(alpha: isDark ? 0.12 : 0.08),
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.control - 2),
-                          border: Border.all(
-                            color: context.sequenceLine
-                                .withValues(alpha: isDark ? 0.28 : 0.20),
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: context.accentText
+                                .withValues(alpha: isDark ? 0.14 : 0.10),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: context.accentText
+                                  .withValues(alpha: isDark ? 0.40 : 0.30),
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            skill.icon,
+                            size: 20,
+                            color: context.accentText,
                           ),
                         ),
-                        child: Text(
-                          skillCategoryLabel(l10n, skill.category),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.4,
-                            color: context.sequenceLine,
+                        const SizedBox(width: AppSpacing.smd),
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: context.sequenceLine
+                                  .withValues(alpha: isDark ? 0.12 : 0.08),
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.control - 2),
+                              border: Border.all(
+                                color: context.sequenceLine
+                                    .withValues(alpha: isDark ? 0.28 : 0.20),
+                              ),
+                            ),
+                            child: Text(
+                              skillCategoryLabel(l10n, skill.category),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: AppTypography.monoFont,
+                                fontSize: AppTypography.label,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.4,
+                                color: context.sequenceLine,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    counter,
-                    style: TextStyle(
-                      fontFamily: AppTypography.monoFont,
-                      fontSize: AppTypography.label,
-                      fontWeight: FontWeight.w600,
-                      color: context.mutedText,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                    Wrap(
+                      spacing: AppSpacing.xs + 2,
+                      runSpacing: AppSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 2),
+                          child: Text(
+                            counter,
+                            style: TextStyle(
+                              fontFamily: AppTypography.monoFont,
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w600,
+                              color: context.mutedText,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (onPrevious != null && onNext != null) ...[
+                          _DossierStepButton(
+                            tooltip: l10n.previousSection,
+                            icon: Icons.arrow_back_rounded,
+                            onPressed: onPrevious!,
+                          ),
+                          _DossierStepButton(
+                            tooltip: l10n.nextSection,
+                            icon: Icons.arrow_forward_rounded,
+                            onPressed: onNext!,
+                          ),
+                        ],
+                      ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: AppSpacing.md),
               Semantics(
@@ -840,8 +932,8 @@ class _SkillEvidenceDossier extends StatelessWidget {
                             ? AppTypography.heading + 4
                             : AppTypography.title + 6),
                     fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                    letterSpacing: rtl ? 0 : -0.45,
-                    height: 1.12,
+                    letterSpacing: 0,
+                    height: 1.15,
                     color: context.onSurface,
                   ),
                 ),
@@ -877,14 +969,31 @@ class _SkillEvidenceDossier extends StatelessWidget {
                       ),
                       const SizedBox(width: AppSpacing.sm + 2),
                       Expanded(
-                        child: Text(
-                          ltrContent(context, skill.provenIn),
-                          style: TextStyle(
-                            color: context.onSurface,
-                            fontSize: AppTypography.body,
-                            fontWeight: FontWeight.w600,
-                            height: 1.45,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              l10n.skillProvenInLabel,
+                              style: TextStyle(
+                                fontFamily: AppTypography.monoFont,
+                                fontSize: AppTypography.label,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.6,
+                                color: context.sequenceLine,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              ltrContent(context, skill.provenIn),
+                              style: TextStyle(
+                                color: context.onSurface,
+                                fontSize: AppTypography.body,
+                                fontWeight: FontWeight.w600,
+                                height: 1.48,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -896,8 +1005,10 @@ class _SkillEvidenceDossier extends StatelessWidget {
                 ltrContent(context, skill.description),
                 style: TextStyle(
                   fontSize: AppTypography.lead,
-                  height: 1.55,
-                  color: context.mutedText,
+                  height: 1.62,
+                  color: context.onSurface.withValues(
+                    alpha: isDark ? 0.90 : 0.86,
+                  ),
                 ),
               ),
               if (skill.tags.isNotEmpty) ...[
@@ -914,27 +1025,6 @@ class _SkillEvidenceDossier extends StatelessWidget {
                         tone: ChipTone.neutral,
                         variant: ChipVariant.outline,
                       ),
-                  ],
-                ),
-              ],
-              if (onPrevious != null && onNext != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                Divider(height: 1, color: context.divider),
-                const SizedBox(height: AppSpacing.sm + 2),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    _DossierStepButton(
-                      tooltip: l10n.previousSection,
-                      icon: Icons.arrow_back_rounded,
-                      onPressed: onPrevious!,
-                    ),
-                    const SizedBox(width: AppSpacing.xs + 2),
-                    _DossierStepButton(
-                      tooltip: l10n.nextSection,
-                      icon: Icons.arrow_forward_rounded,
-                      onPressed: onNext!,
-                    ),
                   ],
                 ),
               ],

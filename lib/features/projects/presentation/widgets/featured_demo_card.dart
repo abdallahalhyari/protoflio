@@ -112,14 +112,14 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
                                 fontSize: rtl ? AppTypography.heading : 36,
                                 fontWeight:
                                     rtl ? FontWeight.w500 : FontWeight.w400,
-                                letterSpacing: rtl ? 0 : -0.5,
-                                height: rtl ? 1.22 : 1.08))),
+                                letterSpacing: 0,
+                                height: rtl ? 1.24 : 1.12))),
                     const SizedBox(height: AppSpacing.sm),
                     Text(loc.demoJordanErpDesc,
                         style: TextStyle(
                             color: context.mutedText,
                             fontSize: AppTypography.lead,
-                            height: 1.45)),
+                            height: 1.55)),
                     const SizedBox(height: AppSpacing.md),
                     Wrap(
                       spacing: AppSpacing.sm,

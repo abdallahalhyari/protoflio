@@ -28,8 +28,8 @@ class ChapterHeading extends StatelessWidget {
             fontFamily: AppTypography.headingFamily(rtl: rtl),
             fontSize: rtl ? AppTypography.title + 2 : 30,
             fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-            letterSpacing: rtl ? 0 : -0.45,
-            height: rtl ? 1.25 : 1.12,
+            letterSpacing: 0,
+            height: rtl ? 1.25 : 1.15,
             color: context.onSurface,
           ),
         ),
@@ -53,7 +53,7 @@ class Prose extends StatelessWidget {
         style: TextStyle(
           fontSize: AppTypography.body + 1,
           height: 1.65,
-          color: scheme.onSurface.withValues(alpha: 0.85),
+          color: scheme.onSurface.withValues(alpha: 0.9),
         ),
       ),
     );
@@ -81,15 +81,15 @@ class BulletList extends StatelessWidget {
                         width: 12,
                         height: 1.5,
                         margin: const EdgeInsets.only(top: 10, right: 12),
-                        color: context.accentText.withValues(alpha: 0.72),
+                        color: context.accentText.withValues(alpha: 0.78),
                       ),
                       Expanded(
                         child: Text(
                           t,
                           style: TextStyle(
                             fontSize: AppTypography.body,
-                            height: 1.55,
-                            color: scheme.onSurface.withValues(alpha: 0.85),
+                            height: 1.58,
+                            color: scheme.onSurface.withValues(alpha: 0.9),
                           ),
                         ),
                       ),

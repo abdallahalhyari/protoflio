@@ -136,8 +136,8 @@ class _SectionMastheadState extends State<SectionMasthead>
                   fontFamily: AppTypography.headingFamily(rtl: rtl),
                   fontSize: rtl ? titleSize * .85 : titleSize,
                   fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
-                  letterSpacing: rtl ? 0 : -0.018 * titleSize,
-                  height: rtl ? 1.22 : 1.05,
+                  letterSpacing: rtl ? 0 : 0.2,
+                  height: rtl ? 1.24 : 1.08,
                 ),
               ),
             )),
@@ -146,8 +146,8 @@ class _SectionMastheadState extends State<SectionMasthead>
           _line(
               0.14,
               ConstrainedBox(
-                // ~65 characters at lead size.
-                constraints: const BoxConstraints(maxWidth: 560),
+                // ~68 characters at lead size.
+                constraints: const BoxConstraints(maxWidth: 620),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
@@ -156,8 +156,8 @@ class _SectionMastheadState extends State<SectionMasthead>
                       color: context.mutedText,
                       fontSize: widget.isDesktop
                           ? AppTypography.lead
-                          : AppTypography.body,
-                      height: 1.5,
+                          : AppTypography.listTitle,
+                      height: 1.55,
                     ),
                   ),
                 ),

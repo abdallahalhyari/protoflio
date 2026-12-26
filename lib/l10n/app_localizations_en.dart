@@ -1150,4 +1150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickProfileCertifications => 'Certifications';
+
+  @override
+  String get skillProvenInLabel => 'Proven in';
 }

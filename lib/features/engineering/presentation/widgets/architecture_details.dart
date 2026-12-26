@@ -26,9 +26,9 @@ class ArchitectureDetails extends StatelessWidget {
     final isDesktop = AppBreakpoints.isDesktop(context);
 
     final body = TextStyle(
-      color: context.onSurface,
-      fontSize: AppTypography.body,
-      height: 1.6,
+      color: context.onSurface.withValues(alpha: 0.90),
+      fontSize: AppTypography.listTitle,
+      height: 1.64,
     );
 
     return Column(
@@ -37,8 +37,10 @@ class ArchitectureDetails extends StatelessWidget {
         Text(
           topic.category,
           style: TextStyle(
-            fontSize: AppTypography.caption,
-            fontWeight: FontWeight.w600,
+            fontFamily: AppTypography.monoFont,
+            fontSize: AppTypography.label,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.4,
             color: context.sequenceLine,
             height: 1.25,
           ),
@@ -56,8 +58,8 @@ class ArchitectureDetails extends StatelessWidget {
                       ? AppTypography.display
                       : AppTypography.projectTitle),
               fontWeight: isRtl ? FontWeight.w500 : FontWeight.w400,
-              letterSpacing: isRtl ? 0 : -0.5,
-              height: isRtl ? 1.2 : 1.06,
+              letterSpacing: 0,
+              height: isRtl ? 1.22 : 1.10,
               color: context.onSurface,
             ),
           ),
@@ -68,7 +70,7 @@ class ArchitectureDetails extends StatelessWidget {
             topic.summary,
             style: TextStyle(
               fontSize: AppTypography.lead,
-              height: 1.55,
+              height: 1.6,
               color: context.onSurface,
             ),
           ),
@@ -153,6 +155,8 @@ class ArchitectureDetails extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         DetailDisclosure(
           label: l10n.engineeringDetails,
+          subtitle: topic.whyChosen,
+          subtitleMaxLines: 2,
           trailingBadge: '${topic.technicalHighlights.length}',
           children: [
             const SizedBox(height: AppSpacing.xs),

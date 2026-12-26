@@ -152,12 +152,10 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
                   const SingleActivator(LogicalKeyboardKey.end): () =>
                       _stepByKeyboard(total - 1),
                 },
-                child: EdgeFadeScroller(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (int i = 0; i < total; i++) ...[
-                        if (i > 0) const SizedBox(width: AppSpacing.xs),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final pills = [
+                      for (int i = 0; i < total; i++)
                         KeyedSubtree(
                           key: _keyFor(i),
                           child: _BlueprintStripPill(
@@ -168,9 +166,26 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
                             onTap: (keyboard) => _select(i, keyboard: keyboard),
                           ),
                         ),
-                      ],
-                    ],
-                  ),
+                    ];
+                    if (constraints.maxWidth >= 560) {
+                      return Wrap(
+                        spacing: AppSpacing.xs,
+                        runSpacing: AppSpacing.xs,
+                        children: pills,
+                      );
+                    }
+                    return EdgeFadeScroller(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (int i = 0; i < pills.length; i++) ...[
+                            if (i > 0) const SizedBox(width: AppSpacing.xs),
+                            pills[i],
+                          ],
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),

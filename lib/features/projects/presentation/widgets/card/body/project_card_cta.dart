@@ -74,6 +74,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
       label: AppLocalizations.of(context)!.readCaseStudyFor(widget.projectName),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
+        widthFactor: 1.0,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
           onEnter: (e) {

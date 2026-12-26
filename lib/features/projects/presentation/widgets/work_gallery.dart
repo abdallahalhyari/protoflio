@@ -366,60 +366,34 @@ class _WorkGalleryCardState extends State<_WorkGalleryCard> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            project.company,
-                                            style: TextStyle(
-                                              fontFamily:
-                                                  AppTypography.monoFont,
-                                              fontSize: AppTypography.label,
-                                              fontWeight: FontWeight.w700,
-                                              letterSpacing: 0.4,
-                                              color: context.sequenceLine,
-                                            ),
-                                          ),
-                                          const SizedBox(height: AppSpacing.xs),
-                                          Text(
-                                            name,
-                                            style: TextStyle(
-                                              fontFamily:
-                                                  AppTypography.headingFamily(
-                                                rtl: rtl,
-                                              ),
-                                              fontSize: rtl
-                                                  ? AppTypography.title + 2
-                                                  : AppTypography.heading + 2,
-                                              fontWeight: rtl
-                                                  ? FontWeight.w600
-                                                  : FontWeight.w400,
-                                              letterSpacing: rtl ? 0 : -0.45,
-                                              height: rtl ? 1.2 : 1.1,
-                                              color: context.onSurface,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    if (project.url != null ||
-                                        project.linkedinUrl != null ||
-                                        caseStudySlug != null) ...[
-                                      const SizedBox(width: AppSpacing.sm),
-                                      CompanyQuickLinks(
-                                        project: project,
-                                        scheme: scheme,
-                                        caseStudySlug: caseStudySlug,
-                                      ),
-                                    ],
-                                  ],
+                                Text(
+                                  project.company,
+                                  style: TextStyle(
+                                    fontFamily: AppTypography.monoFont,
+                                    fontSize: AppTypography.label,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.4,
+                                    color: context.sequenceLine,
+                                  ),
                                 ),
-                                const SizedBox(height: AppSpacing.sm + 2),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  name,
+                                  style: TextStyle(
+                                    fontFamily: AppTypography.headingFamily(
+                                      rtl: rtl,
+                                    ),
+                                    fontSize: rtl
+                                        ? AppTypography.title + 2
+                                        : AppTypography.heading + 2,
+                                    fontWeight:
+                                        rtl ? FontWeight.w600 : FontWeight.w400,
+                                    letterSpacing: 0,
+                                    height: rtl ? 1.22 : 1.14,
+                                    color: context.onSurface,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.smd),
                                 if (outcome != null)
                                   CardFigureLine(
                                     value: figure?.value,
@@ -438,8 +412,9 @@ class _WorkGalleryCardState extends State<_WorkGalleryCard> {
                                     ),
                                     style: TextStyle(
                                       fontSize: AppTypography.lead,
-                                      height: 1.5,
-                                      color: context.mutedText,
+                                      height: 1.54,
+                                      color: context.onSurface
+                                          .withValues(alpha: 0.90),
                                     ),
                                   ),
                                 if (project.stack.isNotEmpty) ...[
@@ -462,14 +437,34 @@ class _WorkGalleryCardState extends State<_WorkGalleryCard> {
                                 const SizedBox(height: AppSpacing.md),
                                 Divider(height: 1, color: context.divider),
                                 const SizedBox(height: AppSpacing.md),
-                                ReadCaseStudyCta(
-                                  projectName: name,
-                                  scheme: scheme,
-                                  isHovered: active,
-                                  isDesktop: true,
-                                  isDark: isDark,
-                                  solid: true,
-                                  onTap: _openStudy,
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: Wrap(
+                                    spacing: AppSpacing.sm,
+                                    runSpacing: AppSpacing.sm,
+                                    alignment: WrapAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
+                                      ReadCaseStudyCta(
+                                        projectName: name,
+                                        scheme: scheme,
+                                        isHovered: active,
+                                        isDesktop: true,
+                                        isDark: isDark,
+                                        solid: true,
+                                        onTap: _openStudy,
+                                      ),
+                                      if (project.url != null ||
+                                          project.linkedinUrl != null ||
+                                          caseStudySlug != null)
+                                        CompanyQuickLinks(
+                                          project: project,
+                                          scheme: scheme,
+                                          caseStudySlug: caseStudySlug,
+                                        ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),

@@ -31,8 +31,8 @@ class HeroStatement extends StatelessWidget {
       fontFamily: AppTypography.headingFamily(rtl: rtl),
       fontSize: rtl ? nameSize * 0.80 : nameSize,
       fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
-      letterSpacing: rtl ? 0 : -0.028 * nameSize,
-      height: rtl ? 1.22 : 0.98,
+      letterSpacing: rtl ? 0 : -0.008 * nameSize,
+      height: rtl ? 1.22 : 1.02,
       color: context.onSurface,
     );
     final nameColumn = Column(
@@ -93,18 +93,18 @@ class HeroStatement extends StatelessWidget {
                           : size.width < 420
                               ? 20
                               : 24,
-                      letterSpacing: rtl ? 0 : -0.65,
-                      height: 1.25,
+                      letterSpacing: rtl ? 0 : -0.25,
+                      height: 1.28,
                       fontWeight: FontWeight.w500,
                       color: context.accentText,
                     )),
                 const SizedBox(height: AppSpacing.smd),
                 ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isWide ? 428 : 460),
+                  constraints: BoxConstraints(maxWidth: isWide ? 448 : 460),
                   child: Text(l.introSummary,
                       style: TextStyle(
                         fontSize: isWide ? 18 : AppTypography.lead,
-                        height: 1.48,
+                        height: 1.56,
                         color: context.onSurface,
                       )),
                 ),
@@ -113,7 +113,7 @@ class HeroStatement extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 4),
+                      padding: const EdgeInsets.only(top: 5),
                       child: PulsingDot(color: context.statusPositive),
                     ),
                     const SizedBox(width: AppSpacing.sm),
@@ -123,8 +123,8 @@ class HeroStatement extends StatelessWidget {
                             fontSize: isWide
                                 ? AppTypography.listTitle
                                 : AppTypography.body,
-                            height: 1.45,
-                            color: context.mutedText,
+                            height: 1.5,
+                            color: context.onSurface.withValues(alpha: 0.84),
                           )),
                     ),
                   ],
