@@ -45,8 +45,8 @@ class CredentialsBentoCard extends StatelessWidget {
                 final repo = context.read<ExperienceRepository>();
                 final muted = TextStyle(
                   color: context.mutedText,
-                  fontSize: AppTypography.label + 1,
-                  height: 1.45,
+                  fontSize: AppTypography.body,
+                  height: 1.50,
                 );
 
                 final accentMark = context.sequenceLine;

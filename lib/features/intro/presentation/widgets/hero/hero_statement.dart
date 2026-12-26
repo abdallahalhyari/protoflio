@@ -100,7 +100,7 @@ class HeroStatement extends StatelessWidget {
                     )),
                 const SizedBox(height: AppSpacing.smd),
                 ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isWide ? 448 : 460),
+                  constraints: const BoxConstraints(maxWidth: 540),
                   child: Text(l.introSummary,
                       style: TextStyle(
                         fontSize: isWide ? 18 : AppTypography.lead,

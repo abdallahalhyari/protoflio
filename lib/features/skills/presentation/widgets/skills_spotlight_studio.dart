@@ -336,8 +336,8 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                 curve: AppMotion.easeOutSnappy,
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 9,
+                  horizontal: 10,
+                  vertical: 8,
                 ),
                 decoration: BoxDecoration(
                   color: active
@@ -358,21 +358,21 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                   children: [
                     Icon(
                       widget.icon,
-                      size: 14,
+                      size: 13,
                       color: active
                           ? context.accentText
                           : (_hovered
                               ? context.onSurface
                               : context.sequenceLine),
                     ),
-                    const SizedBox(width: 7),
+                    const SizedBox(width: 5),
                     Flexible(
                       child: Text(
                         widget.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: AppTypography.body,
+                          fontSize: AppTypography.caption,
                           fontWeight:
                               active ? FontWeight.w700 : FontWeight.w500,
                           color: active
@@ -383,7 +383,7 @@ class _DomainFilterPillState extends State<_DomainFilterPill> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 5),
                     Text(
                       '${widget.count}',
                       style: TextStyle(

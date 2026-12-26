@@ -181,6 +181,8 @@ class CardContent extends StatelessWidget {
           ],
           DetailDisclosure(
             label: l10n.roleDetails,
+            subtitle: extraHighlights.length > 1 ? extraHighlights.first : null,
+            subtitleMaxLines: 2,
             trailingBadge:
                 extraHighlights.isNotEmpty ? '${extraHighlights.length}' : null,
             children: [

@@ -46,7 +46,7 @@ class MobileFooter extends StatelessWidget {
         );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
       child: Column(
         children: [
           Divider(height: 1, color: context.divider),
