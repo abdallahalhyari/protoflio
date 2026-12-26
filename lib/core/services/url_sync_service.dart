@@ -59,18 +59,23 @@ abstract class UrlSyncService {
 
   String titleForHash(String hash) {
     final clean = hash.replaceAll('#', '').toLowerCase();
-    switch (clean) {
+    if (clean == 'work/nathealth') {
+      return 'NatHealth Mobile Suite — case study by Abdallah Alhyari';
+    }
+    if (clean == 'work/eskadenia') {
+      return 'E-Learning & Healthcare Enterprise Suite — case study by Abdallah Alhyari';
+    }
+    if (clean == 'work/solutions') {
+      return 'Loyalty Rewards & Ephemeral Social Media Apps — case study by Abdallah Alhyari';
+    }
+    if (clean == 'work/fais') {
+      return 'M-Commerce & Media-Streaming Clients — case study by Abdallah Alhyari';
+    }
+    final section = clean.split('/').first;
+    switch (section) {
       case 'work':
       case 'projects':
         return 'Work — Abdallah Alhyari';
-      case 'work/nathealth':
-        return 'NatHealth Mobile Suite — case study by Abdallah Alhyari';
-      case 'work/eskadenia':
-        return 'E-Learning & Healthcare Enterprise Suite — case study by Abdallah Alhyari';
-      case 'work/solutions':
-        return 'Loyalty Rewards & Ephemeral Social Media Apps — case study by Abdallah Alhyari';
-      case 'work/fais':
-        return 'M-Commerce & Media-Streaming Clients — case study by Abdallah Alhyari';
       case 'engineering':
         return 'Engineering — Abdallah Alhyari';
       case 'experience':

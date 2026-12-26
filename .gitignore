@@ -1,5 +1,8 @@
-# Claude Code local state
+# Local agent / skills state
 .claude/
+.agent/
+.agents/
+skills-lock.json
 
 # Firebase local cache
 .firebase/

@@ -1122,4 +1122,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyDiscussProject => 'ناقش مشروعاً مشابهاً';
+
+  @override
+  String get engTraceRequest => 'الطلب';
+
+  @override
+  String get engTraceRecovery => 'الاسترداد';
+
+  @override
+  String get engExpandAll => 'توسيع الكل';
+
+  @override
+  String get engCollapseAll => 'طيّ الكل';
+
+  @override
+  String get quickProfileSummaryTab => 'الملخّص';
+
+  @override
+  String get quickProfileCvTab => 'معاينة السيرة';
+
+  @override
+  String get quickProfileEducation => 'التعليم';
+
+  @override
+  String get quickProfileCertifications => 'الشهادات';
 }

@@ -40,6 +40,7 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
   final Set<int> _expandedIndices = <int>{};
   int? _hoveredIndex;
   bool _hasStartedEntrance = false;
+  bool _reverseTrace = false;
 
   late final AnimationController _entranceController = AnimationController(
     vsync: this,
@@ -97,6 +98,7 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     if (oldWidget.topic.id != widget.topic.id) {
       _expandedIndices.clear();
       _hoveredIndex = null;
+      _reverseTrace = false;
       _traceController.reset();
       if (widget.animateEntrance && !AppMedia.reduceMotion(context)) {
         _entranceController.forward(from: 0.0);
@@ -128,6 +130,28 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     setState(() {});
   }
 
+  void _setReverseTrace(bool reverse) {
+    if (_reverseTrace != reverse) {
+      setState(() => _reverseTrace = reverse);
+    }
+    _triggerTrace();
+  }
+
+  void _toggleExpandAll() {
+    _cancelTrace();
+    SoundService.instance.playSelection();
+    final count = widget.topic.diagramSteps.length;
+    setState(() {
+      if (_expandedIndices.length == count) {
+        _expandedIndices.clear();
+      } else {
+        _expandedIndices
+          ..clear()
+          ..addAll(List<int>.generate(count, (i) => i));
+      }
+    });
+  }
+
   void _cancelTrace() {
     if (_traceController.isAnimating) {
       _traceController.reset();
@@ -142,6 +166,16 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
       if (maxDepth == null || idx > maxDepth) maxDepth = idx;
     }
     return maxDepth;
+  }
+
+  /// Lowest layer index currently highlighted by expansion or hover,
+  /// used to illuminate the recovery / error-propagation path back to L1.
+  int? get _reverseFocusedDepth {
+    int? minDepth = _hoveredIndex;
+    for (final idx in _expandedIndices) {
+      if (minDepth == null || idx < minDepth) minDepth = idx;
+    }
+    return minDepth;
   }
 
   /// Non-uniform cascading intervals (0ms, ~39ms, ~74ms, ~105ms for 4 tiers).
@@ -163,6 +197,8 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     final steps = widget.topic.diagramSteps;
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
+    final allExpanded =
+        steps.isNotEmpty && _expandedIndices.length == steps.length;
 
     final body = AnimatedBuilder(
       animation: _traceController,
@@ -172,41 +208,72 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
         final stepCount = steps.length;
         // Map 0..1 cleanly across stepCount nodes + connectors.
         final scaled = traceProgress * stepCount;
-        final activeTraceIndex =
-            isTracing ? scaled.floor().clamp(0, stepCount - 1) : null;
-        final depth = _focusedDepth;
+        final stepSlot = scaled.floor().clamp(0, stepCount - 1);
+        final activeTraceIndex = isTracing
+            ? (_reverseTrace ? (stepCount - 1) - stepSlot : stepSlot)
+            : null;
+        final forwardDepth = _focusedDepth;
+        final reverseDepth = _reverseFocusedDepth;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.spaceBetween,
               children: [
-                ExcludeSemantics(
-                  child: Container(
-                    width: 2.5,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      color: context.accentText,
-                      borderRadius: BorderRadius.circular(AppRadius.xxs),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ExcludeSemantics(
+                      child: Container(
+                        width: 2.5,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: context.accentText,
+                          borderRadius: BorderRadius.circular(AppRadius.xxs),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    l10n.engTiers(steps.length),
-                    style: TextStyle(
-                      fontSize: AppTypography.caption,
-                      fontWeight: FontWeight.w700,
-                      color: context.accentText,
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(
+                      l10n.engTiers(steps.length),
+                      style: TextStyle(
+                        fontSize: AppTypography.caption,
+                        fontWeight: FontWeight.w700,
+                        color: context.accentText,
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-                _TraceFlowButton(
-                  stepCount: steps.length,
-                  line: line,
-                  isTracing: isTracing,
-                  onPressed: _triggerTrace,
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    _FlowModeToggle(
+                      reverse: _reverseTrace,
+                      line: line,
+                      requestLabel: l10n.engTraceRequest,
+                      recoveryLabel: l10n.engTraceRecovery,
+                      onChanged: _setReverseTrace,
+                    ),
+                    _TraceFlowButton(
+                      stepCount: steps.length,
+                      line: line,
+                      isTracing: isTracing,
+                      reverse: _reverseTrace,
+                      onPressed: _triggerTrace,
+                    ),
+                    _ExpandAllButton(
+                      allExpanded: allExpanded,
+                      label:
+                          allExpanded ? l10n.engCollapseAll : l10n.engExpandAll,
+                      onPressed: _toggleExpandAll,
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -215,10 +282,17 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
               if (i > 0)
                 _FlowConnector(
                   color: line,
-                  lit: (depth != null && i <= depth) ||
-                      (activeTraceIndex != null && i <= activeTraceIndex),
-                  pulseProgress: isTracing && activeTraceIndex == i - 1
-                      ? (scaled - (i - 1)).clamp(0.0, 1.0)
+                  reverse: _reverseTrace,
+                  lit: _reverseTrace
+                      ? ((reverseDepth != null && i > reverseDepth) ||
+                          (activeTraceIndex != null && i >= activeTraceIndex))
+                      : ((forwardDepth != null && i <= forwardDepth) ||
+                          (activeTraceIndex != null && i <= activeTraceIndex)),
+                  pulseProgress: isTracing &&
+                          (_reverseTrace
+                              ? activeTraceIndex == i
+                              : activeTraceIndex == i - 1)
+                      ? (scaled - stepSlot).clamp(0.0, 1.0)
                       : null,
                 ),
               _StaggeredLayerItem(
@@ -331,19 +405,204 @@ class _StaggeredLayerItem extends StatelessWidget {
   }
 }
 
-/// Interactive single-pass signal trace trigger (`L1 -> L4`) in the LayerStack
-/// header. Keyboard-focusable, tactile press compression, zero infinite tickers.
+/// Compact segmented selector toggling between Request flow (`L1 -> LN`) and
+/// Recovery propagation (`LN -> L1`).
+class _FlowModeToggle extends StatelessWidget {
+  const _FlowModeToggle({
+    required this.reverse,
+    required this.line,
+    required this.requestLabel,
+    required this.recoveryLabel,
+    required this.onChanged,
+  });
+
+  final bool reverse;
+  final Color line;
+  final String requestLabel;
+  final String recoveryLabel;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.tonalSurface,
+        borderRadius: BorderRadius.circular(AppRadius.smd),
+        border: Border.all(color: context.glassBorder),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(2),
+        child: Wrap(
+          spacing: 2,
+          runSpacing: 2,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _ModePill(
+              label: requestLabel,
+              icon: Icons.south_rounded,
+              selected: !reverse,
+              line: line,
+              onTap: () => onChanged(false),
+            ),
+            _ModePill(
+              label: recoveryLabel,
+              icon: Icons.north_rounded,
+              selected: reverse,
+              line: line,
+              onTap: () => onChanged(true),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ModePill extends StatelessWidget {
+  const _ModePill({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.line,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final Color line;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final fg = selected ? line : context.mutedText;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Material(
+        color: selected
+            ? line.withValues(alpha: isDark ? 0.18 : 0.12)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 36),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.xs,
+              ),
+              child: ExcludeSemantics(
+                child: Wrap(
+                  spacing: 4,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Icon(icon, size: 12, color: fg),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: AppTypography.label,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w600,
+                        color: fg,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ExpandAllButton extends StatelessWidget {
+  const _ExpandAllButton({
+    required this.allExpanded,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final bool allExpanded;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: context.tonalSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.smd),
+          side: BorderSide(color: context.glassBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm + 2,
+                vertical: AppSpacing.xs + 2,
+              ),
+              child: ExcludeSemantics(
+                child: Wrap(
+                  spacing: 4,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Icon(
+                      allExpanded
+                          ? Icons.unfold_less_rounded
+                          : Icons.unfold_more_rounded,
+                      size: 14,
+                      color: context.accentText,
+                    ),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w600,
+                        color: context.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Interactive single-pass signal trace trigger (`L1 -> L4` or `L4 -> L1`) in
+/// the LayerStack header. Keyboard-focusable, tactile press compression, zero
+/// infinite tickers.
 class _TraceFlowButton extends StatefulWidget {
   const _TraceFlowButton({
     required this.stepCount,
     required this.line,
     required this.isTracing,
+    required this.reverse,
     required this.onPressed,
   });
 
   final int stepCount;
   final Color line;
   final bool isTracing;
+  final bool reverse;
   final VoidCallback onPressed;
 
   @override
@@ -361,10 +620,15 @@ class _TraceFlowButtonState extends State<_TraceFlowButton> {
     final reduce = AppMedia.reduceMotion(context);
     final scheme = Theme.of(context).colorScheme;
     final active = widget.isTracing || _hovered;
+    final startLabel = widget.reverse ? 'L${widget.stepCount}' : 'L1';
+    final endLabel = widget.reverse ? 'L1' : 'L${widget.stepCount}';
+    final semanticsLabel = widget.reverse
+        ? 'Trace recovery L${widget.stepCount} to L1'
+        : 'Trace layers L1 to L${widget.stepCount}';
 
     return Semantics(
       button: true,
-      label: 'Trace layers L1 to L${widget.stepCount}',
+      label: semanticsLabel,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onEnter: (e) {
@@ -406,52 +670,57 @@ class _TraceFlowButtonState extends State<_TraceFlowButton> {
               onTapUp: (_) => setState(() => _pressed = false),
               onTapCancel: () => setState(() => _pressed = false),
               hoverColor: Colors.transparent,
-              child: ExcludeSemantics(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm + 2,
-                    vertical: AppSpacing.xs + 2,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        widget.isTracing
-                            ? Icons.south_rounded
-                            : Icons.play_arrow_rounded,
-                        size: 13,
-                        color: widget.line,
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Text(
-                        'L1',
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: widget.line,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          size: 11,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 40),
+                child: ExcludeSemantics(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm + 2,
+                      vertical: AppSpacing.xs + 2,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          widget.isTracing
+                              ? (widget.reverse
+                                  ? Icons.north_rounded
+                                  : Icons.south_rounded)
+                              : Icons.play_arrow_rounded,
+                          size: 13,
                           color: widget.line,
                         ),
-                      ),
-                      Text(
-                        'L${widget.stepCount}',
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: widget.line,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                        const SizedBox(width: AppSpacing.xs),
+                        Text(
+                          startLabel,
+                          style: TextStyle(
+                            fontFamily: AppTypography.monoFont,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w700,
+                            color: widget.line,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 11,
+                            color: widget.line,
+                          ),
+                        ),
+                        Text(
+                          endLabel,
+                          style: TextStyle(
+                            fontFamily: AppTypography.monoFont,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w700,
+                            color: widget.line,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -465,16 +734,19 @@ class _TraceFlowButtonState extends State<_TraceFlowButton> {
 
 /// Vector pipeline connector drawn cleanly below the leading icon well.
 /// Illuminates when its downstream layer is expanded, hovered, or traced,
-/// and animates a crisp signal bead down the stem during a user trace.
+/// and animates a crisp signal bead down (or up in recovery mode) the stem
+/// during a user trace.
 class _FlowConnector extends StatelessWidget {
   const _FlowConnector({
     required this.color,
     required this.lit,
+    this.reverse = false,
     this.pulseProgress,
   });
 
   final Color color;
   final bool lit;
+  final bool reverse;
   final double? pulseProgress;
 
   @override
@@ -486,6 +758,7 @@ class _FlowConnector extends StatelessWidget {
           painter: _FlowConnectorPainter(
             color: color,
             lit: lit,
+            reverse: reverse,
             pulseProgress: pulseProgress,
           ),
         ),
@@ -498,11 +771,13 @@ class _FlowConnectorPainter extends CustomPainter {
   const _FlowConnectorPainter({
     required this.color,
     required this.lit,
+    required this.reverse,
     required this.pulseProgress,
   });
 
   final Color color;
   final bool lit;
+  final bool reverse;
   final double? pulseProgress;
 
   @override
@@ -514,24 +789,40 @@ class _FlowConnectorPainter extends CustomPainter {
       ..strokeWidth = lit ? 2.0 : 1.5
       ..strokeCap = StrokeCap.round;
 
-    canvas.drawLine(Offset(x, 1), Offset(x, size.height - 5), stemPaint);
-
-    // Crisp downward chevron at the stem terminal.
-    final chevronPath = Path()
-      ..moveTo(x - 3.5, size.height - 7.5)
-      ..lineTo(x, size.height - 3.5)
-      ..lineTo(x + 3.5, size.height - 7.5);
-    final chevronPaint = Paint()
-      ..color = color.withValues(alpha: lit ? 0.95 : 0.55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = lit ? 1.8 : 1.5
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(chevronPath, chevronPaint);
+    if (reverse) {
+      canvas.drawLine(Offset(x, 5), Offset(x, size.height - 1), stemPaint);
+      // Crisp upward chevron at the top terminal.
+      final chevronPath = Path()
+        ..moveTo(x - 3.5, 7.5)
+        ..lineTo(x, 3.5)
+        ..lineTo(x + 3.5, 7.5);
+      final chevronPaint = Paint()
+        ..color = color.withValues(alpha: lit ? 0.95 : 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = lit ? 1.8 : 1.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      canvas.drawPath(chevronPath, chevronPaint);
+    } else {
+      canvas.drawLine(Offset(x, 1), Offset(x, size.height - 5), stemPaint);
+      // Crisp downward chevron at the stem terminal.
+      final chevronPath = Path()
+        ..moveTo(x - 3.5, size.height - 7.5)
+        ..lineTo(x, size.height - 3.5)
+        ..lineTo(x + 3.5, size.height - 7.5);
+      final chevronPaint = Paint()
+        ..color = color.withValues(alpha: lit ? 0.95 : 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = lit ? 1.8 : 1.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      canvas.drawPath(chevronPath, chevronPaint);
+    }
 
     // Traveling signal bead during an active trace.
     if (pulseProgress case final p?) {
-      final y = 2.0 + (size.height - 6.0) * p;
+      final travel = reverse ? 1.0 - p : p;
+      final y = 2.0 + (size.height - 6.0) * travel;
       final beadPaint = Paint()..color = color;
       canvas.drawCircle(Offset(x, y), 3.0, beadPaint);
     }
@@ -541,6 +832,7 @@ class _FlowConnectorPainter extends CustomPainter {
   bool shouldRepaint(_FlowConnectorPainter oldDelegate) =>
       oldDelegate.color != color ||
       oldDelegate.lit != lit ||
+      oldDelegate.reverse != reverse ||
       oldDelegate.pulseProgress != pulseProgress;
 }
 
@@ -626,6 +918,7 @@ class _LayerNodeCardState extends State<_LayerNodeCard> {
           child: DetailDisclosure(
             primary: true,
             scaleOnPress: false,
+            expanded: widget.isExpanded,
             label: widget.step.title,
             subtitle: 'L${widget.index} · ${widget.step.layer}',
             onPressChanged: (p) => setState(() => _pressed = p),

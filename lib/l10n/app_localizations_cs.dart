@@ -1131,4 +1131,28 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyDiscussProject => 'Probrat podobný projekt';
+
+  @override
+  String get engTraceRequest => 'Požadavek';
+
+  @override
+  String get engTraceRecovery => 'Obnova';
+
+  @override
+  String get engExpandAll => 'Rozbalit vše';
+
+  @override
+  String get engCollapseAll => 'Sbalit vše';
+
+  @override
+  String get quickProfileSummaryTab => 'Přehled';
+
+  @override
+  String get quickProfileCvTab => 'Náhled CV';
+
+  @override
+  String get quickProfileEducation => 'Vzdělání';
+
+  @override
+  String get quickProfileCertifications => 'Certifikace';
 }

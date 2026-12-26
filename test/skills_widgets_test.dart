@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
+import 'package:profile/features/skills/presentation/pages/skills_page.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_search_bar.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_list.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
@@ -177,6 +179,28 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
+    });
+
+    testWidgets('SkillsPage consumes skillsCategoryRequest deep links',
+        (tester) async {
+      skillsCategoryRequest.value = 'Security & Protocols';
+      addTearDown(() => skillsCategoryRequest.value = null);
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: SkillsPage()),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(skillsCategoryRequest.value, isNull);
+      expect(find.text('NFC & Smart Cards'), findsWidgets);
+
+      skillsCategoryRequest.value = 'Mobile Systems';
+      await tester.pumpAndSettle();
+      expect(skillsCategoryRequest.value, isNull);
+      expect(find.text('NFC & Smart Cards'), findsNothing);
     });
   });
 }

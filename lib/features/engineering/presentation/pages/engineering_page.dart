@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
@@ -10,10 +11,12 @@ import 'package:profile/features/engineering/domain/repositories/architecture_re
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_bloc.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_event.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_state.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
 import 'package:profile/features/engineering/presentation/widgets/engineering_header.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
+import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
@@ -75,6 +78,35 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
   bool _instantSwitch = false;
   bool _hasSwitched = false;
 
+  @override
+  void initState() {
+    super.initState();
+    engineeringTopicRequest.addListener(_consumePendingTopic);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _consumePendingTopic();
+    });
+  }
+
+  @override
+  void dispose() {
+    engineeringTopicRequest.removeListener(_consumePendingTopic);
+    super.dispose();
+  }
+
+  void _consumePendingTopic() {
+    final requested = engineeringTopicRequest.value;
+    if (requested == null || !mounted) return;
+    engineeringTopicRequest.value = null;
+    final clamped = requested.clamp(0, kArchitectureTopics.length - 1);
+    setState(() {
+      _instantSwitch = true;
+      _lastTopicIndex = clamped;
+    });
+    context
+        .read<ArchitectureSimulatorBloc>()
+        .add(SimulatorTopicSelected(clamped));
+  }
+
   void _selectTopic(
     BuildContext context,
     int nextIndex, {
@@ -109,6 +141,11 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     context
         .read<ArchitectureSimulatorBloc>()
         .add(SimulatorTopicSelected(clamped));
+    final controller = HomeController.maybeOf(context);
+    if (controller != null && controller.pageIndex.value == 4) {
+      UrlSyncService.instance
+          .updateHash(EngineeringDeepLink.hashForIndex(clamped));
+    }
   }
 
   @override

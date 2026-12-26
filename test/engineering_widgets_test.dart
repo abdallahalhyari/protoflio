@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
 import 'package:profile/features/engineering/presentation/pages/engineering_page.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
@@ -251,6 +252,65 @@ void main() {
         find.byType(AnimatedSwitcher),
       );
       expect(switcher.duration, Duration.zero);
+    });
+
+    testWidgets(
+        'LayerStack recovery mode and Expand all / Collapse all controls work',
+        (tester) async {
+      final topic = kArchitectureTopics.first;
+      await tester.pumpWidget(_wrap(LayerStack(topic: topic)));
+      await tester.pumpAndSettle();
+
+      // Recovery mode flips trace direction LN -> L1 and runs a finite trace.
+      await tester.tap(find.bySemanticsLabel('Recovery'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.bySemanticsLabel(
+            'Trace recovery L${topic.diagramSteps.length} to L1'),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+
+      // Expand all reveals every tier's implementation notes.
+      await tester.tap(find.bySemanticsLabel('Expand all'));
+      await tester.pumpAndSettle();
+      for (final step in topic.diagramSteps) {
+        expect(find.text(step.details), findsOneWidget);
+      }
+
+      // Collapse all closes every tier again.
+      await tester.tap(find.bySemanticsLabel('Collapse all'));
+      await tester.pumpAndSettle();
+      for (final step in topic.diagramSteps) {
+        expect(find.text(step.details), findsNothing);
+      }
+    });
+
+    testWidgets('EngineeringPage consumes engineeringTopicRequest deep links',
+        (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      engineeringTopicRequest.value = 2; // NFC smart cards (ISO 7816)
+      addTearDown(() => engineeringTopicRequest.value = null);
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: EngineeringPage()),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(engineeringTopicRequest.value, isNull);
+      expect(find.textContaining('ISO 7816'), findsWidgets);
+
+      engineeringTopicRequest.value = 1; // Offline-first sync
+      await tester.pumpAndSettle();
+      expect(engineeringTopicRequest.value, isNull);
+      expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
     });
   });
 }

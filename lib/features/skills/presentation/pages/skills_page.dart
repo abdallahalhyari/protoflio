@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_bloc.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_event.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_state.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
@@ -58,6 +61,28 @@ class _SkillsPageViewState extends State<_SkillsPageView>
   bool get wantKeepAlive => true;
 
   @override
+  void initState() {
+    super.initState();
+    skillsCategoryRequest.addListener(_consumePendingCategory);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _consumePendingCategory();
+    });
+  }
+
+  @override
+  void dispose() {
+    skillsCategoryRequest.removeListener(_consumePendingCategory);
+    super.dispose();
+  }
+
+  void _consumePendingCategory() {
+    final requested = skillsCategoryRequest.value;
+    if (requested == null || !mounted) return;
+    skillsCategoryRequest.value = null;
+    context.read<SkillsFilterBloc>().add(SkillCategorySelected(requested));
+  }
+
+  @override
   Widget build(BuildContext context) {
     super.build(context); // AutomaticKeepAliveClientMixin requirement
     final isDesktop = AppBreakpoints.isDesktop(context);
@@ -87,6 +112,11 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                   context
                       .read<SkillsFilterBloc>()
                       .add(SkillCategorySelected(category));
+                  final controller = HomeController.maybeOf(context);
+                  if (controller != null && controller.pageIndex.value == 3) {
+                    UrlSyncService.instance
+                        .updateHash(SkillsDeepLink.hashForCategory(category));
+                  }
                 },
               );
 

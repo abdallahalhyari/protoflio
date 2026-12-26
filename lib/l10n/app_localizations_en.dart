@@ -1126,4 +1126,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyDiscussProject => 'Discuss a similar project';
+
+  @override
+  String get engTraceRequest => 'Request';
+
+  @override
+  String get engTraceRecovery => 'Recovery';
+
+  @override
+  String get engExpandAll => 'Expand all';
+
+  @override
+  String get engCollapseAll => 'Collapse all';
+
+  @override
+  String get quickProfileSummaryTab => 'Summary';
+
+  @override
+  String get quickProfileCvTab => 'CV preview';
+
+  @override
+  String get quickProfileEducation => 'Education';
+
+  @override
+  String get quickProfileCertifications => 'Certifications';
 }

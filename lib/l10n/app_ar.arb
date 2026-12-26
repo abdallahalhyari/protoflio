@@ -337,5 +337,13 @@
   "workNextProject": "المشروع التالي",
   "workLiveDemoBadge": "مباشر",
   "workHeaderSubtitle": "أربع دراسات حالة وتجربة تفاعلية",
-  "studyDiscussProject": "ناقش مشروعاً مشابهاً"
+  "studyDiscussProject": "ناقش مشروعاً مشابهاً",
+  "engTraceRequest": "الطلب",
+  "engTraceRecovery": "الاسترداد",
+  "engExpandAll": "توسيع الكل",
+  "engCollapseAll": "طيّ الكل",
+  "quickProfileSummaryTab": "الملخّص",
+  "quickProfileCvTab": "معاينة السيرة",
+  "quickProfileEducation": "التعليم",
+  "quickProfileCertifications": "الشهادات"
 }

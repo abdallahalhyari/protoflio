@@ -26,6 +26,8 @@ import 'package:profile/features/experience/presentation/pages/experience_page.d
 import 'package:profile/features/contact/presentation/pages/contact_page.dart'
     deferred as contact_lib;
 import 'package:profile/features/about/presentation/about_navigation.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
 
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
@@ -64,6 +66,28 @@ class _HomeScreenState extends State<HomeScreen> {
     if (parts.length < 2 || parts.first != 'work') return null;
     final slug = parts[1];
     return slug.isEmpty ? null : slug;
+  }
+
+  // Sub-slug for non-case-study sections (`#stack/mobile`, `#engineering/nfc-apdu`).
+  static String? _subSlugFromHash(String? hash) {
+    if (hash == null) return null;
+    final parts = hash.replaceAll('#', '').split('/');
+    if (parts.length < 2) return null;
+    final sub = parts[1].trim();
+    return sub.isEmpty ? null : sub;
+  }
+
+  static void _applySectionSubRoute(String? hash, String? section) {
+    final sub = _subSlugFromHash(hash);
+    if (sub == null || section == null) return;
+    final lower = section.toLowerCase();
+    if (lower == 'stack' || lower == 'skills') {
+      final category = SkillsDeepLink.categoryForSlug(sub);
+      if (category != null) skillsCategoryRequest.value = category;
+    } else if (lower == 'engineering') {
+      final topicIndex = EngineeringDeepLink.indexForSlug(sub);
+      if (topicIndex != null) engineeringTopicRequest.value = topicIndex;
+    }
   }
 
   late final PageController _controller;
@@ -118,6 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
       } else if (initialSection == 'contact') {
         aboutTabRequest.value = AboutTabs.contact;
       }
+      _applySectionSubRoute(initialHash, initialSection);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final knownSlug =
             initialSlug == null || CaseStudyRouter.has(initialSlug);
@@ -187,6 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
         } else if (section == 'contact') {
           aboutTabRequest.value = AboutTabs.contact;
         }
+        _applySectionSubRoute(hash, section);
         final target = UrlSyncService.instance
             .hashToIndex(section)
             .clamp(0, _activePageCount - 1);

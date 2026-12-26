@@ -177,4 +177,26 @@ void main() {
       expect(errors, isEmpty);
     });
   }
+
+  testWidgets('CV preview tab displays Education, Certifications, and Roles',
+      (tester) async {
+    _size(tester, const Size(1440, 900));
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(_hero(const Locale('en')));
+    await tester.tap(find.text(l10n.quickProfileTitle));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('quick_profile_summary_view')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('quick_profile_tab_cv')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('quick_profile_cv_view')), findsOneWidget);
+    expect(find.text(l10n.quickProfileEducation), findsOneWidget);
+    expect(find.text(l10n.quickProfileCertifications), findsOneWidget);
+    expect(find.byKey(const Key('quick_profile_cv')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('quick_profile_tab_summary')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quick_profile_summary_view')), findsOneWidget);
+  });
 }

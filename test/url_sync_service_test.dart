@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/services/url_sync_service.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
 
 void main() {
   final svc = UrlSyncService.instance;
@@ -17,6 +19,17 @@ void main() {
       expect(svc.hashToIndex('contact'), 6);
     });
 
+    test('sub-routes map to parent section and keep section titles', () {
+      expect(svc.hashToIndex('#stack/security'), 3);
+      expect(svc.hashToIndex('#skills/mobile'), 3);
+      expect(svc.hashToIndex('#engineering/nfc-apdu'), 4);
+      expect(svc.titleForHash('stack/security'), 'Skills — Abdallah Alhyari');
+      expect(
+        svc.titleForHash('engineering/nfc-apdu'),
+        'Engineering — Abdallah Alhyari',
+      );
+    });
+
     test('leading hash stripped', () {
       expect(svc.hashToIndex('#contact'), 6);
       expect(svc.hashToIndex('##contact'), 6);
@@ -31,6 +44,31 @@ void main() {
       expect(svc.hashToIndex('unknown'), 0);
       expect(svc.hashToIndex(''), 0);
       expect(svc.hashToIndex('#'), 0);
+    });
+  });
+
+  group('Section deep links', () {
+    test('SkillsDeepLink round-trips categories and slugs', () {
+      expect(SkillsDeepLink.categoryForSlug('mobile'), 'Mobile Systems');
+      expect(
+        SkillsDeepLink.categoryForSlug('security-protocols'),
+        'Security & Protocols',
+      );
+      expect(SkillsDeepLink.hashForCategory('ALL'), 'stack');
+      expect(
+        SkillsDeepLink.hashForCategory('Security & Protocols'),
+        'stack/security',
+      );
+      expect(SkillsDeepLink.categoryForSlug('unknown'), isNull);
+    });
+
+    test('EngineeringDeepLink round-trips topic indices and slugs', () {
+      expect(EngineeringDeepLink.indexForSlug('clean-arch'), 0);
+      expect(EngineeringDeepLink.indexForSlug('nfc-apdu'), 2);
+      expect(EngineeringDeepLink.indexForSlug('design-system'), 6);
+      expect(EngineeringDeepLink.hashForIndex(0), 'engineering');
+      expect(EngineeringDeepLink.hashForIndex(2), 'engineering/nfc-apdu');
+      expect(EngineeringDeepLink.indexForSlug('unknown'), isNull);
     });
   });
 

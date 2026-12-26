@@ -337,5 +337,13 @@
   "workNextProject": "Další projekt",
   "workLiveDemoBadge": "ŽIVĚ",
   "workHeaderSubtitle": "Čtyři případové studie a živá ukázka",
-  "studyDiscussProject": "Probrat podobný projekt"
+  "studyDiscussProject": "Probrat podobný projekt",
+  "engTraceRequest": "Požadavek",
+  "engTraceRecovery": "Obnova",
+  "engExpandAll": "Rozbalit vše",
+  "engCollapseAll": "Sbalit vše",
+  "quickProfileSummaryTab": "Přehled",
+  "quickProfileCvTab": "Náhled CV",
+  "quickProfileEducation": "Vzdělání",
+  "quickProfileCertifications": "Certifikace"
 }

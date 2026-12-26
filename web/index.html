@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="main.dart.mjs" crossorigin>
     <link rel="modulepreload" href="canvaskit/skwasm.js" crossorigin>
   </template>
-  <link rel="preload" href="assets/assets/my_image.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/assets/my_image.webp" as="image" type="image/webp" fetchpriority="high">
   <!-- The engine only asks for these once main.dart.wasm has downloaded,
        then fetches them one after another before the first frame (~1 s on
        slow 4G). Preloading overlaps them with the wasm download. Roboto is
@@ -137,6 +137,7 @@
         "url": "https://alhyari.web.app/",
         "name": "Abdallah Alhyari — Mobile Engineer Portfolio",
         "description": "Portfolio of Abdallah Alhyari, senior Flutter and Android engineer specializing in secure enterprise mobile systems, NFC smart cards, and BLE wearable telemetry.",
+        "dateModified": "2026-12-26",
         "inLanguage": ["en", "ar", "cs"],
         "mainEntity": {"@id": "https://alhyari.web.app/#person"},
         "isPartOf": {"@id": "https://alhyari.web.app/#website"},
@@ -178,6 +179,14 @@
           "@type": "PostalAddress",
           "addressLocality": "Amman",
           "addressCountry": "JO"
+        },
+        "workLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Brno",
+            "addressCountry": "CZ"
+          }
         },
         "worksFor": {
           "@type": "Organization",
@@ -557,7 +566,7 @@
             <circle cx="185" cy="272" r="186" opacity=".34"/>
             <circle cx="185" cy="272" r="236" opacity=".34"/>
           </svg>
-          <img src="assets/assets/my_image.webp" alt="" width="544" height="650">
+          <img src="assets/assets/my_image.webp" alt="" width="544" height="650" fetchpriority="high" decoding="sync">
         </div>
         <div class="boot-info">
         <p class="boot-role" data-boot="role">Senior Flutter &amp; Android engineer</p>

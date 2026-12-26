@@ -15,6 +15,7 @@ class DetailDisclosure extends StatefulWidget {
     this.subtitle,
     this.leading,
     this.trailingBadge,
+    this.expanded,
     this.onExpandedChanged,
     this.onPressChanged,
     this.scaleOnPress = true,
@@ -32,6 +33,9 @@ class DetailDisclosure extends StatefulWidget {
 
   /// Optional compact trailing count or status badge before the chevron.
   final String? trailingBadge;
+
+  /// Optional controlled expansion state; when non-null, syncs the row open/closed.
+  final bool? expanded;
 
   /// Notifies the parent when the disclosure opens or closes.
   final ValueChanged<bool>? onExpandedChanged;
@@ -68,6 +72,31 @@ class _DetailDisclosureState extends State<DetailDisclosure>
     reverseCurve: AppMotion.easeOutSnappy,
   );
   late final _preview = ReverseAnimation(_progress);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.expanded == true) {
+      _open = true;
+      _reveal.value = 1;
+    }
+  }
+
+  @override
+  void didUpdateWidget(DetailDisclosure oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final controlled = widget.expanded;
+    if (controlled != null && controlled != _open) {
+      _open = controlled;
+      if (AppMedia.reduceMotion(context)) {
+        _reveal.value = _open ? 1 : 0;
+      } else if (_open) {
+        _reveal.forward();
+      } else {
+        _reveal.reverse();
+      }
+    }
+  }
 
   void _setPressed(bool value) {
     if (_pressed == value) return;

@@ -2082,6 +2082,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discuss a similar project'**
   String get studyDiscussProject;
+
+  /// No description provided for @engTraceRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get engTraceRequest;
+
+  /// No description provided for @engTraceRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get engTraceRecovery;
+
+  /// No description provided for @engExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all'**
+  String get engExpandAll;
+
+  /// No description provided for @engCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all'**
+  String get engCollapseAll;
+
+  /// No description provided for @quickProfileSummaryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get quickProfileSummaryTab;
+
+  /// No description provided for @quickProfileCvTab.
+  ///
+  /// In en, this message translates to:
+  /// **'CV preview'**
+  String get quickProfileCvTab;
+
+  /// No description provided for @quickProfileEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get quickProfileEducation;
+
+  /// No description provided for @quickProfileCertifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Certifications'**
+  String get quickProfileCertifications;
 }
 
 class _AppLocalizationsDelegate

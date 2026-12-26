@@ -500,5 +500,13 @@
   "workNextProject": "Next project",
   "workLiveDemoBadge": "LIVE",
   "workHeaderSubtitle": "Four case studies and a live demo",
-  "studyDiscussProject": "Discuss a similar project"
+  "studyDiscussProject": "Discuss a similar project",
+  "engTraceRequest": "Request",
+  "engTraceRecovery": "Recovery",
+  "engExpandAll": "Expand all",
+  "engCollapseAll": "Collapse all",
+  "quickProfileSummaryTab": "Summary",
+  "quickProfileCvTab": "CV preview",
+  "quickProfileEducation": "Education",
+  "quickProfileCertifications": "Certifications"
 }
