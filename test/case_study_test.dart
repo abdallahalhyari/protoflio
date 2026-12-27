@@ -242,6 +242,8 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       final topic = find.text('ISO-7816 APDU protocol');
+      await tester.ensureVisible(topic);
+      await tester.pumpAndSettle();
       final detail = find.text('Hardware-backed signing');
       expect(detail, findsNothing);
       await tester.tap(topic);
@@ -252,6 +254,7 @@ void main() {
           scrollable: find.byType(Scrollable).first);
       await tester.scrollUntilVisible(topic, -400,
           scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(topic);
       await tester.pumpAndSettle();
       expect(detail, findsOneWidget);
       await tester.tap(topic);

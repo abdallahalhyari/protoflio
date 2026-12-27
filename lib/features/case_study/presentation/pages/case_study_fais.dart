@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
-import 'package:profile/features/projects/domain/repositories/project_repository.dart';
-import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
+import 'package:profile/features/case_study/presentation/widgets/interactive_pipeline_trace.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 /// Deep-dive case study on FAIS's M-Commerce & Media-Streaming Clients.
@@ -22,7 +20,6 @@ class FaisCaseStudy extends StatelessWidget {
       appBarTitle: l10n.studyCaseStudy('FAIS'),
       shareTitle: 'M-Commerce & Media-Streaming Clients',
       sliversBuilder: (context, keys, isDesktop) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
         return [
           CaseStudyMasthead(
             chapter: '04',
@@ -37,6 +34,7 @@ class FaisCaseStudy extends StatelessWidget {
               built: l10n.studyFaisBuilt,
               result: l10n.studyFaisResult,
               outcomesKey: keys.outcomesKey,
+              demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -96,14 +94,7 @@ class FaisCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
-          EnglishContent(
-            child: PipelineTopologyDiagram(
-              project: context.read<ProjectRepository>().getProjectByIndex(3)!,
-              isDesktop: isDesktop,
-              isDark: isDark,
-              showTitle: false,
-            ),
-          ),
+          InteractivePipelineTrace(StudyExample.order, key: keys.demoKey),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'Checkout saves each state change in local SQL so an interrupted order can '

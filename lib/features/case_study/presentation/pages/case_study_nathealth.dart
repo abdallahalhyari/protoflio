@@ -128,6 +128,7 @@ class NatHealthCaseStudy extends StatelessWidget {
               built: showNatRing ? l10n.studyRingBuilt : l10n.studyNatBuilt,
               result: showNatRing ? l10n.studyRingResult : l10n.studyNatResult,
               outcomesKey: keys.outcomesKey,
+              demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
             techStack: showNatRing
@@ -240,9 +241,8 @@ class NatHealthCaseStudy extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          EnglishContent(
-            child: NatRingTelemetryDemo(initialShowNatRing: showNatRing),
-          ),
+          NatRingTelemetryDemo(
+              key: keys.demoKey, initialShowNatRing: showNatRing),
           const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.lessonsKey,

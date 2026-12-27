@@ -569,6 +569,213 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studyResult => 'النتيجة';
 
   @override
+  String get studySwitch => 'تبديل المشروع';
+
+  @override
+  String get studyShowDemo => 'جرّب العرض';
+
+  @override
+  String get studyReplay => 'إعادة العرض';
+
+  @override
+  String get studyNextStep => 'الخطوة التالية';
+
+  @override
+  String get studyPreviousStep => 'الخطوة السابقة';
+
+  @override
+  String get studyNfcDemo => 'مطالبة بالبطاقة الذكية';
+
+  @override
+  String get studyGateMode => 'E-Health Gate · قراءة البطاقة';
+
+  @override
+  String get studyRingMode => 'NatRing · بيانات البلوتوث';
+
+  @override
+  String get studyNfc1 => 'تمرير البطاقة';
+
+  @override
+  String get studyNfc1Body =>
+      'يمرّر مقدّم الخدمة البطاقة الذكية. يربط الكود الأصلي في أندرويد وiOS القارئ بتطبيق Flutter.';
+
+  @override
+  String get studyNfc2 => 'تسلسل أوامر APDU';
+
+  @override
+  String get studyNfc2Body =>
+      'يختار القارئ تطبيق البطاقة ويتحقق من الرقم السري ثم يقرأ السجل.';
+
+  @override
+  String get studyNfc3 => 'توقيع الطلب';
+
+  @override
+  String get studyNfc3Body =>
+      'يوقّع الهاتف الرمز بمفتاح الجهاز المحفوظ في Android Keystore أو Secure Enclave على iOS.';
+
+  @override
+  String get studyNfc4 => 'إرسال المطالبة';
+
+  @override
+  String get studyNfc4Body =>
+      'يرسل التطبيق المطالبة الموقّعة عبر HTTPS لمتابعة إجراءات مقدّم الخدمة.';
+
+  @override
+  String get studyRingDemo => 'إشارة NatRing';
+
+  @override
+  String get studyRing1 => 'استقبال القراءات';
+
+  @override
+  String get studyRing1Body =>
+      'يرسل الخاتم قراءات القلب إلى الهاتف عبر البلوتوث منخفض الطاقة.';
+
+  @override
+  String get studyRing2 => 'التحقق من كل حزمة';
+
+  @override
+  String get studyRing2Body =>
+      'يتحقق TelemetryMapper من الحزم الواردة ويحوّلها إلى قراءات يفهمها التطبيق.';
+
+  @override
+  String get studyRing3 => 'الحفظ على دفعات';
+
+  @override
+  String get studyRing3Body =>
+      'كل ثانيتين، تحفظ عملية كتابة واحدة دفعة مشفّرة في SQLCipher.';
+
+  @override
+  String get studyRing4 => 'رسم تخطيط القلب';
+
+  @override
+  String get studyRing4Body =>
+      'يحدّث TelemetryBloc تخطيط القلب المباشر لمدة 30 ثانية بينما يعمل التخزين بشكل مستقل.';
+
+  @override
+  String get studySafetyDemo => 'سلامة الأسرة';
+
+  @override
+  String get studySafety1 => 'مشاركة الموقع';
+
+  @override
+  String get studySafety1Body =>
+      'ترسل خدمة تعمل في مقدمة نظام أندرويد تحديثات الموقع إلى حساب الأسرة المرتبط في Firebase.';
+
+  @override
+  String get studySafety2 => 'التحقق من النطاق';
+
+  @override
+  String get studySafety2Body =>
+      'يقارن MapsActivity المسافة بين الهاتفين بنصف قطر الأمان الذي حدّده ولي الأمر.';
+
+  @override
+  String get studySafety3 => 'تنبيه الأسرة';
+
+  @override
+  String get studySafety3Body =>
+      'عند مغادرة النطاق أو الضغط على زر الاستغاثة، يتلقى ولي الأمر المرتبط إشعارًا.';
+
+  @override
+  String get studySafety4 => 'التواصل مع الأسرة';
+
+  @override
+  String get studySafety4Body =>
+      'يمكن لولي الأمر الرد في محادثة الأسرة أو بدء مكالمة صوتية أو مرئية عبر WebRTC.';
+
+  @override
+  String get studyRecordDemo => 'البحث في السجلات';
+
+  @override
+  String get studyRecord1 => 'فتح سجل';
+
+  @override
+  String get studyRecord1Body =>
+      'يفتح الموظف سجلًا فتطلب الشاشة البيانات من نموذج العرض.';
+
+  @override
+  String get studyRecord2 => 'فحص الذاكرة المؤقتة';
+
+  @override
+  String get studyRecord2Body =>
+      'يبحث مستودع البيانات عن نسخة محفوظة في الذاكرة وقاعدة SQLite المحلية.';
+
+  @override
+  String get studyRecord3 => 'جلب البيانات الناقصة';
+
+  @override
+  String get studyRecord3Body =>
+      'إذا لم توجد نسخة محلية، يطلب التطبيق السجل من الخادم ويتحقق من تنسيق الرد.';
+
+  @override
+  String get studyRecord4 => 'عرض الصفوف المرئية';
+
+  @override
+  String get studyRecord4Body =>
+      'ينشئ Flutter الصفوف عند ظهورها على الشاشة. ويمكن للبحث التالي استخدام البيانات المحفوظة.';
+
+  @override
+  String get studyPhotoDemo => 'رفع قصة';
+
+  @override
+  String get studyPhoto1 => 'التقاط صورة';
+
+  @override
+  String get studyPhoto1Body =>
+      'ترسل الكاميرا الصورة إلى Flutter عبر قناة النظام الأصلية.';
+
+  @override
+  String get studyPhoto2 => 'تجهيز الصورة';
+
+  @override
+  String get studyPhoto2Body =>
+      'تغيّر عملية مستقلة في الخلفية حجم الصورة وترمّزها مع بقاء الكاميرا سريعة الاستجابة.';
+
+  @override
+  String get studyPhoto3 => 'الرفع على أجزاء';
+
+  @override
+  String get studyPhoto3Body =>
+      'يرسل التطبيق أجزاء الملف مباشرةً إلى Amazon S3 عبر روابط موقّعة مسبقًا.';
+
+  @override
+  String get studyPhoto4 => 'استئناف الرفع';
+
+  @override
+  String get studyPhoto4Body =>
+      'عند عودة الاتصال، يستأنف التطبيق رفع الأجزاء المتبقية.';
+
+  @override
+  String get studyOrderDemo => 'استعادة الطلب';
+
+  @override
+  String get studyOrder1 => 'حفظ الطلب';
+
+  @override
+  String get studyOrder1Body =>
+      'يحفظ التطبيق الطلب على الهاتف ويخصّص مفتاحًا فريدًا لعملية الدفع.';
+
+  @override
+  String get studyOrder2 => 'انقطاع الاتصال';
+
+  @override
+  String get studyOrder2Body =>
+      'تتم عملية الدفع، لكن الاتصال ينقطع قبل وصول التأكيد إلى الهاتف.';
+
+  @override
+  String get studyOrder3 => 'إعادة المحاولة بأمان';
+
+  @override
+  String get studyOrder3Body =>
+      'يرسل الهاتف مفتاح الدفع نفسه مجددًا، فيتعرّف الخادم على الطلب الأصلي.';
+
+  @override
+  String get studyOrder4 => 'تأكيد دفعة واحدة';
+
+  @override
+  String get studyOrder4Body =>
+      'يؤكد التطبيق الطلب الحالي دون تحصيل المبلغ من المتسوّق مرة أخرى.';
+
+  @override
   String get studySeeOutcomes => 'عرض كل النتائج';
 
   @override

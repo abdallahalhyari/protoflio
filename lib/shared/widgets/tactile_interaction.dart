@@ -12,7 +12,11 @@ class TactileInkWell extends StatefulWidget {
     this.onStepTap,
     this.focusNode,
     this.borderRadius,
+    this.customBorder,
     this.pressedScale = 0.97,
+    this.hoveredScale = 1.0,
+    this.splashColor,
+    this.highlightColor,
     required this.builder,
   }) : assert(onTap != null || onStepTap != null);
 
@@ -23,7 +27,11 @@ class TactileInkWell extends StatefulWidget {
   final ValueChanged<bool>? onStepTap;
   final FocusNode? focusNode;
   final BorderRadius? borderRadius;
+  final ShapeBorder? customBorder;
   final double pressedScale;
+  final double hoveredScale;
+  final Color? splashColor;
+  final Color? highlightColor;
   final Widget Function(BuildContext context, bool hovered, bool focused)
       builder;
 
@@ -50,6 +58,13 @@ class _TactileInkWellState extends State<TactileInkWell> {
   @override
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
+    final active = _hovered || _focused;
+    final targetScale = reduce
+        ? 1.0
+        : (_pressed
+            ? widget.pressedScale
+            : (active ? widget.hoveredScale : 1.0));
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (e) {
@@ -61,10 +76,12 @@ class _TactileInkWellState extends State<TactileInkWell> {
         if (_hovered) setState(() => _hovered = false);
       },
       child: AnimatedScale(
-        scale: !reduce && _pressed ? widget.pressedScale : 1.0,
+        scale: targetScale,
         duration: reduce
             ? Duration.zero
-            : (_pressed ? AppMotion.micro : AppMotion.xs),
+            : (_pressed
+                ? AppMotion.micro
+                : (widget.hoveredScale != 1.0 ? AppMotion.snap : AppMotion.xs)),
         curve: AppMotion.easeOutSnappy,
         child: Material(
           type: MaterialType.transparency,
@@ -81,8 +98,12 @@ class _TactileInkWellState extends State<TactileInkWell> {
               _sawPointerDown = false;
               setState(() => _pressed = false);
             },
-            borderRadius: widget.borderRadius,
+            borderRadius:
+                widget.customBorder == null ? widget.borderRadius : null,
+            customBorder: widget.customBorder,
             hoverColor: Colors.transparent,
+            splashColor: widget.splashColor,
+            highlightColor: widget.highlightColor,
             child: widget.builder(context, _hovered, _focused),
           ),
         ),

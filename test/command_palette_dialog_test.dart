@@ -125,6 +125,6 @@ void main() {
 
     await tester.tap(find.text('NatRing · BLE Telemetry'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('BLE Burst'), findsWidgets);
+    expect(find.textContaining('Receive readings'), findsWidgets);
   });
 }

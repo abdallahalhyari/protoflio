@@ -36,6 +36,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
               built: l10n.studyRaqibBuilt,
               result: l10n.studyRaqibResult,
               outcomesKey: keys.outcomesKey,
+              demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -103,9 +104,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          const EnglishContent(
-            child: RaqibJoSafetyDemo(),
-          ),
+          RaqibJoSafetyDemo(key: keys.demoKey),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'After email verification, Firestore stores each person’s role and family '

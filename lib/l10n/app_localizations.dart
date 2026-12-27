@@ -1117,6 +1117,372 @@ abstract class AppLocalizations {
   /// **'Result'**
   String get studyResult;
 
+  /// No description provided for @studySwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch project'**
+  String get studySwitch;
+
+  /// No description provided for @studyShowDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try demo'**
+  String get studyShowDemo;
+
+  /// No description provided for @studyReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get studyReplay;
+
+  /// No description provided for @studyNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get studyNextStep;
+
+  /// No description provided for @studyPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get studyPreviousStep;
+
+  /// No description provided for @studyNfcDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart-card claim'**
+  String get studyNfcDemo;
+
+  /// No description provided for @studyGateMode.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Health Gate · NFC APDU'**
+  String get studyGateMode;
+
+  /// No description provided for @studyRingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing · BLE Telemetry'**
+  String get studyRingMode;
+
+  /// No description provided for @studyNfc1.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC Tap'**
+  String get studyNfc1;
+
+  /// No description provided for @studyNfc1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider taps a smart card. Native Android and iOS code connects the reader to Flutter.'**
+  String get studyNfc1Body;
+
+  /// No description provided for @studyNfc2.
+  ///
+  /// In en, this message translates to:
+  /// **'APDU Sequence'**
+  String get studyNfc2;
+
+  /// No description provided for @studyNfc2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The reader selects the card application, verifies the PIN and reads the record.'**
+  String get studyNfc2Body;
+
+  /// No description provided for @studyNfc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the request'**
+  String get studyNfc3;
+
+  /// No description provided for @studyNfc3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone signs the token with a device key held in Android Keystore or the iOS Secure Enclave.'**
+  String get studyNfc3Body;
+
+  /// No description provided for @studyNfc4.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the claim'**
+  String get studyNfc4;
+
+  /// No description provided for @studyNfc4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app sends the signed claim over HTTPS for the provider’s workflow.'**
+  String get studyNfc4Body;
+
+  /// No description provided for @studyRingDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing signal'**
+  String get studyRingDemo;
+
+  /// No description provided for @studyRing1.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive readings'**
+  String get studyRing1;
+
+  /// No description provided for @studyRing1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The ring sends heart readings to the phone over Bluetooth Low Energy.'**
+  String get studyRing1Body;
+
+  /// No description provided for @studyRing2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check each packet'**
+  String get studyRing2;
+
+  /// No description provided for @studyRing2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TelemetryMapper checks incoming packets and converts them into readings the app can use.'**
+  String get studyRing2Body;
+
+  /// No description provided for @studyRing3.
+  ///
+  /// In en, this message translates to:
+  /// **'Save in batches'**
+  String get studyRing3;
+
+  /// No description provided for @studyRing3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every two seconds, a single writer saves an encrypted batch in SQLCipher.'**
+  String get studyRing3Body;
+
+  /// No description provided for @studyRing4.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the ECG'**
+  String get studyRing4;
+
+  /// No description provided for @studyRing4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TelemetryBloc updates the live 30-second ECG while storage runs separately.'**
+  String get studyRing4Body;
+
+  /// No description provided for @studySafetyDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Family safety'**
+  String get studySafetyDemo;
+
+  /// No description provided for @studySafety1.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a location'**
+  String get studySafety1;
+
+  /// No description provided for @studySafety1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'An Android foreground service sends GPS updates to the linked family in Firebase.'**
+  String get studySafety1Body;
+
+  /// No description provided for @studySafety2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the boundary'**
+  String get studySafety2;
+
+  /// No description provided for @studySafety2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'MapsActivity checks the distance between the two phones against the safety radius set by the parent.'**
+  String get studySafety2Body;
+
+  /// No description provided for @studySafety3.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify the family'**
+  String get studySafety3;
+
+  /// No description provided for @studySafety3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing the boundary or tapping SOS triggers a notification to the linked parent.'**
+  String get studySafety3Body;
+
+  /// No description provided for @studySafety4.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in together'**
+  String get studySafety4;
+
+  /// No description provided for @studySafety4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The parent can respond in the family chat or start a voice or video call using WebRTC.'**
+  String get studySafety4Body;
+
+  /// No description provided for @studyRecordDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Record lookup'**
+  String get studyRecordDemo;
+
+  /// No description provided for @studyRecord1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a record'**
+  String get studyRecord1;
+
+  /// No description provided for @studyRecord1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A staff member opens a record. The screen asks its view model for the data.'**
+  String get studyRecord1Body;
+
+  /// No description provided for @studyRecord2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the cache'**
+  String get studyRecord2;
+
+  /// No description provided for @studyRecord2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The repository checks memory and local SQLite storage for a saved copy.'**
+  String get studyRecord2Body;
+
+  /// No description provided for @studyRecord3.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch missing data'**
+  String get studyRecord3;
+
+  /// No description provided for @studyRecord3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On a cache miss, the app requests the record from the API and checks the response format.'**
+  String get studyRecord3Body;
+
+  /// No description provided for @studyRecord4.
+  ///
+  /// In en, this message translates to:
+  /// **'Show visible rows'**
+  String get studyRecord4;
+
+  /// No description provided for @studyRecord4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter builds rows as they come into view. A repeat lookup can use the cached data.'**
+  String get studyRecord4Body;
+
+  /// No description provided for @studyPhotoDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Story upload'**
+  String get studyPhotoDemo;
+
+  /// No description provided for @studyPhoto1.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture a photo'**
+  String get studyPhoto1;
+
+  /// No description provided for @studyPhoto1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera sends the captured image to Flutter through a native platform channel.'**
+  String get studyPhoto1Body;
+
+  /// No description provided for @studyPhoto2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the image'**
+  String get studyPhoto2;
+
+  /// No description provided for @studyPhoto2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A background isolate resizes and encodes the image while the camera stays responsive.'**
+  String get studyPhoto2Body;
+
+  /// No description provided for @studyPhoto3.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload in parts'**
+  String get studyPhoto3;
+
+  /// No description provided for @studyPhoto3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app sends parts of the file directly to Amazon S3 using presigned URLs.'**
+  String get studyPhoto3Body;
+
+  /// No description provided for @studyPhoto4.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume after a drop'**
+  String get studyPhoto4;
+
+  /// No description provided for @studyPhoto4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When the connection returns, the upload resumes from the remaining parts.'**
+  String get studyPhoto4Body;
+
+  /// No description provided for @studyOrderDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout recovery'**
+  String get studyOrderDemo;
+
+  /// No description provided for @studyOrder1.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the order'**
+  String get studyOrder1;
+
+  /// No description provided for @studyOrder1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app saves the order on the phone and assigns a unique key to the payment.'**
+  String get studyOrder1Body;
+
+  /// No description provided for @studyOrder2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose the connection'**
+  String get studyOrder2;
+
+  /// No description provided for @studyOrder2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment goes through, but the network drops before the phone gets confirmation.'**
+  String get studyOrder2Body;
+
+  /// No description provided for @studyOrder3.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry safely'**
+  String get studyOrder3;
+
+  /// No description provided for @studyOrder3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone sends the same payment key again. The server recognizes the original request.'**
+  String get studyOrder3Body;
+
+  /// No description provided for @studyOrder4.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm one payment'**
+  String get studyOrder4;
+
+  /// No description provided for @studyOrder4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app confirms the existing order without charging the shopper a second time.'**
+  String get studyOrder4Body;
+
   /// No description provided for @studySeeOutcomes.
   ///
   /// In en, this message translates to:

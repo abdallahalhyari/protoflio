@@ -574,6 +574,213 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyResult => 'Výsledek';
 
   @override
+  String get studySwitch => 'Změnit projekt';
+
+  @override
+  String get studyShowDemo => 'Ukázka';
+
+  @override
+  String get studyReplay => 'Znovu';
+
+  @override
+  String get studyNextStep => 'Další krok';
+
+  @override
+  String get studyPreviousStep => 'Předchozí krok';
+
+  @override
+  String get studyNfcDemo => 'Ověření kartou';
+
+  @override
+  String get studyGateMode => 'E-Health Gate · NFC APDU';
+
+  @override
+  String get studyRingMode => 'NatRing · Telemetrie BLE';
+
+  @override
+  String get studyNfc1 => 'Přiložení karty';
+
+  @override
+  String get studyNfc1Body =>
+      'Poskytovatel přiloží čipovou kartu. Nativní kód pro Android a iOS propojí čtečku s Flutterem.';
+
+  @override
+  String get studyNfc2 => 'Sekvence APDU';
+
+  @override
+  String get studyNfc2Body =>
+      'Čtečka vybere aplikaci na kartě, ověří PIN a přečte záznam.';
+
+  @override
+  String get studyNfc3 => 'Podpis žádosti';
+
+  @override
+  String get studyNfc3Body =>
+      'Telefon podepíše token klíčem uloženým v Android Keystore nebo v Secure Enclave na iOS.';
+
+  @override
+  String get studyNfc4 => 'Odeslání žádosti';
+
+  @override
+  String get studyNfc4Body =>
+      'Aplikace odešle podepsanou žádost přes HTTPS k dalšímu zpracování.';
+
+  @override
+  String get studyRingDemo => 'Signál NatRing';
+
+  @override
+  String get studyRing1 => 'Příjem dat';
+
+  @override
+  String get studyRing1Body =>
+      'Prsten odesílá údaje o srdeční činnosti do telefonu přes Bluetooth Low Energy.';
+
+  @override
+  String get studyRing2 => 'Kontrola paketů';
+
+  @override
+  String get studyRing2Body =>
+      'TelemetryMapper kontroluje příchozí pakety a převádí je na hodnoty pro aplikaci.';
+
+  @override
+  String get studyRing3 => 'Dávkový zápis';
+
+  @override
+  String get studyRing3Body =>
+      'Každé dvě sekundy uloží jediný zapisovací proces šifrovanou dávku do SQLCipher.';
+
+  @override
+  String get studyRing4 => 'Vykreslení EKG';
+
+  @override
+  String get studyRing4Body =>
+      'TelemetryBloc aktualizuje živý 30sekundový záznam EKG. Ukládání běží nezávisle.';
+
+  @override
+  String get studySafetyDemo => 'Bezpečí rodiny';
+
+  @override
+  String get studySafety1 => 'Sdílení polohy';
+
+  @override
+  String get studySafety1Body =>
+      'Služba na popředí v Androidu posílá polohu GPS propojené rodině přes Firebase.';
+
+  @override
+  String get studySafety2 => 'Kontrola hranice';
+
+  @override
+  String get studySafety2Body =>
+      'MapsActivity porovnává vzdálenost obou telefonů s bezpečným poloměrem, který nastavil rodič.';
+
+  @override
+  String get studySafety3 => 'Upozornění rodiny';
+
+  @override
+  String get studySafety3Body =>
+      'Překročení hranice nebo stisknutí SOS odešle upozornění propojenému rodiči.';
+
+  @override
+  String get studySafety4 => 'Spojení s rodinou';
+
+  @override
+  String get studySafety4Body =>
+      'Rodič může reagovat v rodinném chatu nebo zahájit hlasový či videohovor přes WebRTC.';
+
+  @override
+  String get studyRecordDemo => 'Vyhledání záznamu';
+
+  @override
+  String get studyRecord1 => 'Otevření záznamu';
+
+  @override
+  String get studyRecord1Body =>
+      'Pracovník otevře záznam. Obrazovka požádá svůj model zobrazení o data.';
+
+  @override
+  String get studyRecord2 => 'Kontrola mezipaměti';
+
+  @override
+  String get studyRecord2Body =>
+      'Repozitář hledá uloženou kopii v paměti a místní databázi SQLite.';
+
+  @override
+  String get studyRecord3 => 'Načtení chybějících dat';
+
+  @override
+  String get studyRecord3Body =>
+      'Pokud kopie chybí, aplikace získá záznam přes API a ověří formát odpovědi.';
+
+  @override
+  String get studyRecord4 => 'Zobrazení řádků';
+
+  @override
+  String get studyRecord4Body =>
+      'Flutter vytváří řádky při posouvání. Další vyhledání může využít data z mezipaměti.';
+
+  @override
+  String get studyPhotoDemo => 'Nahrání příběhu';
+
+  @override
+  String get studyPhoto1 => 'Pořízení snímku';
+
+  @override
+  String get studyPhoto1Body =>
+      'Fotoaparát předá snímek do Flutteru přes nativní kanál platformy.';
+
+  @override
+  String get studyPhoto2 => 'Příprava obrázku';
+
+  @override
+  String get studyPhoto2Body =>
+      'Izolát na pozadí upraví velikost obrázku a zakóduje ho. Fotoaparát dál reaguje.';
+
+  @override
+  String get studyPhoto3 => 'Nahrání po částech';
+
+  @override
+  String get studyPhoto3Body =>
+      'Aplikace posílá části souboru přímo do Amazon S3 přes předem podepsané adresy URL.';
+
+  @override
+  String get studyPhoto4 => 'Obnovení přenosu';
+
+  @override
+  String get studyPhoto4Body =>
+      'Po obnovení připojení aplikace pokračuje v nahrávání zbývajících částí.';
+
+  @override
+  String get studyOrderDemo => 'Obnovení objednávky';
+
+  @override
+  String get studyOrder1 => 'Uložení objednávky';
+
+  @override
+  String get studyOrder1Body =>
+      'Aplikace uloží objednávku v telefonu a přiřadí platbě jedinečný klíč.';
+
+  @override
+  String get studyOrder2 => 'Výpadek spojení';
+
+  @override
+  String get studyOrder2Body =>
+      'Platba proběhne, ale spojení vypadne dříve, než telefon dostane potvrzení.';
+
+  @override
+  String get studyOrder3 => 'Bezpečný druhý pokus';
+
+  @override
+  String get studyOrder3Body =>
+      'Telefon znovu odešle stejný klíč platby. Server rozpozná původní požadavek.';
+
+  @override
+  String get studyOrder4 => 'Potvrzení jedné platby';
+
+  @override
+  String get studyOrder4Body =>
+      'Aplikace potvrdí původní objednávku bez dalšího stržení peněz.';
+
+  @override
   String get studySeeOutcomes => 'Zobrazit všechny výsledky';
 
   @override

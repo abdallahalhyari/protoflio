@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
@@ -7,6 +6,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Resolved case study destination derived from an employer or proof mention.
 @immutable
@@ -123,7 +123,7 @@ class CaseStudyProofLinks extends StatelessWidget {
   }
 }
 
-class _ProofPill extends StatefulWidget {
+class _ProofPill extends StatelessWidget {
   const _ProofPill({
     super.key,
     required this.label,
@@ -138,119 +138,86 @@ class _ProofPill extends StatefulWidget {
   final VoidCallback onPressed;
 
   @override
-  State<_ProofPill> createState() => _ProofPillState();
-}
-
-class _ProofPillState extends State<_ProofPill> {
-  bool _hovered = false;
-  bool _focused = false;
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final accent = context.accentText;
-    final active = _hovered || _focused;
 
     return Semantics(
       button: true,
-      label: widget.semanticsLabel,
+      label: semanticsLabel,
       child: Tooltip(
-        message: widget.tooltip,
+        message: tooltip,
         excludeFromSemantics: true,
         waitDuration: AppMotion.tooltipWait,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (e) {
-            if (e.kind == PointerDeviceKind.mouse) {
-              setState(() => _hovered = true);
-            }
-          },
-          onExit: (_) {
-            if (_hovered) setState(() => _hovered = false);
-          },
-          child: AnimatedScale(
-            scale: !reduce && _pressed ? 0.97 : 1.0,
-            duration: reduce
-                ? Duration.zero
-                : (_pressed ? AppMotion.micro : AppMotion.xs),
-            curve: AppMotion.easeOutSnappy,
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTap: widget.onPressed,
-                onFocusChange: (f) => setState(() => _focused = f),
-                onTapDown: (_) => setState(() => _pressed = true),
-                onTapUp: (_) => setState(() => _pressed = false),
-                onTapCancel: () => setState(() => _pressed = false),
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                hoverColor: Colors.transparent,
-                child: ExcludeSemantics(
-                  child: AnimatedContainer(
-                    duration: reduce ? Duration.zero : AppMotion.snap,
-                    curve: AppMotion.easeOutSnappy,
-                    constraints: const BoxConstraints(minHeight: 36),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: active
-                          ? accent.withValues(alpha: isDark ? 0.16 : 0.11)
-                          : accent.withValues(alpha: isDark ? 0.08 : 0.06),
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                      border: Border.all(
-                        color: _focused
-                            ? Theme.of(context).colorScheme.primary
-                            : accent.withValues(
-                                alpha: active
-                                    ? (isDark ? 0.62 : 0.52)
-                                    : (isDark ? 0.30 : 0.24),
-                              ),
-                        width: _focused ? 1.5 : 1.0,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.menu_book_rounded,
-                          size: 14,
-                          color: accent,
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            widget.label,
-                            style: TextStyle(
-                              fontSize: AppTypography.label,
-                              fontWeight: FontWeight.w700,
-                              color: active ? accent : context.onSurface,
-                            ),
+        child: TactileInkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          builder: (context, hovered, focused) {
+            final active = hovered || focused;
+            return ExcludeSemantics(
+              child: AnimatedContainer(
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                constraints: const BoxConstraints(minHeight: 36),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: active
+                      ? accent.withValues(alpha: isDark ? 0.16 : 0.11)
+                      : accent.withValues(alpha: isDark ? 0.08 : 0.06),
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  border: Border.all(
+                    color: focused
+                        ? Theme.of(context).colorScheme.primary
+                        : accent.withValues(
+                            alpha: active
+                                ? (isDark ? 0.62 : 0.52)
+                                : (isDark ? 0.30 : 0.24),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        AnimatedSlide(
-                          offset: active && !reduce
-                              ? Offset(isRtl ? -0.16 : 0.16, 0)
-                              : Offset.zero,
-                          duration: reduce ? Duration.zero : AppMotion.snap,
-                          curve: AppMotion.easeOutSnappy,
-                          child: DirIcon(
-                            Icons.arrow_forward_rounded,
-                            size: 14,
-                            color: accent,
-                          ),
-                        ),
-                      ],
-                    ),
+                    width: focused ? 1.5 : 1.0,
                   ),
                 ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.menu_book_rounded,
+                      size: 14,
+                      color: accent,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w700,
+                          color: active ? accent : context.onSurface,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    AnimatedSlide(
+                      offset: active && !reduce
+                          ? Offset(isRtl ? -0.16 : 0.16, 0)
+                          : Offset.zero,
+                      duration: reduce ? Duration.zero : AppMotion.snap,
+                      curve: AppMotion.easeOutSnappy,
+                      child: DirIcon(
+                        Icons.arrow_forward_rounded,
+                        size: 14,
+                        color: accent,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

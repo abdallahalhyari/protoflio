@@ -17,6 +17,7 @@ class CaseStudyAtAGlance extends StatelessWidget {
     required this.built,
     required this.result,
     required this.outcomesKey,
+    this.demoKey,
     required this.isDesktop,
   });
 
@@ -25,15 +26,20 @@ class CaseStudyAtAGlance extends StatelessWidget {
   final String built;
   final String result;
   final GlobalKey outcomesKey;
+  final GlobalKey? demoKey;
   final bool isDesktop;
 
-  void _seeOutcomes(BuildContext context) {
-    Analytics.event('case_study_glance_outcomes', params: {'study': slug});
+  void _jump(BuildContext context, GlobalKey target) {
+    Analytics.event(
+        target == demoKey
+            ? 'case_study_glance_demo'
+            : 'case_study_glance_outcomes',
+        params: {'study': slug});
     final controller = Scrollable.maybeOf(context)?.widget.controller;
     if (controller == null) return;
     revealCaseStudySection(
       controller,
-      outcomesKey,
+      target,
       reduceMotion: AppMedia.reduceMotion(context),
     );
   }
@@ -42,26 +48,47 @@ class CaseStudyAtAGlance extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final split = isDesktop && MediaQuery.textScalerOf(context).scale(16) <= 21;
+    final actionStyle = TextButton.styleFrom(
+      foregroundColor: context.accentText,
+      backgroundColor: context.accentText.withValues(alpha: .09),
+      minimumSize: const Size(44, 44),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm, vertical: AppSpacing.sm),
+      textStyle: const TextStyle(
+        fontSize: AppTypography.body,
+        fontWeight: FontWeight.w600,
+      ),
+    );
     final impact = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         _Step(label: l10n.studyResult, text: result, primary: true),
         const SizedBox(height: AppSpacing.sm),
-        TextButton.icon(
-          key: const Key('case_study_glance_outcomes'),
-          onPressed: () => _seeOutcomes(context),
-          icon: const Icon(Icons.arrow_downward_rounded, size: 17),
-          label: Text(l10n.studySeeOutcomes),
-          style: TextButton.styleFrom(
-            foregroundColor: context.accentText,
-            backgroundColor: context.accentText.withValues(alpha: .09),
-            minimumSize: const Size(44, 44),
-            textStyle: const TextStyle(
-              fontSize: AppTypography.body,
-              fontWeight: FontWeight.w600,
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            TextButton.icon(
+              key: const Key('case_study_glance_outcomes'),
+              onPressed: () => _jump(context, outcomesKey),
+              icon: const Icon(Icons.arrow_downward_rounded, size: 17),
+              label: Text(l10n.studySeeOutcomes),
+              style: actionStyle,
             ),
-          ),
+            if (demoKey case final key?)
+              TextButton.icon(
+                key: const Key('case_study_glance_demo'),
+                onPressed: () => _jump(context, key),
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: Text(l10n.studyShowDemo),
+                style: actionStyle.copyWith(
+                  backgroundColor:
+                      const WidgetStatePropertyAll(Colors.transparent),
+                  foregroundColor: WidgetStatePropertyAll(context.sequenceLine),
+                ),
+              ),
+          ],
         ),
       ],
     );

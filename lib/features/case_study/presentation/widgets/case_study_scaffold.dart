@@ -11,6 +11,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
+import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reading_companion.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 
@@ -19,6 +20,7 @@ class CaseStudyChapterKeys {
   final GlobalKey problemKey = GlobalKey();
   final GlobalKey roleKey = GlobalKey();
   final GlobalKey archKey = GlobalKey();
+  final GlobalKey demoKey = GlobalKey();
   final GlobalKey outcomesKey = GlobalKey();
   final GlobalKey lessonsKey = GlobalKey();
 
@@ -173,6 +175,7 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                       ),
                     ),
                     actions: [
+                      CaseStudySwitcher(currentSlug: widget.slug),
                       CaseStudyToolbarShareButton(
                         slug: widget.slug,
                         title: widget.shareTitle,

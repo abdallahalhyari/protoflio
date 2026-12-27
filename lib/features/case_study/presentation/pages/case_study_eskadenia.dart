@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
-import 'package:profile/features/projects/domain/repositories/project_repository.dart';
-import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
+import 'package:profile/features/case_study/presentation/widgets/interactive_pipeline_trace.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 /// Deep-dive case study on ESKADENIA Software's E-Learning & Healthcare
@@ -23,7 +21,6 @@ class EskadeniaCaseStudy extends StatelessWidget {
       appBarTitle: l10n.studyCaseStudy('ESKADENIA'),
       shareTitle: 'E-Learning & Healthcare Enterprise Suite',
       sliversBuilder: (context, keys, isDesktop) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
         return [
           CaseStudyMasthead(
             chapter: '02',
@@ -38,6 +35,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
               built: l10n.studyEskBuilt,
               result: l10n.studyEskResult,
               outcomesKey: keys.outcomesKey,
+              demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -98,14 +96,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
-          EnglishContent(
-            child: PipelineTopologyDiagram(
-              project: context.read<ProjectRepository>().getProjectByIndex(1)!,
-              isDesktop: isDesktop,
-              isDark: isDark,
-              showTitle: false,
-            ),
-          ),
+          InteractivePipelineTrace(StudyExample.record, key: keys.demoKey),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'Views listen to their view models through streams and ValueNotifiers. A '

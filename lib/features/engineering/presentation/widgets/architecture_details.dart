@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/services/analytics_service.dart';
@@ -11,6 +10,7 @@ import 'package:profile/features/engineering/presentation/utils/architecture_lab
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The written half of an architecture, beside its layer stack: what it
@@ -303,7 +303,7 @@ class _Safeguard extends StatelessWidget {
 
 /// Tactile secondary CTA for external reference code, with responsive press
 /// compression, mouse-only hover response, and directional arrow nudge.
-class _SampleCodeButton extends StatefulWidget {
+class _SampleCodeButton extends StatelessWidget {
   const _SampleCodeButton({
     required this.label,
     required this.onPressed,
@@ -313,109 +313,74 @@ class _SampleCodeButton extends StatefulWidget {
   final VoidCallback onPressed;
 
   @override
-  State<_SampleCodeButton> createState() => _SampleCodeButtonState();
-}
-
-class _SampleCodeButtonState extends State<_SampleCodeButton> {
-  bool _hovered = false;
-  bool _focused = false;
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
     final scheme = Theme.of(context).colorScheme;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final nudge = isRtl ? -0.14 : 0.14;
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (e) {
-        if (e.kind == PointerDeviceKind.mouse) {
-          setState(() => _hovered = true);
-        }
-      },
-      onExit: (_) {
-        if (_hovered) setState(() => _hovered = false);
-      },
-      child: AnimatedScale(
-        scale: !reduce && _pressed ? 0.97 : 1.0,
-        duration: reduce
-            ? Duration.zero
-            : (_pressed ? AppMotion.micro : AppMotion.xs),
-        curve: AppMotion.easeOutSnappy,
-        child: Material(
-          color: _hovered ? context.tonalSurfaceHover : context.tonalSurface,
-          shape: RoundedRectangleBorder(
+    return TactileInkWell(
+      onTap: onPressed,
+      borderRadius: BorderRadius.circular(AppRadius.control),
+      builder: (context, hovered, focused) {
+        return Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          decoration: BoxDecoration(
+            color: hovered ? context.tonalSurfaceHover : context.tonalSurface,
             borderRadius: BorderRadius.circular(AppRadius.control),
-            side: BorderSide(
-              color: _focused
+            border: Border.all(
+              color: focused
                   ? scheme.primary
-                  : (_hovered
+                  : (hovered
                       ? context.accentText.withValues(alpha: 0.45)
                       : context.glassBorderStrong),
-              width: _focused ? 1.5 : 1.0,
+              width: focused ? 1.5 : 1.0,
             ),
           ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.onPressed,
-            onFocusChange: (f) => setState(() => _focused = f),
-            onTapDown: (_) => setState(() => _pressed = true),
-            onTapUp: (_) => setState(() => _pressed = false),
-            onTapCancel: () => setState(() => _pressed = false),
-            hoverColor: Colors.transparent,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.smd + 2,
-                  vertical: AppSpacing.sm + 2,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.smd + 2,
+              vertical: AppSpacing.sm + 2,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ExcludeSemantics(
+                  child: Icon(
+                    Icons.code_rounded,
+                    size: 17,
+                    color: context.accentText,
+                  ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ExcludeSemantics(
-                      child: Icon(
-                        Icons.code_rounded,
-                        size: 17,
-                        color: context.accentText,
-                      ),
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: AppTypography.body,
+                      fontWeight: FontWeight.w600,
+                      color: context.onSurface,
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        widget.label,
-                        style: TextStyle(
-                          fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w600,
-                          color: context.onSurface,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    ExcludeSemantics(
-                      child: AnimatedSlide(
-                        offset: _hovered && !reduce
-                            ? Offset(nudge, 0)
-                            : Offset.zero,
-                        duration: reduce ? Duration.zero : AppMotion.chipHover,
-                        curve: AppMotion.easeOutSnappy,
-                        child: DirIcon(
-                          Icons.arrow_forward_rounded,
-                          size: 15,
-                          color:
-                              _hovered ? context.accentText : context.mutedText,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                const SizedBox(width: AppSpacing.sm),
+                ExcludeSemantics(
+                  child: AnimatedSlide(
+                    offset: hovered && !reduce ? Offset(nudge, 0) : Offset.zero,
+                    duration: reduce ? Duration.zero : AppMotion.chipHover,
+                    curve: AppMotion.easeOutSnappy,
+                    child: DirIcon(
+                      Icons.arrow_forward_rounded,
+                      size: 15,
+                      color: hovered ? context.accentText : context.mutedText,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

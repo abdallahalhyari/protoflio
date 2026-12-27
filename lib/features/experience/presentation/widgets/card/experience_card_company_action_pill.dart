@@ -1,12 +1,7 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/theme/surface_tone.dart';
-import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/company_link_pill.dart';
 
-class CompanyActionPill extends StatefulWidget {
+class CompanyActionPill extends StatelessWidget {
   final String label;
   final String tooltip;
   final IconData? icon;
@@ -31,153 +26,17 @@ class CompanyActionPill extends StatefulWidget {
   });
 
   @override
-  State<CompanyActionPill> createState() => _CompanyActionPillState();
-}
-
-class _CompanyActionPillState extends State<CompanyActionPill> {
-  bool _hovered = false;
-  bool _pressed = false;
-
-  Future<void> _handleTap() async {
-    SoundService.instance.playClick();
-    Analytics.event('company_link_click', params: {
-      'company': widget.company,
-      'type': widget.type,
-      'url': widget.url,
-    });
-    final uri = Uri.parse(widget.url);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isDark = widget.isDark;
-    final reduceMotion = AppMedia.reduceMotion(context);
-    final primary = widget.isLinkedIn
-        ? AppColors.linkedIn
-        : (isDark ? AppColors.goldSoft : AppColors.goldDeep);
-
-    return Semantics(
-      link: true,
-      linkUrl: Uri.tryParse(widget.url),
-      label: widget.tooltip,
-      child: Tooltip(
-        message: widget.tooltip,
-        excludeFromSemantics: true,
-        waitDuration: AppMotion.tooltipWait,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (e) {
-            if (e.kind == PointerDeviceKind.mouse) {
-              setState(() => _hovered = true);
-            }
-          },
-          onExit: (_) {
-            if (_hovered) setState(() => _hovered = false);
-          },
-          child: AnimatedScale(
-            scale: _pressed && !reduceMotion ? 0.96 : 1.0,
-            duration: reduceMotion
-                ? Duration.zero
-                : (_pressed ? AppMotion.micro : AppMotion.xs),
-            curve: AppMotion.easeOutSnappy,
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTapDown: (_) => setState(() => _pressed = true),
-                onTapUp: (_) => setState(() => _pressed = false),
-                onTapCancel: () => setState(() => _pressed = false),
-                onTap: _handleTap,
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                onFocusChange: (focused) => setState(() => _hovered = focused),
-                child: ExcludeSemantics(
-                  child: AnimatedContainer(
-                    duration: reduceMotion ? Duration.zero : AppMotion.snap,
-                    curve: AppMotion.easeOutSnappy,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
-                    decoration: BoxDecoration(
-                      color: _hovered
-                          ? (isDark
-                              ? primary.withValues(alpha: 0.16)
-                              : primary.withValues(alpha: 0.10))
-                          : (isDark
-                              ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                              : AppColors.ink100),
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                      border: Border.all(
-                        color: _hovered
-                            ? primary.withValues(alpha: isDark ? 0.85 : 0.75)
-                            : context.glassBorder,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (widget.isLinkedIn) ...[
-                          Container(
-                            width: 14,
-                            height: 14,
-                            decoration: BoxDecoration(
-                              color: AppColors.linkedIn,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.hairline),
-                            ),
-                            alignment: Alignment.center,
-                            child: const Text(
-                              'in',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: AppTypography.label,
-                                fontWeight: FontWeight.w900,
-                                fontFamily: 'sans-serif',
-                                height: 1.0,
-                              ),
-                            ),
-                          ),
-                        ] else if (widget.icon != null) ...[
-                          Icon(
-                            widget.icon,
-                            size: 13,
-                            color: _hovered ? primary : context.mutedText,
-                          ),
-                        ],
-                        const SizedBox(width: 5),
-                        Flexible(
-                          child: Text(
-                            widget.label,
-                            style: TextStyle(
-                              fontSize: AppTypography.label,
-                              fontWeight: FontWeight.w700,
-                              color: _hovered
-                                  ? (isDark ? Colors.white : primary)
-                                  : context.onSurface,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        AnimatedSlide(
-                          offset: !reduceMotion && _hovered
-                              ? const Offset(0.15, -0.15)
-                              : Offset.zero,
-                          duration:
-                              reduceMotion ? Duration.zero : AppMotion.snap,
-                          curve: AppMotion.easeOutSnappy,
-                          child: Icon(
-                            Icons.arrow_outward_rounded,
-                            size: 11,
-                            color: _hovered ? primary : context.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+    return CompanyLinkPill(
+      label: label,
+      tooltip: tooltip,
+      icon: icon,
+      isLinkedIn: isLinkedIn,
+      url: url,
+      company: company,
+      type: type,
+      analyticsEvent: 'company_link_click',
+      isDark: isDark,
     );
   }
 }

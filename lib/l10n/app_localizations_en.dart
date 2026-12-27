@@ -572,6 +572,213 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyResult => 'Result';
 
   @override
+  String get studySwitch => 'Switch project';
+
+  @override
+  String get studyShowDemo => 'Try demo';
+
+  @override
+  String get studyReplay => 'Replay';
+
+  @override
+  String get studyNextStep => 'Next step';
+
+  @override
+  String get studyPreviousStep => 'Previous step';
+
+  @override
+  String get studyNfcDemo => 'Smart-card claim';
+
+  @override
+  String get studyGateMode => 'E-Health Gate · NFC APDU';
+
+  @override
+  String get studyRingMode => 'NatRing · BLE Telemetry';
+
+  @override
+  String get studyNfc1 => 'NFC Tap';
+
+  @override
+  String get studyNfc1Body =>
+      'The provider taps a smart card. Native Android and iOS code connects the reader to Flutter.';
+
+  @override
+  String get studyNfc2 => 'APDU Sequence';
+
+  @override
+  String get studyNfc2Body =>
+      'The reader selects the card application, verifies the PIN and reads the record.';
+
+  @override
+  String get studyNfc3 => 'Sign the request';
+
+  @override
+  String get studyNfc3Body =>
+      'The phone signs the token with a device key held in Android Keystore or the iOS Secure Enclave.';
+
+  @override
+  String get studyNfc4 => 'Send the claim';
+
+  @override
+  String get studyNfc4Body =>
+      'The app sends the signed claim over HTTPS for the provider’s workflow.';
+
+  @override
+  String get studyRingDemo => 'NatRing signal';
+
+  @override
+  String get studyRing1 => 'Receive readings';
+
+  @override
+  String get studyRing1Body =>
+      'The ring sends heart readings to the phone over Bluetooth Low Energy.';
+
+  @override
+  String get studyRing2 => 'Check each packet';
+
+  @override
+  String get studyRing2Body =>
+      'TelemetryMapper checks incoming packets and converts them into readings the app can use.';
+
+  @override
+  String get studyRing3 => 'Save in batches';
+
+  @override
+  String get studyRing3Body =>
+      'Every two seconds, a single writer saves an encrypted batch in SQLCipher.';
+
+  @override
+  String get studyRing4 => 'Draw the ECG';
+
+  @override
+  String get studyRing4Body =>
+      'TelemetryBloc updates the live 30-second ECG while storage runs separately.';
+
+  @override
+  String get studySafetyDemo => 'Family safety';
+
+  @override
+  String get studySafety1 => 'Share a location';
+
+  @override
+  String get studySafety1Body =>
+      'An Android foreground service sends GPS updates to the linked family in Firebase.';
+
+  @override
+  String get studySafety2 => 'Check the boundary';
+
+  @override
+  String get studySafety2Body =>
+      'MapsActivity checks the distance between the two phones against the safety radius set by the parent.';
+
+  @override
+  String get studySafety3 => 'Notify the family';
+
+  @override
+  String get studySafety3Body =>
+      'Crossing the boundary or tapping SOS triggers a notification to the linked parent.';
+
+  @override
+  String get studySafety4 => 'Check in together';
+
+  @override
+  String get studySafety4Body =>
+      'The parent can respond in the family chat or start a voice or video call using WebRTC.';
+
+  @override
+  String get studyRecordDemo => 'Record lookup';
+
+  @override
+  String get studyRecord1 => 'Open a record';
+
+  @override
+  String get studyRecord1Body =>
+      'A staff member opens a record. The screen asks its view model for the data.';
+
+  @override
+  String get studyRecord2 => 'Check the cache';
+
+  @override
+  String get studyRecord2Body =>
+      'The repository checks memory and local SQLite storage for a saved copy.';
+
+  @override
+  String get studyRecord3 => 'Fetch missing data';
+
+  @override
+  String get studyRecord3Body =>
+      'On a cache miss, the app requests the record from the API and checks the response format.';
+
+  @override
+  String get studyRecord4 => 'Show visible rows';
+
+  @override
+  String get studyRecord4Body =>
+      'Flutter builds rows as they come into view. A repeat lookup can use the cached data.';
+
+  @override
+  String get studyPhotoDemo => 'Story upload';
+
+  @override
+  String get studyPhoto1 => 'Capture a photo';
+
+  @override
+  String get studyPhoto1Body =>
+      'The camera sends the captured image to Flutter through a native platform channel.';
+
+  @override
+  String get studyPhoto2 => 'Prepare the image';
+
+  @override
+  String get studyPhoto2Body =>
+      'A background isolate resizes and encodes the image while the camera stays responsive.';
+
+  @override
+  String get studyPhoto3 => 'Upload in parts';
+
+  @override
+  String get studyPhoto3Body =>
+      'The app sends parts of the file directly to Amazon S3 using presigned URLs.';
+
+  @override
+  String get studyPhoto4 => 'Resume after a drop';
+
+  @override
+  String get studyPhoto4Body =>
+      'When the connection returns, the upload resumes from the remaining parts.';
+
+  @override
+  String get studyOrderDemo => 'Checkout recovery';
+
+  @override
+  String get studyOrder1 => 'Save the order';
+
+  @override
+  String get studyOrder1Body =>
+      'The app saves the order on the phone and assigns a unique key to the payment.';
+
+  @override
+  String get studyOrder2 => 'Lose the connection';
+
+  @override
+  String get studyOrder2Body =>
+      'The payment goes through, but the network drops before the phone gets confirmation.';
+
+  @override
+  String get studyOrder3 => 'Retry safely';
+
+  @override
+  String get studyOrder3Body =>
+      'The phone sends the same payment key again. The server recognizes the original request.';
+
+  @override
+  String get studyOrder4 => 'Confirm one payment';
+
+  @override
+  String get studyOrder4Body =>
+      'The app confirms the existing order without charging the shopper a second time.';
+
+  @override
   String get studySeeOutcomes => 'See all outcomes';
 
   @override

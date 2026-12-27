@@ -1,11 +1,11 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-class ProjectCardLinkIcon extends StatefulWidget {
+class ProjectCardLinkIcon extends StatelessWidget {
   final String tooltip;
   final String? url;
   final VoidCallback? onTap;
@@ -27,27 +27,19 @@ class ProjectCardLinkIcon extends StatefulWidget {
     required this.scheme,
   });
 
-  @override
-  State<ProjectCardLinkIcon> createState() => _ProjectCardLinkIconState();
-}
-
-class _ProjectCardLinkIconState extends State<ProjectCardLinkIcon> {
-  bool _hovered = false;
-  bool _pressed = false;
-
   Future<void> _handleTap() async {
-    if (widget.onTap != null) {
-      widget.onTap!();
+    if (onTap != null) {
+      onTap!();
       return;
     }
     SoundService.instance.playClick();
     Analytics.event('project_company_link_click', params: {
-      'company': widget.company,
-      'type': widget.type,
-      'url': widget.url ?? '',
+      'company': company,
+      'type': type,
+      'url': url ?? '',
     });
-    if (widget.url != null) {
-      final uri = Uri.parse(widget.url!);
+    if (url != null) {
+      final uri = Uri.parse(url!);
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -56,116 +48,79 @@ class _ProjectCardLinkIconState extends State<ProjectCardLinkIcon> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduce = AppMedia.reduceMotion(context);
-    final activeColor =
-        widget.isLinkedIn ? AppColors.linkedIn : widget.scheme.primary;
-    final targetScale =
-        reduce ? 1.0 : (_pressed ? 0.94 : (_hovered ? 1.05 : 1.0));
+    final activeColor = isLinkedIn ? AppColors.linkedIn : scheme.primary;
 
     return Semantics(
-      link: widget.url != null,
-      button: widget.url == null,
-      linkUrl: widget.url == null ? null : Uri.tryParse(widget.url!),
-      label: widget.tooltip,
+      link: url != null,
+      button: url == null,
+      linkUrl: url == null ? null : Uri.tryParse(url!),
+      label: tooltip,
       child: Tooltip(
-        message: widget.tooltip,
+        message: tooltip,
         excludeFromSemantics: true,
         waitDuration: AppMotion.tooltipWait,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (e) {
-            if (e.kind == PointerDeviceKind.mouse) {
-              setState(() => _hovered = true);
-            }
-          },
-          onExit: (_) {
-            if (_hovered) setState(() => _hovered = false);
-          },
-          child: Listener(
-            behavior: HitTestBehavior.translucent,
-            onPointerDown: (e) {
-              if (e.kind == PointerDeviceKind.mouse ||
-                  e.kind == PointerDeviceKind.touch) {
-                setState(() => _pressed = true);
-              }
-            },
-            onPointerUp: (_) {
-              if (_pressed) setState(() => _pressed = false);
-            },
-            onPointerCancel: (_) {
-              if (_pressed) setState(() => _pressed = false);
-            },
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTap: _handleTap,
-                customBorder: const CircleBorder(),
-                onFocusChange: (focused) => setState(() => _hovered = focused),
-                child: ExcludeSemantics(
-                    child: AnimatedScale(
-                  scale: targetScale,
-                  duration: reduce
-                      ? Duration.zero
-                      : (_pressed ? AppMotion.micro : AppMotion.snap),
-                  curve: AppMotion.easeOutSnappy,
-                  child: AnimatedContainer(
-                    duration: reduce ? Duration.zero : AppMotion.snap,
-                    curve: AppMotion.easeOutSnappy,
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: _hovered
-                          ? activeColor
-                          : (isDark
-                              ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                              : AppColors.ink100),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: _hovered
-                            ? activeColor
-                            : (isDark
-                                ? Colors.white.withValues(alpha: 0.14)
-                                : AppColors.ink200),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: widget.isLinkedIn
-                        ? Container(
-                            width: 15,
-                            height: 15,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color:
-                                  _hovered ? Colors.white : AppColors.linkedIn,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.hairline),
-                            ),
-                            child: Text(
-                              'in',
-                              style: TextStyle(
-                                color: _hovered
-                                    ? AppColors.linkedIn
-                                    : Colors.white,
-                                fontSize: AppTypography.label,
-                                fontWeight: FontWeight.w900,
-                                fontFamily: 'sans-serif',
-                                height: 1.0,
-                              ),
-                            ),
-                          )
-                        : Icon(
-                            widget.icon ?? Icons.language_rounded,
-                            size: 16,
-                            color: _hovered
-                                ? widget.scheme.onPrimary
-                                : (isDark
-                                    ? Colors.white.withValues(alpha: 0.85)
-                                    : AppColors.ink800),
-                          ),
+        child: TactileInkWell(
+          onTap: _handleTap,
+          pressedScale: 0.94,
+          hoveredScale: 1.05,
+          customBorder: const CircleBorder(),
+          builder: (context, hovered, focused) {
+            final active = hovered || focused;
+            return ExcludeSemantics(
+              child: AnimatedContainer(
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: active
+                      ? activeColor
+                      : (isDark
+                          ? Colors.white.withValues(alpha: AppAlpha.whisper)
+                          : AppColors.ink100),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: active
+                        ? activeColor
+                        : (isDark
+                            ? Colors.white.withValues(alpha: 0.14)
+                            : AppColors.ink200),
                   ),
-                )),
+                ),
+                alignment: Alignment.center,
+                child: isLinkedIn
+                    ? Container(
+                        width: 15,
+                        height: 15,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: active ? Colors.white : AppColors.linkedIn,
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.hairline),
+                        ),
+                        child: Text(
+                          'in',
+                          style: TextStyle(
+                            color: active ? AppColors.linkedIn : Colors.white,
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w900,
+                            fontFamily: 'sans-serif',
+                            height: 1.0,
+                          ),
+                        ),
+                      )
+                    : Icon(
+                        icon ?? Icons.language_rounded,
+                        size: 16,
+                        color: active
+                            ? scheme.onPrimary
+                            : (isDark
+                                ? Colors.white.withValues(alpha: 0.85)
+                                : AppColors.ink800),
+                      ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
