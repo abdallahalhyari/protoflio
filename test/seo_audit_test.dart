@@ -70,6 +70,10 @@ void main() {
         service.titleForHash('work/fais'),
         'M-Commerce & Media-Streaming Clients — case study by Abdallah Alhyari',
       );
+      expect(
+        service.titleForHash('work/raqibjo'),
+        'RaqibJo — Android Family Safety — case study by Abdallah Alhyari',
+      );
     });
   });
 

@@ -71,6 +71,9 @@ abstract class UrlSyncService {
     if (clean == 'work/fais') {
       return 'M-Commerce & Media-Streaming Clients — case study by Abdallah Alhyari';
     }
+    if (clean == 'work/raqibjo') {
+      return 'RaqibJo — Android Family Safety — case study by Abdallah Alhyari';
+    }
     final section = clean.split('/').first;
     switch (section) {
       case 'work':
