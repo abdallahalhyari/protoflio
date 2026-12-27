@@ -10,6 +10,7 @@ import 'package:profile/features/skills/presentation/utils/skill_category_labels
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/shared/utils/grid_math.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 import 'package:profile/shared/widgets/editorial_chip.dart';
@@ -437,8 +438,11 @@ class _CapabilityTileGrid extends StatelessWidget {
         final twoCols = constraints.maxWidth >= 520 &&
             MediaQuery.textScalerOf(context).scale(16) <= 22;
         const gap = AppSpacing.smd;
-        final tileWidth =
-            twoCols ? (constraints.maxWidth - gap) / 2 : constraints.maxWidth;
+        final tileWidth = columnWidth(
+          constraints.maxWidth,
+          twoCols ? 2 : 1,
+          gap,
+        );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

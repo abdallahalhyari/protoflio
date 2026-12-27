@@ -70,9 +70,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionCertifications => 'Certifications';
 
   @override
-  String get contactHeroEyebrow => 'Email';
-
-  @override
   String get contactReplyWindow =>
       'Replies within 24 hours, in English or Arabic';
 
@@ -208,11 +205,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String emailCopied(Object email) {
-    return 'Copied $email';
-  }
-
-  @override
   String get viewMyWork => 'View work';
 
   @override
@@ -245,28 +237,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introAvailableContracts => 'Available for contracts';
 
   @override
-  String get contactPdfSize => 'PDF, 238 KB';
-
-  @override
   String get footerRightsReserved => '© 2026 Abdallah Alhyari';
-
-  @override
-  String get contactPhone => 'Phone';
 
   @override
   String get contactCall => 'Call';
 
   @override
-  String get contactDownload => 'Download';
-
-  @override
   String get contactWhatsapp => 'WhatsApp';
-
-  @override
-  String get cardFactAvailableValue => 'Remote and contract work, now';
-
-  @override
-  String get cardFactBasedValue => 'Amman, Jordan; Brno from February 2027';
 
   @override
   String get cardFactStudyValue =>
@@ -277,32 +254,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not needed in Czechia while studying full-time';
 
   @override
-  String get contactHiringValue => 'Role, experience and stack on one page';
-
-  @override
-  String get contactView => 'View';
-
-  @override
   String get contactVcard => 'Contact card';
-
-  @override
-  String get contactVcardValue => 'Scan to save my details';
-
-  @override
-  String get contactShowQr => 'Show QR';
-
-  @override
-  String get contactViewProfile => 'View profile';
-
-  @override
-  String contactMessageWhatsapp(String number) {
-    return 'Message $number on WhatsApp';
-  }
-
-  @override
-  String contactCallNumber(String number) {
-    return 'Call $number';
-  }
 
   @override
   String get contactLinkedin => 'LinkedIn';
@@ -375,30 +327,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String copiedToClipboard(String value) {
     return 'Copied $value to clipboard';
   }
-
-  @override
-  String get skillsSearchHint => 'Search skills, tools, or architectures...';
-
-  @override
-  String skillsCountAll(int count) {
-    return '$count skills';
-  }
-
-  @override
-  String skillsCountFiltered(int filtered, int total) {
-    return '$filtered of $total skills';
-  }
-
-  @override
-  String get skillsClearSearch => 'Clear search';
-
-  @override
-  String get sectionSubtitleWork =>
-      'Four employers, four systems. Each case shows the problem, how it was built, and what changed.';
-
-  @override
-  String get sectionSubtitleExperience =>
-      'Four roles since 2021, from shipping features to owning the native and security layer.';
 
   @override
   String get projectDossierDecision => 'Key decision';
@@ -482,10 +410,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get skillsHeaderSubtitle =>
       'What I work with and where I used it — organized from mobile platforms down to protocols and domains.';
-
-  @override
-  String get sectionSubtitleEngineering =>
-      'The architectures behind my mobile suites: layers, offline sync, NFC and token security.';
 
   @override
   String get folioNext => 'Next';
@@ -670,52 +594,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get currencyCacheSample =>
       'GitHub sample · Caching currencies in SQLite';
-
-  @override
-  String get claimDemoTitle => 'Offline claim demo';
-
-  @override
-  String get claimOnline => 'Connected';
-
-  @override
-  String get claimOffline => 'Offline';
-
-  @override
-  String get claimReady => 'Sample claim ready';
-
-  @override
-  String get claimDisconnected => 'The clinic lost its connection.';
-
-  @override
-  String get claimQueued => 'Saved on the phone. Waiting to sync.';
-
-  @override
-  String get claimSynced => 'Claim synced. Queue empty.';
-
-  @override
-  String get claimDrop => 'Simulate outage';
-
-  @override
-  String get claimSubmit => 'Submit claim';
-
-  @override
-  String get claimRestore => 'Reconnect';
-
-  @override
-  String get claimReset => 'Try again';
-
-  @override
-  String get crashHeading => '35% lower crash rate';
-
-  @override
-  String get crashBasis =>
-      'Relative crash rate during clinical shifts. Baseline = 100.';
-
-  @override
-  String get crashBefore => 'Before';
-
-  @override
-  String get crashAfter => 'After';
 
   @override
   String get aboutRecommendation =>
@@ -950,54 +828,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardGivenName => 'Abdallah';
 
   @override
-  String get cardFieldSurname => 'Surname';
-
-  @override
-  String get cardFieldGiven => 'Given name';
-
-  @override
-  String get cardFieldRole => 'Role';
-
-  @override
-  String get cardRole => 'Senior mobile engineer';
-
-  @override
-  String get cardBase => 'Amman; Brno from February 2027';
-
-  @override
   String get coverWorkedAtLabel => 'Worked at';
 
   @override
-  String get coverWorkedAtValue => 'NatHealth, ESKADENIA, Solutions Now, FAIS';
-
-  @override
-  String get projectFigureValueNatHealth => '400,000+';
-
-  @override
-  String get projectFigureLabelNatHealth =>
-      'beneficiaries across three countries';
-
-  @override
-  String get projectFigureValueEskadenia => '35%';
-
-  @override
-  String get projectFigureLabelEskadenia => 'fewer crashes';
-
-  @override
-  String get projectFigureValueSolutions => '4.7+';
-
-  @override
-  String get projectFigureLabelSolutions =>
-      'average rating across both app stores';
-
-  @override
-  String get heroFactAvailableLabel => 'Available';
-
-  @override
   String get heroFactPermitLabel => 'Work permit';
-
-  @override
-  String get heroFactBasedLabel => 'Based in';
 
   @override
   String get heroFactLanguagesLabel => 'Languages';
@@ -1011,13 +845,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTitle => 'About';
-
-  @override
-  String get aboutHeaderSubtitle =>
-      'Who I am, where I\'m headed, and how to reach me.';
-
-  @override
-  String get aboutExperienceLabel => 'Experience';
 
   @override
   String aboutExperienceValue(int years) {
@@ -1131,12 +958,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoSimulatedNote => 'Sample data';
-
-  @override
-  String get workPrevProject => 'Previous project';
-
-  @override
-  String get workNextProject => 'Next project';
 
   @override
   String get workLiveDemoBadge => 'LIVE';

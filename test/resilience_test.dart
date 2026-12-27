@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_data.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_search_bar.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/main.dart';
 import 'package:profile/core/theme/app_theme.dart';
@@ -80,31 +80,26 @@ void main() {
   // Widget-level checks first: they run before any whole-app test loads
   // the real fonts, so they measure with the (wide) default test font and
   // don't depend on test order.
-  testWidgets('skills search bar keeps its field with long counts',
+  testWidgets(
+      'command palette dialog renders and scrolls cleanly at 1.5x text scale',
       (tester) async {
-    final controller = TextEditingController();
-    addTearDown(controller.dispose);
     final errors =
         await _errorsDuring(tester, const Size(360, 740), 1.5, () async {
       await tester.pumpWidget(_host(
-        Scaffold(
-          body: Center(
-            child: SizedBox(
-              width: 310,
-              child: SkillSearchBar(
-                controller: controller,
-                onChanged: (_) {},
-                onClear: () {},
-                totalCount: 34,
-                filteredCount: 34,
-                isDesktop: false,
+        Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => showCommandPaletteDialog(context),
+                child: const Text('search'),
               ),
             ),
           ),
         ),
         const Locale('cs'),
       ));
-      await tester.pump();
+      await tester.tap(find.text('search'));
+      await _settle(tester, 4);
     });
     expect(errors, isEmpty);
   });

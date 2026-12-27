@@ -70,9 +70,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get sectionCertifications => 'Certifikace';
 
   @override
-  String get contactHeroEyebrow => 'E-mail';
-
-  @override
   String get contactReplyWindow => 'Odpověď do 24 hodin, anglicky nebo arabsky';
 
   @override
@@ -210,11 +207,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String emailCopied(Object email) {
-    return 'Zkopírováno: $email';
-  }
-
-  @override
   String get viewMyWork => 'Prohlédnout projekty';
 
   @override
@@ -247,28 +239,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get introAvailableContracts => 'K dispozici pro kontrakty';
 
   @override
-  String get contactPdfSize => 'PDF, 238 KB';
-
-  @override
   String get footerRightsReserved => '© 2026 Abdallah Alhyari';
-
-  @override
-  String get contactPhone => 'Telefon';
 
   @override
   String get contactCall => 'Volat';
 
   @override
-  String get contactDownload => 'Stáhnout';
-
-  @override
   String get contactWhatsapp => 'WhatsApp';
-
-  @override
-  String get cardFactAvailableValue => 'Práce na dálku a zakázky, hned';
-
-  @override
-  String get cardFactBasedValue => 'Ammán, Jordánsko; Brno od února 2027';
 
   @override
   String get cardFactStudyValue =>
@@ -279,32 +256,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'V Česku při studiu na plný úvazek není potřeba';
 
   @override
-  String get contactHiringValue => 'Role, praxe a technologie na jedné straně';
-
-  @override
-  String get contactView => 'Zobrazit';
-
-  @override
   String get contactVcard => 'Vizitka';
-
-  @override
-  String get contactVcardValue => 'Naskenujte a uložte si kontakt';
-
-  @override
-  String get contactShowQr => 'Zobrazit QR';
-
-  @override
-  String get contactViewProfile => 'Zobrazit';
-
-  @override
-  String contactMessageWhatsapp(String number) {
-    return 'Napsat na WhatsApp $number';
-  }
-
-  @override
-  String contactCallNumber(String number) {
-    return 'Volat $number';
-  }
 
   @override
   String get contactLinkedin => 'LinkedIn';
@@ -377,31 +329,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String copiedToClipboard(String value) {
     return 'Zkopírováno $value do schránky';
   }
-
-  @override
-  String get skillsSearchHint =>
-      'Hledat dovednosti, nástroje nebo architektury...';
-
-  @override
-  String skillsCountAll(int count) {
-    return '$count dovedností';
-  }
-
-  @override
-  String skillsCountFiltered(int filtered, int total) {
-    return '$filtered z $total dovedností';
-  }
-
-  @override
-  String get skillsClearSearch => 'Vymazat hledání';
-
-  @override
-  String get sectionSubtitleWork =>
-      'Čtyři zaměstnavatelé, čtyři systémy. Každý případ ukazuje problém, jak byl postaven a co se změnilo.';
-
-  @override
-  String get sectionSubtitleExperience =>
-      'Čtyři role od roku 2021, od dodávání funkcí po vlastnictví nativní a bezpečnostní vrstvy.';
 
   @override
   String get projectDossierDecision => 'Klíčové rozhodnutí';
@@ -485,10 +412,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get skillsHeaderSubtitle =>
       'S čím pracuji a kde jsem to použil — uspořádáno od mobilních platforem po protokoly a obory.';
-
-  @override
-  String get sectionSubtitleEngineering =>
-      'Architektury za mými mobilními sadami: vrstvy, offline synchronizace, NFC a zabezpečení tokenů.';
 
   @override
   String get folioNext => 'Dále';
@@ -674,52 +597,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get currencyCacheSample =>
       'Ukázka na GitHubu · Ukládání měn do SQLite';
-
-  @override
-  String get claimDemoTitle => 'Ukázka offline žádosti';
-
-  @override
-  String get claimOnline => 'Připojeno';
-
-  @override
-  String get claimOffline => 'Bez připojení';
-
-  @override
-  String get claimReady => 'Vzorová žádost je připravena';
-
-  @override
-  String get claimDisconnected => 'Ordinace ztratila připojení.';
-
-  @override
-  String get claimQueued => 'Uloženo v telefonu. Čeká na synchronizaci.';
-
-  @override
-  String get claimSynced => 'Žádost odeslána. Fronta je prázdná.';
-
-  @override
-  String get claimDrop => 'Simulovat výpadek';
-
-  @override
-  String get claimSubmit => 'Odeslat žádost';
-
-  @override
-  String get claimRestore => 'Obnovit připojení';
-
-  @override
-  String get claimReset => 'Zkusit znovu';
-
-  @override
-  String get crashHeading => 'O 35 % nižší míra pádů aplikace';
-
-  @override
-  String get crashBasis =>
-      'Relativní míra pádů během směn v nemocnici. Výchozí hodnota = 100.';
-
-  @override
-  String get crashBefore => 'Před úpravou';
-
-  @override
-  String get crashAfter => 'Po úpravě';
 
   @override
   String get aboutRecommendation =>
@@ -956,53 +833,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cardGivenName => 'Abdallah';
 
   @override
-  String get cardFieldSurname => 'Příjmení';
-
-  @override
-  String get cardFieldGiven => 'Jméno';
-
-  @override
-  String get cardFieldRole => 'Role';
-
-  @override
-  String get cardRole => 'Senior mobilní vývojář';
-
-  @override
-  String get cardBase => 'Ammán; Brno od února 2027';
-
-  @override
   String get coverWorkedAtLabel => 'Pracoval v';
 
   @override
-  String get coverWorkedAtValue => 'NatHealth, ESKADENIA, Solutions Now, FAIS';
-
-  @override
-  String get projectFigureValueNatHealth => '400 000+';
-
-  @override
-  String get projectFigureLabelNatHealth => 'pojištěnců ve třech zemích';
-
-  @override
-  String get projectFigureValueEskadenia => '35 %';
-
-  @override
-  String get projectFigureLabelEskadenia => 'méně pádů';
-
-  @override
-  String get projectFigureValueSolutions => '4,7+';
-
-  @override
-  String get projectFigureLabelSolutions =>
-      'průměrné hodnocení v obou obchodech';
-
-  @override
-  String get heroFactAvailableLabel => 'Dostupnost';
-
-  @override
   String get heroFactPermitLabel => 'Pracovní povolení';
-
-  @override
-  String get heroFactBasedLabel => 'Působiště';
 
   @override
   String get heroFactLanguagesLabel => 'Jazyky';
@@ -1016,13 +850,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get aboutTitle => 'O mně';
-
-  @override
-  String get aboutHeaderSubtitle =>
-      'Kdo jsem, kam směřuji a jak mě zastihnout.';
-
-  @override
-  String get aboutExperienceLabel => 'Praxe';
 
   @override
   String aboutExperienceValue(int years) {
@@ -1136,12 +963,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get demoSimulatedNote => 'Ukázková data';
-
-  @override
-  String get workPrevProject => 'Předchozí projekt';
-
-  @override
-  String get workNextProject => 'Další projekt';
 
   @override
   String get workLiveDemoBadge => 'ŽIVĚ';

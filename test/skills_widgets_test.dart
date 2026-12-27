@@ -5,8 +5,6 @@ import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/skills/presentation/pages/skills_page.dart';
 import 'package:profile/features/skills/presentation/skills_navigation.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_search_bar.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_list.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_spotlight_studio.dart';
@@ -46,38 +44,6 @@ void main() {
       expect(find.byType(Text), findsNWidgets(2));
     });
 
-    testWidgets('SkillList shows each skill\'s evidence on demand',
-        (tester) async {
-      final skill = testSkills.first;
-      await tester.pumpWidget(_wrap(
-        SkillList(
-          skills: [skill],
-          isDesktop: false,
-        ),
-      ));
-      await tester.pumpAndSettle();
-
-      expect(find.text(skill.name), findsOneWidget);
-      expect(find.text(skill.description), findsNothing);
-      final preview = find.text(skill.tags.take(2).join(' · '));
-      expect(tester.widget<Text>(preview).maxLines, isNull);
-      expect(
-          tester.widget<Text>(preview).overflow, isNot(TextOverflow.ellipsis));
-      await tester.tap(find.text(skill.name));
-      await tester.pumpAndSettle();
-      expect(find.text(skill.provenIn), findsOneWidget);
-      expect(find.text(skill.description), findsOneWidget);
-      for (final tag in skill.tags) {
-        expect(find.text(tag), findsOneWidget);
-      }
-      await tester.tap(find.text(skill.name));
-      await tester.pumpAndSettle();
-      expect(find.text(skill.description), findsNothing);
-      // No self-rated level.
-      expect(find.text('Lead'), findsNothing);
-      expect(find.text('Core'), findsNothing);
-    });
-
     test('Skills header copy is translated in every supported locale',
         () async {
       final english = await AppLocalizations.delegate.load(const Locale('en'));
@@ -105,39 +71,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(resetTriggered, isTrue);
-    });
-
-    testWidgets(
-        'SkillSearchBar renders search input, count badge, and clears text',
-        (tester) async {
-      final controller = TextEditingController(text: 'flutter');
-      addTearDown(controller.dispose);
-      bool cleared = false;
-      await tester.pumpWidget(_wrap(
-        SkillSearchBar(
-          controller: controller,
-          onChanged: (_) {},
-          onClear: () {
-            controller.clear();
-            cleared = true;
-          },
-          totalCount: 24,
-          filteredCount: 5,
-          isDesktop: true,
-        ),
-      ));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(TextField), findsOneWidget);
-      expect(find.text('5 of 24 skills'), findsOneWidget);
-
-      // Tap clear button
-      expect(find.byIcon(Icons.close_rounded), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.close_rounded));
-      await tester.pumpAndSettle();
-
-      expect(controller.text, '');
-      expect(cleared, isTrue);
     });
 
     testWidgets(

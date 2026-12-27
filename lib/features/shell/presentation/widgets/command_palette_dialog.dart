@@ -2,24 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:profile/core/bloc/locale/locale_bloc.dart';
-import 'package:profile/core/bloc/locale/locale_event.dart';
-import 'package:profile/core/bloc/theme/theme_bloc.dart';
-import 'package:profile/core/bloc/theme/theme_event.dart';
-import 'package:profile/core/config/profile_links.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
-import 'package:profile/features/shell/presentation/widgets/nav/top_nav.dart';
+import 'package:profile/features/shell/presentation/widgets/command_palette_entries.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Shows the keyboard-first Quick Jump & Command Palette (`Cmd+K` / `Ctrl+K`)
 /// allowing visitors to search and activate sections, case studies, theme/sound
@@ -34,32 +24,12 @@ Future<void> showCommandPaletteDialog(
     context: context,
     barrierLabel: l10n.commandPaletteTitle,
     barrierColor: Colors.black.withValues(alpha: 0.55),
-    builder: (dialogCtx) => _CommandPaletteDialog(
+    builder: (_) => _CommandPaletteDialog(
       hostContext: context,
       controller: controller,
       onShowHelp: onShowHelp,
     ),
   );
-}
-
-class _PaletteEntry {
-  const _PaletteEntry({
-    required this.category,
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.keywords,
-    required this.onRun,
-    this.badge,
-  });
-
-  final String category;
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final String keywords;
-  final String? badge;
-  final VoidCallback onRun;
 }
 
 class _CommandPaletteDialog extends StatefulWidget {
@@ -85,7 +55,7 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
   );
   final ScrollController _listScroll = ScrollController();
   int _selectedIndex = 0;
-  List<_PaletteEntry> _currentFiltered = const [];
+  List<PaletteEntry> _currentFiltered = const [];
 
   @override
   void initState() {
@@ -103,221 +73,13 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
     super.dispose();
   }
 
-  List<_PaletteEntry> _buildEntries(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final host = widget.hostContext;
-    final controller = widget.controller;
-    final navLabels = TopNav.getLabels(host);
-    final entries = <_PaletteEntry>[];
-
-    if (controller != null) {
-      const sectionMeta = [
-        (Icons.home_rounded, 'home intro cover hero'),
-        (Icons.grid_view_rounded, 'work projects portfolio showcase'),
-        (Icons.timeline_rounded, 'experience career timeline roles'),
-        (Icons.auto_awesome_mosaic_rounded, 'skills tech stack capabilities'),
-        (Icons.layers_rounded, 'engineering architecture blueprint layers'),
-        (Icons.alternate_email_rounded, 'about contact email brno resume'),
-        (Icons.mail_outline_rounded, 'contact reach email linkedin github'),
-      ];
-      for (var i = 0; i < navLabels.length && i < sectionMeta.length; i++) {
-        final target = i;
-        final label = navLabels[i];
-        entries.add(_PaletteEntry(
-          category: l10n.commandPaletteCategorySections,
-          title: label,
-          subtitle: l10n.navHome == label
-              ? l10n.navSubCover
-              : (i == 1
-                  ? l10n.navSubWork
-                  : (i == 2
-                      ? l10n.navSubExperience
-                      : (i == 3
-                          ? l10n.navSubStack
-                          : (i == 4
-                              ? l10n.navSubEngineering
-                              : l10n.navSubContact)))),
-          icon: sectionMeta[i].$1,
-          keywords: '${sectionMeta[i].$2} $label',
-          badge: '${i + 1}',
-          onRun: () {
-            if (host.mounted) controller.goTo(target);
-          },
-        ));
-      }
-    }
-
-    entries.addAll([
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: 'NatHealth — E-Health Gate',
-        subtitle: 'ISO-7816 APDU NFC & hardware-backed JWT claims',
-        icon: Icons.contactless_rounded,
-        keywords: 'nathealth e-health gate nfc apdu jwt flutter kotlin swift',
-        onRun: () {
-          if (host.mounted) CaseStudyRouter.push(host, 'nathealth');
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: l10n.projectNameNatRing,
-        subtitle: 'BLE smart-ring ECG waveform & 2s SQLCipher batching',
-        icon: Icons.monitor_heart_rounded,
-        keywords: 'natring wearable ble ring ecg telemetrybloc sqlcipher',
-        onRun: () {
-          if (host.mounted) {
-            CaseStudyRouter.push(host, 'nathealth', showNatRing: true);
-          }
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: l10n.raqibTitle,
-        subtitle: l10n.raqibUniversity,
-        icon: Icons.radar_rounded,
-        keywords:
-            'raqibjo android java gps maps sos webrtc graduation capstone',
-        onRun: () {
-          if (host.mounted) CaseStudyRouter.push(host, 'raqibjo');
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: 'ESKADENIA Software',
-        subtitle: 'Enterprise ERP, LIS & campus mobile modules',
-        icon: Icons.apartment_rounded,
-        keywords: 'eskadenia hospital medical school erp enterprise flutter',
-        onRun: () {
-          if (host.mounted) CaseStudyRouter.push(host, 'eskadenia');
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: 'Solutions Now IT',
-        subtitle: 'Video stories & loyalty rewards apps',
-        icon: Icons.movie_filter_rounded,
-        keywords: 'solutions now video camera hardware loyalty ios android',
-        onRun: () {
-          if (host.mounted) CaseStudyRouter.push(host, 'solutions');
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: 'Future Advanced Internet Solutions (FAIS)',
-        subtitle: 'M-Commerce checkout & live streaming players',
-        icon: Icons.storefront_rounded,
-        keywords: 'fais ecommerce streaming hls dash checkout mobile',
-        onRun: () {
-          if (host.mounted) CaseStudyRouter.push(host, 'fais');
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryStudies,
-        title: l10n.demoJordanErpTitle,
-        subtitle: l10n.demoDashboard,
-        icon: Icons.open_in_new_rounded,
-        keywords: 'mizan jordan erp demo arabic english rtl distribution',
-        onRun: () {
-          Analytics.event('demo_click', params: {
-            'project': 'jordan_erp',
-            'action': 'command_palette',
-          });
-          launchUrl(
-            Uri.parse(ProfileLinks.jordanErpDemo),
-            mode: LaunchMode.externalApplication,
-          );
-        },
-      ),
-    ]);
-
-    entries.addAll([
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryActions,
-        title: l10n.shortcutToggleTheme,
-        subtitle:
-            context.isDarkMode ? l10n.switchToLightMode : l10n.switchToDarkMode,
-        icon: context.isDarkMode
-            ? Icons.light_mode_rounded
-            : Icons.dark_mode_rounded,
-        keywords: 'theme dark light mode appearance switch',
-        badge: 'T',
-        onRun: () {
-          if (host.mounted) {
-            host.read<ThemeBloc>().add(const ThemeModeToggled());
-          }
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryActions,
-        title: l10n.shortcutViewCv,
-        subtitle: l10n.navResume,
-        icon: Icons.download_rounded,
-        keywords: 'resume cv pdf download dossier',
-        badge: 'R',
-        onRun: () {
-          if (host.mounted) CvService.open(host);
-        },
-      ),
-      _PaletteEntry(
-        category: l10n.commandPaletteCategoryActions,
-        title: l10n.shortcutToggleAudio,
-        subtitle: SoundService.instance.isEnabled.value
-            ? l10n.muteSoundEffects
-            : l10n.enableSoundEffects,
-        icon: Icons.volume_up_rounded,
-        keywords: 'sound mute unmute audio clicks',
-        badge: 'M',
-        onRun: SoundService.instance.toggle,
-      ),
-    ]);
-
-    LocaleBloc? localeBloc;
-    try {
-      localeBloc = host.read<LocaleBloc>();
-    } catch (_) {
-      localeBloc = null;
-    }
-    if (localeBloc != null) {
-      final bloc = localeBloc;
-      for (final (code, name) in const [
-        ('en', 'English'),
-        ('ar', 'العربية'),
-        ('cs', 'Čeština'),
-      ]) {
-        entries.add(_PaletteEntry(
-          category: l10n.commandPaletteCategoryActions,
-          title: '${l10n.heroFactLanguagesLabel}: $name',
-          subtitle: l10n.changeLanguage,
-          icon: Icons.translate_rounded,
-          keywords: 'language locale $code $name arabic czech english',
-          badge: code.toUpperCase(),
-          onRun: () => bloc.add(LocaleChanged(code)),
-        ));
-      }
-    }
-
-    if (widget.onShowHelp != null) {
-      entries.add(_PaletteEntry(
-        category: l10n.commandPaletteCategoryActions,
-        title: l10n.keyboardHintTitle,
-        subtitle: l10n.showHelpShortcut,
-        icon: Icons.keyboard_alt_rounded,
-        keywords: 'shortcuts help hotkeys keys ?',
-        badge: '?',
-        onRun: widget.onShowHelp!,
-      ));
-    }
-
-    return entries;
-  }
-
-  void _runEntry(_PaletteEntry entry) {
+  void _runEntry(PaletteEntry entry) {
     SoundService.instance.playClick();
     Navigator.of(context).pop();
     WidgetsBinding.instance.addPostFrameCallback((_) => entry.onRun());
   }
 
-  KeyEventResult _handleKey(KeyEvent event, List<_PaletteEntry> filtered) {
+  KeyEventResult _handleKey(KeyEvent event, List<PaletteEntry> filtered) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.escape) {
@@ -347,7 +109,12 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final query = _queryController.text.trim().toLowerCase();
-    final all = _buildEntries(context);
+    final all = buildCommandPaletteEntries(
+      context,
+      hostContext: widget.hostContext,
+      controller: widget.controller,
+      onShowHelp: widget.onShowHelp,
+    );
     final filtered = query.isEmpty
         ? all
         : [
@@ -535,7 +302,7 @@ class _PaletteRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final _PaletteEntry entry;
+  final PaletteEntry entry;
   final bool selected;
   final VoidCallback onHover;
   final VoidCallback onTap;

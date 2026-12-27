@@ -19,7 +19,6 @@
   "introLocation": "Amman, Jordan; Brno from February 2027",
   "sectionEducation": "Education",
   "sectionCertifications": "Certifications",
-  "contactHeroEyebrow": "Email",
   "contactReplyWindow": "Replies within 24 hours, in English or Arabic",
   "contactSendEmailBtn": "Send email",
   "contactCopyAddressBtn": "Copy address",
@@ -76,7 +75,6 @@
   "scrollToTop": "Scroll to top",
   "resumeOpenError": "Could not open resume — visit {publicUrl}",
   "projectOpenError": "Could not open {url}",
-  "emailCopied": "Copied {email}",
   "viewMyWork": "View work",
   "downloadResume": "Download CV",
   "introDownloadResume": "Download CV",
@@ -93,38 +91,12 @@
   },
   "introWorkEligibility": "Moving to Brno in February 2027",
   "introAvailableContracts": "Available for contracts",
-  "contactPdfSize": "PDF, 238 KB",
   "footerRightsReserved": "© 2026 Abdallah Alhyari",
-  "contactPhone": "Phone",
   "contactCall": "Call",
-  "contactDownload": "Download",
   "contactWhatsapp": "WhatsApp",
-  "cardFactAvailableValue": "Remote and contract work, now",
-  "cardFactBasedValue": "Amman, Jordan; Brno from February 2027",
   "cardFactStudyValue": "M.Sc. Open Informatics, Mendel University, from February 2027",
   "cardFactPermitValue": "Not needed in Czechia while studying full-time",
-  "contactHiringValue": "Role, experience and stack on one page",
-  "contactView": "View",
   "contactVcard": "Contact card",
-  "contactVcardValue": "Scan to save my details",
-  "contactShowQr": "Show QR",
-  "contactViewProfile": "View profile",
-  "contactMessageWhatsapp": "Message {number} on WhatsApp",
-  "contactCallNumber": "Call {number}",
-  "@contactMessageWhatsapp": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "@contactCallNumber": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "contactLinkedin": "LinkedIn",
   "contactGithub": "GitHub",
   "semanticPortrait": "Portrait of Abdallah Alhyari",
@@ -156,29 +128,6 @@
       }
     }
   },
-  "skillsSearchHint": "Search skills, tools, or architectures...",
-  "skillsCountAll": "{count} skills",
-  "@skillsCountAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skillsCountFiltered": "{filtered} of {total} skills",
-  "@skillsCountFiltered": {
-    "placeholders": {
-      "filtered": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "skillsClearSearch": "Clear search",
-  "sectionSubtitleWork": "Four employers, four systems. Each case shows the problem, how it was built, and what changed.",
-  "sectionSubtitleExperience": "Four roles since 2021, from shipping features to owning the native and security layer.",
   "projectDossierDecision": "Key decision",
   "readCaseStudyFor": "Read case study for {project}",
   "@readCaseStudyFor": {
@@ -205,12 +154,20 @@
   "projectOutcomeSolutions": "Launched both the loyalty and video apps on schedule.",
   "workSwipe": "Swipe up for more projects",
   "workPosition": "Project {current} of {total}",
-  "@workPosition": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@workPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "contactHeaderTitle": "Start a conversation",
   "contactHeaderSubtitle": "Hiring for a senior mobile role or planning a project? Write directly or choose an email draft to edit before sending.",
   "skillsHeaderTitle": "Skills",
   "skillsHeaderSubtitle": "What I work with and where I used it — organized from mobile platforms down to protocols and domains.",
-  "sectionSubtitleEngineering": "The architectures behind my mobile suites: layers, offline sync, NFC and token security.",
   "folioNext": "Next",
   "folioBackToStart": "Back to start",
   "welcomeBack": "Welcome back — continue at {section}?",
@@ -337,21 +294,6 @@
   "studyRoleMobileDev": "Mobile developer",
   "studyRoleFlutterDev": "Flutter developer",
   "currencyCacheSample": "GitHub sample · Caching currencies in SQLite",
-  "claimDemoTitle": "Offline claim demo",
-  "claimOnline": "Connected",
-  "claimOffline": "Offline",
-  "claimReady": "Sample claim ready",
-  "claimDisconnected": "The clinic lost its connection.",
-  "claimQueued": "Saved on the phone. Waiting to sync.",
-  "claimSynced": "Claim synced. Queue empty.",
-  "claimDrop": "Simulate outage",
-  "claimSubmit": "Submit claim",
-  "claimRestore": "Reconnect",
-  "claimReset": "Try again",
-  "crashHeading": "35% lower crash rate",
-  "crashBasis": "Relative crash rate during clinical shifts. Baseline = 100.",
-  "crashBefore": "Before",
-  "crashAfter": "After",
   "aboutRecommendation": "“his work is always on top, and he welcomes any feedback and improvement.”",
   "aboutRecommendationSource": "LinkedIn recommendation",
   "studyRingIntro": "NatRing connects a smart ring to a phone so people can follow live heart readings and review their sleep.",
@@ -418,37 +360,27 @@
   "expRoleAtCompany": "{role} at {company}, {period}",
   "@expRoleAtCompany": {
     "placeholders": {
-      "role": { "type": "String" },
-      "company": { "type": "String" },
-      "period": { "type": "String" }
+      "role": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
     }
   },
   "uiArchRationale": "Why this choice",
   "uiKeySafeguards": "Safeguards",
   "cardSurname": "Alhyari",
   "cardGivenName": "Abdallah",
-  "cardFieldSurname": "Surname",
-  "cardFieldGiven": "Given name",
-  "cardFieldRole": "Role",
-  "cardRole": "Senior mobile engineer",
-  "cardBase": "Amman; Brno from February 2027",
   "coverWorkedAtLabel": "Worked at",
-  "coverWorkedAtValue": "NatHealth, ESKADENIA, Solutions Now, FAIS",
-  "projectFigureValueNatHealth": "400,000+",
-  "projectFigureLabelNatHealth": "beneficiaries across three countries",
-  "projectFigureValueEskadenia": "35%",
-  "projectFigureLabelEskadenia": "fewer crashes",
-  "projectFigureValueSolutions": "4.7+",
-  "projectFigureLabelSolutions": "average rating across both app stores",
-  "heroFactAvailableLabel": "Available",
   "heroFactPermitLabel": "Work permit",
-  "heroFactBasedLabel": "Based in",
   "heroFactLanguagesLabel": "Languages",
   "heroFactLanguagesValue": "English (professional), Arabic (native)",
   "heroFactStudyLabel": "Studying",
   "aboutTitle": "About",
-  "aboutHeaderSubtitle": "Who I am, where I'm headed, and how to reach me.",
-  "aboutExperienceLabel": "Experience",
   "aboutExperienceValue": "{years}+ years in mobile",
   "@aboutExperienceValue": {
     "placeholders": {
@@ -501,8 +433,6 @@
   "demoLaunchLive": "Launch live demo",
   "demoSourceRepo": "GitHub repository",
   "demoSimulatedNote": "Sample data",
-  "workPrevProject": "Previous project",
-  "workNextProject": "Next project",
   "workLiveDemoBadge": "LIVE",
   "workHeaderSubtitle": "Commercial case studies, live demo and capstone",
   "studyDiscussProject": "Discuss a similar project",

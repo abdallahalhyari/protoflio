@@ -6,9 +6,9 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/projects/presentation/widgets/showcase_window_frame.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
@@ -231,9 +231,6 @@ class _DashboardPreview extends StatefulWidget {
 class _DashboardPreviewState extends State<_DashboardPreview> {
   bool? _arabic;
   bool _keyboard = false;
-  bool _previewHovered = false;
-  bool _previewFocused = false;
-  bool _previewPressed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -241,8 +238,6 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
     final arabic = _arabic ?? loc.localeName == 'ar';
     final reduce = AppMedia.reduceMotion(context);
     final instant = _keyboard || reduce;
-    final previewActive = _previewHovered || _previewFocused;
-    final isDark = context.isDarkMode;
 
     Widget option(bool ar) {
       final selected = ar == arabic;
@@ -294,272 +289,56 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Divider(height: 1, color: context.divider),
-      Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: widget.inset, vertical: AppSpacing.sm),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 50),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  Text(loc.demoDashboard,
-                      style: TextStyle(
-                          color: context.onSurface,
-                          fontSize: AppTypography.body,
-                          fontWeight: FontWeight.w600)),
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: context.tonalSurface,
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                      border: Border.all(color: context.glassBorder),
-                    ),
-                    child: Wrap(
-                      spacing: 3,
-                      children: [option(false), option(true)],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+      ShowcaseSubheaderRow(
+        inset: widget.inset,
+        title: loc.demoDashboard,
+        trailing: Container(
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: context.tonalSurface,
+            borderRadius: BorderRadius.circular(AppRadius.control),
+            border: Border.all(color: context.glassBorder),
+          ),
+          child: Wrap(
+            spacing: 3,
+            children: [option(false), option(true)],
           ),
         ),
       ),
-      // Interactive live web-app preview canvas with subtle window chrome and
-      // clickable hover affordance linking straight to the running Mizan ERP.
-      Padding(
-        padding: EdgeInsets.fromLTRB(
-            widget.inset, AppSpacing.xs, widget.inset, widget.inset),
-        child: Semantics(
-          button: true,
-          label: '${loc.demoDashboard} — ${loc.demoLaunchLive}',
-          excludeSemantics: true,
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            onEnter: (e) {
-              if (e.kind == PointerDeviceKind.mouse) {
-                setState(() => _previewHovered = true);
-              }
-            },
-            onExit: (_) {
-              if (_previewHovered) setState(() => _previewHovered = false);
-            },
-            child: Listener(
-              behavior: HitTestBehavior.translucent,
-              onPointerDown: (e) {
-                if (e.kind == PointerDeviceKind.mouse ||
-                    e.kind == PointerDeviceKind.touch) {
-                  setState(() => _previewPressed = true);
-                }
-              },
-              onPointerUp: (_) {
-                if (_previewPressed) setState(() => _previewPressed = false);
-              },
-              onPointerCancel: (_) {
-                if (_previewPressed) setState(() => _previewPressed = false);
-              },
-              child: AnimatedScale(
-                scale: !reduce && _previewPressed ? 0.99 : 1.0,
-                duration: reduce
-                    ? Duration.zero
-                    : (_previewPressed ? AppMotion.micro : AppMotion.xs),
-                curve: AppMotion.easeOutSnappy,
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: widget.onOpenDemo,
-                    onFocusChange: (f) => setState(() => _previewFocused = f),
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    child: AnimatedContainer(
-                      duration: reduce ? Duration.zero : AppMotion.snap,
-                      curve: AppMotion.easeOutSnappy,
-                      decoration: BoxDecoration(
-                        color: AppColors.darkNight,
-                        borderRadius: BorderRadius.circular(AppRadius.control),
-                      ),
-                      foregroundDecoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(AppRadius.control),
-                        border: Border.all(
-                          color: previewActive
-                              ? context.accentText
-                                  .withValues(alpha: isDark ? 0.52 : 0.45)
-                              : context.glassBorderStrong,
-                          width: previewActive ? 1.5 : 1.0,
-                        ),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.smd,
-                              vertical: AppSpacing.xs + 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: context.tonalSurface,
-                              border: Border(
-                                bottom: BorderSide(color: context.divider),
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                for (var d = 0; d < 3; d++) ...[
-                                  if (d > 0) const SizedBox(width: 5),
-                                  Container(
-                                    width: 7,
-                                    height: 7,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: context.mutedText
-                                          .withValues(alpha: 0.35),
-                                    ),
-                                  ),
-                                ],
-                                const SizedBox(width: AppSpacing.sm),
-                                Expanded(
-                                  child: Text(
-                                    ltrAlways(context, 'mizan-erp.web.app'),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: AppTypography.monoFont,
-                                      fontSize: AppTypography.label,
-                                      color: context.mutedText,
-                                    ),
-                                  ),
-                                ),
-                                Builder(
-                                  builder: (context) {
-                                    final liveTone = context.adaptiveAccentText(
-                                        context.statusPositive);
-                                    return Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 7,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: liveTone.withValues(
-                                            alpha: isDark ? 0.14 : 0.10),
-                                        borderRadius:
-                                            BorderRadius.circular(AppRadius.xs),
-                                        border: Border.all(
-                                          color:
-                                              liveTone.withValues(alpha: 0.35),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        loc.workLiveDemoBadge,
-                                        style: TextStyle(
-                                          fontFamily: AppTypography.monoFont,
-                                          fontSize: AppTypography.label,
-                                          fontWeight: FontWeight.w700,
-                                          color: liveTone,
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                          RepaintBoundary(
-                            child: AspectRatio(
-                              aspectRatio: 1280 / 498,
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  AnimatedScale(
-                                    scale: !reduce && _previewHovered
-                                        ? 1.015
-                                        : 1.0,
-                                    duration: reduce
-                                        ? Duration.zero
-                                        : AppMotion.chipHover,
-                                    curve: AppMotion.easeOutSnappy,
-                                    child: Stack(
-                                      fit: StackFit.expand,
-                                      children: [
-                                        const RetryingAssetImage(
-                                          'assets/images/projects/mizan_en.webp',
-                                          fit: BoxFit.contain,
-                                          cacheWidth: 960,
-                                          gaplessPlayback: true,
-                                          filterQuality: FilterQuality.high,
-                                          excludeFromSemantics: true,
-                                        ),
-                                        AnimatedOpacity(
-                                          key: const Key('preview_ar_layer'),
-                                          opacity: arabic ? 1 : 0,
-                                          duration: instant
-                                              ? Duration.zero
-                                              : AppMotion.chipHover,
-                                          curve: AppMotion.easeOutSnappy,
-                                          child: const RetryingAssetImage(
-                                            'assets/images/projects/mizan_ar.webp',
-                                            fit: BoxFit.contain,
-                                            cacheWidth: 960,
-                                            gaplessPlayback: true,
-                                            filterQuality: FilterQuality.high,
-                                            excludeFromSemantics: true,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  PositionedDirectional(
-                                    end: AppSpacing.smd,
-                                    bottom: AppSpacing.smd,
-                                    child: IgnorePointer(
-                                      child: AnimatedOpacity(
-                                        opacity: previewActive ? 1.0 : 0.0,
-                                        duration: reduce
-                                            ? Duration.zero
-                                            : AppMotion.snap,
-                                        curve: AppMotion.easeOutSnappy,
-                                        child: Container(
-                                          width: 36,
-                                          height: 36,
-                                          decoration: BoxDecoration(
-                                            color: AppColors.darkNight
-                                                .withValues(alpha: 0.86),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                              color: AppColors.goldSoft
-                                                  .withValues(alpha: 0.45),
-                                            ),
-                                            boxShadow:
-                                                AppElevation.floating(true),
-                                          ),
-                                          alignment: Alignment.center,
-                                          child: const Icon(
-                                            Icons.north_east_rounded,
-                                            size: 16,
-                                            color: AppColors.goldSoft,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+      ShowcaseWindowFrame(
+        inset: widget.inset,
+        semanticsLabel: '${loc.demoDashboard} — ${loc.demoLaunchLive}',
+        hostLabel: 'mizan-erp.web.app',
+        badgeLabel: loc.workLiveDemoBadge,
+        badgeTone: context.adaptiveAccentText(context.statusPositive),
+        hoverScale: 1.015,
+        onTap: widget.onOpenDemo,
+        artwork: Stack(
+          fit: StackFit.expand,
+          children: [
+            const RetryingAssetImage(
+              'assets/images/projects/mizan_en.webp',
+              fit: BoxFit.contain,
+              cacheWidth: 960,
+              gaplessPlayback: true,
+              filterQuality: FilterQuality.high,
+              excludeFromSemantics: true,
+            ),
+            AnimatedOpacity(
+              key: const Key('preview_ar_layer'),
+              opacity: arabic ? 1 : 0,
+              duration: instant ? Duration.zero : AppMotion.chipHover,
+              curve: AppMotion.easeOutSnappy,
+              child: const RetryingAssetImage(
+                'assets/images/projects/mizan_ar.webp',
+                fit: BoxFit.contain,
+                cacheWidth: 960,
+                gaplessPlayback: true,
+                filterQuality: FilterQuality.high,
+                excludeFromSemantics: true,
               ),
             ),
-          ),
+          ],
         ),
       ),
     ]);

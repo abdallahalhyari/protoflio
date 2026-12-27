@@ -70,9 +70,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sectionCertifications => 'الشهادات';
 
   @override
-  String get contactHeroEyebrow => 'البريد الإلكتروني';
-
-  @override
   String get contactReplyWindow => 'الرد خلال 24 ساعة، بالإنجليزية أو العربية';
 
   @override
@@ -207,11 +204,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String emailCopied(Object email) {
-    return 'تم النسخ: $email';
-  }
-
-  @override
   String get viewMyWork => 'عرض المشاريع';
 
   @override
@@ -243,29 +235,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get introAvailableContracts => 'متاح للعقود';
 
   @override
-  String get contactPdfSize => 'PDF، ‏238 ك.ب';
-
-  @override
   String get footerRightsReserved => '© 2026 عبدالله الحياري';
-
-  @override
-  String get contactPhone => 'هاتف';
 
   @override
   String get contactCall => 'اتصال';
 
   @override
-  String get contactDownload => 'تنزيل';
-
-  @override
   String get contactWhatsapp => 'واتساب';
-
-  @override
-  String get cardFactAvailableValue => 'عمل عن بُعد وبالعقود، الآن';
-
-  @override
-  String get cardFactBasedValue =>
-      'عمّان، الأردن؛ برنو اعتباراً من فبراير 2027';
 
   @override
   String get cardFactStudyValue =>
@@ -276,32 +252,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'غير مطلوب في التشيك أثناء الدراسة بدوام كامل';
 
   @override
-  String get contactHiringValue => 'الدور والخبرة والتقنيات في صفحة واحدة';
-
-  @override
-  String get contactView => 'عرض';
-
-  @override
   String get contactVcard => 'بطاقة الاتصال';
-
-  @override
-  String get contactVcardValue => 'امسحه لحفظ بياناتي';
-
-  @override
-  String get contactShowQr => 'عرض الرمز';
-
-  @override
-  String get contactViewProfile => 'عرض الملف';
-
-  @override
-  String contactMessageWhatsapp(String number) {
-    return 'مراسلة $number عبر واتساب';
-  }
-
-  @override
-  String contactCallNumber(String number) {
-    return 'اتصال بـ $number';
-  }
 
   @override
   String get contactLinkedin => 'لينكد إن';
@@ -374,30 +325,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String copiedToClipboard(String value) {
     return 'تم نسخ $value إلى الحافظة';
   }
-
-  @override
-  String get skillsSearchHint => 'ابحث في المهارات والتقنيات وهندسة الأنظمة...';
-
-  @override
-  String skillsCountAll(int count) {
-    return '$count مهارة';
-  }
-
-  @override
-  String skillsCountFiltered(int filtered, int total) {
-    return '$filtered من أصل $total مهارة';
-  }
-
-  @override
-  String get skillsClearSearch => 'مسح البحث';
-
-  @override
-  String get sectionSubtitleWork =>
-      'أربع جهات عمل وأربعة أنظمة. تعرض كل حالة المشكلة وكيف بُني الحل وما الذي تغيّر.';
-
-  @override
-  String get sectionSubtitleExperience =>
-      'أربعة أدوار منذ 2021، من إنجاز الميزات إلى تولّي الطبقة الأصلية وطبقة الأمان.';
 
   @override
   String get projectDossierDecision => 'القرار الهندسي';
@@ -480,10 +407,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get skillsHeaderSubtitle =>
       'ما أعمل به وأين استخدمته — مرتّب من منصات الهواتف إلى البروتوكولات والمجالات.';
-
-  @override
-  String get sectionSubtitleEngineering =>
-      'البُنى المعمارية خلف تطبيقاتي: الطبقات، والمزامنة دون اتصال، وNFC، وأمان الرموز.';
 
   @override
   String get folioNext => 'التالي';
@@ -668,52 +591,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get currencyCacheSample =>
       'مثال على GitHub · تخزين العملات محليًا في SQLite';
-
-  @override
-  String get claimDemoTitle => 'تجربة المطالبات دون اتصال';
-
-  @override
-  String get claimOnline => 'متصل';
-
-  @override
-  String get claimOffline => 'دون اتصال';
-
-  @override
-  String get claimReady => 'مطالبة تجريبية جاهزة';
-
-  @override
-  String get claimDisconnected => 'انقطع الاتصال في العيادة.';
-
-  @override
-  String get claimQueued => 'حُفظت على الهاتف بانتظار المزامنة.';
-
-  @override
-  String get claimSynced => 'تمت مزامنة المطالبة. لا مطالبات معلّقة.';
-
-  @override
-  String get claimDrop => 'حاكِ انقطاع الاتصال';
-
-  @override
-  String get claimSubmit => 'إرسال المطالبة';
-
-  @override
-  String get claimRestore => 'إعادة الاتصال';
-
-  @override
-  String get claimReset => 'جرّب مجددًا';
-
-  @override
-  String get crashHeading => 'انخفاض معدل الأعطال بنسبة 35٪';
-
-  @override
-  String get crashBasis =>
-      'معدل الأعطال النسبي خلال المناوبات الطبية. القيمة المرجعية = 100.';
-
-  @override
-  String get crashBefore => 'قبل التحسين';
-
-  @override
-  String get crashAfter => 'بعد التحسين';
 
   @override
   String get aboutRecommendation =>
@@ -950,52 +827,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cardGivenName => 'عبدالله';
 
   @override
-  String get cardFieldSurname => 'اسم العائلة';
-
-  @override
-  String get cardFieldGiven => 'الاسم';
-
-  @override
-  String get cardFieldRole => 'الدور';
-
-  @override
-  String get cardRole => 'مهندس تطبيقات جوال أول';
-
-  @override
-  String get cardBase => 'عمّان؛ برنو اعتباراً من فبراير 2027';
-
-  @override
   String get coverWorkedAtLabel => 'عملت لدى';
 
   @override
-  String get coverWorkedAtValue => 'NatHealth، ESKADENIA، Solutions Now، FAIS';
-
-  @override
-  String get projectFigureValueNatHealth => '+400,000';
-
-  @override
-  String get projectFigureLabelNatHealth => 'مستفيد في ثلاث دول';
-
-  @override
-  String get projectFigureValueEskadenia => '35%';
-
-  @override
-  String get projectFigureLabelEskadenia => 'أعطال أقل';
-
-  @override
-  String get projectFigureValueSolutions => '+4.7';
-
-  @override
-  String get projectFigureLabelSolutions => 'متوسط التقييم في متجري التطبيقات';
-
-  @override
-  String get heroFactAvailableLabel => 'التوفر';
-
-  @override
   String get heroFactPermitLabel => 'تصريح العمل';
-
-  @override
-  String get heroFactBasedLabel => 'مقيم في';
 
   @override
   String get heroFactLanguagesLabel => 'اللغات';
@@ -1008,12 +843,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutTitle => 'نبذة';
-
-  @override
-  String get aboutHeaderSubtitle => 'من أنا، وإلى أين أتجه، وكيف تتواصل معي.';
-
-  @override
-  String get aboutExperienceLabel => 'الخبرة';
 
   @override
   String aboutExperienceValue(int years) {
@@ -1127,12 +956,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoSimulatedNote => 'بيانات تجريبية';
-
-  @override
-  String get workPrevProject => 'المشروع السابق';
-
-  @override
-  String get workNextProject => 'المشروع التالي';
 
   @override
   String get workLiveDemoBadge => 'مباشر';

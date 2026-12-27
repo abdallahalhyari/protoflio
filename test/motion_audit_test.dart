@@ -19,9 +19,8 @@ import 'package:profile/features/projects/presentation/widgets/interactive_proje
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/features/case_study/presentation/widgets/crash_rate_comparison.dart';
 import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
-import 'package:profile/features/case_study/presentation/widgets/offline_claim_demo.dart';
+import 'package:profile/features/case_study/presentation/widgets/raqibjo_safety_demo.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_menu_pill.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_theme_toggle.dart';
@@ -519,16 +518,16 @@ void main() {
     });
 
     testWidgets(
-        'OfflineClaimDemo steps through phases cleanly with reduced motion',
+        'RaqibJoSafetyDemo steps through phases cleanly with reduced motion',
         (tester) async {
       await tester.pumpWidget(
         _wrapWithMedia(
           disableAnimations: true,
-          child: const OfflineClaimDemo(),
+          child: const RaqibJoSafetyDemo(),
         ),
       );
 
-      final action = find.byKey(const Key('claim_demo_action'));
+      final action = find.byKey(const Key('raqibjo_demo_step_btn'));
       expect(action, findsOneWidget);
 
       await tester.tap(action);
@@ -580,16 +579,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('CrashRateComparison settles cleanly to final metrics',
+    testWidgets(
+        'NatRingTelemetryDemo steps cleanly in NFC mode under reduced motion',
         (tester) async {
       await tester.pumpWidget(
         _wrapWithMedia(
-          child: const CrashRateComparison(),
+          disableAnimations: true,
+          child: const NatRingTelemetryDemo(initialShowNatRing: false),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('100'), findsOneWidget);
-      expect(find.text('65'), findsOneWidget);
+      expect(find.textContaining('NFC Tap'), findsWidgets);
+      await tester.tap(find.byKey(const Key('natring_demo_step_btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('APDU Sequence'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 

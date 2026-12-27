@@ -211,12 +211,6 @@ abstract class AppLocalizations {
   /// **'Certifications'**
   String get sectionCertifications;
 
-  /// No description provided for @contactHeroEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get contactHeroEyebrow;
-
   /// No description provided for @contactReplyWindow.
   ///
   /// In en, this message translates to:
@@ -463,12 +457,6 @@ abstract class AppLocalizations {
   /// **'Could not open {url}'**
   String projectOpenError(Object url);
 
-  /// No description provided for @emailCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Copied {email}'**
-  String emailCopied(Object email);
-
   /// No description provided for @viewMyWork.
   ///
   /// In en, this message translates to:
@@ -529,23 +517,11 @@ abstract class AppLocalizations {
   /// **'Available for contracts'**
   String get introAvailableContracts;
 
-  /// No description provided for @contactPdfSize.
-  ///
-  /// In en, this message translates to:
-  /// **'PDF, 238 KB'**
-  String get contactPdfSize;
-
   /// No description provided for @footerRightsReserved.
   ///
   /// In en, this message translates to:
   /// **'© 2026 Abdallah Alhyari'**
   String get footerRightsReserved;
-
-  /// No description provided for @contactPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get contactPhone;
 
   /// No description provided for @contactCall.
   ///
@@ -553,29 +529,11 @@ abstract class AppLocalizations {
   /// **'Call'**
   String get contactCall;
 
-  /// No description provided for @contactDownload.
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get contactDownload;
-
   /// No description provided for @contactWhatsapp.
   ///
   /// In en, this message translates to:
   /// **'WhatsApp'**
   String get contactWhatsapp;
-
-  /// No description provided for @cardFactAvailableValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Remote and contract work, now'**
-  String get cardFactAvailableValue;
-
-  /// No description provided for @cardFactBasedValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Amman, Jordan; Brno from February 2027'**
-  String get cardFactBasedValue;
 
   /// No description provided for @cardFactStudyValue.
   ///
@@ -589,53 +547,11 @@ abstract class AppLocalizations {
   /// **'Not needed in Czechia while studying full-time'**
   String get cardFactPermitValue;
 
-  /// No description provided for @contactHiringValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Role, experience and stack on one page'**
-  String get contactHiringValue;
-
-  /// No description provided for @contactView.
-  ///
-  /// In en, this message translates to:
-  /// **'View'**
-  String get contactView;
-
   /// No description provided for @contactVcard.
   ///
   /// In en, this message translates to:
   /// **'Contact card'**
   String get contactVcard;
-
-  /// No description provided for @contactVcardValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan to save my details'**
-  String get contactVcardValue;
-
-  /// No description provided for @contactShowQr.
-  ///
-  /// In en, this message translates to:
-  /// **'Show QR'**
-  String get contactShowQr;
-
-  /// No description provided for @contactViewProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'View profile'**
-  String get contactViewProfile;
-
-  /// No description provided for @contactMessageWhatsapp.
-  ///
-  /// In en, this message translates to:
-  /// **'Message {number} on WhatsApp'**
-  String contactMessageWhatsapp(String number);
-
-  /// No description provided for @contactCallNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Call {number}'**
-  String contactCallNumber(String number);
 
   /// No description provided for @contactLinkedin.
   ///
@@ -775,42 +691,6 @@ abstract class AppLocalizations {
   /// **'Copied {value} to clipboard'**
   String copiedToClipboard(String value);
 
-  /// No description provided for @skillsSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search skills, tools, or architectures...'**
-  String get skillsSearchHint;
-
-  /// No description provided for @skillsCountAll.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} skills'**
-  String skillsCountAll(int count);
-
-  /// No description provided for @skillsCountFiltered.
-  ///
-  /// In en, this message translates to:
-  /// **'{filtered} of {total} skills'**
-  String skillsCountFiltered(int filtered, int total);
-
-  /// No description provided for @skillsClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get skillsClearSearch;
-
-  /// No description provided for @sectionSubtitleWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Four employers, four systems. Each case shows the problem, how it was built, and what changed.'**
-  String get sectionSubtitleWork;
-
-  /// No description provided for @sectionSubtitleExperience.
-  ///
-  /// In en, this message translates to:
-  /// **'Four roles since 2021, from shipping features to owning the native and security layer.'**
-  String get sectionSubtitleExperience;
-
   /// No description provided for @projectDossierDecision.
   ///
   /// In en, this message translates to:
@@ -948,12 +828,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What I work with and where I used it — organized from mobile platforms down to protocols and domains.'**
   String get skillsHeaderSubtitle;
-
-  /// No description provided for @sectionSubtitleEngineering.
-  ///
-  /// In en, this message translates to:
-  /// **'The architectures behind my mobile suites: layers, offline sync, NFC and token security.'**
-  String get sectionSubtitleEngineering;
 
   /// Desktop footer link to the next section.
   ///
@@ -1284,96 +1158,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'GitHub sample · Caching currencies in SQLite'**
   String get currencyCacheSample;
-
-  /// No description provided for @claimDemoTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline claim demo'**
-  String get claimDemoTitle;
-
-  /// No description provided for @claimOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected'**
-  String get claimOnline;
-
-  /// No description provided for @claimOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline'**
-  String get claimOffline;
-
-  /// No description provided for @claimReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample claim ready'**
-  String get claimReady;
-
-  /// No description provided for @claimDisconnected.
-  ///
-  /// In en, this message translates to:
-  /// **'The clinic lost its connection.'**
-  String get claimDisconnected;
-
-  /// No description provided for @claimQueued.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved on the phone. Waiting to sync.'**
-  String get claimQueued;
-
-  /// No description provided for @claimSynced.
-  ///
-  /// In en, this message translates to:
-  /// **'Claim synced. Queue empty.'**
-  String get claimSynced;
-
-  /// No description provided for @claimDrop.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate outage'**
-  String get claimDrop;
-
-  /// No description provided for @claimSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit claim'**
-  String get claimSubmit;
-
-  /// No description provided for @claimRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnect'**
-  String get claimRestore;
-
-  /// No description provided for @claimReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get claimReset;
-
-  /// No description provided for @crashHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'35% lower crash rate'**
-  String get crashHeading;
-
-  /// No description provided for @crashBasis.
-  ///
-  /// In en, this message translates to:
-  /// **'Relative crash rate during clinical shifts. Baseline = 100.'**
-  String get crashBasis;
-
-  /// No description provided for @crashBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'Before'**
-  String get crashBefore;
-
-  /// No description provided for @crashAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'After'**
-  String get crashAfter;
 
   /// No description provided for @aboutRecommendation.
   ///
@@ -1765,101 +1549,17 @@ abstract class AppLocalizations {
   /// **'Abdallah'**
   String get cardGivenName;
 
-  /// No description provided for @cardFieldSurname.
-  ///
-  /// In en, this message translates to:
-  /// **'Surname'**
-  String get cardFieldSurname;
-
-  /// No description provided for @cardFieldGiven.
-  ///
-  /// In en, this message translates to:
-  /// **'Given name'**
-  String get cardFieldGiven;
-
-  /// No description provided for @cardFieldRole.
-  ///
-  /// In en, this message translates to:
-  /// **'Role'**
-  String get cardFieldRole;
-
-  /// No description provided for @cardRole.
-  ///
-  /// In en, this message translates to:
-  /// **'Senior mobile engineer'**
-  String get cardRole;
-
-  /// No description provided for @cardBase.
-  ///
-  /// In en, this message translates to:
-  /// **'Amman; Brno from February 2027'**
-  String get cardBase;
-
   /// No description provided for @coverWorkedAtLabel.
   ///
   /// In en, this message translates to:
   /// **'Worked at'**
   String get coverWorkedAtLabel;
 
-  /// No description provided for @coverWorkedAtValue.
-  ///
-  /// In en, this message translates to:
-  /// **'NatHealth, ESKADENIA, Solutions Now, FAIS'**
-  String get coverWorkedAtValue;
-
-  /// No description provided for @projectFigureValueNatHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'400,000+'**
-  String get projectFigureValueNatHealth;
-
-  /// No description provided for @projectFigureLabelNatHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'beneficiaries across three countries'**
-  String get projectFigureLabelNatHealth;
-
-  /// No description provided for @projectFigureValueEskadenia.
-  ///
-  /// In en, this message translates to:
-  /// **'35%'**
-  String get projectFigureValueEskadenia;
-
-  /// No description provided for @projectFigureLabelEskadenia.
-  ///
-  /// In en, this message translates to:
-  /// **'fewer crashes'**
-  String get projectFigureLabelEskadenia;
-
-  /// No description provided for @projectFigureValueSolutions.
-  ///
-  /// In en, this message translates to:
-  /// **'4.7+'**
-  String get projectFigureValueSolutions;
-
-  /// No description provided for @projectFigureLabelSolutions.
-  ///
-  /// In en, this message translates to:
-  /// **'average rating across both app stores'**
-  String get projectFigureLabelSolutions;
-
-  /// No description provided for @heroFactAvailableLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Available'**
-  String get heroFactAvailableLabel;
-
   /// No description provided for @heroFactPermitLabel.
   ///
   /// In en, this message translates to:
   /// **'Work permit'**
   String get heroFactPermitLabel;
-
-  /// No description provided for @heroFactBasedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Based in'**
-  String get heroFactBasedLabel;
 
   /// No description provided for @heroFactLanguagesLabel.
   ///
@@ -1884,18 +1584,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About'**
   String get aboutTitle;
-
-  /// No description provided for @aboutHeaderSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who I am, where I\'m headed, and how to reach me.'**
-  String get aboutHeaderSubtitle;
-
-  /// No description provided for @aboutExperienceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Experience'**
-  String get aboutExperienceLabel;
 
   /// No description provided for @aboutExperienceValue.
   ///
@@ -2082,18 +1770,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample data'**
   String get demoSimulatedNote;
-
-  /// No description provided for @workPrevProject.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous project'**
-  String get workPrevProject;
-
-  /// No description provided for @workNextProject.
-  ///
-  /// In en, this message translates to:
-  /// **'Next project'**
-  String get workNextProject;
 
   /// No description provided for @workLiveDemoBadge.
   ///
