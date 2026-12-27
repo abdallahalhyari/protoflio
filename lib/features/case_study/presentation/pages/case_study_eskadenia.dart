@@ -54,48 +54,48 @@ class EskadeniaCaseStudy extends StatelessWidget {
             websiteUrl: 'https://www.eskadenia.com',
             linkedinUrl: 'https://www.linkedin.com/company/eskadenia-software',
             isDesktop: isDesktop,
-            compactHeroOnShortDesktop: true,
           ),
           CaseStudyLanguageNote(l10n.studyEnglishNote),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.problemKey,
-            child: ChapterHeading(l10n.studyProblem),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'ESKADENIA Software\'s enterprise mobile applications serve '
-            'high-concurrency operational environments across hospitals, '
-            'specialized medical clinics, universities, and training institutes '
-            'throughout the MENA region. Over successive releases, legacy codebases '
-            'had accumulated monolithic coupling: UI widgets were directly bound '
-            'to complex SQL query models, business validation rules lived inside '
-            'stateful widget trees, and network responses lacked strict schema contracts.',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'This architectural debt manifested as critical operational bottlenecks: '
-            'severe frame drops (jank) when scrolling dense medical records or university '
-            'rosters, memory bloat during multi-hour clinical shifts that led to '
-            'out-of-memory crashes on low-spec ward tablets, and high regression risk '
-            'whenever a feature team modified shared business logic.',
+            title: l10n.studyProblem,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Prose(
+                  'Staff in hospitals and clinics saw patient records stutter as they '
+                  'scrolled. On older tablets, rising memory use could crash the app '
+                  'during a long shift. University staff faced similar delays when '
+                  'opening large rosters.',
+                ),
+                SizedBox(height: AppSpacing.md),
+                Prose(
+                  'Across ESKADENIA’s healthcare and education apps in the MENA region, '
+                  'screens depended directly on SQL models. Widgets handled business '
+                  'rules, and network responses lacked consistent schemas. A change to '
+                  'shared logic could break unrelated features.',
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.roleKey,
-            child: ChapterHeading(l10n.studyRole),
+            title: l10n.studyRole,
+            child: const BulletList(items: [
+              'I led the Flutter refactor for healthcare and education, moving one '
+                  'feature at a time so teams could keep shipping updates.',
+              'I used Flutter DevTools and Android Profiler to trace memory growth, '
+                  'widget rebuilds and slow GPU rendering.',
+              'I split the app into feature packages with MVVM views, cached repositories'
+                  ' and typed responses.',
+            ]),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const BulletList(items: [
-            'Flutter developer heading architectural refactoring, modular package extraction, and performance profiling across the Healthcare and Education software divisions.',
-            'Profiled memory allocations, widget rebuild trees, and GPU raster bottlenecks using Flutter DevTools and Android Profiler.',
-            'Rebuilt monolithic state into decoupled MVVM presentation pipelines backed by cached repositories and typed data contracts.',
-            'Planned the refactor in small steps, so hospital and campus systems kept receiving production updates throughout.',
-          ]),
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
             key: keys.archKey,
-            child: ChapterHeading(l10n.studyArchitecture),
+            child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
           EnglishContent(
@@ -108,15 +108,12 @@ class EskadeniaCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Prose(
-            'Decoupled Clean MVVM architecture enforcing strict directional '
-            'dependencies. The Presentation layer (View) communicates exclusively '
-            'with ViewModels through reactive ValueNotifiers and streams, entirely '
-            'unaware of backend transport details. ViewModels consume domain '
-            'Repositories backed by local SQLite/SQL Server cache layers and typed '
-            'REST services, wired through a service locator so each piece can be '
-            'replaced with a fake in tests.',
+            'Views listen to their view models through streams and ValueNotifiers. A '
+            'repository handles each request, reading from the local cache or calling a'
+            ' REST service. A service locator lets tests swap in a fake repository '
+            'without changing the screen.',
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.lg),
           const TechnicalChapter(
             title: 'Modular package extraction',
             steps: [
@@ -140,7 +137,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Rendering dense screens',
             steps: [
@@ -164,7 +161,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Error handling',
             steps: [
@@ -189,40 +186,35 @@ class EskadeniaCaseStudy extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.outcomesKey,
-            child: ChapterHeading(l10n.studyOutcomes),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          OutcomeNotes(
-            items: [
-              l10n.studyEskOutcome1,
-              l10n.studyEskOutcome2,
-              l10n.studyEskOutcome4,
-            ],
+            title: l10n.studyOutcomes,
+            child: OutcomeNotes(
+              items: [
+                l10n.studyEskOutcome1,
+                l10n.studyEskOutcome2,
+                l10n.studyEskOutcome4,
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.lessonsKey,
-            child: ChapterHeading(l10n.studyLessons),
+            title: l10n.studyLessons,
+            child: const Prose(
+              'When a hospital runs on your software, the release plan is part of the '
+              'design. Moving one module at a time let us check performance and catch '
+              'regressions while staff kept working.',
+              emphasis: true,
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Enterprise software running in active hospital wards and university '
-            'registrar offices operates under zero-tolerance conditions for disruption. '
-            '\'Big-bang\' architecture rewrites frequently introduce more bugs than they solve. '
-            'The decisive factor in ESKADENIA\'s architectural transformation was incremental '
-            'module extraction: decoupling one subsystem at a time under strict regression '
-            'safety nets and continuous performance profiling.',
-          ),
+          const SizedBox(height: AppSpacing.lg),
+          const CaseStudyFooterCta(slug: 'eskadenia'),
           const SizedBox(height: AppSpacing.xxl),
           RelatedCaseStudies(
             currentSlug: 'eskadenia',
             isDesktop: isDesktop,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          const CaseStudyFooterCta(slug: 'eskadenia'),
-          const SizedBox(height: AppSpacing.xl),
         ];
       },
     );

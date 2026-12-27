@@ -40,18 +40,14 @@ class _NatHealthHeroSwitcherState extends State<NatHealthHeroSwitcher> {
         child: TextButton(
           key: key,
           style: TextButton.styleFrom(
-            minimumSize: const Size(0, 38),
+            minimumSize: const Size(0, 44),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.control - 2),
             ),
-            backgroundColor: selected
-                ? AppColors.darkNight.withValues(alpha: 0.90)
-                : Colors.transparent,
-            foregroundColor: selected
-                ? AppColors.goldSoft
-                : Colors.white.withValues(alpha: 0.78),
+            backgroundColor: selected ? AppColors.goldSoft : Colors.transparent,
+            foregroundColor: selected ? AppColors.darkNight : AppColors.ivory,
             side: BorderSide(
               color: selected
                   ? AppColors.goldSoft.withValues(alpha: 0.45)
@@ -73,8 +69,8 @@ class _NatHealthHeroSwitcherState extends State<NatHealthHeroSwitcher> {
             child: Text(
               label,
               style: TextStyle(
-                fontFamily: AppTypography.monoFont,
-                fontSize: AppTypography.label,
+                fontFamily: AppTypography.bodyFont,
+                fontSize: AppTypography.caption,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -96,8 +92,8 @@ class _NatHealthHeroSwitcherState extends State<NatHealthHeroSwitcher> {
           color: Colors.white.withValues(alpha: 0.16),
         ),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
+        spacing: 2,
         children: [
           _option(
             context,
@@ -106,7 +102,6 @@ class _NatHealthHeroSwitcherState extends State<NatHealthHeroSwitcher> {
             semanticsLabel: loc.workSwitchHealthGate,
             key: const Key('nathealth_hero_nfc_btn'),
           ),
-          const SizedBox(width: 2),
           _option(
             context,
             ring: true,

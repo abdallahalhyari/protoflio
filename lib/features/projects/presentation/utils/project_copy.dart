@@ -1,6 +1,14 @@
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
+const natRingStack = [
+  'Flutter',
+  'BLE',
+  'TelemetryBloc',
+  'SQLCipher',
+  'Live ECG'
+];
+
 /// The project's title. Descriptive, so it is translated; the company
 /// name inside it is not.
 String localizedProjectName(AppLocalizations loc, Project project) {

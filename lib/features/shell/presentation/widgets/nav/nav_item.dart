@@ -12,12 +12,17 @@ class NavItem extends StatefulWidget {
   /// where the full-length section names otherwise overflow the header.
   final bool dense;
 
+  /// Draws this item's own underline bar when true; hidden when the parent
+  /// navigation bar paints a continuous gliding indicator across items.
+  final bool showIndicator;
+
   const NavItem({
     super.key,
     required this.label,
     required this.active,
     required this.onTap,
     this.dense = false,
+    this.showIndicator = true,
   });
 
   @override
@@ -90,29 +95,30 @@ class _NavItemState extends State<NavItem> {
                         const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                     child: Text(widget.label),
                   ),
-                  PositionedDirectional(
-                    start: 0,
-                    end: 0,
-                    bottom: 0,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween<double>(end: widget.active ? 1.0 : 0.0),
-                      curve: AppMotion.easeOutSnappy,
-                      duration:
-                          reduceMotion ? Duration.zero : AppMotion.chipHover,
-                      builder: (_, value, child) => Opacity(
-                        opacity: value,
-                        child: Transform.scale(
-                          scaleX: 0.65 + (0.35 * value),
-                          scaleY: 1.0,
-                          child: child,
+                  if (widget.showIndicator)
+                    PositionedDirectional(
+                      start: 0,
+                      end: 0,
+                      bottom: 0,
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(end: widget.active ? 1.0 : 0.0),
+                        curve: AppMotion.easeOutSnappy,
+                        duration:
+                            reduceMotion ? Duration.zero : AppMotion.chipHover,
+                        builder: (_, value, child) => Opacity(
+                          opacity: value,
+                          child: Transform.scale(
+                            scaleX: 0.65 + (0.35 * value),
+                            scaleY: 1.0,
+                            child: child,
+                          ),
+                        ),
+                        child: ColoredBox(
+                          color: context.accentText,
+                          child: const SizedBox(height: 2),
                         ),
                       ),
-                      child: ColoredBox(
-                        color: context.accentText,
-                        child: const SizedBox(height: 2),
-                      ),
                     ),
-                  ),
                 ],
               ),
             ),

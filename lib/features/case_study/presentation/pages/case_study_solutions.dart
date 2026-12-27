@@ -56,42 +56,44 @@ class SolutionsCaseStudy extends StatelessWidget {
           ),
           CaseStudyLanguageNote(l10n.studyEnglishNote),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.problemKey,
-            child: ChapterHeading(l10n.studyProblem),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'At Solutions Now IT, our engineering team delivered consumer-facing '
-            'commercial mobile applications across two distinct domains: a high-engagement '
-            'ephemeral social media sharing client and a multi-merchant loyalty rewards '
-            'platform. The primary engineering bottleneck in the social media app was camera '
-            'pipeline memory overhead: capturing high-resolution photos and video stories '
-            'on mid-range devices caused severe main-thread UI jank, elevated memory pressure, '
-            'and out-of-memory crashes during multi-image uploads.',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Simultaneously, the loyalty rewards platform required real-time barcode '
-            'scanning, secure coupon validation, and multi-tenant UI theme switching that '
-            'needed to operate smoothly across fragmented merchant tablet and phone hardware.',
+            title: l10n.studyProblem,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Prose(
+                  'At Solutions Now IT, we were preparing two apps for launch. On mid-'
+                  'range phones, capturing high-resolution stories stalled the interface. '
+                  'Uploading several images at once could exhaust the available memory '
+                  'and crash the app.',
+                ),
+                SizedBox(height: AppSpacing.md),
+                Prose(
+                  'The loyalty app had to scan barcodes, validate coupons securely and '
+                  'switch between merchant brands in real time. Those interactions needed '
+                  'to work across a mix of tablets and phones.',
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.roleKey,
-            child: ChapterHeading(l10n.studyRole),
+            title: l10n.studyRole,
+            child: const BulletList(items: [
+              'I built the camera preview, flash controls and direct multipart uploads to'
+                  ' S3.',
+              'I moved compression and EXIF removal to background Dart isolates to keep '
+                  'capture responsive.',
+              'I built shared Flutter components that switch merchant branding and light '
+                  'or dark themes at runtime.',
+            ]),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const BulletList(items: [
-            'Mobile developer responsible for client app engineering, camera pipeline optimization, and multi-tenant UI design system implementation.',
-            'Offloaded high-resolution image compression and EXIF metadata stripping to background Dart Isolates, restoring smooth UI responsiveness.',
-            'Architected a modular multi-merchant design system with dynamic brand tokens, dark/light theme switching, and reusable widget libraries.',
-            'Built the camera capture flow: hardware-accelerated preview, flash control and direct S3 multipart uploads.',
-          ]),
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
             key: keys.archKey,
-            child: ChapterHeading(l10n.studyArchitecture),
+            child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
           EnglishContent(
@@ -104,15 +106,12 @@ class SolutionsCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Prose(
-            'Layered Clean Architecture enforcing clear boundary separation. '
-            'The Camera Subsystem communicates with native device camera hardware '
-            'via platform channels, passing raw byte buffers to dedicated background '
-            'Dart Isolates for non-blocking JPEG encoding, resizing, and watermark '
-            'compositing. The Loyalty Engine utilizes a token-driven Design System '
-            'backed by reactive state, so switching a tenant\'s theme does not '
-            'rebuild the root widget tree.',
+            'The camera sends raw frames through a platform channel. Background '
+            'isolates resize, watermark and encode images while the interface stays '
+            'responsive. In the loyalty app, only the widgets that use a changed brand '
+            'token need to rebuild.',
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.lg),
           const TechnicalChapter(
             title: 'Background isolate compression & camera pipeline',
             steps: [
@@ -136,7 +135,7 @@ class SolutionsCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Multi-tenant design system & loyalty engine',
             steps: [
@@ -160,7 +159,7 @@ class SolutionsCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Performance profiling & UI polish',
             steps: [
@@ -185,39 +184,36 @@ class SolutionsCaseStudy extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.outcomesKey,
-            child: ChapterHeading(l10n.studyOutcomes),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          OutcomeNotes(
-            items: [
-              l10n.studySolOutcome1,
-              l10n.studySolOutcome2,
-              l10n.studySolOutcome3,
-              l10n.studySolOutcome4,
-            ],
+            title: l10n.studyOutcomes,
+            child: OutcomeNotes(
+              items: [
+                l10n.studySolOutcome1,
+                l10n.studySolOutcome2,
+                l10n.studySolOutcome3,
+                l10n.studySolOutcome4,
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.lessonsKey,
-            child: ChapterHeading(l10n.studyLessons),
+            title: l10n.studyLessons,
+            child: const Prose(
+              'A fast camera preview means little if saving a photo freezes the screen. '
+              'Moving image processing off the main thread kept the next interaction '
+              'responsive.',
+              emphasis: true,
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Media apps are judged by how responsive they feel. Image re-encoding, '
-            'filtering or serialization on Flutter\'s main thread drops frames, so that '
-            'work belongs in background isolates. A shared, token-driven design system '
-            'kept the two apps consistent without slowing either one down.',
-          ),
+          const SizedBox(height: AppSpacing.lg),
+          const CaseStudyFooterCta(slug: 'solutions'),
           const SizedBox(height: AppSpacing.xxl),
           RelatedCaseStudies(
             currentSlug: 'solutions',
             isDesktop: isDesktop,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          const CaseStudyFooterCta(slug: 'solutions'),
-          const SizedBox(height: AppSpacing.xl),
         ];
       },
     );

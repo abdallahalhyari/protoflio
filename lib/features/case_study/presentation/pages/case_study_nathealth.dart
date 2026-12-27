@@ -3,10 +3,10 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
+import 'package:profile/features/projects/presentation/utils/project_copy.dart';
 import 'package:profile/features/projects/presentation/widgets/natring_telemetry_diagram.dart';
 import 'package:profile/features/projects/presentation/widgets/nfc_architecture_diagram.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 /// Deep-dive case study on the NatHealth mobile ecosystem — ISO-7816
 /// smart-card claims (E-Health Gate), NatRing BLE smart-ring biometric
@@ -14,7 +14,9 @@ import 'package:profile/shared/widgets/retrying_asset_image.dart';
 /// Full-screen scrollable narrative with sticky reading progress, jump dock,
 /// and responsive margins.
 class NatHealthCaseStudy extends StatelessWidget {
-  const NatHealthCaseStudy({super.key});
+  const NatHealthCaseStudy({super.key, this.showNatRing = false});
+
+  final bool showNatRing;
 
   static const String routePath = '/work/nathealth';
 
@@ -27,79 +29,7 @@ class NatHealthCaseStudy extends StatelessWidget {
       shareTitle: 'NatHealth Mobile Suite',
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
-        return [
-          CaseStudyMasthead(
-            chapter: '01',
-            rolePeriod:
-                '${l10n.introSeniorEngineer}, 2024–${l10n.studyPresent}',
-            title: 'NatHealth Mobile Suite',
-            slug: 'nathealth',
-            heroImagePath: 'assets/images/projects/nathealth.webp',
-            intro: l10n.studyNatIntro,
-            summary: CaseStudyAtAGlance(
-              slug: 'nathealth',
-              challenge: l10n.studyNatChallenge,
-              built: l10n.studyNatBuilt,
-              result: l10n.studyNatResult,
-              outcomesKey: keys.outcomesKey,
-              isDesktop: isDesktop,
-            ),
-            techStack: const [
-              'Flutter',
-              'Kotlin',
-              'NatRing BLE & TelemetryBloc',
-              'ISO-7816 APDU NFC',
-              'SQLCipher & WorkManager',
-              'JWT + Keystore',
-              'BLoC & GoRouter',
-            ],
-            company: 'NatHealth',
-            websiteUrl: 'https://www.nathealth.net',
-            linkedinUrl: 'https://www.linkedin.com/company/nathealth',
-            isDesktop: isDesktop,
-          ),
-          CaseStudyLanguageNote(l10n.studyEnglishNote),
-          const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
-            key: keys.problemKey,
-            child: ChapterHeading(l10n.studyProblem),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'NatHealth processes medical claims for beneficiaries across Jordan, '
-            'Palestine and Iraq, through clinics, pharmacies and hospitals. '
-            'Before the mobile suite, claim verification relied on manual paperwork, '
-            'physical vouchers, or slow desktop portals. Verification delays stalled '
-            'patient check-in, invited fraud, and forced providers into error-prone '
-            'manual entry.',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'The engineering problem had three parts: talk reliably to legacy ISO-7816 '
-            'health smart cards across diverse Android and iOS handsets for E-Health Gate\'s '
-            'clinical workflows; enforce hardware-bound JWT signing and encrypted '
-            'local data-at-rest across regulated client modules; '
-            'and stream continuous BLE smart-ring biometrics and live 30-second ECG waveforms '
-            'in NatRing without main-isolate SQLite contention or frame drops.',
-          ),
-          const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
-            key: keys.roleKey,
-            child: ChapterHeading(l10n.studyRole),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const BulletList(items: [
-            'Lead Mobile Architect across NatHealth\'s cross-platform suite: NatRing (Ring App), E-Health Gate, and the Compliance System.',
-            'Wrote native Kotlin / Swift platform channels for ISO-7816 APDU command sequences and built E-Health Gate\'s clinical provider modules (diagnosis, prescriptions, lab, radiology, pharmacy, claims inquiry).',
-            'Architected NatRing\'s BLE smart-ring biometric pipeline (live ECG, HR, SpO2, HRV, sleep staging, workouts), TelemetryBloc unification (ADR-0004), single-writer batched SQLCipher ingestion (ADR-0001), and a modular ordered DI graph.',
-            'Standardized feature screens onto CI-enforced AppScreen templates (ADR-0003) and partnered with clinical security officers on hardware-bound JWT and encrypted data-at-rest requirements.',
-          ]),
-          const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
-            key: keys.archKey,
-            child: ChapterHeading(l10n.studyArchitecture),
-          ),
-          const SizedBox(height: AppSpacing.md),
+        final claims = <Widget>[
           EnglishContent(
             child: NfcArchitectureDiagram(
               isDesktop: isDesktop,
@@ -109,17 +39,12 @@ class NatHealthCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Prose(
-            'Decoupled Clean Architecture with explicit directional dependencies and an '
-            'ordered modular DI graph (Core -> Auth -> Connection -> Telemetry -> Vitals) '
-            'verified on startup. In E-Health Gate, a native Kotlin / Swift platform channel '
-            'handles raw ISO-7816 APDU streams, parses binary payloads into domain models, '
-            'and signs claim hashes with hardware-backed Keystore / Keychain keys before '
-            'dispatching over HTTPS and coordinating WorkManager background jobs. In NatRing, '
-            'BLE sensor packets flow through typed metric processors into a single-writer '
-            'batched SQLCipher ingestion service and unified TelemetryBloc so live vitals '
-            'and ECG recordings never contend on SQLite.',
+            'Kotlin and Swift pass card data to Flutter through platform channels. '
+            'Device keys sign each claim before it travels over HTTPS. '
+            'WorkManager handles background jobs, and startup checks verify that each '
+            'module loads after its dependencies.',
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.lg),
           const TechnicalChapter(
             title: 'ISO-7816 APDU protocol',
             steps: [
@@ -143,42 +68,19 @@ class NatHealthCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            child: Container(
-              height: isDesktop ? 200 : 145,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.darkNight,
-                borderRadius: BorderRadius.circular(AppRadius.card),
-              ),
-              foregroundDecoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                border: Border.all(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary
-                      .withValues(alpha: 0.3),
-                ),
-              ),
-              child: const RetryingAssetImage(
-                'assets/images/projects/natring.webp',
-                fit: BoxFit.cover,
-                alignment: Alignment(0, 0.12),
-                cacheWidth: 1000,
-                filterQuality: FilterQuality.high,
-                gaplessPlayback: true,
-                excludeFromSemantics: true,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
+        ];
+        final ring = <Widget>[
           EnglishContent(
             child: NatRingTelemetryDiagram(
               isDesktop: isDesktop,
               isDark: isDark,
             ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          const Prose(
+            'NatRing sends Bluetooth readings to TelemetryBloc for the live '
+            'display. A single writer saves encrypted batches every two seconds '
+            'so the ECG can keep moving while the phone writes to storage.',
           ),
           const SizedBox(height: AppSpacing.md),
           const TechnicalChapter(
@@ -204,7 +106,100 @@ class NatHealthCaseStudy extends StatelessWidget {
               ),
             ],
           ),
+        ];
+        return [
+          CaseStudyMasthead(
+            chapter: '01',
+            rolePeriod:
+                '${l10n.introSeniorEngineer}, 2024–${l10n.studyPresent}',
+            title: showNatRing
+                ? l10n.projectNameNatRing
+                : 'NatHealth Mobile Suite',
+            slug: 'nathealth',
+            heroImagePath: showNatRing
+                ? 'assets/images/projects/natring.webp'
+                : 'assets/images/projects/nathealth.webp',
+            intro: showNatRing ? l10n.studyRingIntro : l10n.studyNatIntro,
+            summary: CaseStudyAtAGlance(
+              slug: 'nathealth',
+              challenge: showNatRing
+                  ? l10n.studyRingChallenge
+                  : l10n.studyNatChallenge,
+              built: showNatRing ? l10n.studyRingBuilt : l10n.studyNatBuilt,
+              result: showNatRing ? l10n.studyRingResult : l10n.studyNatResult,
+              outcomesKey: keys.outcomesKey,
+              isDesktop: isDesktop,
+            ),
+            techStack: showNatRing
+                ? natRingStack
+                : const [
+                    'Flutter',
+                    'Kotlin',
+                    'NatRing BLE & TelemetryBloc',
+                    'ISO-7816 APDU NFC',
+                    'SQLCipher & WorkManager',
+                    'JWT + Keystore',
+                    'BLoC & GoRouter',
+                  ],
+            company: 'NatHealth',
+            websiteUrl: 'https://www.nathealth.net',
+            linkedinUrl: 'https://www.linkedin.com/company/nathealth',
+            isDesktop: isDesktop,
+          ),
+          CaseStudyLanguageNote(l10n.studyEnglishNote),
           const SizedBox(height: AppSpacing.xxl),
+          StudySection(
+            key: keys.problemKey,
+            title: l10n.studyProblem,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (showNatRing)
+                  const Prose(
+                    'NatRing had to draw a live 30-second ECG while saving '
+                    'readings from a Bluetooth ring. Writing each packet '
+                    'separately could interrupt the waveform.',
+                  )
+                else
+                  const Prose(
+                    'Clinics, pharmacies and hospitals in Jordan, Palestine and Iraq relied '
+                    'on paper vouchers or slow desktop portals to verify NatHealth claims. '
+                    'Patients waited at check-in while staff retyped information, '
+                    'increasing the risk of mistakes and fraud.',
+                  ),
+                const SizedBox(height: AppSpacing.md),
+                const Prose(
+                  'E-Health Gate needed to verify smart cards on Android '
+                  'and iOS. Both apps had to protect stored records and '
+                  'sign tokens using device hardware.',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xxl),
+          StudySection(
+            key: keys.roleKey,
+            title: l10n.studyRole,
+            child: const BulletList(items: [
+              'I led mobile architecture for E-Health Gate, NatRing and the Compliance '
+                  'System.',
+              'I built the provider workflows and native Kotlin and Swift channels that '
+                  'read ISO-7816 smart cards.',
+              'I designed the NatRing Bluetooth pipeline and its encrypted storage, then '
+                  'standardized screens and worked with security officers on device-bound '
+                  'tokens.',
+            ]),
+          ),
+          const SizedBox(height: AppSpacing.xxl),
+          KeyedSubtree(
+            key: keys.archKey,
+            child: ChapterHeading(l10n.studyArchitecture, withRule: true),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (showNatRing) ...ring else ...claims,
+          const SizedBox(height: AppSpacing.xl),
+          if (showNatRing) ...claims else ...ring,
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Background sync & architecture governance',
             steps: [
@@ -231,44 +226,41 @@ class NatHealthCaseStudy extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.outcomesKey,
-            child: ChapterHeading(l10n.studyOutcomes),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          OutcomeNotes(
-            items: [
-              l10n.studyNatOutcome1,
-              l10n.studyNatOutcome2,
-              l10n.studyNatOutcome3,
-              l10n.studyNatOutcome4,
-            ],
+            title: l10n.studyOutcomes,
+            child: OutcomeNotes(
+              items: [
+                if (showNatRing) l10n.studyRingResult,
+                l10n.studyNatOutcome1,
+                l10n.studyNatOutcome2,
+                l10n.studyNatOutcome3,
+                l10n.studyNatOutcome4,
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          const EnglishContent(child: NatRingTelemetryDemo()),
+          EnglishContent(
+            child: NatRingTelemetryDemo(initialShowNatRing: showNatRing),
+          ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.lessonsKey,
-            child: ChapterHeading(l10n.studyLessons),
+            title: l10n.studyLessons,
+            child: const Prose(
+              'A card can leave the reader early, and a ring can send data faster than '
+              'the phone can store it. Separating hardware access, storage and the '
+              'display let me test those failures independently.',
+              emphasis: true,
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Design healthcare apps for real hardware conditions at the counter and on '
-            'the wrist: smart cards get pulled away early, BLE '
-            'sensors burst packets faster than raw SQLite commits, and budget phones '
-            'run tight on memory. Keeping hardware behind repository seams, persisting '
-            'biometric streams cleanly in encrypted SQLCipher, and backing architectural '
-            'decisions with written ADRs and CI guardrail tests is what keeps a '
-            'multi-app suite reliable as it grows.',
-          ),
+          const SizedBox(height: AppSpacing.lg),
+          const CaseStudyFooterCta(slug: 'nathealth'),
           const SizedBox(height: AppSpacing.xxl),
           RelatedCaseStudies(
             currentSlug: 'nathealth',
             isDesktop: isDesktop,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          const CaseStudyFooterCta(slug: 'nathealth'),
-          const SizedBox(height: AppSpacing.xl),
         ];
       },
     );

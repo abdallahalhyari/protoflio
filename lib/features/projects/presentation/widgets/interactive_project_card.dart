@@ -17,9 +17,7 @@ class InteractiveProjectCard extends StatefulWidget {
   final ColorScheme scheme;
   final bool isDesktop;
 
-  /// Stretch to the height the parent gives (a grid row), pinning the
-  /// "Read case study" row to the bottom. Otherwise the card takes its
-  /// natural height.
+  /// Used in the equal-height, two-column project gallery.
   final bool fillHeight;
 
   const InteractiveProjectCard({
@@ -38,13 +36,14 @@ class InteractiveProjectCard extends StatefulWidget {
 class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   bool _isHovered = false;
   bool _isFocused = false;
+  bool _pressed = false;
   bool _showNatRing = false;
 
   void _openStudy() {
     SoundService.instance.playClick();
     final slug = CaseStudyRouter.slugForCompany(widget.project.company);
     if (slug != null) {
-      CaseStudyRouter.push(context, slug);
+      CaseStudyRouter.push(context, slug, showNatRing: _showNatRing);
     } else {
       showProjectCaseStudy(
         context,
@@ -57,8 +56,10 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    // Pointer over the card or keyboard focus inside it: the border turns
-    // gold, while the artwork gives way to the implementation notes.
+    final reduce = AppMedia.reduceMotion(context);
+    // The gallery and touch layouts keep the artwork and product switcher
+    // visible. Standalone desktop previews use the hover/focus alternative.
+    final previewOnHover = widget.isDesktop && !widget.fillHeight;
     final isActive = _isHovered || _isFocused;
     final caseStudySlug =
         CaseStudyRouter.slugForCompany(widget.project.company);
@@ -71,8 +72,10 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
             isDark: isDark,
             caseStudySlug: caseStudySlug,
             showNatRing: _showNatRing,
+            active: isActive,
+            index: widget.fillHeight ? widget.index : null,
             onToggleNatRing:
-                !widget.isDesktop && widget.project.company == 'NatHealth'
+                !previewOnHover && widget.project.company == 'NatHealth'
                     ? (ring) => setState(() => _showNatRing = ring)
                     : null,
           )
@@ -83,40 +86,49 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
             isDark: isDark,
             caseStudySlug: caseStudySlug,
           );
-    final pinFoot = widget.fillHeight;
     final body = CardBodyContent(
       project: widget.project,
       scheme: widget.scheme,
       isDesktop: widget.isDesktop,
       isHovered: isActive,
       isDark: isDark,
-      pinFoot: pinFoot,
+      isGallery: widget.fillHeight,
       showNatRing: _showNatRing,
       onOpenStudy: _openStudy,
     );
 
     return Focus(
-        canRequestFocus: false,
-        onFocusChange: (focused) => setState(() => _isFocused = focused),
-        child: RepaintBoundary(
-          child: Semantics(
-            container: true,
-            explicitChildNodes: true,
-            child: MouseRegion(
-              onEnter: (e) {
-                if (e.kind == PointerDeviceKind.mouse) {
-                  setState(() => _isHovered = true);
-                }
-              },
-              onExit: (_) {
-                if (_isHovered) setState(() => _isHovered = false);
-              },
+      canRequestFocus: false,
+      onFocusChange: (focused) => setState(() => _isFocused = focused),
+      child: RepaintBoundary(
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          child: MouseRegion(
+            onEnter: (e) {
+              if (e.kind == PointerDeviceKind.mouse) {
+                setState(() => _isHovered = true);
+              }
+            },
+            onExit: (_) {
+              if (_isHovered) setState(() => _isHovered = false);
+            },
+            child: AnimatedScale(
+              scale: !reduce && _pressed ? .99 : 1,
+              duration: reduce ? Duration.zero : AppMotion.micro,
+              curve: AppMotion.easeOutSnappy,
               child: SpecularSpotlight(
                 child: AnimatedContainer(
-                  duration: AppMedia.reduceMotion(context)
-                      ? Duration.zero
-                      : AppMotion.snap,
+                  duration: reduce ? Duration.zero : AppMotion.snap,
                   curve: AppMotion.easeOutSnappy,
+                  foregroundDecoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadius.container),
+                    border: Border.all(
+                      color:
+                          isActive ? context.accentText : context.glassBorder,
+                      width: isActive ? 1.5 : 1,
+                    ),
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(AppRadius.container),
                     color: context.cardGlass,
@@ -131,12 +143,6 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                             stops: [0.0, 0.45],
                           )
                         : null,
-                    border: Border.all(
-                      color: isActive
-                          ? widget.scheme.primary.withValues(alpha: 0.65)
-                          : context.glassBorder,
-                      width: isActive ? 1.5 : 1.0,
-                    ),
                     boxShadow: isActive
                         ? AppElevation.lifted(isDark)
                         : (isDark
@@ -153,6 +159,11 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                         // The gold border and title mark hover; no tint over
                         // the whole card on top of them.
                         hoverColor: Colors.transparent,
+                        onHighlightChanged: (pressed) {
+                          if (mounted) {
+                            setState(() => _pressed = pressed);
+                          }
+                        },
                         onTap: _openStudy,
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
@@ -161,7 +172,7 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              if (widget.isDesktop)
+                              if (previewOnHover)
                                 _ProjectPreview(
                                   active: isActive,
                                   artwork: art,
@@ -174,7 +185,7 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                                 )
                               else
                                 art,
-                              if (pinFoot) Expanded(child: body) else body,
+                              body,
                             ],
                           ),
                         ),
@@ -185,7 +196,9 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
               ),
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 

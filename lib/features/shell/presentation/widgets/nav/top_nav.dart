@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/features/about/presentation/about_navigation.dart';
@@ -37,9 +39,12 @@ class TopNav extends StatefulWidget {
 }
 
 class _TopNavState extends State<TopNav> {
+  final GlobalKey _rowKey = GlobalKey(debugLabel: 'top_nav_row');
   final List<GlobalKey> _itemKeys =
       List.generate(7, (i) => GlobalKey(debugLabel: 'top_nav_$i'));
   int? _lastRevealed;
+  String? _lastMeasureSignature;
+  Rect? _activeRect;
 
   void _ensureActiveVisible(int current) {
     if (_lastRevealed == current) return;
@@ -55,6 +60,33 @@ class _TopNavState extends State<TopNav> {
         duration: reduce ? Duration.zero : AppMotion.snap,
         curve: AppMotion.easeOutSnappy,
       );
+    });
+  }
+
+  void _scheduleIndicatorMeasure(int current, String signature) {
+    if (_lastMeasureSignature == signature) return;
+    _lastMeasureSignature = signature;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || current < 0 || current >= _itemKeys.length) return;
+      final rowBox = _rowKey.currentContext?.findRenderObject() as RenderBox?;
+      final itemBox =
+          _itemKeys[current].currentContext?.findRenderObject() as RenderBox?;
+      if (rowBox == null ||
+          itemBox == null ||
+          !rowBox.hasSize ||
+          !itemBox.hasSize) {
+        return;
+      }
+      final origin = itemBox.localToGlobal(Offset.zero, ancestor: rowBox);
+      final next = Rect.fromLTWH(
+        origin.dx,
+        origin.dy,
+        itemBox.size.width,
+        itemBox.size.height,
+      );
+      if (next != _activeRect) {
+        setState(() => _activeRect = next);
+      }
     });
   }
 
@@ -107,22 +139,61 @@ class _TopNavState extends State<TopNav> {
                 child: Builder(
                   builder: (context) {
                     final labels = TopNav.getLabels(context);
-                    return Row(
-                      mainAxisSize: MainAxisSize.min,
+                    final reduce = AppMedia.reduceMotion(context);
+                    final rtl = Directionality.of(context);
+                    _scheduleIndicatorMeasure(
+                      current,
+                      '$current:${labels.length}:$denseLinks:$rtl:${width.round()}',
+                    );
+                    final indicatorInset = denseLinks ? 10.0 : 12.0;
+                    final rect = _activeRect;
+                    return Stack(
+                      key: _rowKey,
+                      clipBehavior: Clip.none,
                       children: [
-                        for (var i = 0; i < labels.length; i++)
-                          KeyedSubtree(
-                            key: _itemKeys[i],
-                            child: NavItem(
-                              label: labels[i],
-                              active: current == i,
-                              dense: denseLinks,
-                              onTap: () {
-                                if (i == current) return;
-                                HapticFeedback.selectionClick();
-                                SoundService.instance.playSelection();
-                                HomeController.of(context).goTo(i);
-                              },
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 0; i < labels.length; i++)
+                              KeyedSubtree(
+                                key: _itemKeys[i],
+                                child: NavItem(
+                                  label: labels[i],
+                                  active: current == i,
+                                  dense: denseLinks,
+                                  showIndicator: rect == null,
+                                  onTap: () {
+                                    if (i == current) return;
+                                    HapticFeedback.selectionClick();
+                                    SoundService.instance.playSelection();
+                                    HomeController.of(context).goTo(i);
+                                  },
+                                ),
+                              ),
+                          ],
+                        ),
+                        if (rect != null)
+                          AnimatedPositioned(
+                            left: rect.left + indicatorInset,
+                            width: math.max(
+                              12.0,
+                              rect.width - (indicatorInset * 2),
+                            ),
+                            bottom: 4,
+                            duration: reduce ? Duration.zero : AppMotion.snap,
+                            curve: AppMotion.easeOutSnappy,
+                            child: IgnorePointer(
+                              child: ExcludeSemantics(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: context.accentText,
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.hairline,
+                                    ),
+                                  ),
+                                  child: const SizedBox(height: 2),
+                                ),
+                              ),
                             ),
                           ),
                       ],

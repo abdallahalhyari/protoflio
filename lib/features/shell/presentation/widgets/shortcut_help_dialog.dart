@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
@@ -87,6 +88,12 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
                 const SizedBox(height: AppSpacing.md),
                 _shortcutRow(
                     ctx,
+                    defaultTargetPlatform == TargetPlatform.macOS
+                        ? _commandCap(ctx)
+                        : _keyText(ctx, 'Ctrl+K'),
+                    l10n.commandPaletteShortcut),
+                _shortcutRow(
+                    ctx,
                     _keyText(
                         ctx, AppBreakpoints.isDesktop(ctx) ? '1–6' : '1–7'),
                     _withoutKey(l10n.keyboardHintDigits, '1–7')),
@@ -149,6 +156,19 @@ Widget _keyIcons(BuildContext ctx, List<IconData> icons) => Row(
       children: [
         for (final icon in icons)
           Icon(icon, size: AppTypography.label + 2, color: ctx.onSurface),
+      ],
+    );
+
+Widget _commandCap(BuildContext ctx) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.keyboard_command_key_rounded,
+          size: AppTypography.label,
+          color: ctx.onSurface,
+        ),
+        const SizedBox(width: 2),
+        _keyText(ctx, 'K'),
       ],
     );
 

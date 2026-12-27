@@ -6,23 +6,65 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-enum _TelemetryStage { stream, mapper, batch, bloc }
+enum _PipelineMode { nfcGate, natRing }
 
-/// Interactive walkthrough of NatRing's BLE telemetry ingestion pipeline
-/// (ADR-0001 single-writer 2s SQLCipher batching + ADR-0004 unified TelemetryBloc).
+enum _TelemetryStage { step1, step2, step3, step4 }
+
+/// Interactive walkthrough of NatHealth hardware pipelines:
+/// - E-Health Gate: ISO-7816-4 NFC APDU -> Android Keystore / Secure Enclave JWT -> HTTPS claim dispatch
+/// - NatRing: BLE telemetry -> TelemetryMapper -> 2s SQLCipher batch (ADR-0001) -> TelemetryBloc (ADR-0004)
 class NatRingTelemetryDemo extends StatefulWidget {
-  const NatRingTelemetryDemo({super.key});
+  const NatRingTelemetryDemo({super.key, this.initialShowNatRing = true});
+
+  final bool initialShowNatRing;
 
   @override
   State<NatRingTelemetryDemo> createState() => _NatRingTelemetryDemoState();
 }
 
 class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
-  _TelemetryStage _stage = _TelemetryStage.stream;
+  late _PipelineMode _mode =
+      widget.initialShowNatRing ? _PipelineMode.natRing : _PipelineMode.nfcGate;
+  _TelemetryStage _stage = _TelemetryStage.step1;
 
-  static const _stages = [
+  static const _nfcStages = [
     (
-      _TelemetryStage.stream,
+      _TelemetryStage.step1,
+      '01',
+      'NFC Tap',
+      Icons.contactless_rounded,
+      'Native Android Kotlin and iOS Swift channels initiate ISO-7816-4 card discovery behind a unified NFCCardReader bridge.',
+      'Step 1: Exchange APDUs',
+    ),
+    (
+      _TelemetryStage.step2,
+      '02',
+      'APDU Sequence',
+      Icons.memory_rounded,
+      'Thread-safe SELECT AID, VERIFY PIN, and READ BINARY commands extract signed card records with timeout and pull-away recovery.',
+      'Step 2: Sign with Keystore',
+    ),
+    (
+      _TelemetryStage.step3,
+      '03',
+      'Hardware JWT',
+      Icons.vpn_key_rounded,
+      'Private keys in Android Keystore and iOS Secure Enclave cryptographically sign each read into a device-bound JWT.',
+      'Step 3: Dispatch claim',
+    ),
+    (
+      _TelemetryStage.step4,
+      '04',
+      'Claim Dispatch',
+      Icons.verified_user_rounded,
+      'Signed payloads dispatch over HTTPS into diagnosis, pharmacy, prescription, lab, radiology, and claims inquiry workflows.',
+      'Replay pipeline',
+    ),
+  ];
+
+  static const _ringStages = [
+    (
+      _TelemetryStage.step1,
       '01',
       'BLE Burst',
       Icons.bluetooth_connected_rounded,
@@ -30,7 +72,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       'Step 1: Parse packets',
     ),
     (
-      _TelemetryStage.mapper,
+      _TelemetryStage.step2,
       '02',
       'TelemetryMapper',
       Icons.tune_rounded,
@@ -38,7 +80,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       'Step 2: Buffer 2s batch',
     ),
     (
-      _TelemetryStage.batch,
+      _TelemetryStage.step3,
       '03',
       '2s SQLCipher Batch',
       Icons.storage_rounded,
@@ -46,7 +88,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       'Step 3: Emit to TelemetryBloc',
     ),
     (
-      _TelemetryStage.bloc,
+      _TelemetryStage.step4,
       '04',
       'Live 30s ECG UI',
       Icons.monitor_heart_rounded,
@@ -54,6 +96,18 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       'Replay pipeline',
     ),
   ];
+
+  List<(_TelemetryStage, String, String, IconData, String, String)>
+      get _stages => _mode == _PipelineMode.nfcGate ? _nfcStages : _ringStages;
+
+  void _switchMode(_PipelineMode next) {
+    if (_mode == next) return;
+    SoundService.instance.playSelection();
+    setState(() {
+      _mode = next;
+      _stage = _TelemetryStage.step1;
+    });
+  }
 
   void _select(_TelemetryStage target) {
     if (_stage == target) return;
@@ -65,11 +119,17 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
     SoundService.instance.playClick();
     final nextIndex = (_stage.index + 1) % _stages.length;
     if (nextIndex == 1) {
-      Analytics.event('case_study_demo_start',
-          params: {'study': 'nathealth_natring'});
+      Analytics.event('case_study_demo_start', params: {
+        'study': _mode == _PipelineMode.nfcGate
+            ? 'nathealth_nfc'
+            : 'nathealth_natring',
+      });
     } else if (nextIndex == _stages.length - 1) {
-      Analytics.event('case_study_demo_complete',
-          params: {'study': 'nathealth_natring'});
+      Analytics.event('case_study_demo_complete', params: {
+        'study': _mode == _PipelineMode.nfcGate
+            ? 'nathealth_nfc'
+            : 'nathealth_natring',
+      });
     }
     setState(() => _stage = _TelemetryStage.values[nextIndex]);
   }
@@ -81,6 +141,39 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
     final (_, indexLabel, title, icon, detail, nextAction) =
         _stages[_stage.index];
     final progress = (_stage.index + 1) / _stages.length;
+
+    Widget modeChip(_PipelineMode mode, String label) {
+      final selected = _mode == mode;
+      return InkWell(
+        onTap: () => _switchMode(mode),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        child: AnimatedContainer(
+          duration: reduce ? Duration.zero : AppMotion.micro,
+          curve: AppMotion.easeOutSnappy,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: selected
+                ? context.accentText.withValues(alpha: isDark ? 0.16 : 0.10)
+                : context.tonalSurface,
+            borderRadius: BorderRadius.circular(AppRadius.control),
+            border: Border.all(
+              color: selected
+                  ? context.accentText.withValues(alpha: 0.45)
+                  : context.glassBorder,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: AppTypography.monoFont,
+              fontSize: AppTypography.label,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? context.onSurface : context.mutedText,
+            ),
+          ),
+        ),
+      );
+    }
 
     final header = Row(
       children: [
@@ -118,7 +211,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
       key: const Key('natring_demo_step_btn'),
       size: PrimaryButtonSize.sm,
       onPressed: _advance,
-      icon: _stage == _TelemetryStage.bloc
+      icon: _stage == _TelemetryStage.step4
           ? Icons.replay_rounded
           : Icons.play_arrow_rounded,
       label: nextAction,
@@ -148,6 +241,15 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                modeChip(_PipelineMode.nfcGate, 'E-Health Gate · NFC APDU'),
+                modeChip(_PipelineMode.natRing, 'NatRing · BLE Telemetry'),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm + 2),
             LayoutBuilder(
               builder: (context, constraints) {
                 final inline = constraints.maxWidth >= 560 &&
@@ -271,7 +373,7 @@ class _NatRingTelemetryDemoState extends State<NatRingTelemetryDemo> {
                 switchInCurve: AppMotion.easeOutSnappy,
                 switchOutCurve: AppMotion.easeOutSnappy,
                 child: IntrinsicHeight(
-                  key: ValueKey<_TelemetryStage>(_stage),
+                  key: ValueKey<String>('${_mode.name}_${_stage.name}'),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

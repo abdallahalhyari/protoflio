@@ -7,6 +7,10 @@ import 'package:profile/core/theme/tokens.dart';
 class CaseStudyLayout {
   CaseStudyLayout._();
 
+  static bool splitSections(BuildContext context) =>
+      AppBreakpoints.isDesktop(context) &&
+      MediaQuery.textScalerOf(context).scale(16) <= 21;
+
   /// Maximum comfortable reading width for longform case study prose.
   static const double maxContentWidth = 960.0;
 

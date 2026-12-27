@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_prose.dart';
 
 /// One facet of a `TechnicalChapter`: the layer it sits in, what was done
@@ -17,10 +18,8 @@ class TechStep {
   final String body;
 }
 
-/// A technical chapter as a spec list: heading, then one entry per facet.
-/// The facets (hardware, security, resilience…) aren't an order, so they
-/// aren't numbered.
-class TechnicalChapter extends StatelessWidget {
+/// Preserve an open topic when the lazy article scrolls it off screen.
+class TechnicalChapter extends StatefulWidget {
   const TechnicalChapter({
     super.key,
     required this.title,
@@ -31,42 +30,54 @@ class TechnicalChapter extends StatelessWidget {
   final List<TechStep> steps;
 
   @override
+  State<TechnicalChapter> createState() => _TechnicalChapterState();
+}
+
+class _TechnicalChapterState extends State<TechnicalChapter>
+    with AutomaticKeepAliveClientMixin {
+  bool _expanded = false;
+
+  @override
+  bool get wantKeepAlive => _expanded;
+
+  @override
   Widget build(BuildContext context) {
-    // An English chapter, heading included.
+    super.build(context);
     return EnglishContent(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ChapterHeading(title),
-          const SizedBox(height: AppSpacing.sm),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: context.divider),
-                bottom: BorderSide(color: context.divider),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (int i = 0; i < steps.length; i++)
-                  TechStepEntry(step: steps[i], isFirst: i == 0),
-              ],
-            ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          border: Border.all(color: context.glassBorder),
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          child: DetailDisclosure(
+            primary: true,
+            label: widget.title,
+            subtitle: widget.steps.map((step) => step.layer).join('  ·  '),
+            onExpandedChanged: (expanded) {
+              _expanded = expanded;
+              updateKeepAlive();
+            },
+            children: [
+              for (final step in widget.steps) TechStepEntry(step: step),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
 class TechStepEntry extends StatelessWidget {
-  const TechStepEntry({super.key, required this.step, this.isFirst = false});
+  const TechStepEntry({
+    super.key,
+    required this.step,
+  });
 
   final TechStep step;
-
-  /// The container top sits above the first entry.
-  final bool isFirst;
 
   /// Room for the layer as a column of its own.
   static const double _sideLabelMinWidth = 540;
@@ -74,30 +85,13 @@ class TechStepEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-    final layer = Align(
-      alignment: AlignmentDirectional.topStart,
-      child: Container(
-        margin: const EdgeInsets.only(top: 1),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: context.tonalSurface,
-          borderRadius: BorderRadius.circular(AppRadius.control - 2),
-          border: Border.all(
-            color: context.sequenceLine.withValues(alpha: isDark ? 0.28 : 0.22),
-          ),
-        ),
-        child: Text(
-          step.layer,
-          style: TextStyle(
-            fontFamily: AppTypography.monoFont,
-            fontSize: AppTypography.label,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
-            height: 1.25,
-            color: context.sequenceLine,
-          ),
-        ),
+    final layer = Text(
+      step.layer,
+      style: TextStyle(
+        fontSize: AppTypography.caption,
+        fontWeight: FontWeight.w600,
+        height: 1.5,
+        color: context.sequenceLine,
       ),
     );
     final detail = Column(
@@ -116,7 +110,7 @@ class TechStepEntry extends StatelessWidget {
         Text(
           step.body,
           style: TextStyle(
-            fontSize: AppTypography.body,
+            fontSize: AppTypography.listTitle,
             height: 1.58,
             color: context.onSurface.withValues(alpha: 0.88),
           ),
@@ -126,13 +120,12 @@ class TechStepEntry extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      decoration: isFirst
-          ? null
-          : BoxDecoration(
-              border: Border(top: BorderSide(color: context.divider)),
-            ),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.divider)),
+      ),
       child: LayoutBuilder(
-        builder: (context, c) => c.maxWidth >= _sideLabelMinWidth
+        builder: (context, c) => c.maxWidth >= _sideLabelMinWidth &&
+                MediaQuery.textScalerOf(context).scale(16) <= 20
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

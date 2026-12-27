@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
@@ -27,7 +29,6 @@ class CaseStudyMasthead extends StatelessWidget {
     this.websiteUrl,
     this.linkedinUrl,
     required this.isDesktop,
-    this.compactHeroOnShortDesktop = false,
     this.heroFit = BoxFit.cover,
   });
 
@@ -43,24 +44,17 @@ class CaseStudyMasthead extends StatelessWidget {
   final String? websiteUrl;
   final String? linkedinUrl;
   final bool isDesktop;
-  final bool compactHeroOnShortDesktop;
   final BoxFit heroFit;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = context.isDarkMode;
-    final heroHeight = isDesktop
-        ? (compactHeroOnShortDesktop && MediaQuery.sizeOf(context).height < 780
-            ? 130.0
-            : 180.0)
-        : 130.0;
-
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final split = isDesktop && MediaQuery.textScalerOf(context).scale(16) <= 21;
     final titleSize =
         isDesktop ? AppTypography.studyTitle : AppTypography.projectTitle;
-    return Column(
+    final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Row(
           children: [
@@ -69,8 +63,8 @@ class CaseStudyMasthead extends StatelessWidget {
                 chapter,
                 style: TextStyle(
                   fontFamily: AppTypography.monoFont,
-                  fontSize: AppTypography.label,
-                  fontWeight: FontWeight.w700,
+                  fontSize: AppTypography.caption,
+                  fontWeight: FontWeight.w600,
                   letterSpacing: 1.2,
                   color: context.accentText,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -87,8 +81,8 @@ class CaseStudyMasthead extends StatelessWidget {
               child: Text(
                 rolePeriod,
                 style: TextStyle(
-                  fontSize: AppTypography.label,
-                  fontWeight: FontWeight.w700,
+                  fontSize: AppTypography.caption,
+                  fontWeight: FontWeight.w600,
                   color: context.mutedText,
                 ),
               ),
@@ -100,149 +94,122 @@ class CaseStudyMasthead extends StatelessWidget {
           header: true,
           child: Text(
             title,
+            textDirection: textDirectionFor(context, title),
+            textAlign: rtlAlignedStart(context, title),
             style: TextStyle(
               fontFamily: AppTypography.headingFamily(rtl: rtl),
-              fontSize: titleSize * (rtl ? 1 : 1.16),
+              fontSize: titleSize *
+                  (rtl
+                      ? 1
+                      : split
+                          ? 1.08
+                          : 1.16),
               fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
               height: rtl ? 1.22 : 1.08,
               letterSpacing: rtl ? 0 : -0.018 * titleSize,
-              color: scheme.onSurface,
+              color: context.onSurface,
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          height: heroHeight,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.darkNight,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            boxShadow: AppElevation.floating(isDark),
+      ],
+    );
+    final introduction = Text(
+      intro,
+      style: TextStyle(
+        fontSize: AppTypography.lead,
+        height: 1.55,
+        color: context.mutedText,
+      ),
+    );
+    final artwork = Container(
+      key: const Key('study_artwork'),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.container),
+        color: AppColors.darkNight,
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.container),
+        border: Border.all(color: context.glassBorder),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: AspectRatio(
+        aspectRatio:
+            heroFit == BoxFit.contain ? 1440 / 560 : (split ? 16 / 10 : 2.12),
+        child: Hero(
+          tag: 'project_hero_$slug',
+          child: RetryingAssetImage(
+            heroImagePath,
+            fit: heroFit,
+            cacheWidth: 1200,
+            filterQuality: FilterQuality.high,
+            gaplessPlayback: true,
+            excludeFromSemantics: true,
           ),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Stack(
-            fit: StackFit.expand,
+        ),
+      ),
+    );
+    final hasLinks =
+        (websiteUrl?.isNotEmpty ?? false) || (linkedinUrl?.isNotEmpty ?? false);
+    final links = CaseStudyCorporateHeader(
+      company: company,
+      websiteUrl: websiteUrl,
+      linkedinUrl: linkedinUrl,
+      slug: slug,
+      title: title,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (split)
+          Row(
             children: [
-              if (heroFit == BoxFit.contain) ...[
-                Opacity(
-                  opacity: 0.28,
-                  child: RetryingAssetImage(
-                    heroImagePath,
-                    fit: BoxFit.cover,
-                    cacheWidth: 1200,
-                    filterQuality: FilterQuality.low,
-                    gaplessPlayback: true,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-                IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        radius: 1.15,
-                        colors: [
-                          AppColors.darkCard.withValues(alpha: 0.15),
-                          AppColors.darkNight.withValues(alpha: 0.92),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Center(
-                  child: AspectRatio(
-                    aspectRatio: 1440 / 560,
-                    child: ShaderMask(
-                      blendMode: BlendMode.dstIn,
-                      shaderCallback: (rect) => const LinearGradient(
-                        colors: [
-                          Colors.transparent,
-                          Colors.black,
-                          Colors.black,
-                          Colors.transparent,
-                        ],
-                        stops: [0.0, 0.16, 0.84, 1.0],
-                      ).createShader(rect),
-                      child: Hero(
-                        tag: 'project_hero_$slug',
-                        child: RetryingAssetImage(
-                          heroImagePath,
-                          fit: BoxFit.cover,
-                          cacheWidth: 1200,
-                          filterQuality: FilterQuality.high,
-                          gaplessPlayback: true,
-                          excludeFromSemantics: true,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ] else
-                Hero(
-                  tag: 'project_hero_$slug',
-                  child: RetryingAssetImage(
-                    heroImagePath,
-                    fit: heroFit,
-                    cacheWidth: 1200,
-                    filterQuality: FilterQuality.high,
-                    gaplessPlayback: true,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: IgnorePointer(
-                  child: Container(
-                    height: 1,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.transparent,
-                          (isDark ? AppColors.goldSoft : AppColors.goldDeep)
-                              .withValues(alpha: isDark ? 0.55 : 0.25),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ),
+              Expanded(
+                flex: 52,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    heading,
+                    const SizedBox(height: AppSpacing.md),
+                    introduction,
+                    if (hasLinks) links,
+                  ],
                 ),
               ),
+              const SizedBox(width: AppSpacing.xl),
+              Expanded(flex: 48, child: artwork),
             ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          intro,
-          style: TextStyle(
-            fontSize: AppTypography.lead,
-            height: 1.55,
-            color: scheme.onSurface.withValues(alpha: 0.85),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
+          )
+        else ...[
+          heading,
+          const SizedBox(height: AppSpacing.md),
+          artwork,
+          const SizedBox(height: AppSpacing.md),
+          introduction,
+        ],
+        SizedBox(height: split ? AppSpacing.xl : AppSpacing.md),
         summary,
-        const SizedBox(height: AppSpacing.lg),
-        WorkTechSpecStrip(tags: techStack),
-        if ((websiteUrl != null && websiteUrl!.isNotEmpty) ||
-            (linkedinUrl != null && linkedinUrl!.isNotEmpty))
-          CaseStudyCorporateHeader(
-            company: company,
-            websiteUrl: websiteUrl,
-            linkedinUrl: linkedinUrl,
-            slug: slug,
-            title: title,
+        if (techStack.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            AppLocalizations.of(context)!.quickProfileStack,
+            style: TextStyle(
+              color: context.mutedText,
+              fontSize: AppTypography.caption,
+              fontWeight: FontWeight.w600,
+            ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          WorkTechSpecStrip(tags: techStack),
+        ],
+        if (!split && hasLinks) links,
       ],
     );
   }
 }
 
-/// Shared bottom CTA bar across all four case studies.
+/// Contact and return actions after the closing takeaway.
 class CaseStudyFooterCta extends StatelessWidget {
   const CaseStudyFooterCta({super.key, required this.slug});
 
@@ -251,53 +218,76 @@ class CaseStudyFooterCta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Wrap(
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.md,
-        alignment: WrapAlignment.center,
-        children: [
-          PrimaryButton(
-            label: l10n.studyBackToPortfolio,
-            icon: Icons.arrow_back_rounded,
-            onPressed: () {
-              Analytics.event('case_study_cta',
-                  params: {'study': slug, 'cta': 'back'});
-              Navigator.of(context).maybePop();
-            },
-          ),
-          OutlinedButton.icon(
-            onPressed: () {
-              Analytics.event('case_study_cta',
-                  params: {'study': slug, 'cta': 'contact'});
-              CaseStudyRouter.popToSection(context, 'contact');
-            },
-            icon: Icon(
-              Icons.mail_outline_rounded,
-              size: 18,
-              color: context.accentText,
-            ),
-            label: Text(l10n.studyDiscussProject),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: context.onSurface,
-              backgroundColor: context.tonalSurface,
-              minimumSize: const Size(0, 48),
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.sm + 4,
-              ),
-              side: BorderSide(color: context.glassBorderStrong),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.control),
-              ),
-              textStyle: const TextStyle(
-                fontSize: AppTypography.body,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
+    final split = CaseStudyLayout.splitSections(context);
+    final actions = <Widget>[
+      Semantics(
+        container: true,
+        child: PrimaryButton(
+          label: l10n.studyDiscussProject,
+          icon: Icons.mail_outline_rounded,
+          onPressed: () {
+            Analytics.event('case_study_cta',
+                params: {'study': slug, 'cta': 'contact'});
+            CaseStudyRouter.popToSection(context, 'contact');
+          },
+        ),
       ),
+      OutlinedButton.icon(
+        onPressed: () {
+          Analytics.event('case_study_cta',
+              params: {'study': slug, 'cta': 'back'});
+          Navigator.of(context).maybePop();
+        },
+        icon: Icon(
+          Icons.arrow_back_rounded,
+          size: 18,
+          color: context.accentText,
+        ),
+        label: Text(l10n.studyBackToPortfolio),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: context.onSurface,
+          backgroundColor: context.tonalSurface,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.sm + 4,
+          ),
+          side: BorderSide(color: context.glassBorderStrong),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.control),
+          ),
+          textStyle: const TextStyle(
+            fontSize: AppTypography.body,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ];
+    if (!split) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          actions.first,
+          const SizedBox(height: AppSpacing.smd),
+          actions.last,
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Spacer(flex: 25),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(
+          flex: 75,
+          child: Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.smd,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: actions,
+          ),
+        ),
+      ],
     );
   }
 }

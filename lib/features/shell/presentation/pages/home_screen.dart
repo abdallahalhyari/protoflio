@@ -33,6 +33,7 @@ import 'package:profile/features/shell/presentation/controllers/home_controller.
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
+import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
@@ -790,6 +791,16 @@ class _HomeScreenState extends State<HomeScreen> {
     showShortcutHelpDialog(context);
   }
 
+  void _showCommandPalette() {
+    if (!mounted) return;
+    SoundService.instance.playClick();
+    showCommandPaletteDialog(
+      context,
+      controller: _homeController,
+      onShowHelp: _showShortcutHelp,
+    );
+  }
+
   int get _activePageCount =>
       AppBreakpoints.isDesktop(context) ? _pageCount : _mobilePageCount;
 
@@ -812,6 +823,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
           onGoTo: (page) => _goTo(page, instant: true),
           onShowHelp: _showShortcutHelp,
+          onShowCommandPalette: _showCommandPalette,
           onTryScrollActivePage: _tryScrollActiveDesktopPage,
           child: PageBackground(
             child: isDesktop
@@ -825,6 +837,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     onNext: _next,
                     onPrev: _prev,
                     buildDesktopPage: _buildDesktopPage,
+                    onShowCommandPalette: _showCommandPalette,
                   )
                 : MobileHomeLayout(
                     scrollController: _mobileScrollController,

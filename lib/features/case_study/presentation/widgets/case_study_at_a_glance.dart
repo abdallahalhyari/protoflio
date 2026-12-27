@@ -5,7 +5,6 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reveal.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// The whole case study in three lines — result, challenge, what was built
 /// — right under the masthead, for readers who decide in seconds whether
@@ -41,91 +40,79 @@ class CaseStudyAtAGlance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final steps = [
-      _Step(index: '01', label: l10n.studyResult, text: result),
-      _Step(index: '02', label: l10n.studyChallenge, text: challenge),
-      _Step(index: '03', label: l10n.studyBuilt, text: built),
-    ];
-
+    final split = isDesktop && MediaQuery.textScalerOf(context).scale(16) <= 21;
+    final impact = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _Step(label: l10n.studyResult, text: result, primary: true),
+        const SizedBox(height: AppSpacing.sm),
+        TextButton.icon(
+          key: const Key('case_study_glance_outcomes'),
+          onPressed: () => _seeOutcomes(context),
+          icon: const Icon(Icons.arrow_downward_rounded, size: 17),
+          label: Text(l10n.studySeeOutcomes),
+          style: TextButton.styleFrom(
+            foregroundColor: context.accentText,
+            backgroundColor: context.accentText.withValues(alpha: .09),
+            minimumSize: const Size(44, 44),
+            textStyle: const TextStyle(
+              fontSize: AppTypography.body,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+    final contextAndApproach = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _Step(label: l10n.studyChallenge, text: challenge),
+        const SizedBox(height: AppSpacing.md),
+        _Step(label: l10n.studyBuilt, text: built),
+      ],
+    );
     return Semantics(
       container: true,
       label: l10n.studyGlance,
-      child: SpecularSpotlight(
-        borderRadius: AppRadius.card,
-        child: Container(
-          key: const Key('case_study_at_a_glance'),
-          padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
-          decoration: BoxDecoration(
-            color: context.cardGlass,
-            gradient: context.isDarkMode
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.darkCardHover, AppColors.darkCard],
-                    stops: [0.0, 0.5],
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-            boxShadow: context.isDarkMode
-                ? AppElevation.floating(true)
-                : AppElevation.subtle(false),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (isDesktop)
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (int i = 0; i < steps.length; i++) ...[
-                        if (i > 0)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.md),
-                            child: Container(width: 1, color: context.divider),
-                          ),
-                        Expanded(child: steps[i]),
-                      ],
-                    ],
-                  ),
-                )
-              else
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (int i = 0; i < steps.length; i++) ...[
-                      if (i > 0) const SizedBox(height: AppSpacing.md),
-                      steps[i],
-                    ],
-                  ],
-                ),
-              const SizedBox(height: AppSpacing.md),
-              Divider(height: 1, color: context.divider),
-              const SizedBox(height: AppSpacing.xs),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: const Key('case_study_glance_outcomes'),
-                  onPressed: () => _seeOutcomes(context),
-                  icon: const Icon(Icons.arrow_downward_rounded, size: 16),
-                  label: Text(l10n.studySeeOutcomes),
-                  style: TextButton.styleFrom(
-                    foregroundColor: context.adaptiveAccentText(scheme.primary),
-                    minimumSize: const Size(44, 44),
-                    textStyle: const TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w800,
+      child: Container(
+        key: const Key('case_study_at_a_glance'),
+        padding: EdgeInsets.all(split ? AppSpacing.lg : AppSpacing.md),
+        decoration: BoxDecoration(
+          color: context.cardGlass,
+          borderRadius: BorderRadius.circular(AppRadius.container),
+          border: Border.all(color: context.glassBorder),
+        ),
+        child: split
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 46, child: impact),
+                  const SizedBox(width: AppSpacing.lg),
+                  Expanded(
+                    flex: 54,
+                    child: Container(
+                      padding: const EdgeInsetsDirectional.only(
+                          start: AppSpacing.lg),
+                      decoration: BoxDecoration(
+                        border: BorderDirectional(
+                            start: BorderSide(color: context.divider)),
+                      ),
+                      child: contextAndApproach,
                     ),
                   ),
-                ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  impact,
+                  Divider(height: AppSpacing.xl, color: context.divider),
+                  contextAndApproach,
+                ],
               ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -133,58 +120,40 @@ class CaseStudyAtAGlance extends StatelessWidget {
 
 class _Step extends StatelessWidget {
   const _Step({
-    required this.index,
     required this.label,
     required this.text,
+    this.primary = false,
   });
 
-  final String index;
   final String label;
   final String text;
+  final bool primary;
 
   @override
   Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(
-              index,
-              style: TextStyle(
-                fontFamily: AppTypography.monoFont,
-                fontSize: AppTypography.label,
-                fontWeight: FontWeight.w700,
-                color: context.accentText,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
+        Semantics(
+          header: true,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: AppTypography.body,
+              fontWeight: FontWeight.w600,
+              color: primary ? context.accentText : context.sequenceLine,
             ),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontFamily: AppTypography.headingFamily(rtl: rtl),
-                  fontSize: rtl ? AppTypography.lead + 1 : 22,
-                  fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                  letterSpacing: 0,
-                  height: 1.18,
-                  color: context.onSurface,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.xs),
         Text(
           text,
           style: TextStyle(
-            fontSize: AppTypography.listTitle,
-            height: 1.55,
-            color: context.onSurface.withValues(alpha: 0.86),
+            fontSize: primary ? AppTypography.title : AppTypography.listTitle,
+            fontWeight: primary ? FontWeight.w500 : FontWeight.w400,
+            height: primary ? 1.38 : 1.50,
+            color: primary ? context.onSurface : context.mutedText,
           ),
         ),
       ],

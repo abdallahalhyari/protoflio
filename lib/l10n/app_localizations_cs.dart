@@ -729,6 +729,26 @@ class AppLocalizationsCs extends AppLocalizations {
   String get aboutRecommendationSource => 'Doporučení na LinkedInu · překlad';
 
   @override
+  String get studyRingIntro =>
+      'NatRing propojuje chytrý prsten s telefonem. Uživatelé mohou sledovat srdeční aktivitu v reálném čase a prohlížet si údaje o spánku.';
+
+  @override
+  String get studyRingResult =>
+      'Uživatelé mohli v jedné aplikaci sledovat živý 30sekundový záznam EKG i jednotlivé fáze spánku.';
+
+  @override
+  String get studyRingChallenge =>
+      'Ukládání každé hodnoty zvlášť mohlo narušit plynulé zobrazení křivky EKG.';
+
+  @override
+  String get studyRingBuilt =>
+      'Oddělil jsem živé zobrazení od ukládání a každé dvě sekundy zapisoval šifrovaná data po dávkách.';
+
+  @override
+  String get studyRingSystem =>
+      'TelemetryBloc zpracovává data z BLE. Zápis do SQLCipher zajišťuje jediný proces.';
+
+  @override
   String get studyNatIntro =>
       'Tři aplikace pro největšího správce zdravotního pojištění v Jordánsku řeší žádosti přes NFC, data z chytrého prstenu a dodržování předpisů.';
 
@@ -1181,19 +1201,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyRaqibIntro =>
-      'Vytvořil jsem androidovou aplikaci pro rodinnou bezpečnost a rodičovský dohled s živým sledováním polohy, hlídáním bezpečné zóny, nouzovým SOS tlačítkem a komunikací.';
+      'V rámci bakalářské práce jsem vytvořil RaqibJo pro Android. Rodiny mohou v jedné aplikaci sdílet polohu a požádat o pomoc.';
 
   @override
   String get studyRaqibChallenge =>
-      'Zařízení dětí vyžadovalo plynulé sledování polohy na popředí se spolehlivým doručením výstrah rodičům při opuštění bezpečné zóny nebo stisknutí SOS.';
+      'Aktualizace polohy a nouzová upozornění musely fungovat i při vypnuté obrazovce.';
 
   @override
   String get studyRaqibBuilt =>
-      'Navrhl jsem foreground službu polohy, hlídání bezpečného okruhu na mapě, jednodotykové SOS notifikace přes FCM, rodinný chat a WebRTC videohovory.';
+      'Propojil jsem sledování polohy s mapou bezpečné zóny, tlačítkem SOS, chatem a videohovory.';
 
   @override
   String get studyRaqibResult =>
-      'Dokončil jsem ucelený absolventský projekt propojující synchronizaci přes Firebase, geofencing a nouzové zprávy mezi zařízeními rodičů a dětí.';
+      'Rodiče mohli sledovat polohu dítěte, dostávat upozornění při opuštění bezpečné zóny a reagovat na SOS.';
 
   @override
   String get studyRaqibOutcome1 =>
@@ -1225,8 +1245,33 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'BLE biometrická telemetrie, živé EKG křivky, spánkové hypnogramy a 3D odznaky na jednotném TelemetryBloc.';
+      'Uživatelé mohli sledovat živou křivku EKG a prohlížet si fáze spánku zaznamenané prstenem.';
 
   @override
   String get raqibPreviewHeader => 'Architektura bezpečnosti a telemetrie';
+
+  @override
+  String get commandPaletteTitle => 'Rychlý skok';
+
+  @override
+  String get commandPaletteHint =>
+      'Hledat sekce, případové studie nebo akce...';
+
+  @override
+  String get commandPaletteTrigger => 'Hledat';
+
+  @override
+  String get commandPaletteEmpty => 'Žádné odpovídající položky.';
+
+  @override
+  String get commandPaletteShortcut => 'Rychlý skok a paleta příkazů';
+
+  @override
+  String get commandPaletteCategorySections => 'Sekce';
+
+  @override
+  String get commandPaletteCategoryStudies => 'Případové studie a práce';
+
+  @override
+  String get commandPaletteCategoryActions => 'Akce';
 }

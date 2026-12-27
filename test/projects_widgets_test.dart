@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_data.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/features/case_study/presentation/widgets/case_study_template_parts.dart';
 
 import 'package:profile/features/projects/presentation/widgets/featured_demo_card.dart';
 import 'package:profile/features/projects/presentation/widgets/interactive_project_card.dart';
@@ -232,7 +233,7 @@ void main() {
     });
 
     testWidgets(
-        'Desktop Work keeps the challenge visible and resets technical details per project',
+        'Gallery previews expand independently and reset on product change',
         (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1;
@@ -269,7 +270,24 @@ void main() {
       expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsOneWidget);
       final ringLayer = find.byKey(const Key('nathealth_natring_hero_layer'));
       expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 0);
+      final disclosure = find.text('How I built it').first;
+      expect(find.text('My role'), findsNothing);
+      await tester.pumpAndSettle();
+      final otherAction = find.byType(ReadCaseStudyCta).at(1);
+      final beforeExpansion = tester.getTopLeft(otherAction);
+      await tester.tap(disclosure);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(otherAction), beforeExpansion);
+      expect(find.text('My role'), findsOneWidget);
+      expect(find.text('Problem'), findsOneWidget);
+      expect(find.text('System'), findsOneWidget);
       await tester.tap(find.byKey(const Key('nathealth_hero_ring_btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('My role'), findsNothing);
+      await tester.tap(disclosure);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('TelemetryBloc handles'), findsOneWidget);
+      await tester.tap(disclosure);
       await tester.pumpAndSettle();
       expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 1);
       expect(find.text('NatRing smart-ring companion'), findsOneWidget);
@@ -290,6 +308,36 @@ void main() {
       expect(find.byType(ReadCaseStudyCta), findsNWidgets(4));
       expect(tester.takeException(), isNull);
     });
+
+    for (final width in [390.0, 1280.0]) {
+      testWidgets('NatRing selection survives opening and returning at $width',
+          (tester) async {
+        final size = Size(width, 900);
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(_wrap(const ProjectsPage(), size, false));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('nathealth_hero_ring_btn')));
+        await tester.pumpAndSettle();
+        final cta = find.byType(ReadCaseStudyCta).first;
+        await tester.ensureVisible(cta);
+        await tester.pumpAndSettle();
+        await tester.tap(cta);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        final masthead =
+            tester.widget<CaseStudyMasthead>(find.byType(CaseStudyMasthead));
+        expect(masthead.heroImagePath, endsWith('/natring.webp'));
+        expect(masthead.techStack, contains('Live ECG'));
+        expect(find.textContaining('30-second ECG'), findsWidgets);
+        await tester.tap(find.byTooltip('Back to portfolio'));
+        await tester.pumpAndSettle();
+        expect(find.text('NatRing smart-ring companion'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('ProjectsPage mobile stacks the projects in one column',
         (tester) async {
@@ -359,7 +407,7 @@ void main() {
             )
             .first,
       );
-      final decoration = container.decoration as BoxDecoration;
+      final decoration = container.foregroundDecoration as BoxDecoration;
       final border = decoration.border as Border;
       expect(border.top.width, equals(1.5));
     });

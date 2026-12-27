@@ -1387,6 +1387,36 @@ abstract class AppLocalizations {
   /// **'LinkedIn recommendation'**
   String get aboutRecommendationSource;
 
+  /// No description provided for @studyRingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing connects a smart ring to a phone so people can follow live heart readings and review their sleep.'**
+  String get studyRingIntro;
+
+  /// No description provided for @studyRingResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Users could see a live 30-second ECG and review sleep stages in the same app.'**
+  String get studyRingResult;
+
+  /// No description provided for @studyRingChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving every reading separately could interrupt the live waveform.'**
+  String get studyRingChallenge;
+
+  /// No description provided for @studyRingBuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'I separated the live display from storage and batched encrypted writes every two seconds.'**
+  String get studyRingBuilt;
+
+  /// No description provided for @studyRingSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'TelemetryBloc handles the BLE stream. A single writer saves readings to SQLCipher.'**
+  String get studyRingSystem;
+
   /// No description provided for @studyNatIntro.
   ///
   /// In en, this message translates to:
@@ -2176,25 +2206,25 @@ abstract class AppLocalizations {
   /// No description provided for @studyRaqibIntro.
   ///
   /// In en, this message translates to:
-  /// **'I built an Android family safety and parental control app for live child tracking, boundary alerts, SOS help requests and real-time family communication.'**
+  /// **'I built RaqibJo for my graduation project so families could share locations and request help in one Android app.'**
   String get studyRaqibIntro;
 
   /// No description provided for @studyRaqibChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Child devices needed continuous foreground location updates without losing connection to guardians when safety boundaries are crossed or help is triggered.'**
+  /// **'Location updates and emergency alerts had to keep working when the phone screen was off.'**
   String get studyRaqibChallenge;
 
   /// No description provided for @studyRaqibBuilt.
   ///
   /// In en, this message translates to:
-  /// **'I engineered a foreground location service, safety-radius map monitor, one-tap SOS notification pipeline, group chat and WebRTC video calling.'**
+  /// **'I combined a location service with a safety map, one-tap SOS, chat and video calls.'**
   String get studyRaqibBuilt;
 
   /// No description provided for @studyRaqibResult.
   ///
   /// In en, this message translates to:
-  /// **'Delivered an end-to-end Android capstone uniting real-time Firebase state sync, perimeter alerts and emergency messaging across parent and child devices.'**
+  /// **'Parents could see a child’s location, receive boundary alerts and respond to an SOS.'**
   String get studyRaqibResult;
 
   /// No description provided for @studyRaqibOutcome1.
@@ -2248,7 +2278,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectOutcomeNatRing.
   ///
   /// In en, this message translates to:
-  /// **'BLE biometric telemetry, continuous ECG waveforms, sleep hypnograms and 3D badges on unified TelemetryBloc pipelines.'**
+  /// **'Users could follow continuous ECG waveforms and review sleep stages from their smart ring.'**
   String get projectOutcomeNatRing;
 
   /// No description provided for @raqibPreviewHeader.
@@ -2256,6 +2286,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Safety architecture & telemetry'**
   String get raqibPreviewHeader;
+
+  /// No description provided for @commandPaletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick jump'**
+  String get commandPaletteTitle;
+
+  /// No description provided for @commandPaletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sections, case studies, or actions...'**
+  String get commandPaletteHint;
+
+  /// No description provided for @commandPaletteTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get commandPaletteTrigger;
+
+  /// No description provided for @commandPaletteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items found.'**
+  String get commandPaletteEmpty;
+
+  /// No description provided for @commandPaletteShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick jump & command palette'**
+  String get commandPaletteShortcut;
+
+  /// No description provided for @commandPaletteCategorySections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get commandPaletteCategorySections;
+
+  /// No description provided for @commandPaletteCategoryStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'Case studies & work'**
+  String get commandPaletteCategoryStudies;
+
+  /// No description provided for @commandPaletteCategoryActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get commandPaletteCategoryActions;
 }
 
 class _AppLocalizationsDelegate

@@ -76,8 +76,12 @@ class CaseStudyRouter {
     BuildContext context,
     String slug, {
     bool fromUrl = false,
+    bool showNatRing = false,
   }) async {
-    final builder = _pages[slug];
+    // The two product previews share the NatHealth article and canonical URL.
+    final WidgetBuilder? builder = slug == 'nathealth' && showNatRing
+        ? (_) => const NatHealthCaseStudy(showNatRing: true)
+        : _pages[slug];
     // One case study at a time — a repeated hash event or double tap must
     // not stack a second copy of the same page.
     if (builder == null || _openSlug != null) return;
@@ -125,7 +129,9 @@ class CaseStudyRouter {
       // The page follows the reader's direction: its frame and summaries
       // are translated. The technical body is English and marks itself
       // left-to-right (EnglishContent, in case_study_prose.dart).
-      pageBuilder: (ctx, __, ___) => Builder(builder: builder),
+      pageBuilder: (ctx, __, ___) => BlockSemantics(
+        child: Builder(builder: builder),
+      ),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         // Reduced motion: fade the study in rather than sliding or scaling.
         if (AppMedia.reduceMotion(context)) {

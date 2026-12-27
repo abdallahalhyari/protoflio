@@ -134,73 +134,38 @@ class OutcomeGrid extends StatelessWidget {
   }
 }
 
-/// Outcomes for a study with no measured figure to lead with: one plain
-/// statement per row, a rule above each, in the reader's language.
+/// Use the same reading column as the role and problem sections.
 class OutcomeNotes extends StatelessWidget {
   const OutcomeNotes({super.key, required this.items});
 
   final List<String> items;
 
   @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: context.divider),
-          bottom: BorderSide(color: context.divider),
-        ),
-      ),
-      child: Column(
+  Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < items.length; i++)
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-              decoration: i == 0
-                  ? null
-                  : BoxDecoration(
-                      border: Border(top: BorderSide(color: context.divider)),
-                    ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 22,
-                    height: 22,
-                    margin: const EdgeInsetsDirectional.only(top: 2, end: 12),
-                    decoration: BoxDecoration(
-                      color: context.accentText.withValues(
-                        alpha: context.isDarkMode ? 0.14 : 0.10,
-                      ),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: context.accentText.withValues(
-                          alpha: context.isDarkMode ? 0.30 : 0.24,
-                        ),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 13,
-                      color: context.accentText,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      items[i],
+          for (int i = 0; i < items.length; i++) ...[
+            if (i > 0) Divider(height: AppSpacing.xl, color: context.divider),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                      top: 2, end: AppSpacing.smd),
+                  child: Icon(Icons.check_circle_outline_rounded,
+                      size: 21, color: context.sequenceLine),
+                ),
+                Expanded(
+                  child: Text(items[i],
                       style: TextStyle(
                         fontSize: AppTypography.lead,
                         height: 1.5,
                         color: context.onSurface,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                      )),
+                ),
+              ],
             ),
+          ],
         ],
-      ),
-    );
-  }
+      );
 }

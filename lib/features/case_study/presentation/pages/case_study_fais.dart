@@ -55,43 +55,45 @@ class FaisCaseStudy extends StatelessWidget {
           ),
           CaseStudyLanguageNote(l10n.studyEnglishNote),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.problemKey,
-            child: ChapterHeading(l10n.studyProblem),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'At Future Advanced Internet Solutions (FAIS), our engineering '
-            'squads built high-concurrency commercial m-commerce platforms and '
-            'on-demand media-streaming fitness applications for regional clients. '
-            'The primary vulnerability in the m-commerce platform was payment-funnel '
-            'fragility: users on volatile cellular connections frequently experienced '
-            'drops during checkout handshakes, leading to duplicate transaction attempts, '
-            'unconfirmed authorizations, and elevated cart abandonment.',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Simultaneously, the media-streaming client required continuous audio playback '
-            'and video workout streaming that resisted background termination by aggressive '
-            'Android OEM battery savers, while dynamically adapting buffer sizes to '
-            'prevent playback stutter across erratic cellular networks.',
+            title: l10n.studyProblem,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Prose(
+                  'At Future Advanced Internet Solutions (FAIS), a connection drop during '
+                  'checkout could leave shoppers unsure whether payment had gone through. '
+                  'Some tried again and risked a duplicate charge. Others abandoned their '
+                  'carts.',
+                ),
+                SizedBox(height: AppSpacing.md),
+                Prose(
+                  'The fitness app had a different interruption problem. Android battery '
+                  'savers could stop audio in the background, and changing mobile '
+                  'bandwidth made workout videos stutter. Playback needed to survive '
+                  'both.',
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.roleKey,
-            child: ChapterHeading(l10n.studyRole),
+            title: l10n.studyRole,
+            child: const BulletList(items: [
+              'I connected Flutter and native Android screens to the checkout APIs and '
+                  'made payment retries safe with idempotency keys.',
+              'I built the adaptive media buffer and managed playback through an Android '
+                  'foreground service.',
+              'I traced production failures using crash reports, network timings and '
+                  'playback data.',
+            ]),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const BulletList(items: [
-            'Mobile developer across Flutter and native Android (Kotlin/Java), coordinating end-to-end frontend-to-backend API integrations and checkout reliability.',
-            'Built the checkout flow around client-side idempotency keys and state reconciliation, so a retried payment cannot charge a customer twice.',
-            'Architected the media streaming buffer manager and native Android foreground service lifecycle for uninterrupted playback.',
-            'Analyzed production telemetry, error crash logs, and network latency metrics to diagnose and resolve critical live runtime bottlenecks.',
-          ]),
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
             key: keys.archKey,
-            child: ChapterHeading(l10n.studyArchitecture),
+            child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
           EnglishContent(
@@ -104,15 +106,11 @@ class FaisCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Prose(
-            'Service-oriented client architecture prioritizing transactional '
-            'atomicity and defensive I/O. The checkout engine operates as an explicit '
-            'finite state machine with local SQL persistence, guaranteeing that '
-            'in-flight cart operations can resume safely after unexpected terminations. '
-            'The streaming subsystem interfaces with native Android audio/video framework '
-            'APIs via platform channels, wrapped in adaptive buffer controllers that '
-            'respond to network throughput shifts.',
+            'Checkout saves each state change in local SQL so an interrupted order can '
+            'resume. For playback, Flutter talks to native Android audio and video APIs'
+            ' over platform channels. The buffer adapts as network speed changes.',
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.lg),
           const TechnicalChapter(
             title: 'Transactional checkout funnel & idempotency',
             steps: [
@@ -136,7 +134,7 @@ class FaisCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Media streaming that keeps playing',
             steps: [
@@ -160,7 +158,7 @@ class FaisCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Data-driven triage & resolution',
             steps: [
@@ -185,40 +183,35 @@ class FaisCaseStudy extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.outcomesKey,
-            child: ChapterHeading(l10n.studyOutcomes),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          // No measured figures for this role, so the outcomes are stated
-          // plainly rather than led by numbers.
-          OutcomeNotes(
-            items: [
-              l10n.studyFaisOutcome1,
-              l10n.studyFaisOutcome2,
-              l10n.studyFaisOutcome3,
-            ],
+            title: l10n.studyOutcomes,
+            child: OutcomeNotes(
+              items: [
+                l10n.studyFaisOutcome1,
+                l10n.studyFaisOutcome2,
+                l10n.studyFaisOutcome3,
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.lessonsKey,
-            child: ChapterHeading(l10n.studyLessons),
+            title: l10n.studyLessons,
+            child: const Prose(
+              'A lost response can look like a failed payment even after the order goes '
+              'through. Saving the order locally and reusing its key lets a shopper retry'
+              ' safely.',
+              emphasis: true,
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'In commerce and streaming apps an unreliable network is the normal case, '
-            'not the exception. Treat every request as one that may fail or arrive '
-            'twice: idempotency keys, explicit checkout states and orders saved on the '
-            'phone first turn a flaky connection into a retry instead of a lost sale.',
-          ),
+          const SizedBox(height: AppSpacing.lg),
+          const CaseStudyFooterCta(slug: 'fais'),
           const SizedBox(height: AppSpacing.xxl),
           RelatedCaseStudies(
             currentSlug: 'fais',
             isDesktop: isDesktop,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          const CaseStudyFooterCta(slug: 'fais'),
-          const SizedBox(height: AppSpacing.xl),
         ];
       },
     );

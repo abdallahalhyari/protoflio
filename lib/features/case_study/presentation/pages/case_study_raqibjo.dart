@@ -54,43 +54,45 @@ class RaqibJoCaseStudy extends StatelessWidget {
           ),
           CaseStudyLanguageNote(l10n.studyEnglishNote),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.problemKey,
-            child: ChapterHeading(l10n.studyProblem),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Built as my Software Engineering graduation project at Al-Hussein Bin Talal '
-            'University, RaqibJo addresses a practical family safety gap: parents needed '
-            'a single mobile workspace to view a child device\'s live location on a map, '
-            'define an expected safety boundary, receive immediate alerts when that perimeter '
-            'is crossed or an SOS distress button is pressed, and open a direct message or '
-            'video call without switching tools.',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'The engineering constraints centered on Android lifecycle survival and real-time '
-            'state coordination: child location tracking must keep streaming inside a '
-            'Notification-backed foreground service rather than being suspended when the app '
-            'moves off-screen, while family memberships, device notification tokens, safety '
-            'radii, and chat payloads must stay synchronized across linked parent and child devices.',
+            title: l10n.studyProblem,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Prose(
+                  'For my Software Engineering graduation project at Al-Hussein Bin Talal '
+                  'University, I built RaqibJo around a family’s response to an alert. A '
+                  'parent needed to check the map, see whether a child had left a safe '
+                  'area and start a chat or video call in the same app.',
+                ),
+                SizedBox(height: AppSpacing.md),
+                Prose(
+                  'Location updates had to continue with the screen off. A foreground '
+                  'service with a persistent notification handled tracking, while the two '
+                  'devices needed to keep family membership, notification tokens, safety '
+                  'boundaries and messages in sync.',
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.roleKey,
-            child: ChapterHeading(l10n.studyRole),
+            title: l10n.studyRole,
+            child: const BulletList(items: [
+              'I built the native Android app in Java, from registration and family '
+                  'pairing to live location sharing.',
+              'I connected the foreground GPS service to Firebase and built the live map,'
+                  ' adjustable safety radius and boundary checks in MapsActivity.',
+              'I added one-tap SOS alerts, family chat and audio and video calls with '
+                  'PeerJS and WebRTC.',
+            ]),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const BulletList(items: [
-            'Architected and implemented the native Android Java client cleanly across registration, map monitoring, foreground GPS tracking, SOS triggers, messaging, and video calling.',
-            'Engineered an Android foreground LocationServices pipeline powered by FusedLocationProviderClient writing live coordinates to linked family subtrees in Firebase Realtime Database.',
-            'Built the Google Maps safety monitor (MapsActivity) rendering live markers, an adjustable perimeter circle overlay, and great-circle boundary distance checks.',
-            'Implemented the one-tap SOS screen (Help_Press) alongside Firebase Cloud Messaging dispatch, Realtime Database group chat, and an embedded PeerJS WebRTC calling bridge.',
-          ]),
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
             key: keys.archKey,
-            child: ChapterHeading(l10n.studyArchitecture),
+            child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
           EnglishContent(
@@ -106,12 +108,11 @@ class RaqibJoCaseStudy extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Prose(
-            'RaqibJo pairs Cloud Firestore user profiles (storing role assignments and linked '
-            'family parentid identifiers after Firebase Auth email verification) with low-latency '
-            'Firebase Realtime Database channels for live coordinates, safety-radius selection, '
-            'FCM device token fan-out, and chat threads.',
+            'After email verification, Firestore stores each person’s role and family '
+            'ID. Firebase Realtime Database keeps the map coordinates, safety radius, '
+            'messaging tokens and family chat in sync.',
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.lg),
           const TechnicalChapter(
             title: 'Foreground GPS tracking & family pairing',
             steps: [
@@ -135,7 +136,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Google Maps perimeter & safety-radius alerts',
             steps: [
@@ -159,7 +160,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'One-tap SOS alerts, family chat & WebRTC calls',
             steps: [
@@ -184,42 +185,36 @@ class RaqibJoCaseStudy extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.outcomesKey,
-            child: ChapterHeading(l10n.studyOutcomes),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          OutcomeNotes(
-            items: [
-              l10n.studyRaqibOutcome1,
-              l10n.studyRaqibOutcome2,
-              l10n.studyRaqibOutcome3,
-            ],
+            title: l10n.studyOutcomes,
+            child: OutcomeNotes(
+              items: [
+                l10n.studyRaqibOutcome1,
+                l10n.studyRaqibOutcome2,
+                l10n.studyRaqibOutcome3,
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          KeyedSubtree(
+          StudySection(
             key: keys.lessonsKey,
-            child: ChapterHeading(l10n.studyLessons),
+            title: l10n.studyLessons,
+            child: const Prose(
+              'Keeping a family map current taught me how quickly GPS drains a battery. '
+              'Today I’d use Android geofencing for boundary alerts, move notification '
+              'delivery to authenticated Cloud Functions, remove listeners when tracking '
+              'stops and use native WebRTC.',
+              emphasis: true,
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Building RaqibJo early in my career gave me first-hand experience with real-world '
-            'Android background restrictions, GPS battery tradeoffs, and multi-device Firebase state. '
-            'Looking back as a Senior Engineer, revisiting this architecture highlights concrete '
-            'production upgrades I apply today: moving notification fan-out from client HTTP calls '
-            'into authenticated Cloud Functions, detaching Firestore listeners on service teardown '
-            'inside ViewModel/WorkManager scopes, using Android\'s hardware GeofencingClient for '
-            'power-efficient perimeter triggers, and replacing the embedded WebView bridge with '
-            'native WebRTC.',
-          ),
+          const SizedBox(height: AppSpacing.lg),
+          const CaseStudyFooterCta(slug: 'raqibjo'),
           const SizedBox(height: AppSpacing.xxl),
           RelatedCaseStudies(
             currentSlug: 'raqibjo',
             isDesktop: isDesktop,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          const CaseStudyFooterCta(slug: 'raqibjo'),
-          const SizedBox(height: AppSpacing.xl),
         ];
       },
     );

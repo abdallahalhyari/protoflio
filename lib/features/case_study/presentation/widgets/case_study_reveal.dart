@@ -8,12 +8,13 @@ import 'package:profile/core/theme/tokens.dart';
 /// The article is a lazy list, so a chapter far from the reading position
 /// has no element yet and `Scrollable.ensureVisible` alone has nothing to
 /// scroll to (the chapter dock's "Outcomes" did nothing from the top).
-/// This sweeps toward it a screen and a half at a time, downward first,
-/// until it is built, then settles on it.
+/// Search in the estimated direction first. A reverse jump should never
+/// run to the end of the article before starting back up.
 Future<void> revealCaseStudySection(
   ScrollController controller,
   GlobalKey key, {
   bool reduceMotion = false,
+  bool forward = true,
 }) async {
   Future<bool> sweep({required bool down}) async {
     while (key.currentContext == null && controller.hasClients) {
@@ -34,8 +35,8 @@ Future<void> revealCaseStudySection(
     return key.currentContext != null;
   }
 
-  if (key.currentContext == null && !await sweep(down: true)) {
-    await sweep(down: false);
+  if (key.currentContext == null && !await sweep(down: forward)) {
+    await sweep(down: !forward);
   }
   final context = key.currentContext;
   if (context == null || !context.mounted) return;

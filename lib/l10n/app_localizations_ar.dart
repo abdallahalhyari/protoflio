@@ -723,6 +723,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutRecommendationSource => 'توصية على LinkedIn · مترجمة';
 
   @override
+  String get studyRingIntro =>
+      'يربط تطبيق NatRing الخاتم الذكي بالهاتف لمتابعة قراءات القلب لحظيًا ومراجعة بيانات النوم.';
+
+  @override
+  String get studyRingResult =>
+      'أصبح بإمكان المستخدمين مشاهدة تخطيط القلب المباشر لمدة 30 ثانية ومراجعة مراحل النوم في التطبيق نفسه.';
+
+  @override
+  String get studyRingChallenge =>
+      'كان حفظ كل قراءة على حدة يهدّد سلاسة عرض تخطيط القلب المباشر.';
+
+  @override
+  String get studyRingBuilt =>
+      'فصلت العرض المباشر عن التخزين وجمّعت القراءات لحفظها مشفّرة كل ثانيتين.';
+
+  @override
+  String get studyRingSystem =>
+      'يدير TelemetryBloc تدفّق بيانات BLE، وتتولى عملية واحدة حفظ القراءات في SQLCipher.';
+
+  @override
   String get studyNatIntro =>
       'ثلاثة تطبيقات لأكبر جهة لإدارة التأمين الصحي في الأردن للمطالبات عبر NFC وقراءات الخاتم الذكي والامتثال.';
 
@@ -1171,19 +1191,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyRaqibIntro =>
-      'بنيتُ تطبيق Android للأمان العائلي والرقابة الأبوية لتتبّع موقع الطفل لحظياً، والتنبيه عند تجاوز النطاق الآمن، وإرسال استغاثة SOS فورية مع تواصل عائلي مباشر.';
+      'طوّرت RaqibJo لمشروع تخرّجي ليتمكّن أفراد العائلة من مشاركة مواقعهم وطلب المساعدة في تطبيق Android واحد.';
 
   @override
   String get studyRaqibChallenge =>
-      'احتاجت أجهزة الأطفال إلى تحديث مستمر للموقع في الواجهة الأمامية مع إشعار الأهل فوراً عند تجاوز النطاق الآمن أو طلب المساعدة.';
+      'كان يجب أن يستمر تحديث الموقع وإرسال تنبيهات الطوارئ حتى عند إطفاء الشاشة.';
 
   @override
   String get studyRaqibBuilt =>
-      'صمّمتُ خدمة موقع مستمرة في الواجهة الأمامية، ومراقبة نطاق الأمان على الخريطة، وإرسال تنبيهات SOS عبر FCM، مع محادثة ومكالمات فيديو WebRTC.';
+      'ربطت خدمة تحديد الموقع بخريطة للنطاق الآمن وزر استغاثة ومحادثات ومكالمات فيديو.';
 
   @override
   String get studyRaqibResult =>
-      'أنجزتُ مشروع تخرّج متكامل يوحّد مزامنة Firebase اللحظية ومراقبة النطاق الآمن ورسائل الطوارئ بين أجهزة الأهل والأبناء.';
+      'أصبح بإمكان الأهل معرفة موقع الطفل وتلقّي تنبيه عند مغادرة النطاق الآمن والاستجابة لنداء استغاثة.';
 
   @override
   String get studyRaqibOutcome1 =>
@@ -1214,8 +1234,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'قياس حيوي مستمر عبر BLE ومخطط ECG حي وتتبع النوم وشارات ثلاثية الأبعاد على بنية TelemetryBloc.';
+      'يمكن للمستخدمين متابعة تخطيط القلب المباشر ومراجعة مراحل النوم المسجّلة بخاتمهم الذكي.';
 
   @override
   String get raqibPreviewHeader => 'بنية الأمان والقياس اللحظي';
+
+  @override
+  String get commandPaletteTitle => 'انتقال سريع';
+
+  @override
+  String get commandPaletteHint =>
+      'ابحث عن الأقسام أو دراسات الحالة أو الإجراءات...';
+
+  @override
+  String get commandPaletteTrigger => 'بحث';
+
+  @override
+  String get commandPaletteEmpty => 'لا توجد عناصر مطابقة.';
+
+  @override
+  String get commandPaletteShortcut => 'لوحة الأوامر والانتقال السريع';
+
+  @override
+  String get commandPaletteCategorySections => 'الأقسام';
+
+  @override
+  String get commandPaletteCategoryStudies => 'دراسات الحالة والأعمال';
+
+  @override
+  String get commandPaletteCategoryActions => 'الإجراءات';
 }

@@ -60,7 +60,8 @@ class _ProjectsPageState extends State<ProjectsPage>
               : (projects.length > 1 ? loc.workSwipe : null),
           isDesktop: isDesktop,
         ),
-        const SizedBox(height: AppSpacing.sectionContent),
+        SizedBox(
+            height: isDesktop ? AppSpacing.sectionContent : AppSpacing.smd),
         LayoutBuilder(
           builder: (context, constraints) {
             final useGallery = isDesktop &&
@@ -80,26 +81,39 @@ class _ProjectsPageState extends State<ProjectsPage>
               key: const Key('projects_list'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                WorkSectionBand(label: loc.workBandClientEyebrow),
                 for (int i = 0; i < total; i++) ...[
                   if (i > 0)
                     SizedBox(
                       height:
                           i == projects.length ? AppSpacing.xl : AppSpacing.lg,
                     ),
-                  if (i == projects.length)
-                    WorkSectionBand(label: loc.workBandIndependentEyebrow),
+                  if (isDesktop && (i == 0 || i == projects.length))
+                    WorkSectionBand(
+                        label: i == 0
+                            ? loc.workBandClientEyebrow
+                            : loc.workBandIndependentEyebrow),
                   if (!isDesktop) ...[
-                    Text(
-                      loc.workPosition(i + 1, total),
-                      style: TextStyle(
-                        color: context.accentText,
-                        fontSize: AppTypography.label,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [
-                          FontFeature.tabularFigures(),
-                        ],
-                      ),
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        if (i == 0 || i == projects.length)
+                          WorkBandLabel(
+                              label: i == 0
+                                  ? loc.workBandClientEyebrow
+                                  : loc.workBandIndependentEyebrow),
+                        Text(
+                          loc.workPosition(i + 1, total),
+                          style: TextStyle(
+                            color: context.accentText,
+                            fontSize: AppTypography.caption,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: AppSpacing.xs + 2),
                     ClipRRect(
@@ -123,7 +137,8 @@ class _ProjectsPageState extends State<ProjectsPage>
                       project: projects[i],
                       index: i,
                       scheme: scheme,
-                      isDesktop: isDesktop,
+                      // The single column always exposes the product switcher.
+                      isDesktop: false,
                     ),
                 ],
               ],

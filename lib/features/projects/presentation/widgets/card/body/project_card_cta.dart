@@ -37,6 +37,7 @@ class ReadCaseStudyCta extends StatefulWidget {
 class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
   bool _isPressed = false;
   bool _selfHovered = false;
+  bool _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +91,10 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
             onTapUp: (_) => setState(() => _isPressed = false),
             onTapCancel: () => setState(() => _isPressed = false),
             onTap: widget.onTap,
-            onFocusChange: widget.onFocusChange,
+            onFocusChange: (value) {
+              setState(() => _focused = value);
+              widget.onFocusChange?.call(value);
+            },
             borderRadius: BorderRadius.circular(AppRadius.control),
             child: AnimatedScale(
               scale: !reduceMotion && _isPressed ? 0.97 : 1.0,
@@ -111,12 +115,15 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
                   gradient: gradient,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(
-                    color: filled
-                        ? (widget.isDark
-                            ? Colors.white
-                                .withValues(alpha: hovered ? 0.34 : 0.22)
-                            : Colors.black.withValues(alpha: 0.12))
-                        : goldText.withValues(alpha: 0.28),
+                    width: 2,
+                    color: _focused
+                        ? widget.scheme.onSurface
+                        : filled
+                            ? (widget.isDark
+                                ? Colors.white
+                                    .withValues(alpha: hovered ? 0.34 : 0.22)
+                                : Colors.black.withValues(alpha: 0.12))
+                            : goldText.withValues(alpha: 0.28),
                   ),
                   boxShadow: filled && hovered
                       ? [
@@ -137,8 +144,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
                       Flexible(
                         child: Text(
                           AppLocalizations.of(context)!.uiReadCaseStudy,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             color: fg,
                             fontSize: AppTypography.body,

@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/analytics_service_stub.dart'
+    if (dart.library.js_interop) 'package:profile/core/services/analytics_service_web.dart'
+    show watchConsentInset;
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
@@ -81,16 +84,22 @@ class CaseStudyScaffold extends StatefulWidget {
 class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
   late final ScrollController _scrollController;
   late final CaseStudyChapterKeys _keys;
+  final _consentInset = ValueNotifier<double>(0);
+  late final VoidCallback _stopConsentListener;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
     _keys = CaseStudyChapterKeys();
+    _stopConsentListener =
+        watchConsentInset((height) => _consentInset.value = height);
   }
 
   @override
   void dispose() {
+    _stopConsentListener();
+    _consentInset.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -112,10 +121,14 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): _handleBack,
       },
-      child: Focus(
+      child: FocusScope(
         autofocus: true,
         child: Scaffold(
           backgroundColor: Colors.transparent,
+          bottomNavigationBar: ValueListenableBuilder<double>(
+            valueListenable: _consentInset,
+            builder: (context, height, _) => SizedBox(height: height),
+          ),
           body: PageBackground(
             child: CaseStudyReadingCompanion(
               scrollController: _scrollController,
@@ -151,6 +164,8 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                     ),
                     title: Text(
                       widget.appBarTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: AppTypography.body,
                         fontWeight: FontWeight.w700,
@@ -166,9 +181,7 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                     ],
                   ),
                   SliverPadding(
-                    // Bottom clears the floating reading dock (≈44px pill, 16–24px
-                    // off the edge) so the closing "Back to portfolio" CTA isn't
-                    // tucked under it.
+                    // Leave the final project links clear of the reading dock.
                     padding: EdgeInsets.fromLTRB(
                       hPad,
                       AppSpacing.xl,

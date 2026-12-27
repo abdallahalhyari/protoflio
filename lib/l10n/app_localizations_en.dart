@@ -725,6 +725,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutRecommendationSource => 'LinkedIn recommendation';
 
   @override
+  String get studyRingIntro =>
+      'NatRing connects a smart ring to a phone so people can follow live heart readings and review their sleep.';
+
+  @override
+  String get studyRingResult =>
+      'Users could see a live 30-second ECG and review sleep stages in the same app.';
+
+  @override
+  String get studyRingChallenge =>
+      'Saving every reading separately could interrupt the live waveform.';
+
+  @override
+  String get studyRingBuilt =>
+      'I separated the live display from storage and batched encrypted writes every two seconds.';
+
+  @override
+  String get studyRingSystem =>
+      'TelemetryBloc handles the BLE stream. A single writer saves readings to SQLCipher.';
+
+  @override
   String get studyNatIntro =>
       'Three apps for Jordan’s largest health insurance administrator handle NFC claims, smart-ring readings and compliance.';
 
@@ -1176,19 +1196,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyRaqibIntro =>
-      'I built an Android family safety and parental control app for live child tracking, boundary alerts, SOS help requests and real-time family communication.';
+      'I built RaqibJo for my graduation project so families could share locations and request help in one Android app.';
 
   @override
   String get studyRaqibChallenge =>
-      'Child devices needed continuous foreground location updates without losing connection to guardians when safety boundaries are crossed or help is triggered.';
+      'Location updates and emergency alerts had to keep working when the phone screen was off.';
 
   @override
   String get studyRaqibBuilt =>
-      'I engineered a foreground location service, safety-radius map monitor, one-tap SOS notification pipeline, group chat and WebRTC video calling.';
+      'I combined a location service with a safety map, one-tap SOS, chat and video calls.';
 
   @override
   String get studyRaqibResult =>
-      'Delivered an end-to-end Android capstone uniting real-time Firebase state sync, perimeter alerts and emergency messaging across parent and child devices.';
+      'Parents could see a child’s location, receive boundary alerts and respond to an SOS.';
 
   @override
   String get studyRaqibOutcome1 =>
@@ -1219,8 +1239,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'BLE biometric telemetry, continuous ECG waveforms, sleep hypnograms and 3D badges on unified TelemetryBloc pipelines.';
+      'Users could follow continuous ECG waveforms and review sleep stages from their smart ring.';
 
   @override
   String get raqibPreviewHeader => 'Safety architecture & telemetry';
+
+  @override
+  String get commandPaletteTitle => 'Quick jump';
+
+  @override
+  String get commandPaletteHint =>
+      'Search sections, case studies, or actions...';
+
+  @override
+  String get commandPaletteTrigger => 'Search';
+
+  @override
+  String get commandPaletteEmpty => 'No matching items found.';
+
+  @override
+  String get commandPaletteShortcut => 'Quick jump & command palette';
+
+  @override
+  String get commandPaletteCategorySections => 'Sections';
+
+  @override
+  String get commandPaletteCategoryStudies => 'Case studies & work';
+
+  @override
+  String get commandPaletteCategoryActions => 'Actions';
 }

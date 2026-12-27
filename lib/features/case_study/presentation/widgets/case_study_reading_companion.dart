@@ -96,7 +96,7 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
     String? activeId;
     String? lastUnbuilt;
     var sawBuilt = false;
-    final threshold = MediaQuery.sizeOf(context).height * 0.45;
+    final threshold = widget.scrollController.position.viewportDimension * 0.45;
     for (final chapter in widget.chapters) {
       final box = chapter.key.currentContext?.findRenderObject();
       if (box is RenderBox && box.attached && box.hasSize) {
@@ -123,6 +123,8 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
   }
 
   void _scrollToChapter(CaseStudyChapter chapter) {
+    final current = widget.chapters
+        .indexWhere((item) => item.id == _bloc.state.activeChapterId);
     _bloc.add(CaseStudyChapterJumpRequested(chapter.id));
     SoundService.instance.playClick();
     Analytics.event('case_study_chapter_click',
@@ -130,7 +132,8 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
     revealCaseStudySection(
       widget.scrollController,
       chapter.key,
-      reduceMotion: MediaQuery.disableAnimationsOf(context),
+      forward: widget.chapters.indexOf(chapter) >= current,
+      reduceMotion: AppMedia.reduceMotion(context),
     );
   }
 
@@ -153,15 +156,15 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
 
-    // Progress changes every scroll frame; only what shows it (the top bar
-    // and the dock's percent pill) follows it. The dock and its chapter
-    // chips rebuild when it shows or hides, or the chapter changes.
+    // Only the progress bar needs to rebuild on each scroll frame.
     return BlocProvider.value(
       value: _bloc,
-      child: NotificationListener<ScrollNotification>(
+      child: NotificationListener<ScrollMetricsNotification>(
         onNotification: (notification) {
-          if (notification is ScrollUpdateNotification ||
-              notification is OverscrollNotification) {
+          // Disclosures and viewport changes can alter the article length
+          // while the scroll offset stays fixed.
+          if (notification.depth == 0 &&
+              notification.metrics.axis == Axis.vertical) {
             _onScroll();
           }
           return false;
@@ -179,7 +182,9 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
                 child: IgnorePointer(
                   child: AnimatedOpacity(
                     opacity: showDock ? 1 : 0,
-                    duration: AppMotion.sm,
+                    duration: AppMedia.reduceMotion(context)
+                        ? Duration.zero
+                        : AppMotion.sm,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -218,7 +223,6 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
                 activeChapterId: state.activeChapterId,
                 onChapterTap: _scrollToChapter,
                 onBackToTop: _scrollToTop,
-                isDark: isDark,
               ),
             ),
           ],

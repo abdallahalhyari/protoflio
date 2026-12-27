@@ -14,6 +14,8 @@ class CardHeroImage extends StatelessWidget {
     required this.isDark,
     required this.caseStudySlug,
     this.showNatRing = false,
+    this.index,
+    this.active = false,
     this.onToggleNatRing,
   });
 
@@ -23,6 +25,8 @@ class CardHeroImage extends StatelessWidget {
   final bool isDark;
   final String? caseStudySlug;
   final bool showNatRing;
+  final int? index;
+  final bool active;
   final ValueChanged<bool>? onToggleNatRing;
 
   @override
@@ -33,50 +37,83 @@ class CardHeroImage extends StatelessWidget {
     final reduce = AppMedia.reduceMotion(context);
 
     return SizedBox(
-      height: isDesktop ? 190 : 156,
+      height: isDesktop
+          ? 204
+          : (MediaQuery.sizeOf(context).width * .41).clamp(136.0, 234.0),
       width: double.infinity,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Hero(
-            tag: heroTag,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                RetryingAssetImage(
-                  project.heroImagePath!,
-                  fit: BoxFit.cover,
-                  cacheWidth: 800,
-                  filterQuality: FilterQuality.high,
-                  gaplessPlayback: true,
-                  // The card names the project in text below; the hero art
-                  // is decorative branding, so keep it off the a11y tree.
-                  excludeFromSemantics: true,
-                ),
-                if (isNatHealth && onToggleNatRing != null)
-                  AnimatedOpacity(
-                    key: const Key('mobile_nathealth_natring_hero_layer'),
-                    opacity: showNatRing ? 1.0 : 0.0,
-                    duration: reduce ? Duration.zero : AppMotion.chipHover,
-                    curve: AppMotion.easeOutSnappy,
-                    child: const RetryingAssetImage(
-                      'assets/images/projects/natring.webp',
-                      fit: BoxFit.cover,
-                      cacheWidth: 800,
-                      filterQuality: FilterQuality.high,
-                      gaplessPlayback: true,
-                      excludeFromSemantics: true,
-                    ),
+          ClipRect(
+              child: AnimatedScale(
+            scale: !reduce && active ? 1.025 : 1,
+            duration: reduce ? Duration.zero : AppMotion.sm,
+            curve: AppMotion.easeOutSnappy,
+            child: Hero(
+              tag: heroTag,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  RetryingAssetImage(
+                    project.heroImagePath!,
+                    fit: BoxFit.cover,
+                    cacheWidth: 800,
+                    filterQuality: FilterQuality.high,
+                    gaplessPlayback: true,
+                    // The card names the project in text below; the hero art
+                    // is decorative branding, so keep it off the a11y tree.
+                    excludeFromSemantics: true,
                   ),
-              ],
+                  if (isNatHealth && onToggleNatRing != null)
+                    AnimatedOpacity(
+                      key: Key(isDesktop
+                          ? 'nathealth_natring_hero_layer'
+                          : 'mobile_nathealth_natring_hero_layer'),
+                      opacity: showNatRing ? 1.0 : 0.0,
+                      duration: reduce ? Duration.zero : AppMotion.chipHover,
+                      curve: AppMotion.easeOutSnappy,
+                      child: const RetryingAssetImage(
+                        'assets/images/projects/natring.webp',
+                        fit: BoxFit.cover,
+                        cacheWidth: 800,
+                        filterQuality: FilterQuality.high,
+                        gaplessPlayback: true,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
+          )),
+          if (index case final number?)
+            PositionedDirectional(
+              start: AppSpacing.md,
+              top: AppSpacing.md,
+              child: ExcludeSemantics(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.darkNight.withValues(alpha: .78),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                    child: Text((number + 1).toString().padLeft(2, '0'),
+                        style: const TextStyle(
+                          color: AppColors.goldSoft,
+                          fontSize: AppTypography.caption,
+                          fontFamily: AppTypography.monoFont,
+                        )),
+                  ),
+                ),
+              ),
+            ),
           if (isDark)
             Positioned(
               left: 0,
               right: 0,
               bottom: 0,
-              height: 52,
+              height: 32,
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -119,12 +156,15 @@ class CardHeroImage extends StatelessWidget {
             ),
           if (isNatHealth && onToggleNatRing != null)
             PositionedDirectional(
-              start: AppSpacing.sm + 2,
+              start: AppSpacing.smd,
+              end: AppSpacing.smd,
               bottom: AppSpacing.sm,
-              child: NatHealthHeroSwitcher(
-                showNatRing: showNatRing,
-                onChanged: onToggleNatRing!,
-              ),
+              child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: NatHealthHeroSwitcher(
+                    showNatRing: showNatRing,
+                    onChanged: onToggleNatRing!,
+                  )),
             ),
         ],
       ),

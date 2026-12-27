@@ -22,14 +22,14 @@ class WorkTechSpecStrip extends StatelessWidget {
 
     final textStyle = TextStyle(
       fontFamily: AppTypography.monoFont,
-      fontSize: AppTypography.label,
+      fontSize: AppTypography.caption,
       fontWeight: FontWeight.w500,
       color: context.mutedText,
       height: 1.5,
     );
 
     return Wrap(
-      spacing: 14,
+      spacing: AppSpacing.md,
       runSpacing: 6,
       children: [
         for (final tag in visible)

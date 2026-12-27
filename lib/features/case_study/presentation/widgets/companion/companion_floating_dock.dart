@@ -15,7 +15,6 @@ class CompanionFloatingChapterDock extends StatefulWidget {
     required this.activeChapterId,
     required this.onChapterTap,
     required this.onBackToTop,
-    required this.isDark,
   });
 
   final bool visible;
@@ -23,7 +22,6 @@ class CompanionFloatingChapterDock extends StatefulWidget {
   final String? activeChapterId;
   final ValueChanged<CaseStudyChapter> onChapterTap;
   final VoidCallback onBackToTop;
-  final bool isDark;
 
   @override
   State<CompanionFloatingChapterDock> createState() =>
@@ -70,7 +68,7 @@ class _CompanionFloatingChapterDockState
     final reduce = AppMedia.reduceMotion(context);
 
     return Positioned(
-      bottom: isCompact ? 16 : 24,
+      bottom: (isCompact ? 10 : 16) + MediaQuery.paddingOf(context).bottom,
       left: 12,
       right: 12,
       child: Center(
@@ -84,62 +82,65 @@ class _CompanionFloatingChapterDockState
               opacity: widget.visible ? 1.0 : 0.0,
               duration: reduce ? AppMotion.reducedFade : AppMotion.snap,
               curve: AppMotion.easeOutSnappy,
-              child: IgnorePointer(
-                ignoring: !widget.visible,
-                child: Container(
-                  key: const Key('case_study_chapter_dock'),
-                  constraints:
-                      BoxConstraints(maxWidth: math.max(0.0, screenWidth - 24)),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    boxShadow: context.dockShadows,
-                  ),
-                  child: ConditionalBlur(
-                    sigma: 20,
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.dockSurface,
-                        borderRadius: BorderRadius.circular(AppRadius.control),
-                        border: Border.all(
-                          color: context.dockBorder,
+              child: ExcludeFocus(
+                excluding: !widget.visible,
+                child: IgnorePointer(
+                  ignoring: !widget.visible,
+                  child: Container(
+                    key: const Key('case_study_chapter_dock'),
+                    constraints: BoxConstraints(
+                        maxWidth: math.max(0.0, screenWidth - 24)),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      boxShadow: context.dockShadows,
+                    ),
+                    child: ConditionalBlur(
+                      sigma: 20,
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 4,
                         ),
-                      ),
-                      child: Row(
-                        mainAxisSize:
-                            isCompact ? MainAxisSize.max : MainAxisSize.min,
-                        children: [
-                          if (isCompact)
-                            Expanded(
-                              child: EdgeFadeScroller(
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: _buildChapters(isCompact: true),
-                                ),
-                              ),
-                            )
-                          else
-                            Flexible(
-                              child: EdgeFadeScroller(
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: _buildChapters(isCompact: false),
-                                ),
-                              ),
-                            ),
-                          const SizedBox(width: 8),
-                          CompanionDockDivider(isDark: widget.isDark),
-                          const SizedBox(width: 8),
-                          CompanionBackToTopPill(
-                            onTap: widget.onBackToTop,
-                            isDark: widget.isDark,
-                            isCompact: isCompact,
+                        decoration: BoxDecoration(
+                          color: context.dockSurface,
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control),
+                          border: Border.all(
+                            color: context.dockBorder,
                           ),
-                        ],
+                        ),
+                        child: Row(
+                          mainAxisSize:
+                              isCompact ? MainAxisSize.max : MainAxisSize.min,
+                          children: [
+                            if (isCompact)
+                              Expanded(
+                                child: EdgeFadeScroller(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: _buildChapters(isCompact: true),
+                                  ),
+                                ),
+                              )
+                            else
+                              Flexible(
+                                child: EdgeFadeScroller(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: _buildChapters(isCompact: false),
+                                  ),
+                                ),
+                              ),
+                            SizedBox(width: isCompact ? 4 : 8),
+                            const CompanionDockDivider(),
+                            SizedBox(width: isCompact ? 4 : 8),
+                            CompanionBackToTopPill(
+                              onTap: widget.onBackToTop,
+                              isCompact: isCompact,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -156,14 +157,13 @@ class _CompanionFloatingChapterDockState
     final list = <Widget>[];
     for (int i = 0; i < widget.chapters.length; i++) {
       final ch = widget.chapters[i];
-      if (i > 0) list.add(const SizedBox(width: 4));
+      if (i > 0) list.add(SizedBox(width: isCompact ? 2 : 4));
       list.add(KeyedSubtree(
         key: _keyFor(ch.id),
         child: CompanionChapterPill(
           chapter: ch,
           isActive: ch.id == widget.activeChapterId,
           isCompact: isCompact,
-          isDark: widget.isDark,
           onTap: () => widget.onChapterTap(ch),
         ),
       ));

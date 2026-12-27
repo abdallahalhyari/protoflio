@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
@@ -34,11 +36,26 @@ bool _outcomesOnScreen(WidgetTester tester) {
 }
 
 void main() {
+  // The default square test glyphs double the width of long editorial
+  // headings. Measure the first screen with the two bundled typefaces.
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    for (final (family, file) in [
+      ('ReadexPro', 'ReadexPro.ttf'),
+      ('InstrumentSerif', 'InstrumentSerif-Regular.ttf'),
+    ]) {
+      final loader = FontLoader(family)
+        ..addFont(rootBundle.load('fonts/$file'));
+      await loader.load();
+    }
+  });
+
   const studies = {
     'nathealth': NatHealthCaseStudy(),
     'eskadenia': EskadeniaCaseStudy(),
     'solutions': SolutionsCaseStudy(),
     'fais': FaisCaseStudy(),
+    'raqibjo': RaqibJoCaseStudy(),
   };
 
   for (final entry in studies.entries) {
@@ -47,6 +64,9 @@ void main() {
       await _open(tester, entry.value, const Size(1280, 800));
       final glance = find.byKey(const Key('case_study_at_a_glance'));
       expect(glance, findsOneWidget);
+      final art = tester.getRect(find.byKey(const Key('study_artwork')));
+      expect(art.width, lessThan(tester.getRect(glance).width * 0.55));
+      expect(art.bottom, lessThan(tester.getRect(glance).top));
       expect(find.text('Challenge'), findsOneWidget);
       expect(find.text('What I built'), findsOneWidget);
       expect(find.text('Result'), findsOneWidget);
@@ -58,11 +78,15 @@ void main() {
     testWidgets('${entry.key}: result leads on a phone', (tester) async {
       await _open(tester, entry.value, const Size(390, 844));
       final result = tester.getRect(find.text('Result'));
-      expect(result.bottom, lessThan(844));
+      final jump =
+          tester.getRect(find.byKey(const Key('case_study_glance_outcomes')));
+      expect(jump.top, greaterThan(result.bottom));
+      expect(jump.bottom, lessThan(tester.getRect(find.text('Challenge')).top));
+      expect(jump.bottom, lessThan(844));
       expect(
           result.bottom, lessThan(tester.getRect(find.text('Challenge')).top));
       expect(tester.getRect(find.text('What I built')).bottom,
-          lessThan(tester.getRect(find.text('Flutter').first).top));
+          lessThan(tester.getRect(find.text('Core stack')).top));
     });
   }
 

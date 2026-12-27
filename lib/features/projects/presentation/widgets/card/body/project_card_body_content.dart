@@ -22,7 +22,7 @@ class CardBodyContent extends StatelessWidget {
     required this.isDesktop,
     required this.isHovered,
     required this.isDark,
-    required this.pinFoot,
+    required this.isGallery,
     this.showNatRing = false,
     required this.onOpenStudy,
   });
@@ -34,9 +34,7 @@ class CardBodyContent extends StatelessWidget {
   final bool isDark;
   final bool showNatRing;
 
-  /// Push the "Read case study" row to the bottom of a card that has been
-  /// stretched to a grid row's height.
-  final bool pinFoot;
+  final bool isGallery;
   final VoidCallback onOpenStudy;
 
   @override
@@ -57,8 +55,11 @@ class CardBodyContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(project.company,
+            textDirection: TextDirection.ltr,
             style: TextStyle(
-                color: context.mutedText, fontSize: AppTypography.body)),
+                color: context.sequenceLine,
+                fontWeight: FontWeight.w600,
+                fontSize: AppTypography.body)),
         const SizedBox(height: AppSpacing.xs),
         AnimatedDefaultTextStyle(
           duration:
@@ -70,12 +71,12 @@ class CardBodyContent extends StatelessWidget {
                     ? scheme.primary
                     : AppColors.toAccessibleLightText(scheme.primary))
                 : (context.onSurface),
-            fontSize: isDesktop ? (rtl ? 24 : 30) : (rtl ? 22 : 28),
+            fontSize: isDesktop ? (rtl ? 24 : 34) : (rtl ? 22 : 30),
             fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
             letterSpacing: 0,
             height: rtl ? 1.22 : 1.14,
           ),
-          child: Text(name),
+          child: Semantics(header: true, child: Text(name)),
         ),
         if (outcome != null) ...[
           const SizedBox(height: 10),
@@ -93,62 +94,65 @@ class CardBodyContent extends StatelessWidget {
           Text(ltrContent(context, localizedProjectTagline(loc, project)),
               style: TextStyle(color: context.mutedText, height: 1.5)),
         ],
-        if (!isDesktop)
-          DetailDisclosure(
-            label: loc.workImplementation,
-            children: [ProjectImplementation(project: project)],
-          ),
       ],
     );
 
+    final preview = !isDesktop || isGallery;
     final Widget content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: pinFoot ? MainAxisSize.max : MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
         titleBlock,
-        if (pinFoot) const Spacer(),
-        const SizedBox(height: AppSpacing.sm),
-        Flex(
-          direction: !isDesktop &&
-                  (MediaQuery.sizeOf(context).width < 380 ||
-                      MediaQuery.textScalerOf(context).scale(14) > 16)
-              ? Axis.vertical
-              : Axis.horizontal,
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
           children: [
-            Flexible(
-              child: ReadCaseStudyCta(
-                projectName: name,
-                scheme: scheme,
-                isHovered: isHovered,
-                isDesktop: isDesktop,
-                isDark: isDark,
-                solid: true,
-                onTap: onOpenStudy,
-              ),
+            ReadCaseStudyCta(
+              projectName: name,
+              scheme: scheme,
+              isHovered: isHovered,
+              isDesktop: isDesktop,
+              isDark: isDark,
+              solid: true,
+              onTap: onOpenStudy,
             ),
             if (project.url != null ||
                 project.linkedinUrl != null ||
-                caseStudySlug != null) ...[
-              const SizedBox(width: AppSpacing.sm, height: AppSpacing.sm),
+                caseStudySlug != null)
               CompanyQuickLinks(
                 project: project,
                 scheme: scheme,
                 caseStudySlug: caseStudySlug,
               ),
-            ],
           ],
         ),
+        if (preview) ...[
+          const SizedBox(height: AppSpacing.smd),
+          Divider(height: 1, color: context.divider),
+          DetailDisclosure(
+            key: ValueKey((project.company, showNatRing)),
+            label: loc.workImplementation,
+            children: [
+              ProjectImplementation(
+                project: project,
+                inline: isGallery,
+                showNatRing: showNatRing,
+              ),
+            ],
+          ),
+        ],
       ],
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.sm,
-        AppSpacing.md,
-        AppSpacing.md,
+      padding: EdgeInsets.fromLTRB(
+        isDesktop ? AppSpacing.lg : AppSpacing.md,
+        AppSpacing.smd,
+        isDesktop ? AppSpacing.lg : AppSpacing.md,
+        preview ? AppSpacing.xs : AppSpacing.md,
       ),
       child: content,
     );
@@ -160,17 +164,26 @@ class ProjectImplementation extends StatelessWidget {
     super.key,
     required this.project,
     this.inline = false,
+    this.showNatRing = false,
     this.collapseTechnicalDetails = false,
   });
 
   final Project project;
   final bool inline;
+  final bool showNatRing;
   final bool collapseTechnicalDetails;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final copy = localizedProjectCase(loc, project);
+    final copy = showNatRing
+        ? (
+            problem: loc.studyRingChallenge,
+            role: loc.studyRingBuilt,
+            system: loc.studyRingSystem
+          )
+        : localizedProjectCase(loc, project);
+    final stack = showNatRing ? natRingStack : project.stack;
     final details = <Widget>[
       if (copy != null)
         LabeledLine(
@@ -178,13 +191,13 @@ class ProjectImplementation extends StatelessWidget {
           text: copy.system,
           inline: inline,
         ),
-      if (project.stack.isNotEmpty) ...[
+      if (stack.isNotEmpty) ...[
         const SizedBox(height: AppSpacing.xs),
         Wrap(
           spacing: 6,
           runSpacing: 6,
           children: [
-            for (final tag in project.stack) CardTechTagChip(tag: tag),
+            for (final tag in stack) CardTechTagChip(tag: tag),
           ],
         ),
       ],

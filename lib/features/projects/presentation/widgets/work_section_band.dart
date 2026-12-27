@@ -14,23 +14,12 @@ class WorkSectionBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            label.toUpperCase(),
-            style: TextStyle(
-              fontFamily: AppTypography.monoFont,
-              fontSize: AppTypography.label,
-              fontWeight: FontWeight.w700,
-              letterSpacing: rtl ? 0 : 1.0,
-              color: context.mutedText,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
+          WorkBandLabel(label: label),
           const SizedBox(height: AppSpacing.xs + 2),
           Container(
             height: 1,
@@ -44,6 +33,26 @@ class WorkSectionBand extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class WorkBandLabel extends StatelessWidget {
+  const WorkBandLabel({super.key, required this.label});
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Text(
+      label.toUpperCase(),
+      style: TextStyle(
+        fontFamily: rtl ? AppTypography.bodyFont : AppTypography.monoFont,
+        fontSize: AppTypography.caption,
+        fontWeight: FontWeight.w700,
+        letterSpacing: rtl ? 0 : 1.0,
+        color: context.mutedText,
+        fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
   }

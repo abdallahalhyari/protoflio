@@ -14,6 +14,7 @@ class DesktopKeyboardNav extends StatelessWidget {
   final VoidCallback onPrev;
   final void Function(int) onGoTo;
   final VoidCallback onShowHelp;
+  final VoidCallback? onShowCommandPalette;
 
   /// Optional edge-aware inner scroll callback. Returns `true` when the active
   /// page still had scrollable content in the requested direction and consumed
@@ -29,6 +30,7 @@ class DesktopKeyboardNav extends StatelessWidget {
     required this.onPrev,
     required this.onGoTo,
     required this.onShowHelp,
+    this.onShowCommandPalette,
     this.onTryScrollActivePage,
   });
 
@@ -37,6 +39,14 @@ class DesktopKeyboardNav extends StatelessWidget {
     final modalRoute = ModalRoute.of(context);
     if (modalRoute != null && !modalRoute.isCurrent) {
       return KeyEventResult.ignored;
+    }
+    final keys = HardwareKeyboard.instance;
+    if (event.logicalKey == LogicalKeyboardKey.keyK &&
+        (keys.isMetaPressed || keys.isControlPressed) &&
+        !keys.isAltPressed &&
+        onShowCommandPalette != null) {
+      onShowCommandPalette!();
+      return KeyEventResult.handled;
     }
     // Typing belongs to the text field: "5" in the skills search jumped to
     // Engineering, Space paged down. Modified keys stay the browser's

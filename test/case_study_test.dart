@@ -46,6 +46,9 @@ void main() {
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);
+      await tester.scrollUntilVisible(
+          find.widgetWithText(ChapterHeading, 'Outcomes'), 400,
+          scrollable: find.byType(Scrollable).first);
       expect(find.widgetWithText(ChapterHeading, 'Outcomes'), findsOneWidget);
       await tester.scrollUntilVisible(
           find.widgetWithText(ChapterHeading, 'Lessons'), 400,
@@ -225,7 +228,8 @@ void main() {
       await tester.binding.setSurfaceSize(null);
     });
 
-    testWidgets('TechnicalChapters renders step breakdowns with badges',
+    testWidgets(
+        'Technical topics open on demand and keep their state after scrolling',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(1200, 800));
       await tester
@@ -237,8 +241,87 @@ void main() {
         500,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.byType(TechnicalChapter), findsWidgets);
+      final topic = find.text('ISO-7816 APDU protocol');
+      final detail = find.text('Hardware-backed signing');
+      expect(detail, findsNothing);
+      await tester.tap(topic);
+      await tester.pumpAndSettle();
+      expect(detail, findsOneWidget);
+      expect(find.byType(TechStepEntry), findsNWidgets(3));
+      await tester.scrollUntilVisible(find.text('Back to portfolio'), 500,
+          scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(topic, -400,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      expect(detail, findsOneWidget);
+      await tester.tap(topic);
+      await tester.pumpAndSettle();
+      expect(detail, findsNothing);
       await tester.binding.setSurfaceSize(null);
+    });
+
+    testWidgets('NatRing leads with its own design and keeps the NFC details',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 5000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester
+          .pumpWidget(_wrap(const NatHealthCaseStudy(showNatRing: true)));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(
+          tester
+              .getTopLeft(find.text('NatRing BLE telemetry & TelemetryBloc'))
+              .dy,
+          lessThan(tester.getTopLeft(find.text('ISO-7816 APDU protocol')).dy));
+      expect(find.textContaining('NatRing had to draw'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Contact precedes all four related studies and excludes the current study',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 5000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_wrap(const EskadeniaCaseStudy()));
+      await tester.pumpAndSettle();
+      final contact = tester.getTopLeft(find.text('Discuss a similar project'));
+      expect(find.byKey(const ValueKey('related_eskadenia')), findsNothing);
+      for (final slug in ['nathealth', 'fais', 'solutions', 'raqibjo']) {
+        expect(tester.getTopLeft(find.byKey(ValueKey('related_$slug'))).dy,
+            greaterThan(contact.dy));
+      }
+    });
+
+    testWidgets(
+        'Technical topics work by keyboard with large text and reduced motion',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_wrap(const MediaQuery(
+        data: MediaQueryData(
+            size: Size(320, 640),
+            disableAnimations: true,
+            textScaler: TextScaler.linear(2)),
+        child: SingleChildScrollView(
+          child: TechnicalChapter(
+            title: 'Hardware',
+            steps: [
+              TechStep(
+                  layer: 'Ingestion',
+                  title: 'Live ECG',
+                  body: 'Encrypted batches')
+            ],
+          ),
+        ),
+      )));
+      expect(find.text('Live ECG'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(find.text('Live ECG'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(find.text('Live ECG'), findsNothing);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets(
@@ -287,8 +370,15 @@ void main() {
       // Tap chapter 2 jump button in companion dock
       final ch2Button = find.byKey(const Key('case_study_chapter_role'));
       expect(ch2Button, findsOneWidget);
-      await tester.tap(ch2Button);
+      expect(tester.getSize(ch2Button).height, greaterThanOrEqualTo(44));
+      Focus.of(tester.element(
+              find.descendant(of: ch2Button, matching: find.text('Role'))))
+          .requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text('My role')).dy,
+          inInclusiveRange(56, 220));
 
       // Tap back-to-top pill
       final backToTopButton = find.byKey(const Key('case_study_back_to_top'));
