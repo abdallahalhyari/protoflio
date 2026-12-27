@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -6,6 +5,7 @@ import 'package:profile/features/skills/presentation/utils/skill_category_labels
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/edge_fade_scroller.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Horizontal engineering domain filter strip (`All` + 6 categories) with
 /// tactile pill selection and automatic horizontal scroll fade on narrow screens.
@@ -77,7 +77,7 @@ class SkillsDomainFilterBar extends StatelessWidget {
   }
 }
 
-class _DomainFilterPill extends StatefulWidget {
+class _DomainFilterPill extends StatelessWidget {
   const _DomainFilterPill({
     required this.label,
     required this.icon,
@@ -93,118 +93,78 @@ class _DomainFilterPill extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_DomainFilterPill> createState() => _DomainFilterPillState();
-}
-
-class _DomainFilterPillState extends State<_DomainFilterPill> {
-  bool _hovered = false;
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
-    final active = widget.active;
 
     return Semantics(
       button: true,
       selected: active,
-      label: '${widget.label}, ${widget.count}',
+      label: '$label, $count',
       excludeSemantics: true,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (e) {
-          if (e.kind == PointerDeviceKind.mouse) {
-            setState(() => _hovered = true);
-          }
-        },
-        onExit: (_) {
-          if (_hovered) setState(() => _hovered = false);
-        },
-        child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.97 : 1.0,
-          duration: reduce
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
+      child: TactileInkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        builder: (context, hovered, _) {
+          return AnimatedContainer(
+            duration: reduce ? Duration.zero : AppMotion.snap,
+            curve: AppMotion.easeOutSnappy,
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 9,
+              vertical: 8,
+            ),
+            decoration: BoxDecoration(
+              color: active
+                  ? (isDark ? AppColors.darkCardHover : context.tonalSurface)
+                  : (hovered ? context.tonalSurface : Colors.transparent),
               borderRadius: BorderRadius.circular(AppRadius.control),
-              hoverColor: Colors.transparent,
-              onTapDown: (_) => setState(() => _pressed = true),
-              onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
-              onTap: widget.onTap,
-              child: AnimatedContainer(
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                constraints: const BoxConstraints(minHeight: 44),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: active
-                      ? (isDark
-                          ? AppColors.darkCardHover
-                          : context.tonalSurface)
-                      : (_hovered ? context.tonalSurface : Colors.transparent),
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                  border: Border.all(
-                    color: active
-                        ? context.accentText
-                            .withValues(alpha: isDark ? 0.45 : 0.36)
-                        : Colors.transparent,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      widget.icon,
-                      size: 13,
-                      color: active
-                          ? context.accentText
-                          : (_hovered
-                              ? context.onSurface
-                              : context.sequenceLine),
-                    ),
-                    const SizedBox(width: 5),
-                    Flexible(
-                      child: Text(
-                        widget.label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: AppTypography.caption,
-                          fontWeight:
-                              active ? FontWeight.w700 : FontWeight.w500,
-                          color: active
-                              ? context.onSurface
-                              : (_hovered
-                                  ? context.onSurface
-                                  : context.mutedText),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      '${widget.count}',
-                      style: TextStyle(
-                        fontFamily: AppTypography.monoFont,
-                        fontSize: AppTypography.label,
-                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                        color: active ? context.accentText : context.subtleText,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ],
-                ),
+              border: Border.all(
+                color: active
+                    ? context.accentText.withValues(alpha: isDark ? 0.45 : 0.36)
+                    : Colors.transparent,
               ),
             ),
-          ),
-        ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  size: 13,
+                  color: active
+                      ? context.accentText
+                      : (hovered ? context.onSurface : context.sequenceLine),
+                ),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: AppTypography.caption,
+                      fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                      color: active
+                          ? context.onSurface
+                          : (hovered ? context.onSurface : context.mutedText),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  '$count',
+                  style: TextStyle(
+                    fontFamily: AppTypography.monoFont,
+                    fontSize: AppTypography.label,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                    color: active ? context.accentText : context.subtleText,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

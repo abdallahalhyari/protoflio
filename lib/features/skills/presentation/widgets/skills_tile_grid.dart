@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -8,6 +7,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/utils/grid_math.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Responsive 1- or 2-column capability tile grid grouped by skill category.
 class SkillsTileGrid extends StatelessWidget {
@@ -157,7 +157,7 @@ class SkillsTileGrid extends StatelessWidget {
   }
 }
 
-class _SkillTile extends StatefulWidget {
+class _SkillTile extends StatelessWidget {
   const _SkillTile({
     required this.skill,
     required this.selected,
@@ -171,205 +171,167 @@ class _SkillTile extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_SkillTile> createState() => _SkillTileState();
-}
-
-class _SkillTileState extends State<_SkillTile> {
-  bool _hovered = false;
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    final skill = widget.skill;
-    final selected = widget.selected;
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
     final preview =
         skill.tags.isNotEmpty ? skill.tags.take(2).join(' · ') : null;
 
-    final tint =
-        selected || _hovered ? context.accentText : context.sequenceLine;
-
     return Semantics(
       button: true,
       selected: selected,
       label: skill.name,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (e) {
-          if (e.kind == PointerDeviceKind.mouse) {
-            setState(() => _hovered = true);
-          }
-        },
-        onExit: (_) {
-          if (_hovered) setState(() => _hovered = false);
-        },
-        child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.98 : 1.0,
-          duration: reduce
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: widget.onTap,
-              onTapDown: (_) => setState(() => _pressed = true),
-              onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
-              borderRadius: BorderRadius.circular(AppRadius.control),
-              hoverColor: Colors.transparent,
-              child: ExcludeSemantics(
-                child: AnimatedContainer(
-                  duration: reduce ? Duration.zero : AppMotion.snap,
-                  curve: AppMotion.easeOutSnappy,
-                  constraints: const BoxConstraints(minHeight: 62),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? context.cardGlass
-                        : (_hovered
-                            ? context.tonalSurfaceHover
-                            : context.cardGlass.withValues(
-                                alpha: isDark ? 0.55 : 0.72,
-                              )),
-                    gradient: selected && isDark
-                        ? const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.darkCardHover,
-                              AppColors.darkCard,
-                            ],
-                          )
-                        : null,
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    border: Border.all(
-                      color: selected
-                          ? context.accentText
-                              .withValues(alpha: isDark ? 0.48 : 0.38)
-                          : (_hovered
-                              ? context.glassBorderStrong
-                              : context.glassBorder),
-                      width: selected ? 1.5 : 1.0,
+      child: TactileInkWell(
+        onTap: onTap,
+        pressedScale: 0.98,
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        builder: (context, hovered, _) {
+          final tint =
+              selected || hovered ? context.accentText : context.sequenceLine;
+          return ExcludeSemantics(
+            child: AnimatedContainer(
+              duration: reduce ? Duration.zero : AppMotion.snap,
+              curve: AppMotion.easeOutSnappy,
+              constraints: const BoxConstraints(minHeight: 62),
+              decoration: BoxDecoration(
+                color: selected
+                    ? context.cardGlass
+                    : (hovered
+                        ? context.tonalSurfaceHover
+                        : context.cardGlass.withValues(
+                            alpha: isDark ? 0.55 : 0.72,
+                          )),
+                gradient: selected && isDark
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.darkCardHover,
+                          AppColors.darkCard,
+                        ],
+                      )
+                    : null,
+                borderRadius: BorderRadius.circular(AppRadius.control),
+                border: Border.all(
+                  color: selected
+                      ? context.accentText
+                          .withValues(alpha: isDark ? 0.48 : 0.38)
+                      : (hovered
+                          ? context.glassBorderStrong
+                          : context.glassBorder),
+                  width: selected ? 1.5 : 1.0,
+                ),
+                boxShadow: selected ? AppElevation.subtle(isDark) : null,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AnimatedContainer(
+                      duration: reduce ? Duration.zero : AppMotion.snap,
+                      width: 2.5,
+                      color: selected ? context.accentText : Colors.transparent,
                     ),
-                    boxShadow: selected ? AppElevation.subtle(isDark) : null,
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AnimatedContainer(
-                          duration: reduce ? Duration.zero : AppMotion.snap,
-                          width: 2.5,
-                          color: selected
-                              ? context.accentText
-                              : Colors.transparent,
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          12,
+                          10,
+                          12,
+                          10,
                         ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                              12,
-                              10,
-                              12,
-                              10,
+                        child: Row(
+                          children: [
+                            AnimatedContainer(
+                              duration: reduce ? Duration.zero : AppMotion.snap,
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: tint.withValues(
+                                  alpha: selected
+                                      ? (isDark ? 0.18 : 0.12)
+                                      : (isDark ? 0.11 : 0.08),
+                                ),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: tint.withValues(
+                                    alpha: selected
+                                        ? (isDark ? 0.45 : 0.34)
+                                        : (isDark ? 0.24 : 0.18),
+                                  ),
+                                ),
+                              ),
+                              alignment: Alignment.center,
+                              child: Icon(
+                                skill.icon,
+                                size: 16,
+                                color: tint,
+                              ),
                             ),
-                            child: Row(
-                              children: [
-                                AnimatedContainer(
-                                  duration:
-                                      reduce ? Duration.zero : AppMotion.snap,
-                                  width: 34,
-                                  height: 34,
-                                  decoration: BoxDecoration(
-                                    color: tint.withValues(
-                                      alpha: selected
-                                          ? (isDark ? 0.18 : 0.12)
-                                          : (isDark ? 0.11 : 0.08),
+                            const SizedBox(width: 11),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    skill.name,
+                                    textDirection:
+                                        textDirectionFor(context, skill.name),
+                                    textAlign:
+                                        rtlAlignedStart(context, skill.name),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: AppTypography.body,
+                                      fontWeight: selected
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
+                                      color: context.onSurface,
+                                      height: 1.3,
                                     ),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: tint.withValues(
-                                        alpha: selected
-                                            ? (isDark ? 0.45 : 0.34)
-                                            : (isDark ? 0.24 : 0.18),
+                                  ),
+                                  if (preview != null) ...[
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      preview,
+                                      textDirection:
+                                          textDirectionFor(context, preview),
+                                      textAlign:
+                                          rtlAlignedStart(context, preview),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: AppTypography.label,
+                                        color: context.mutedText,
+                                        height: 1.35,
                                       ),
                                     ),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Icon(
-                                    skill.icon,
-                                    size: 16,
-                                    color: tint,
-                                  ),
-                                ),
-                                const SizedBox(width: 11),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        skill.name,
-                                        textDirection: textDirectionFor(
-                                            context, skill.name),
-                                        textAlign: rtlAlignedStart(
-                                            context, skill.name),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: AppTypography.body,
-                                          fontWeight: selected
-                                              ? FontWeight.w700
-                                              : FontWeight.w600,
-                                          color: context.onSurface,
-                                          height: 1.3,
-                                        ),
-                                      ),
-                                      if (preview != null) ...[
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          preview,
-                                          textDirection: textDirectionFor(
-                                              context, preview),
-                                          textAlign:
-                                              rtlAlignedStart(context, preview),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: AppTypography.label,
-                                            color: context.mutedText,
-                                            height: 1.35,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                                if (widget.showTrailingArrow &&
-                                    (selected || _hovered)) ...[
-                                  const SizedBox(width: 6),
-                                  DirIcon(
-                                    Icons.chevron_right_rounded,
-                                    size: 16,
-                                    color: selected
-                                        ? context.accentText
-                                        : context.mutedText,
-                                  ),
+                                  ],
                                 ],
-                              ],
+                              ),
                             ),
-                          ),
+                            if (showTrailingArrow && (selected || hovered)) ...[
+                              const SizedBox(width: 6),
+                              DirIcon(
+                                Icons.chevron_right_rounded,
+                                size: 16,
+                                color: selected
+                                    ? context.accentText
+                                    : context.mutedText,
+                              ),
+                            ],
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

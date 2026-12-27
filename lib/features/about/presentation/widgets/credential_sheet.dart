@@ -4,11 +4,12 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/about/presentation/widgets/credential_reach_card.dart';
-import 'package:profile/features/contact/presentation/widgets/contact_dispatch_art.dart';
+import 'package:profile/features/contact/presentation/widgets/contact_portrait_plate.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Which half of the sheet to show. Phones list About and Contact as two
 /// sections, so each gets its own half instead of the whole sheet twice.

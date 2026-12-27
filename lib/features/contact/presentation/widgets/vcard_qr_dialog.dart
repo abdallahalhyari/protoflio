@@ -11,6 +11,7 @@ import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
 import 'package:profile/shared/widgets/secondary_button.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 /// Interactive Recruiter vCard Modal. Renders a high-precision scannable vCard

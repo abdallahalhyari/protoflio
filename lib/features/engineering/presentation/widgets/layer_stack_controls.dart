@@ -1,7 +1,7 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Compact segmented selector toggling between Request flow (`L1 -> LN`) and
 /// Recovery propagation (`LN -> L1`).
@@ -191,7 +191,7 @@ class LayerExpandAllButton extends StatelessWidget {
 /// Interactive single-pass signal trace trigger (`L1 -> L4` or `L4 -> L1`) in
 /// the [LayerStack] header. Keyboard-focusable with tactile press compression
 /// and zero infinite tickers.
-class LayerTraceFlowButton extends StatefulWidget {
+class LayerTraceFlowButton extends StatelessWidget {
   const LayerTraceFlowButton({
     super.key,
     required this.stepCount,
@@ -208,129 +208,96 @@ class LayerTraceFlowButton extends StatefulWidget {
   final VoidCallback onPressed;
 
   @override
-  State<LayerTraceFlowButton> createState() => _LayerTraceFlowButtonState();
-}
-
-class _LayerTraceFlowButtonState extends State<LayerTraceFlowButton> {
-  bool _hovered = false;
-  bool _focused = false;
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    final reduce = AppMedia.reduceMotion(context);
     final scheme = Theme.of(context).colorScheme;
-    final active = widget.isTracing || _hovered;
-    final startLabel = widget.reverse ? 'L${widget.stepCount}' : 'L1';
-    final endLabel = widget.reverse ? 'L1' : 'L${widget.stepCount}';
-    final semanticsLabel = widget.reverse
-        ? 'Trace recovery L${widget.stepCount} to L1'
-        : 'Trace layers L1 to L${widget.stepCount}';
+    final startLabel = reverse ? 'L$stepCount' : 'L1';
+    final endLabel = reverse ? 'L1' : 'L$stepCount';
+    final semanticsLabel = reverse
+        ? 'Trace recovery L$stepCount to L1'
+        : 'Trace layers L1 to L$stepCount';
 
     return Semantics(
       button: true,
       label: semanticsLabel,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (e) {
-          if (e.kind == PointerDeviceKind.mouse) {
-            setState(() => _hovered = true);
-          }
-        },
-        onExit: (_) {
-          if (_hovered) setState(() => _hovered = false);
-        },
-        child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.97 : 1.0,
-          duration: reduce
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: Material(
-            color: widget.line.withValues(
-              alpha: active ? (isDark ? 0.18 : 0.13) : (isDark ? 0.10 : 0.07),
-            ),
-            shape: RoundedRectangleBorder(
+      child: TactileInkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(AppRadius.smd),
+        builder: (context, hovered, focused) {
+          final active = isTracing || hovered;
+          return Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            decoration: BoxDecoration(
+              color: line.withValues(
+                alpha: active ? (isDark ? 0.18 : 0.13) : (isDark ? 0.10 : 0.07),
+              ),
               borderRadius: BorderRadius.circular(AppRadius.smd),
-              side: BorderSide(
-                color: _focused
+              border: Border.all(
+                color: focused
                     ? scheme.primary
-                    : widget.line.withValues(
+                    : line.withValues(
                         alpha: active
                             ? (isDark ? 0.55 : 0.42)
                             : (isDark ? 0.28 : 0.22),
                       ),
-                width: _focused ? 1.5 : 1.0,
+                width: focused ? 1.5 : 1.0,
               ),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: widget.onPressed,
-              onFocusChange: (f) => setState(() => _focused = f),
-              onTapDown: (_) => setState(() => _pressed = true),
-              onTapUp: (_) => setState(() => _pressed = false),
-              onTapCancel: () => setState(() => _pressed = false),
-              hoverColor: Colors.transparent,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 40),
-                child: ExcludeSemantics(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm + 2,
-                      vertical: AppSpacing.xs + 2,
+            child: ExcludeSemantics(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm + 2,
+                  vertical: AppSpacing.xs + 2,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  textDirection: TextDirection.ltr,
+                  children: [
+                    Icon(
+                      isTracing
+                          ? (reverse
+                              ? Icons.north_rounded
+                              : Icons.south_rounded)
+                          : Icons.play_arrow_rounded,
+                      size: 13,
+                      color: line,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      textDirection: TextDirection.ltr,
-                      children: [
-                        Icon(
-                          widget.isTracing
-                              ? (widget.reverse
-                                  ? Icons.north_rounded
-                                  : Icons.south_rounded)
-                              : Icons.play_arrow_rounded,
-                          size: 13,
-                          color: widget.line,
-                        ),
-                        const SizedBox(width: AppSpacing.xs),
-                        Text(
-                          startLabel,
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w700,
-                            color: widget.line,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          child: Icon(
-                            Icons.arrow_forward_rounded,
-                            size: 11,
-                            color: widget.line,
-                            textDirection: TextDirection.ltr,
-                          ),
-                        ),
-                        Text(
-                          endLabel,
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w700,
-                            color: widget.line,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ],
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(
+                      startLabel,
+                      style: TextStyle(
+                        fontFamily: AppTypography.monoFont,
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w700,
+                        color: line,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 11,
+                        color: line,
+                        textDirection: TextDirection.ltr,
+                      ),
+                    ),
+                    Text(
+                      endLabel,
+                      style: TextStyle(
+                        fontFamily: AppTypography.monoFont,
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w700,
+                        color: line,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

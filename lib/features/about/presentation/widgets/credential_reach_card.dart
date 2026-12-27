@@ -16,6 +16,7 @@ import 'package:profile/shared/utils/mailto.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 Color _tapGold(BuildContext context) =>
     context.isDarkMode ? AppColors.goldSoft : AppColors.goldDeep;
