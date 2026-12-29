@@ -45,6 +45,12 @@ const _allTargets = <CaseStudyProofTarget>[
   ),
 ];
 
+const _raqibJoTarget = CaseStudyProofTarget(
+  slug: 'raqibjo',
+  company: 'RaqibJo',
+  shortLabel: 'RaqibJo',
+);
+
 /// Resolves matching production case studies from a free-text employer or
 /// proof string (e.g. `"NatHealth, ESKADENIA Software"` or `"All four employers"`).
 List<CaseStudyProofTarget> resolveCaseStudyProofs(String source) {
@@ -60,6 +66,7 @@ List<CaseStudyProofTarget> resolveCaseStudyProofs(String source) {
       RegExp(r'\bfu?ais\b').hasMatch(lower)) {
     matches.add(_allTargets[3]);
   }
+  if (lower.contains('raqibjo')) matches.add(_raqibJoTarget);
   return matches;
 }
 

@@ -435,7 +435,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(tester.takeException(), isNull);
-      expect(find.text(project.name), findsOneWidget);
+      expect(find.text(AppLocalizations.of(rootCtx)!.projectNameNatHealth),
+          findsOneWidget);
     });
   });
 

@@ -19,13 +19,13 @@ class SolutionsCaseStudy extends StatelessWidget {
     return CaseStudyScaffold(
       slug: 'solutions',
       appBarTitle: l10n.studyCaseStudy('Solutions Now'),
-      shareTitle: 'Loyalty Rewards & Ephemeral Social Media Apps',
+      shareTitle: l10n.projectNameSolutions,
       sliversBuilder: (context, keys, isDesktop) {
         return [
           CaseStudyMasthead(
             chapter: '03',
             rolePeriod: '${l10n.studyRoleMobileDev}, 2021–2022',
-            title: 'Loyalty Rewards & Ephemeral Social Media Apps',
+            title: l10n.projectNameSolutions,
             slug: 'solutions',
             heroImagePath: 'assets/images/projects/solutions.webp',
             intro: l10n.studySolIntro,
@@ -35,6 +35,7 @@ class SolutionsCaseStudy extends StatelessWidget {
               built: l10n.studySolBuilt,
               result: l10n.studySolResult,
               outcomesKey: keys.outcomesKey,
+              demoLabel: l10n.studyPhotoDemo,
               demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
@@ -206,10 +207,9 @@ class SolutionsCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.lessonsKey,
             title: l10n.studyLessons,
-            child: const Prose(
-              'A fast camera preview means little if saving a photo freezes the screen. '
-              'Moving image processing off the main thread kept the next interaction '
-              'responsive.',
+            child: Prose(
+              l10n.studySolLesson,
+              localized: true,
               emphasis: true,
             ),
           ),

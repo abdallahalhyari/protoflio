@@ -19,13 +19,13 @@ class EskadeniaCaseStudy extends StatelessWidget {
     return CaseStudyScaffold(
       slug: 'eskadenia',
       appBarTitle: l10n.studyCaseStudy('ESKADENIA'),
-      shareTitle: 'E-Learning & Healthcare Enterprise Suite',
+      shareTitle: l10n.projectNameEskadenia,
       sliversBuilder: (context, keys, isDesktop) {
         return [
           CaseStudyMasthead(
             chapter: '02',
             rolePeriod: '${l10n.studyRoleFlutterDev}, 2022–2024',
-            title: 'E-Learning & Healthcare Enterprise Suite',
+            title: l10n.projectNameEskadenia,
             slug: 'eskadenia',
             heroImagePath: 'assets/images/projects/eskadenia.webp',
             intro: l10n.studyEskIntro,
@@ -35,6 +35,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
               built: l10n.studyEskBuilt,
               result: l10n.studyEskResult,
               outcomesKey: keys.outcomesKey,
+              demoLabel: l10n.studyRecordDemo,
               demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
@@ -206,10 +207,9 @@ class EskadeniaCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.lessonsKey,
             title: l10n.studyLessons,
-            child: const Prose(
-              'When a hospital runs on your software, the release plan is part of the '
-              'design. Moving one module at a time let us check performance and catch '
-              'regressions while staff kept working.',
+            child: Prose(
+              l10n.studyEskLesson,
+              localized: true,
               emphasis: true,
             ),
           ),

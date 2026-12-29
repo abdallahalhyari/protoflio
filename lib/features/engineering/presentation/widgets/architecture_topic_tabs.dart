@@ -68,7 +68,7 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
   @override
   void didUpdateWidget(ArchitectureTopicTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.horizontalStrip &&
+    if ((widget.horizontalStrip || widget.vertical) &&
         widget.selectedIndex != oldWidget.selectedIndex) {
       final instant = HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -78,6 +78,9 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
         Scrollable.ensureVisible(
           ctx,
           alignment: 0.35,
+          alignmentPolicy: widget.vertical
+              ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
+              : ScrollPositionAlignmentPolicy.explicit,
           duration: (instant || AppMedia.reduceMotion(context))
               ? Duration.zero
               : AppMotion.snap,
@@ -223,89 +226,122 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
       );
     }
 
-    final controls = Row(
+    if (widget.vertical) {
+      return CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+                _stepByKeyboard(safe + 1),
+            const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+                _stepByKeyboard(safe - 1),
+            const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+                _stepByKeyboard(safe + (isRtl ? -1 : 1)),
+            const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+                _stepByKeyboard(safe + (isRtl ? 1 : -1)),
+            const SingleActivator(LogicalKeyboardKey.home): () =>
+                _stepByKeyboard(0),
+            const SingleActivator(LogicalKeyboardKey.end): () =>
+                _stepByKeyboard(total - 1),
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (int i = 0; i < topics.length; i++) ...[
+                if (i > 0 && safe != i && safe != i - 1)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Divider(
+                        height: 1, thickness: 1, color: context.divider),
+                  )
+                else if (i > 0)
+                  const SizedBox(height: AppSpacing.xs),
+                ArchitectureRailRow(
+                  key: _keyFor(i),
+                  focusNode: _focusNodeFor(i),
+                  index: i,
+                  topic: topics[i],
+                  isSelected: safe == i,
+                  onTap: () => widget.onSelectTopic(i),
+                ),
+              ],
+            ],
+          ));
+    }
+    return Row(
       children: [
         Expanded(
-          child: widget.vertical
-              ? progress
-              : MenuAnchor(
-                  style: MenuStyle(
-                    backgroundColor:
-                        WidgetStatePropertyAll(context.modalSurface),
-                    surfaceTintColor:
-                        const WidgetStatePropertyAll(Colors.transparent),
-                    elevation: const WidgetStatePropertyAll(12),
-                    shape: WidgetStatePropertyAll(
-                      RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.control),
-                        side: BorderSide(color: context.glassBorder),
-                      ),
-                    ),
-                  ),
-                  menuChildren: [
-                    for (int i = 0; i < total; i++)
-                      MenuItemButton(
-                        onPressed: () => widget.onSelectTopic(i),
-                        leadingIcon: i == safe
-                            ? Icon(Icons.check_rounded,
-                                color: context.sequenceLine)
-                            : SizedBox(
-                                width: 24,
-                                child: Center(
-                                  child: Text(
-                                    '${i + 1}',
-                                    style: TextStyle(
-                                      fontSize: AppTypography.label,
-                                      color: context.mutedText,
-                                      fontFeatures: const [
-                                        FontFeature.tabularFigures(),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+          child: MenuAnchor(
+            style: MenuStyle(
+              backgroundColor: WidgetStatePropertyAll(context.modalSurface),
+              surfaceTintColor:
+                  const WidgetStatePropertyAll(Colors.transparent),
+              elevation: const WidgetStatePropertyAll(12),
+              shape: WidgetStatePropertyAll(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  side: BorderSide(color: context.glassBorder),
+                ),
+              ),
+            ),
+            menuChildren: [
+              for (int i = 0; i < total; i++)
+                MenuItemButton(
+                  onPressed: () => widget.onSelectTopic(i),
+                  leadingIcon: i == safe
+                      ? Icon(Icons.check_rounded, color: context.sequenceLine)
+                      : SizedBox(
+                          width: 24,
+                          child: Center(
+                            child: Text(
+                              '${i + 1}',
+                              style: TextStyle(
+                                fontSize: AppTypography.label,
+                                color: context.mutedText,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                               ),
-                        child:
-                            Text(architectureTopicLabel(l10n, topics[i].title)),
-                      ),
-                  ],
-                  builder: (context, controller, _) => OutlinedButton(
-                    onPressed:
-                        controller.isOpen ? controller.close : controller.open,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(0, 44),
-                      backgroundColor: context.tonalSurface,
-                      foregroundColor: context.onSurface,
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                      side: BorderSide(
-                        color: controller.isOpen
-                            ? context.sequenceLine
-                            : context.glassBorderStrong,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.control),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Wrap(
-                            spacing: AppSpacing.sm,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [Text(l10n.engineeringTopic), progress],
+                            ),
                           ),
                         ),
-                        Icon(
-                          controller.isOpen
-                              ? Icons.expand_less_rounded
-                              : Icons.expand_more_rounded,
-                        ),
-                      ],
+                  child: Text(architectureTopicLabel(l10n, topics[i].title)),
+                ),
+            ],
+            builder: (context, controller, _) => OutlinedButton(
+              onPressed: controller.isOpen ? controller.close : controller.open,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 44),
+                backgroundColor: context.tonalSurface,
+                foregroundColor: context.onSurface,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                side: BorderSide(
+                  color: controller.isOpen
+                      ? context.sequenceLine
+                      : context.glassBorderStrong,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Wrap(
+                      spacing: AppSpacing.sm,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [Text(l10n.engineeringTopic), progress],
                     ),
                   ),
-                ),
+                  Icon(
+                    controller.isOpen
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
-        if (!widget.vertical) const SizedBox(width: AppSpacing.sm),
+        const SizedBox(width: AppSpacing.sm),
         TactileStepButton(
           tooltip: l10n.previousTopic,
           icon: Icons.arrow_back_rounded,
@@ -327,30 +363,6 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
             keyboard: keyboard,
           ),
         ),
-      ],
-    );
-    if (!widget.vertical) return controls;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (int i = 0; i < topics.length; i++) ...[
-          if (i > 0 && safe != i && safe != i - 1)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Divider(height: 1, thickness: 1, color: context.divider),
-            )
-          else if (i > 0)
-            const SizedBox(height: AppSpacing.xs),
-          ArchitectureRailRow(
-            index: i,
-            topic: topics[i],
-            isSelected: safe == i,
-            onTap: () => widget.onSelectTopic(i),
-          ),
-        ],
-        const SizedBox(height: AppSpacing.md),
-        controls,
       ],
     );
   }

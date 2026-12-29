@@ -26,7 +26,8 @@ class NatHealthCaseStudy extends StatelessWidget {
     return CaseStudyScaffold(
       slug: 'nathealth',
       appBarTitle: l10n.studyCaseStudy('NatHealth'),
-      shareTitle: 'NatHealth Mobile Suite',
+      shareTitle:
+          showNatRing ? l10n.projectNameNatRing : l10n.projectNameNatHealth,
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         final claims = <Widget>[
@@ -130,7 +131,7 @@ class NatHealthCaseStudy extends StatelessWidget {
                 '${l10n.introSeniorEngineer}, 2024–${l10n.studyPresent}',
             title: showNatRing
                 ? l10n.projectNameNatRing
-                : 'NatHealth Mobile Suite',
+                : l10n.projectNameNatHealth,
             slug: 'nathealth',
             heroImagePath: showNatRing
                 ? 'assets/images/projects/natring.webp'
@@ -144,6 +145,7 @@ class NatHealthCaseStudy extends StatelessWidget {
               built: showNatRing ? l10n.studyRingBuilt : l10n.studyNatBuilt,
               result: showNatRing ? l10n.studyRingResult : l10n.studyNatResult,
               outcomesKey: keys.outcomesKey,
+              demoLabel: showNatRing ? l10n.studyRingDemo : l10n.studyNfcDemo,
               demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
@@ -264,8 +266,13 @@ class NatHealthCaseStudy extends StatelessWidget {
             title: l10n.studyOutcomes,
             child: OutcomeNotes(
               items: [
-                if (showNatRing) l10n.studyRingResult,
-                l10n.studyNatOutcome1,
+                if (showNatRing) ...[
+                  l10n.studyRingOutcome,
+                  l10n.studyNatOutcome1,
+                ] else ...[
+                  l10n.studyNatOutcome1,
+                  l10n.studyRingOutcome,
+                ],
                 l10n.studyNatOutcome2,
                 l10n.studyNatOutcome3,
                 l10n.studyNatOutcome4,
@@ -279,10 +286,9 @@ class NatHealthCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.lessonsKey,
             title: l10n.studyLessons,
-            child: const Prose(
-              'A card can leave the reader early, and a ring can send data faster than '
-              'the phone can store it. Separating hardware access, storage and the '
-              'display let me test those failures independently.',
+            child: Prose(
+              showNatRing ? l10n.studyRingLesson : l10n.studyNatLesson,
+              localized: true,
               emphasis: true,
             ),
           ),

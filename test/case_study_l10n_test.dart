@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_prose.dart';
+import 'package:profile/features/case_study/presentation/widgets/company_background.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
@@ -80,6 +81,27 @@ void main() {
     expect(Directionality.of(tester.element(englishBody)), TextDirection.ltr);
   });
 
+  for (final locale in const [Locale('ar'), Locale('cs')]) {
+    testWidgets(
+        'NatRing keeps its own demo and lesson in ${locale.languageCode}',
+        (tester) async {
+      await _open(tester, const NatHealthCaseStudy(showNatRing: true), locale,
+          const Size(390, 844));
+      final button = find.byKey(const Key('case_study_glance_demo'));
+      final l = AppLocalizations.of(tester.element(button))!;
+      expect(find.text(l.projectNameNatRing), findsOneWidget);
+      expect(find.descendant(of: button, matching: find.text(l.studyRingDemo)),
+          findsOneWidget);
+      final lesson = find.text(l.studyRingLesson);
+      await tester.scrollUntilVisible(lesson, 410,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      expect(Directionality.of(tester.element(lesson)),
+          locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+      expect(find.text(l.studyNatLesson), findsNothing);
+    });
+  }
+
   testWidgets('English: no language note', (tester) async {
     await _open(tester, const NatHealthCaseStudy(), const Locale('en'),
         const Size(1280, 900));
@@ -105,6 +127,64 @@ void main() {
     (Size(360, 740), 2.0),
   ];
   for (final locale in const [Locale('en'), Locale('cs'), Locale('ar')]) {
+    testWidgets(
+        'Company sources expand in ${locale.languageCode} at 320px and 2x text',
+        (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final errors = await _open(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                for (final slug in [
+                  'nathealth',
+                  'eskadenia',
+                  'solutions',
+                  'fais'
+                ])
+                  CompanyBackground(
+                    slug: slug,
+                    company: slug,
+                    linkedinUrl: slug == 'fais'
+                        ? 'https://www.linkedin.com/company/futureadvnced'
+                        : null,
+                  ),
+              ],
+            ),
+          ),
+        ),
+        locale,
+        const Size(320, 568),
+      );
+      expect(errors, isEmpty);
+      final l = AppLocalizations.of(tester.element(find.byType(Scaffold)))!;
+      for (final entry in {
+        'nathealth': l.studyNatBackground,
+        'eskadenia': l.studyEskBackground,
+        'solutions': l.studySolBackground,
+        'fais': l.studyFaisBackground,
+      }.entries) {
+        final row = find.byKey(ValueKey('company_background_${entry.key}'));
+        final label = find.descendant(
+            of: row, matching: find.text(l.studyCompanySources));
+        await tester.ensureVisible(label);
+        await tester.pumpAndSettle();
+        expect(find.text(entry.value), findsNothing);
+        await tester.tap(label);
+        await tester.pumpAndSettle();
+        expect(
+            Directionality.of(tester.element(find.text(entry.value))),
+            locale.languageCode == 'ar'
+                ? TextDirection.rtl
+                : TextDirection.ltr);
+        await tester.tap(label);
+        await tester.pumpAndSettle();
+        expect(find.text(entry.value), findsNothing);
+      }
+    });
+
     for (final entry in studies.entries) {
       for (final (size, scale) in configs) {
         testWidgets(

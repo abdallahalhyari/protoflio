@@ -18,13 +18,13 @@ class FaisCaseStudy extends StatelessWidget {
     return CaseStudyScaffold(
       slug: 'fais',
       appBarTitle: l10n.studyCaseStudy('FuAIS'),
-      shareTitle: 'M-Commerce & Media-Streaming Clients',
+      shareTitle: l10n.projectNameFais,
       sliversBuilder: (context, keys, isDesktop) {
         return [
           CaseStudyMasthead(
             chapter: '04',
             rolePeriod: '${l10n.studyRoleMobileDev}, 2021',
-            title: 'M-Commerce & Media-Streaming Clients',
+            title: l10n.projectNameFais,
             slug: 'fais',
             heroImagePath: 'assets/images/projects/fais.webp',
             intro: l10n.studyFaisIntro,
@@ -34,6 +34,7 @@ class FaisCaseStudy extends StatelessWidget {
               built: l10n.studyFaisBuilt,
               result: l10n.studyFaisResult,
               outcomesKey: keys.outcomesKey,
+              demoLabel: l10n.studyOrderDemo,
               demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
@@ -199,10 +200,9 @@ class FaisCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.lessonsKey,
             title: l10n.studyLessons,
-            child: const Prose(
-              'A lost response can look like a failed payment even after the order goes '
-              'through. Saving the order locally and reusing its key lets a shopper retry'
-              ' safely.',
+            child: Prose(
+              l10n.studyFaisLesson,
+              localized: true,
               emphasis: true,
             ),
           ),

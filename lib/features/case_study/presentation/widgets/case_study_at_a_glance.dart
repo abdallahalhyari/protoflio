@@ -18,6 +18,7 @@ class CaseStudyAtAGlance extends StatelessWidget {
     required this.result,
     required this.outcomesKey,
     this.demoKey,
+    this.demoLabel,
     required this.isDesktop,
   });
 
@@ -27,6 +28,7 @@ class CaseStudyAtAGlance extends StatelessWidget {
   final String result;
   final GlobalKey outcomesKey;
   final GlobalKey? demoKey;
+  final String? demoLabel;
   final bool isDesktop;
 
   void _jump(BuildContext context, GlobalKey target) {
@@ -79,17 +81,21 @@ class CaseStudyAtAGlance extends StatelessWidget {
               style: actionStyle,
             ),
             if (demoKey case final key?)
-              TextButton.icon(
-                key: const Key('case_study_glance_demo'),
-                onPressed: () => _jump(context, key),
-                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
-                label: Text(l10n.studyShowDemo),
-                style: actionStyle.copyWith(
-                  backgroundColor:
-                      const WidgetStatePropertyAll(Colors.transparent),
-                  foregroundColor: WidgetStatePropertyAll(context.sequenceLine),
-                ),
-              ),
+              Tooltip(
+                  message: l10n.studyShowDemo,
+                  child: TextButton.icon(
+                    key: const Key('case_study_glance_demo'),
+                    onPressed: () => _jump(context, key),
+                    icon:
+                        const Icon(Icons.play_circle_outline_rounded, size: 18),
+                    label: Text(demoLabel ?? l10n.studyShowDemo),
+                    style: actionStyle.copyWith(
+                      backgroundColor:
+                          const WidgetStatePropertyAll(Colors.transparent),
+                      foregroundColor:
+                          WidgetStatePropertyAll(context.sequenceLine),
+                    ),
+                  )),
           ],
         ),
       ],

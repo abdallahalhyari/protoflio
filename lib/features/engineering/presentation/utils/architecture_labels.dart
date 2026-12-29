@@ -10,14 +10,22 @@ String architectureTopicLabel(AppLocalizations l10n, String title) {
       return l10n.archTopicOffline;
     case 'ISO-7816 Smart-Card & NFC Pipeline':
       return l10n.archTopicNfc;
-    case 'Hardware-Backed Keystore & JWT Lifecycle':
-      return l10n.archTopicKeystore;
-    case 'Reactive State Management (BLoC)':
-      return l10n.archTopicState;
     case 'BLE Smart-Ring Telemetry & ECG Pipeline':
       return l10n.archTopicTelemetry;
+    case 'Hardware-Backed Keystore & Auth Lifecycle':
+    case 'Hardware-Backed Keystore & JWT Lifecycle':
+      return l10n.archTopicKeystore;
+    case 'Reactive State & MVVM Pipelines':
+    case 'Reactive State Management (BLoC)':
+      return l10n.archTopicState;
     case 'Design-System Governance & Guardrails':
       return l10n.archTopicDesignSystem;
+    case 'Isolate Media, Camera & Streaming Pipelines':
+      return l10n.archTopicMediaIsolates;
+    case 'Foreground GPS, Geofencing & WebRTC':
+      return l10n.archTopicGeoSafety;
+    case 'Performance Profiling, Telemetry & Testing':
+      return l10n.archTopicPerfObservability;
     default:
       return title;
   }

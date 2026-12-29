@@ -357,11 +357,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeEskadenia =>
-      'Staff could scroll through patient records with fewer crashes on long shifts.';
+      'Clinical staff could scroll through long patient histories with fewer crashes.';
 
   @override
   String get projectOutcomeFais =>
-      'More shoppers completed checkout and fewer needed help with failed orders.';
+      'Shoppers could retry payments safely. Workout audio kept playing with the screen locked.';
 
   @override
   String get contactTemplates => 'Email drafts';
@@ -387,7 +387,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'Both apps shipped on time. Customers could redeem rewards and creators could share videos.';
+      'Shoppers could redeem vouchers offline. Creators could resume interrupted uploads.';
 
   @override
   String get workSwipe => 'Swipe up for more projects';
@@ -540,19 +540,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatBackground =>
-      'NatHealth administers health insurance. Its E-Health Gate system lets providers read a member’s card, request tests and get approvals without paper forms.';
+      'With NatHealth’s E-Health Gate, a doctor taps the patient’s insurance card on a tablet, orders a test or writes a prescription, then receives approval electronically.';
 
   @override
   String get studyEskBackground =>
-      'ESKADENIA’s hospital system, ESKA Carenet, connects clinical departments through shared patient records. ESKA Universities supports students from registration to graduation.';
+      'ESKA Carenet connects hospital teams from admission to discharge, including labs, radiology and pharmacy. ESKA Universities covers student records from registration to graduation.';
 
   @override
   String get studySolBackground =>
-      'Solutions Now develops Flutter apps for iOS and Android. Its public catalogue includes Yalla, an example of how stores let customers collect points and redeem rewards.';
+      'Solutions Now builds iOS and Android apps with Flutter. One example from its catalogue is Yalla, where shoppers earn points in stores and exchange them for rewards.';
 
   @override
   String get studyFaisBackground =>
-      'Future Advanced Internet Solutions uses the name FuAIS. The Amman team builds websites and mobile apps for businesses. Its public profile describes the company’s services, while the two projects here come from my own work.';
+      'Future Advanced Internet Solutions (FuAIS) is a web and mobile development company based in Amman, Jordan.';
 
   @override
   String get studyMobileServices => 'Mobile development';
@@ -807,7 +807,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The app confirms the existing order without charging the shopper a second time.';
 
   @override
-  String get studySeeOutcomes => 'See all outcomes';
+  String get studySeeOutcomes => 'All outcomes';
 
   @override
   String get studyEnglishNote => '';
@@ -859,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'I led the mobile architecture for three NatHealth apps covering claims, smart-ring readings and compliance.';
+      'I led mobile architecture for E-Health Gate, the NatRing smart ring and NatHealth’s compliance app.';
 
   @override
   String get studyNatChallenge =>
@@ -874,20 +874,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'Clinics could verify a health card instantly with a tap, even on budget phones.';
 
   @override
+  String get studyRingOutcome =>
+      'The live ECG kept moving while the phone saved encrypted readings in two-second batches.';
+
+  @override
+  String get studyNatLesson =>
+      'A patient can pull the card away mid-read. Separating the reader from the claim screen let me test that interruption without a physical card.';
+
+  @override
+  String get studyRingLesson =>
+      'A live chart and a database work at different speeds. Giving each its own update schedule kept the ECG responsive during writes.';
+
+  @override
+  String get studyEskLesson =>
+      'Moving one module at a time let us check for regressions on ward tablets while staff kept using the app.';
+
+  @override
+  String get studySolLesson =>
+      'The camera had to be ready for the next shot while the previous photo was still saving. That made background processing essential.';
+
+  @override
+  String get studyFaisLesson =>
+      'A timeout tells us the phone missed a reply. The payment may already have gone through. I saved the order and reused its key on every retry.';
+
+  @override
+  String get studyRaqibLesson =>
+      'Continuous GPS drained the battery. Today I’d use Android geofencing for alerts, stop listeners when tracking ends, send notifications through authenticated Cloud Functions and use native WebRTC.';
+
+  @override
   String get studyNatOutcome1 =>
-      'Instant contactless smart-card verification from flagship to budget handsets.';
+      'One card tap replaced manual entry for prescriptions, lab tests and pharmacy claims.';
 
   @override
   String get studyNatOutcome2 =>
-      'Unified NatRing feature screens onto CI-enforced AppScreen templates.';
+      'Automated checks kept NatRing screens consistent as the team added features.';
 
   @override
   String get studyNatOutcome3 =>
-      'Protected clinical and biometric flows under a hardware-bound JWT lifecycle.';
+      'Device-bound tokens let the service verify which phone sent a claim.';
 
   @override
   String get studyNatOutcome4 =>
-      'Coordinated healthcare clients shipped on one shared modular architecture.';
+      'All three apps shipped with a shared modular architecture.';
 
   @override
   String get studyEskIntro =>
@@ -903,23 +931,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      'Staff could scroll smoothly through patient records, with fewer crashes on long shifts.';
+      'Hospital teams could scroll through dense tables at 60 FPS, with fewer crashes on long shifts.';
 
   @override
   String get studyEskOutcome1 =>
-      'Smooth frame pacing on dense hospital data tables and medical charts.';
+      'Long lists stayed responsive because the app built only the rows coming into view.';
 
   @override
   String get studyEskOutcome2 =>
-      'Higher client-side stability across multi-hour clinical shifts.';
+      'Staff could look up a recently viewed medicine or grade again without waiting for the network.';
 
   @override
   String get studyEskOutcome4 =>
-      'Enterprise platforms deployed across HIS, Clinic, University, and School workflows.';
+      'Teams kept shipping updates to hospitals, clinics, universities and schools during the migration.';
 
   @override
   String get studySolIntro =>
-      'I built two apps for iOS and Android. One let shoppers redeem points in stores. The other let people record and share short videos.';
+      'I built two Flutter apps for iOS and Android, one for shoppers and one for people sharing short videos.';
 
   @override
   String get studySolChallenge =>
@@ -931,23 +959,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'Both apps launched on time. Stories played smoothly and shared components sped up later releases.';
+      'Cashiers could scan and redeem a voucher in under 300 ms. Both apps launched on time.';
 
   @override
   String get studySolOutcome1 =>
-      'Strong user reception across both iOS App Store and Google Play.';
+      'Shoppers could use saved vouchers even when a store lost connectivity.';
 
   @override
   String get studySolOutcome2 =>
-      'Faster subsequent feature delivery through the shared component library.';
+      'Both teams could ship a fix to a shared control with a single change.';
 
   @override
   String get studySolOutcome3 =>
-      'Smooth horizontal story carousel navigation without frame stutter.';
+      'People could swipe smoothly between stories while photos uploaded in the background.';
 
   @override
   String get studySolOutcome4 =>
-      'Production consumer applications launched together on schedule.';
+      'After a connection dropped, the app resumed the upload from the last completed part.';
 
   @override
   String get studyFaisIntro =>
@@ -967,14 +995,198 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyFaisOutcome1 =>
-      'Higher checkout completion and fewer abandoned carts.';
+      'More shoppers finished checkout and fewer abandoned their carts.';
 
   @override
-  String get studyFaisOutcome2 => 'Fewer support tickets for failed orders.';
+  String get studyFaisOutcome2 =>
+      'Support teams received fewer requests about failed orders.';
 
   @override
   String get studyFaisOutcome3 =>
-      'Live issues traced and fixed from production data.';
+      'Playback logs helped me find and fix stalls during live workouts.';
+
+  @override
+  String get skillsBrowse => 'Browse skills';
+
+  @override
+  String get archBriefMedia =>
+      'I kept photo uploads in the background and workout audio playing when the screen locked.';
+
+  @override
+  String get archBriefGeoSafety =>
+      'Families can share their location, make calls and send emergency alerts in RaqibJo.';
+
+  @override
+  String get archBriefPerf =>
+      'I traced slow screens and crashes, then tested fixes without needing the physical devices.';
+
+  @override
+  String get archBriefClean =>
+      'I separated insurance rules from the card reader so I could test claims without a physical card.';
+
+  @override
+  String get archBriefOffline =>
+      'People can open saved records and rewards offline. The app syncs changes when the connection returns.';
+
+  @override
+  String get archBriefAuth =>
+      'I tied sign-in to the user’s phone to protect patient data if a session token is copied.';
+
+  @override
+  String get archBriefState =>
+      'I gave the live dashboard one source of data so readings stay consistent across screens.';
+
+  @override
+  String get archBriefDesign =>
+      'I built shared screen templates so loading, errors and retries work the same way throughout the app.';
+
+  @override
+  String get skillsCore => 'Core skills';
+
+  @override
+  String get skillsAll => 'All skills';
+
+  @override
+  String get skillsTools => 'Tools and techniques';
+
+  @override
+  String get skillPrevious => 'Previous skill';
+
+  @override
+  String get skillNext => 'Next skill';
+
+  @override
+  String get engineeringDiagram => 'Interactive diagram';
+
+  @override
+  String get archPlainClean =>
+      'I isolated card readers, BLE streams and database models behind clean repositories at NatHealth and modular feature packages at ESKADENIA Software.';
+
+  @override
+  String get archPlainOffline =>
+      'Clinical rosters, loyalty vouchers and staged checkout orders persist locally in encrypted SQLite and reconcile safely with UUID idempotency keys.';
+
+  @override
+  String get archPlainNfc =>
+      'Clinic staff can verify an insurance card with a tap instead of typing in patient details.';
+
+  @override
+  String get archPlainRing =>
+      'The phone displays a live ECG while it saves readings from the smart ring in the background.';
+
+  @override
+  String get archPlainAuth =>
+      'From hardware-bound Keystore JWTs at NatHealth to clinical scopes at ESKADENIA and family role verification in RaqibJo.';
+
+  @override
+  String get archPlainState =>
+      'From strict BLoC telemetry streams at NatHealth to MVVM view models driving 60 FPS hospital rosters at ESKADENIA Software.';
+
+  @override
+  String get archPlainDesign =>
+      'I enforced semantic tokens and screen templates at NatHealth alongside white-label merchant theme kits at Solutions Now IT.';
+
+  @override
+  String get archPlainMedia =>
+      'Background Dart isolates encode camera photos for presigned S3 multipart uploads, while adaptive buffers keep workout audio playing under lock screens.';
+
+  @override
+  String get archPlainGeoSafety =>
+      'Built for RaqibJo: a persistent Android foreground location service, map safety-radius geofencing, FCM emergency SOS alerts and WebRTC family calls.';
+
+  @override
+  String get archPlainPerf =>
+      'DevTools memory and frame profiling, network latency interceptors, server-log crash triage and fake-hardware test suites across all five teams.';
+
+  @override
+  String get skillWearables => 'Bluetooth wearables';
+
+  @override
+  String get skillOffline => 'Offline sync';
+
+  @override
+  String get skillSecurity => 'Secure sign-in';
+
+  @override
+  String get skillNfc => 'NFC cards';
+
+  @override
+  String get skillFlutterBrief =>
+      'I build iOS and Android apps with Flutter, from patient records to loyalty rewards.';
+
+  @override
+  String get skillAndroidBrief =>
+      'I use Kotlin and Java to read smart cards and keep background tasks running on Android.';
+
+  @override
+  String get skillRingBrief =>
+      'I connected a smart ring to a phone so people could follow their heart activity and sleep.';
+
+  @override
+  String get skillOfflineBrief =>
+      'I keep data available when the connection drops and sync it when the phone is back online.';
+
+  @override
+  String get skillNfcBrief =>
+      'I built the card reader that clinics use to verify insurance and submit claims.';
+
+  @override
+  String get skillAuthBrief =>
+      'I protect patient records by linking each sign-in to the device that started it.';
+
+  @override
+  String get skillQrBrief => 'I add QR and barcode scanning to mobile apps.';
+
+  @override
+  String get skillAlgoBrief =>
+      'I use algorithms and data structures to test and speed up mobile apps.';
+
+  @override
+  String get skillIosBrief =>
+      'I use basic Swift to connect Flutter to native iOS features.';
+
+  @override
+  String get skillArchBrief =>
+      'I separate screens from business rules so teams can test changes independently.';
+
+  @override
+  String get skillDesignBrief =>
+      'I build reusable components so teams can ship consistent screens faster.';
+
+  @override
+  String get skillGitBrief => 'I review code and test changes before release.';
+
+  @override
+  String get skillSqlBrief =>
+      'I work with SQL databases on the server and SQLite on the phone.';
+
+  @override
+  String get skillCryptoBrief =>
+      'I use encryption to protect sensitive data stored on phones.';
+
+  @override
+  String get skillApiBrief =>
+      'I connect mobile apps to business systems and handle interrupted requests.';
+
+  @override
+  String get skillFirebaseBrief =>
+      'I use Firebase in mobile apps shipped to customers.';
+
+  @override
+  String get skillCdnBrief =>
+      'I use CloudFront to deliver media and app files.';
+
+  @override
+  String get skillHealthBrief =>
+      'I build tools for insurance claims, patient records and wearable health devices.';
+
+  @override
+  String get skillCommerceBrief =>
+      'I work on shopping, inventory and business apps in Arabic and English.';
+
+  @override
+  String get skillLanguageBrief =>
+      'I work with international teams in English and speak Arabic natively.';
 
   @override
   String get skillCatAll => 'All';
@@ -1004,19 +1216,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archTopicOffline => 'Offline-first sync';
 
   @override
-  String get archTopicNfc => 'NFC smart cards (ISO 7816)';
+  String get archTopicNfc => 'NFC smart cards';
 
   @override
-  String get archTopicKeystore => 'Keystore and token lifecycle';
+  String get archTopicKeystore => 'Secure sign-in';
 
   @override
-  String get archTopicState => 'State management (BLoC)';
+  String get archTopicState => 'App state';
 
   @override
-  String get archTopicTelemetry => 'BLE telemetry & ECG';
+  String get archTopicTelemetry => 'Wearable devices';
 
   @override
-  String get archTopicDesignSystem => 'Design system & guardrails';
+  String get archTopicDesignSystem => 'Design systems';
+
+  @override
+  String get archTopicMediaIsolates => 'Isolate media & streaming';
+
+  @override
+  String get archTopicGeoSafety => 'Real-time GPS & WebRTC';
+
+  @override
+  String get archTopicPerfObservability => 'Profiling & test guardrails';
 
   @override
   String get uiReadCaseStudy => 'Read case study';
@@ -1268,15 +1489,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyRaqibOutcome1 =>
-      'End-to-end parent and child role pairing persisted across Firebase Authentication, Cloud Firestore and Firebase Realtime Database.';
+      'Parents and children could sign in with separate roles and stay linked as a family.';
 
   @override
   String get studyRaqibOutcome2 =>
-      'Continuous foreground GPS updates rendered on Google Maps with configurable safety-radius overlays and automated boundary alerts.';
+      'Parents could set a safe area on the map and get an alert when their child left it.';
 
   @override
   String get studyRaqibOutcome3 =>
-      'Direct one-tap SOS alerts, group chat rooms with photo sharing and PeerJS WebRTC audio/video calling built in native Android Java.';
+      'Children could send an SOS with one tap. Families could follow up by chat, voice or video.';
 
   @override
   String get workBandClientEyebrow => '01 · Client systems';

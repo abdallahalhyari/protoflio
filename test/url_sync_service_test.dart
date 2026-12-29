@@ -66,8 +66,12 @@ void main() {
       expect(EngineeringDeepLink.indexForSlug('clean-arch'), 0);
       expect(EngineeringDeepLink.indexForSlug('nfc-apdu'), 2);
       expect(EngineeringDeepLink.indexForSlug('design-system'), 6);
+      expect(EngineeringDeepLink.indexForSlug('media-isolates'), 7);
+      expect(EngineeringDeepLink.indexForSlug('geo-webrtc'), 8);
+      expect(EngineeringDeepLink.indexForSlug('profiling-testing'), 9);
       expect(EngineeringDeepLink.hashForIndex(0), 'engineering');
       expect(EngineeringDeepLink.hashForIndex(2), 'engineering/nfc-apdu');
+      expect(EngineeringDeepLink.hashForIndex(8), 'engineering/geo-webrtc');
       expect(EngineeringDeepLink.indexForSlug('unknown'), isNull);
     });
   });

@@ -23,3 +23,46 @@ String skillCategoryLabel(AppLocalizations l10n, String category) {
       return category;
   }
 }
+
+/// Names in the data stay stable for search, selection and old links.
+const coreSkillNames = [
+  'Flutter / Dart',
+  'Android (Kotlin & Java)',
+  'BLE & Wearable Telemetry',
+  'NFC & Smart Cards',
+  'Local Persistence & Background Sync',
+  'JWT & Secure Auth',
+];
+
+String skillDisplayName(AppLocalizations l, String name) => switch (name) {
+      'Android (Kotlin & Java)' => 'Android',
+      'BLE & Wearable Telemetry' => l.skillWearables,
+      'NFC & Smart Cards' => l.skillNfc,
+      'Local Persistence & Background Sync' => l.skillOffline,
+      'JWT & Secure Auth' => l.skillSecurity,
+      _ => name,
+    };
+
+String? skillBrief(AppLocalizations l, String name) => switch (name) {
+      'Flutter / Dart' => l.skillFlutterBrief,
+      'Android (Kotlin & Java)' => l.skillAndroidBrief,
+      'BLE & Wearable Telemetry' => l.skillRingBrief,
+      'NFC & Smart Cards' => l.skillNfcBrief,
+      'Local Persistence & Background Sync' => l.skillOfflineBrief,
+      'JWT & Secure Auth' => l.skillAuthBrief,
+      'QR & Barcode Systems' => l.skillQrBrief,
+      'Algorithms & DS' => l.skillAlgoBrief,
+      'iOS & Swift (Foundations)' => l.skillIosBrief,
+      'MVVM & Clean Arch' => l.skillArchBrief,
+      'Design Systems & Guardrails' => l.skillDesignBrief,
+      'Git & code review' => l.skillGitBrief,
+      'MySQL & SQL Server' => l.skillSqlBrief,
+      'Cryptography' => l.skillCryptoBrief,
+      'REST & SOAP integration' => l.skillApiBrief,
+      'Firebase Platform' => l.skillFirebaseBrief,
+      'AWS CloudFront & CDN' => l.skillCdnBrief,
+      'Healthcare & Smart-ID' => l.skillHealthBrief,
+      'E-Commerce & Enterprise' => l.skillCommerceBrief,
+      'Multinational Comm.' => l.skillLanguageBrief,
+      _ => null,
+    };

@@ -15,9 +15,7 @@ import 'package:profile/features/engineering/presentation/engineering_navigation
 import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
 import 'package:profile/features/engineering/presentation/widgets/engineering_header.dart';
-import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
-import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
@@ -65,9 +63,7 @@ class _EngineeringPageView extends StatefulWidget {
   State<_EngineeringPageView> createState() => _EngineeringPageViewState();
 }
 
-/// Engineering shows one architecture at a time. The topic strip picks one;
-/// its layers run down an interactive blueprint stack beside what it is,
-/// why it was chosen, what it costs, its safeguards, and where it ran.
+/// Desktop lists topics beside the example. Phones use the topic menu.
 class _EngineeringPageViewState extends State<_EngineeringPageView>
     with AutomaticKeepAliveClientMixin {
   @override
@@ -76,7 +72,6 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
   int _lastTopicIndex = 0;
   int _switchDirection = 1;
   bool _instantSwitch = false;
-  bool _hasSwitched = false;
 
   @override
   void initState() {
@@ -133,7 +128,6 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     setState(() {
       _switchDirection = direction;
       _instantSwitch = isKeyboard;
-      _hasSwitched = true;
       _lastTopicIndex = clamped;
     });
 
@@ -154,17 +148,19 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     final isDesktop = AppBreakpoints.isDesktop(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final reduceMotion = AppMedia.reduceMotion(context);
-    final useBlueprintStudio = isDesktop && !widget.isContinuousMobile;
+    final split = isDesktop &&
+        !widget.isContinuousMobile &&
+        MediaQuery.textScalerOf(context).scale(16) <= 21;
 
-    Widget buildTopicSelector({required bool horizontalStrip}) => BlocSelector<
-            ArchitectureSimulatorBloc, ArchitectureSimulatorState, int>(
+    Widget buildTopicSelector() => BlocSelector<ArchitectureSimulatorBloc,
+            ArchitectureSimulatorState, int>(
           selector: (state) => state.selectedTopicIndex,
           builder: (context, selectedTopicIndex) {
             _lastTopicIndex = selectedTopicIndex;
             return ArchitectureTopicTabs(
               topics: kArchitectureTopics,
               selectedIndex: selectedTopicIndex,
-              horizontalStrip: horizontalStrip,
+              vertical: split,
               onSelectTopic: (index) => _selectTopic(context, index),
               onKeyboardSelectTopic: (index) =>
                   _selectTopic(context, index, keyboard: true),
@@ -175,7 +171,7 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     Widget buildBriefCard(ArchitectureTopic topic) => SpecularSpotlight(
           child: Container(
             padding: EdgeInsets.all(
-              useBlueprintStudio ? AppSpacing.lg : AppSpacing.md,
+              split ? AppSpacing.xl : AppSpacing.md,
             ),
             decoration: BoxDecoration(
               color: context.cardGlass,
@@ -185,37 +181,6 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
             child: ArchitectureDetails(topic: topic),
           ),
         );
-
-    Widget buildStudioStage(ArchitectureTopic topic) {
-      final animateLayers = _hasSwitched && !_instantSwitch && !reduceMotion;
-      if (useBlueprintStudio) {
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(flex: 5, child: buildBriefCard(topic)),
-            const SizedBox(width: AppSpacing.xl),
-            Expanded(
-              flex: 6,
-              child: LayerStack(
-                topic: topic,
-                animateEntrance: animateLayers,
-              ),
-            ),
-          ],
-        );
-      }
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          buildBriefCard(topic),
-          const SizedBox(height: AppSpacing.md),
-          LayerStack(
-            topic: topic,
-            animateEntrance: animateLayers,
-          ),
-        ],
-      );
-    }
 
     // Spatial, asymmetric topic swap: keyboard switches cut immediately,
     // reduced-motion crossfades opacity only, and pointer switches glide in
@@ -280,7 +245,7 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
             ),
             child: KeyedSubtree(
               key: activeKey,
-              child: buildStudioStage(topic),
+              child: buildBriefCard(topic),
             ),
           ),
         );
@@ -292,15 +257,26 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
       children: [
         EngineeringHeader(isDesktop: isDesktop),
         const SizedBox(height: AppSpacing.sectionContent),
-        buildTopicSelector(horizontalStrip: useBlueprintStudio),
-        const SizedBox(height: AppSpacing.lg),
-        view,
+        if (split)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 4, child: buildTopicSelector()),
+              const SizedBox(width: AppSpacing.xl),
+              Expanded(flex: 7, child: view),
+            ],
+          )
+        else ...[
+          buildTopicSelector(),
+          const SizedBox(height: AppSpacing.md),
+          view,
+        ],
         const SizedBox(height: AppSpacing.lg),
       ],
     );
 
     return ScrollableAppScreenShell(
-      maxWidth: kSectionMaxWidth,
+      maxWidth: 1080,
       verticalPadding: AppSpacing.md,
       isContinuousMobile: widget.isContinuousMobile,
       child: content,

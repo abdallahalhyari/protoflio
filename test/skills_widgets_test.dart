@@ -98,7 +98,7 @@ void main() {
       expect(find.text('01 / 03'), findsOneWidget);
 
       // Tap next button and tab into the studio so keyboard focus sits inside it.
-      await tester.tap(find.byTooltip('Next section'));
+      await tester.tap(find.byTooltip('Next skill'));
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
 
@@ -112,6 +112,41 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Starts with six skills, with tools and the full list on request',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: SkillsPage()),
+      ));
+      await tester.pumpAndSettle();
+      final flutter = testSkills.firstWhere((s) => s.name == 'Flutter / Dart');
+      expect(find.text('01 / 06'), findsOneWidget);
+      expect(find.text(flutter.description), findsNothing);
+      await tester.tap(find.text('Tools and techniques'));
+      await tester.pumpAndSettle();
+      expect(find.text(flutter.description), findsOneWidget);
+      await tester.tap(find.byTooltip('Next skill'));
+      await tester.pumpAndSettle();
+      expect(find.text(flutter.description), findsNothing);
+      expect(find.text('02 / 06'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('skill_groups')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('skill_group_ALL')));
+      await tester.pumpAndSettle();
+      expect(find.text('01 / ${testSkills.length}'), findsOneWidget);
+      for (final skill in testSkills) {
+        expect(
+            find.byKey(ValueKey('skill_tile_${skill.name}')), findsOneWidget);
+      }
     });
 
     testWidgets('SkillsPage consumes skillsCategoryRequest deep links',
@@ -128,12 +163,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(skillsCategoryRequest.value, isNull);
-      expect(find.text('NFC & Smart Cards'), findsWidgets);
+      expect(find.byKey(const ValueKey('skill_tile_NFC & Smart Cards')),
+          findsWidgets);
 
       skillsCategoryRequest.value = 'Mobile Systems';
       await tester.pumpAndSettle();
       expect(skillsCategoryRequest.value, isNull);
-      expect(find.text('NFC & Smart Cards'), findsNothing);
+      expect(find.byKey(const ValueKey('skill_tile_NFC & Smart Cards')),
+          findsNothing);
     });
   });
 }

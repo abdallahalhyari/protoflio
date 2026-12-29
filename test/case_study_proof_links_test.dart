@@ -37,7 +37,20 @@ void main() {
         resolveCaseStudyProofs('All four employers').map((t) => t.slug),
         equals(['nathealth', 'eskadenia', 'solutions', 'fais']),
       );
+      expect(
+        resolveCaseStudyProofs('RaqibJo (Al-Hussein Bin Talal University)')
+            .map((t) => t.slug),
+        equals(['raqibjo']),
+      );
       expect(resolveCaseStudyProofs('Foundations'), isEmpty);
+
+      for (final topic in kArchitectureTopics) {
+        expect(
+          resolveCaseStudyProofs(topic.usedAt),
+          isNotEmpty,
+          reason: '${topic.id} should resolve at least one case study proof',
+        );
+      }
     });
   });
 

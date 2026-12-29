@@ -86,28 +86,31 @@ class ChapterHeading extends StatelessWidget {
 
 /// Body prose, wider line-height for long reads.
 class Prose extends StatelessWidget {
-  const Prose(this.text, {super.key, this.emphasis = false});
+  const Prose(this.text,
+      {super.key, this.emphasis = false, this.localized = false});
   final bool emphasis;
+  final bool localized;
 
   final String text;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return EnglishContent(
-      child: Align(
-          alignment: Alignment.centerLeft,
-          child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontSize: emphasis ? AppTypography.title : AppTypography.lead,
-                  height: emphasis ? 1.5 : 1.65,
-                  color: scheme.onSurface.withValues(alpha: 0.9),
-                ),
-              ))),
+    final paragraph = Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: emphasis ? AppTypography.title : AppTypography.lead,
+            height: emphasis ? 1.5 : 1.65,
+            color: scheme.onSurface.withValues(alpha: 0.9),
+          ),
+        ),
+      ),
     );
+    return localized ? paragraph : EnglishContent(child: paragraph);
   }
 }
 

@@ -50,7 +50,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Offline-first sync'), findsNothing);
-      expect(find.textContaining('01 / 07'), findsOneWidget);
+      expect(find.textContaining('01 / 10'), findsOneWidget);
       await tester.tap(find.text('Topic'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Clean architecture'), findsOneWidget);
@@ -60,7 +60,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(selected, 1);
-      expect(find.textContaining('02 / 07'), findsOneWidget);
+      expect(find.textContaining('02 / 10'), findsOneWidget);
       expect(find.textContaining('Offline-first sync'), findsNothing);
       for (var i = 0; i < 2; i++) {
         await tester.tap(find.byTooltip('Previous topic'));
@@ -142,10 +142,16 @@ void main() {
 
       // The heading is the topic's display name.
       expect(find.text('Offline-first sync'), findsOneWidget);
-      expect(find.text(topic.summary), findsOneWidget);
+      expect(
+          find.text(
+              lookupAppLocalizations(const Locale('en')).archPlainOffline),
+          findsOneWidget);
+      expect(find.byType(LayerStack), findsNothing);
+      expect(find.text(topic.summary), findsNothing);
       expect(find.text(topic.cost), findsNothing);
       await tester.tap(find.text('Technical details'));
       await tester.pumpAndSettle();
+      expect(find.text(topic.summary), findsOneWidget);
       expect(find.text('Why this choice'), findsOneWidget);
       expect(find.text('What it costs'), findsOneWidget);
       expect(find.text(topic.cost), findsOneWidget);
@@ -247,7 +253,9 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
+      expect(find.byKey(const ValueKey('arch_topic_offline_first')),
+          findsOneWidget);
+      expect(find.byType(LayerStack), findsNothing);
       final switcher = tester.widget<AnimatedSwitcher>(
         find.byType(AnimatedSwitcher),
       );
@@ -305,12 +313,27 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(engineeringTopicRequest.value, isNull);
-      expect(find.textContaining('ISO 7816'), findsWidgets);
+      expect(find.text('NFC smart cards'), findsWidgets);
+      await tester.tap(find.text('Interactive diagram'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LayerStack), findsOneWidget);
 
       engineeringTopicRequest.value = 1; // Offline-first sync
       await tester.pumpAndSettle();
       expect(engineeringTopicRequest.value, isNull);
-      expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
+      expect(find.byKey(const ValueKey('arch_topic_offline_first')),
+          findsOneWidget);
+      expect(find.byType(LayerStack), findsNothing);
+    });
+
+    test('engineering topics cover every portfolio company and RaqibJo', () {
+      final combinedUsedAt =
+          kArchitectureTopics.map((t) => t.usedAt).join(' | ');
+      expect(combinedUsedAt, contains('NatHealth'));
+      expect(combinedUsedAt, contains('ESKADENIA Software'));
+      expect(combinedUsedAt, contains('Solutions Now IT'));
+      expect(combinedUsedAt, contains('Future Advanced Internet Solutions'));
+      expect(combinedUsedAt, contains('RaqibJo'));
     });
   });
 }

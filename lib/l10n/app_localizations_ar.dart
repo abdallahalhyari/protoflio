@@ -355,11 +355,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeEskadenia =>
-      'أصبح تصفّح سجلات المرضى أكثر سلاسة وقلّت الأعطال خلال المناوبات الطويلة.';
+      'أصبح بإمكان الطاقم الطبي تصفّح سجلات المرضى الطويلة مع أعطال أقل.';
 
   @override
   String get projectOutcomeFais =>
-      'أتمّ عدد أكبر من المتسوّقين الشراء وقلّت طلبات الدعم للطلبات المتعثّرة.';
+      'أمكن للمتسوّقين إعادة محاولة الدفع بأمان، واستمرّ صوت التمرين عند قفل الشاشة.';
 
   @override
   String get contactTemplates => 'مسودات البريد';
@@ -384,7 +384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'أطلقنا التطبيقين في موعدهما ليتمكّن العملاء من استبدال النقاط وصنّاع المحتوى من مشاركة الفيديو.';
+      'أصبح بإمكان المتسوّقين استخدام القسائم دون اتصال، وصنّاع المحتوى استئناف رفع الصور بعد انقطاعه.';
 
   @override
   String get workSwipe => 'اسحب للأعلى لمزيد من المشاريع';
@@ -537,19 +537,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatBackground =>
-      'تدير نات هيلث خدمات التأمين الصحي. تتيح بوابة E-Health Gate لمقدّمي الرعاية قراءة بطاقة المؤمّن وطلب الفحوصات والحصول على الموافقات دون نماذج ورقية.';
+      'في نظام E-Health Gate من نات هيلث، يقرّب الطبيب بطاقة التأمين من الجهاز اللوحي، ثم يطلب فحصًا أو يكتب وصفة ويتلقّى الموافقة إلكترونيًا.';
 
   @override
   String get studyEskBackground =>
-      'يربط نظام ESKA Carenet أقسام المستشفى عبر سجلات المرضى المشتركة، ويدعم ESKA Universities شؤون الطلاب من التسجيل حتى التخرّج.';
+      'يربط ESKA Carenet أقسام المستشفى، بما فيها المختبر والأشعة والصيدلية، من دخول المريض حتى خروجه. ويتابع ESKA Universities سجلات الطلاب من التسجيل حتى التخرّج.';
 
   @override
   String get studySolBackground =>
-      'تطوّر Solutions Now تطبيقات Flutter لنظامَي iOS وAndroid. ومن أمثلة برامج الولاء في دليل الشركة تطبيق Yalla الذي يتيح لعملاء المتاجر جمع النقاط واستبدالها بمكافآت.';
+      'تطوّر Solutions Now تطبيقات iOS وAndroid باستخدام Flutter. ومن أمثلة برامج الولاء في دليل الشركة تطبيق Yalla، الذي يتيح للمتسوّقين جمع النقاط في المتاجر واستبدالها بمكافآت.';
 
   @override
   String get studyFaisBackground =>
-      'تستخدم شركة Future Advanced Internet Solutions اسم FuAIS. يطوّر فريقها في عمّان مواقع وتطبيقات جوّال للشركات. يصف ملفّ الشركة خدماتها، وأعرض هنا تجربتي الشخصية في المشروعين.';
+      'تتخذ شركة Future Advanced Internet Solutions ‏(FuAIS) من عمّان في الأردن مقرًا لها، وتتخصّص في تطوير المواقع وتطبيقات الجوّال.';
 
   @override
   String get studyMobileServices => 'تطوير تطبيقات الجوّال';
@@ -856,7 +856,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'قدت تصميم البنية البرمجية لثلاثة تطبيقات جوّال لدى نات هيلث للمطالبات وقراءات الخاتم الذكي والامتثال.';
+      'قدت تصميم البنية البرمجية لتطبيقات نات هيلث للمطالبات والخاتم الذكي NatRing والامتثال.';
 
   @override
   String get studyNatChallenge =>
@@ -871,20 +871,48 @@ class AppLocalizationsAr extends AppLocalizations {
       'أصبح بإمكان العيادات التحقّق من بطاقة التأمين فورًا بلمسة واحدة، حتى على الهواتف الاقتصادية.';
 
   @override
+  String get studyRingOutcome =>
+      'استمرّ عرض تخطيط القلب المباشر أثناء حفظ القراءات المشفّرة على دفعات كل ثانيتين.';
+
+  @override
+  String get studyNatLesson =>
+      'قد يُبعد المريض البطاقة قبل اكتمال القراءة. فصلت منطق القارئ عن شاشة المطالبة لأختبر هذا الانقطاع دون بطاقة فعلية.';
+
+  @override
+  String get studyRingLesson =>
+      'يختلف إيقاع تحديث الرسم المباشر عن إيقاع الكتابة في قاعدة البيانات. حدّدت لكلّ منهما توقيتًا مستقلًا ليبقى تخطيط القلب سلسًا أثناء الحفظ.';
+
+  @override
+  String get studyEskLesson =>
+      'أتاح لنا نقل وحدة واحدة في كلّ مرة اكتشاف أي تراجع في الأداء على أجهزة الأقسام اللوحية بينما واصل الطاقم استخدام التطبيق.';
+
+  @override
+  String get studySolLesson =>
+      'كان على الكاميرا أن تكون جاهزة للصورة التالية بينما كان التطبيق يحفظ الصورة السابقة. لذلك نقلت معالجة الصور إلى الخلفية.';
+
+  @override
+  String get studyFaisLesson =>
+      'انتهاء مهلة الانتظار يعني أن الهاتف لم يتلقّ الرد. قد تكون عملية الدفع قد نجحت بالفعل، لذلك حفظت الطلب وأعدت استخدام مفتاحه عند كلّ محاولة.';
+
+  @override
+  String get studyRaqibLesson =>
+      'استنزف التتبّع المستمرّ عبر GPS البطارية. اليوم سأستخدم السياج الجغرافي في Android للتنبيهات، وأوقف الاستماع للتحديثات بانتهاء التتبّع، وأرسل الإشعارات عبر Cloud Functions مع التحقّق من الهوية، وأستخدم WebRTC مباشرةً في التطبيق.';
+
+  @override
   String get studyNatOutcome1 =>
-      'تحقّق لاتلامسي فوري من البطاقة الذكية عبر الهواتف الرائدة والاقتصادية.';
+      'حلّ تمرير البطاقة مرة واحدة محلّ الإدخال اليدوي للوصفات والفحوصات ومطالبات الصيدليات.';
 
   @override
   String get studyNatOutcome2 =>
-      'توحيد شاشات NatRing على قوالب AppScreen مضمونة في CI.';
+      'حافظت الفحوصات الآلية على اتّساق شاشات NatRing عند إضافة ميزات جديدة.';
 
   @override
   String get studyNatOutcome3 =>
-      'حماية البيانات السريرية والحيوية بدورة حياة رموز JWT مرتبطة بالعتاد.';
+      'أتاحت رموز المصادقة المرتبطة بالجهاز التحقّق من الهاتف الذي أرسل المطالبة.';
 
   @override
   String get studyNatOutcome4 =>
-      'تطبيقات صحية منسّقة أُطلقت على بنية معيارية مشتركة.';
+      'أطلقنا التطبيقات الثلاثة ببنية برمجية مشتركة مقسّمة إلى وحدات.';
 
   @override
   String get studyEskIntro =>
@@ -900,23 +928,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      'أصبح تمرير الجداول الطبية سلسًا وتحسّن استقرار التطبيقات خلال المناوبات الطويلة.';
+      'استطاع طاقم المستشفى تصفّح الجداول الكبيرة بمعدّل 60 إطارًا في الثانية مع أعطال أقل خلال المناوبات الطويلة.';
 
   @override
   String get studyEskOutcome1 =>
-      'أداء سلس ومستقر على جداول بيانات المستشفى والمخططات الطبية الكثيفة.';
+      'ظلّت القوائم الطويلة سريعة الاستجابة لأن التطبيق كان يعرض الصفوف عند اقترابها من الشاشة فقط.';
 
   @override
   String get studyEskOutcome2 =>
-      'استقرار أعلى لدى المستخدم خلال المناوبات السريرية الطويلة.';
+      'أمكن للموظّفين الرجوع إلى دواء أو علامة دراسية سبق عرضها دون انتظار استجابة الشبكة.';
 
   @override
   String get studyEskOutcome4 =>
-      'منصات مؤسسية منشورة لأنظمة المستشفيات والعيادات والجامعات والمدارس.';
+      'واصلت الفرق إصدار تحديثات للمستشفيات والعيادات والجامعات والمدارس طوال فترة الانتقال.';
 
   @override
   String get studySolIntro =>
-      'طوّرت تطبيقين لنظامَي iOS وAndroid، أحدهما لاستبدال النقاط في المتاجر والآخر لتسجيل مقاطع فيديو قصيرة ومشاركتها.';
+      'طوّرت باستخدام Flutter تطبيقين لنظامَي iOS وAndroid، أحدهما للمتسوّقين والآخر لمشاركة مقاطع الفيديو القصيرة.';
 
   @override
   String get studySolChallenge =>
@@ -928,23 +956,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'أُطلق التطبيقان في موعدهما. أصبح تشغيل القصص سلسًا وسرّعت المكوّنات المشتركة تطوير المزايا اللاحقة.';
+      'استطاع موظّفو الصندوق مسح القسيمة واستبدالها في أقل من 300 ملّي ثانية. وأطلقنا التطبيقين في موعدهما.';
 
   @override
   String get studySolOutcome1 =>
-      'استقبال قوي من المستخدمين في App Store وGoogle Play.';
+      'أصبح بإمكان المتسوّقين استخدام القسائم المحفوظة حتى عند انقطاع الاتصال في المتجر.';
 
   @override
   String get studySolOutcome2 =>
-      'تسليم أسرع للميزات اللاحقة بفضل مكتبة المكوّنات المشتركة.';
+      'استطاع الفريقان إصلاح عناصر الواجهة المشتركة في التطبيقين بتعديل واحد.';
 
   @override
   String get studySolOutcome3 =>
-      'تصفّح سلس بالإيماءات في شريط القصص دون تقطّع.';
+      'أمكن التنقّل بسلاسة بين القصص مع رفع الصور في الخلفية.';
 
   @override
   String get studySolOutcome4 =>
-      'تطبيقان استهلاكيان أُطلقا معًا في الموعد المحدد.';
+      'بعد انقطاع الاتصال، استأنف التطبيق رفع الصور من آخر جزء مكتمل.';
 
   @override
   String get studyFaisIntro =>
@@ -964,14 +992,198 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyFaisOutcome1 =>
-      'نسبة أعلى لإتمام الدفع وعربات تسوّق متروكة أقل.';
+      'أتمّ عدد أكبر من المتسوّقين عملية الشراء وقلّ عدد السلّات المتروكة.';
 
   @override
-  String get studyFaisOutcome2 => 'طلبات دعم أقل بسبب الطلبات الفاشلة.';
+  String get studyFaisOutcome2 =>
+      'تلقّت فرق الدعم طلبات أقل بشأن الطلبات المتعثّرة.';
 
   @override
   String get studyFaisOutcome3 =>
-      'تتبّع مشكلات الإنتاج وإصلاحها اعتماداً على بياناته.';
+      'ساعدتني سجلات التشغيل في تحديد أسباب توقّف البث أثناء التمارين المباشرة ومعالجتها.';
+
+  @override
+  String get skillsBrowse => 'تصفّح المهارات';
+
+  @override
+  String get archBriefMedia =>
+      'أبقيت رفع الصور في الخلفية وتشغيل صوت التمارين عند قفل الشاشة.';
+
+  @override
+  String get archBriefGeoSafety =>
+      'يمكن للعائلات مشاركة الموقع وإجراء المكالمات وإرسال تنبيهات الطوارئ في RaqibJo.';
+
+  @override
+  String get archBriefPerf =>
+      'تتبّعت أسباب بطء الشاشات وتعطّل التطبيقات واختبرت الإصلاحات دون الحاجة إلى الأجهزة الفعلية.';
+
+  @override
+  String get archBriefClean =>
+      'فصلت قواعد التأمين عن قارئ البطاقات لأختبر المطالبات دون بطاقة فعلية.';
+
+  @override
+  String get archBriefOffline =>
+      'يمكن فتح السجلات والمكافآت المحفوظة دون اتصال. يزامن التطبيق التغييرات عند عودة الشبكة.';
+
+  @override
+  String get archBriefAuth =>
+      'ربطت تسجيل الدخول بهاتف المستخدم لحماية بيانات المرضى إذا نُسخ رمز الجلسة.';
+
+  @override
+  String get archBriefState =>
+      'وحّدت مصدر بيانات لوحة المتابعة لتظهر القراءات نفسها على كل الشاشات.';
+
+  @override
+  String get archBriefDesign =>
+      'صمّمت قوالب مشتركة للشاشات لتوحيد التحميل وعرض الأخطاء وإعادة المحاولة في التطبيق.';
+
+  @override
+  String get skillsCore => 'المهارات الأساسية';
+
+  @override
+  String get skillsAll => 'كل المهارات';
+
+  @override
+  String get skillsTools => 'الأدوات والتقنيات';
+
+  @override
+  String get skillPrevious => 'المهارة السابقة';
+
+  @override
+  String get skillNext => 'المهارة التالية';
+
+  @override
+  String get engineeringDiagram => 'مخطط تفاعلي';
+
+  @override
+  String get archPlainClean =>
+      'عزلت قارئ البطاقات وتدفّق البلوتوث عن منطق العمل في NatHealth، وقسّمت تطبيقات المستشفيات إلى حزم مستقلة في ESKADENIA.';
+
+  @override
+  String get archPlainOffline =>
+      'تُحفظ السجلات الطبية وقسائم الولاء وطلبات الدفع محليًا في SQLite، وتتم مزامنتها بمفاتيح عدم التكرار عند عودة الاتصال.';
+
+  @override
+  String get archPlainNfc =>
+      'يتحقّق موظفو العيادة من بطاقة التأمين بلمسة واحدة دون إدخال بيانات المريض يدويًا.';
+
+  @override
+  String get archPlainRing =>
+      'يعرض الهاتف تخطيط القلب مباشرةً بينما يحفظ قراءات الخاتم الذكي في الخلفية.';
+
+  @override
+  String get archPlainAuth =>
+      'من رموز JWT المربوطة بعتاد الهاتف في NatHealth إلى صلاحيات العيادات في ESKADENIA والتحقّق العائلي في RaqibJo.';
+
+  @override
+  String get archPlainState =>
+      'من إدارة الحالة عبر BLoC للقياس اللحظي في NatHealth إلى نمط MVVM لقوائم المستشفيات السريعة في ESKADENIA.';
+
+  @override
+  String get archPlainDesign =>
+      'أسّست أنظمة الرموز وقوالب الشاشات المحمية في NatHealth إلى جانب حزم السمات المتعدّدة للتجار في Solutions Now IT.';
+
+  @override
+  String get archPlainMedia =>
+      'تعمل عُزُل Dart في الخلفية على ضغط صور الكاميرا لرفعها مجزّأة إلى S3، بينما تتكيّف مخازن البث الصوتي للتمارين مع سرعة الشبكة.';
+
+  @override
+  String get archPlainGeoSafety =>
+      'طُوّر لتطبيق RaqibJo: خدمة موقع مستمرة في مقدمة Android، ونطاق أمان على الخريطة، وتنبيهات استغاثة FCM، ومكالمات WebRTC العائلية.';
+
+  @override
+  String get archPlainPerf =>
+      'فحص الذاكرة والإطارات بأدوات DevTools، واعتراض استجابات الشبكة، وتتبع الأعطال، واختبارات محاكاة العتاد عبر الفرق الخمسة.';
+
+  @override
+  String get skillWearables => 'أجهزة البلوتوث';
+
+  @override
+  String get skillOffline => 'المزامنة';
+
+  @override
+  String get skillSecurity => 'الدخول الآمن';
+
+  @override
+  String get skillNfc => 'بطاقات NFC';
+
+  @override
+  String get skillFlutterBrief =>
+      'أطوّر تطبيقات iOS وAndroid باستخدام Flutter للسجلات الطبية وبرامج المكافآت.';
+
+  @override
+  String get skillAndroidBrief =>
+      'أستخدم Kotlin وJava لقراءة البطاقات الذكية وتشغيل المهام في الخلفية على Android.';
+
+  @override
+  String get skillRingBrief =>
+      'ربطت خاتمًا ذكيًا بالهاتف لمتابعة نشاط القلب والنوم.';
+
+  @override
+  String get skillOfflineBrief =>
+      'أُتيح البيانات عند انقطاع الشبكة وأزامنها عند عودة الاتصال.';
+
+  @override
+  String get skillNfcBrief =>
+      'طوّرت قارئ البطاقات الذي تستخدمه العيادات للتحقّق من التأمين وتقديم المطالبات.';
+
+  @override
+  String get skillAuthBrief =>
+      'أحمي سجلات المرضى بربط كل جلسة بالجهاز الذي بدأت منه.';
+
+  @override
+  String get skillQrBrief => 'أضيف قراءة رموز QR والباركود إلى تطبيقات الهاتف.';
+
+  @override
+  String get skillAlgoBrief =>
+      'أستخدم الخوارزميات وهياكل البيانات لاختبار التطبيقات وتسريعها.';
+
+  @override
+  String get skillIosBrief =>
+      'أستخدم أساسيات Swift لربط Flutter بميزات iOS الأصلية.';
+
+  @override
+  String get skillArchBrief =>
+      'أفصل الشاشات عن منطق العمل ليسهل اختبار كل تغيير على حدة.';
+
+  @override
+  String get skillDesignBrief =>
+      'أصمّم مكوّنات قابلة لإعادة الاستخدام لتسريع تطوير شاشات متناسقة.';
+
+  @override
+  String get skillGitBrief => 'أراجع الشيفرة وأختبر التعديلات قبل الإصدار.';
+
+  @override
+  String get skillSqlBrief =>
+      'أتعامل مع قواعد SQL على الخادم وSQLite على الهاتف.';
+
+  @override
+  String get skillCryptoBrief =>
+      'أستخدم التشفير لحماية البيانات الحساسة المخزّنة على الهاتف.';
+
+  @override
+  String get skillApiBrief =>
+      'أربط تطبيقات الهاتف بأنظمة الشركات وأعالج انقطاع الطلبات.';
+
+  @override
+  String get skillFirebaseBrief =>
+      'أستخدم Firebase في تطبيقات الهاتف التي أطلقتها للعملاء.';
+
+  @override
+  String get skillCdnBrief =>
+      'أستخدم CloudFront لتوصيل الوسائط وملفات التطبيقات.';
+
+  @override
+  String get skillHealthBrief =>
+      'أطوّر أدوات للمطالبات التأمينية وسجلات المرضى وأجهزة متابعة الصحة.';
+
+  @override
+  String get skillCommerceBrief =>
+      'أطوّر تطبيقات للتسوّق والمخزون وإدارة الأعمال بالعربية والإنجليزية.';
+
+  @override
+  String get skillLanguageBrief =>
+      'أعمل مع فرق دولية بالإنجليزية، والعربية لغتي الأم.';
 
   @override
   String get skillCatAll => 'الكل';
@@ -995,26 +1207,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get skillCatLanguages => 'اللغات والتواصل';
 
   @override
-  String get archTopicClean => 'البنية النظيفة لتطبيقات الهاتف';
+  String get archTopicClean => 'بنية التطبيق';
 
   @override
-  String get archTopicOffline => 'المزامنة بأولوية العمل دون اتصال';
+  String get archTopicOffline => 'المزامنة دون اتصال';
 
   @override
-  String get archTopicNfc => 'مسار البطاقات الذكية ISO-7816 وNFC';
+  String get archTopicNfc => 'بطاقات NFC الذكية';
 
   @override
-  String get archTopicKeystore =>
-      'مخزن المفاتيح المدعوم بالعتاد ودورة حياة JWT';
+  String get archTopicKeystore => 'تسجيل الدخول الآمن';
 
   @override
-  String get archTopicState => 'إدارة الحالة التفاعلية (BLoC)';
+  String get archTopicState => 'حالة التطبيق';
 
   @override
-  String get archTopicTelemetry => 'قياس BLE الحيوي وECG';
+  String get archTopicTelemetry => 'الأجهزة القابلة للارتداء';
 
   @override
-  String get archTopicDesignSystem => 'نظام التصميم وحماية CI';
+  String get archTopicDesignSystem => 'أنظمة التصميم';
+
+  @override
+  String get archTopicMediaIsolates => 'معالجة الوسائط والبث';
+
+  @override
+  String get archTopicGeoSafety => 'تتبّع GPS وبث WebRTC';
+
+  @override
+  String get archTopicPerfObservability => 'قياس الأداء والاختبارات';
 
   @override
   String get uiReadCaseStudy => 'قراءة دراسة الحالة';
@@ -1264,15 +1484,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyRaqibOutcome1 =>
-      'ربط حسابات الأهل والأبناء بصلاحيات منفصلة عبر Firebase Authentication وCloud Firestore وFirebase Realtime Database.';
+      'أمكن للأهل والأبناء تسجيل الدخول بصلاحيات منفصلة مع بقاء الحسابات مرتبطة كعائلة.';
 
   @override
   String get studyRaqibOutcome2 =>
-      'تحديثات GPS مستمرة في خدمة أمامية مع عرض الخريطة ونطاق أمان قابل للتحديد وتنبيه تلقائي عند تجاوزه.';
+      'استطاع الأهل تحديد منطقة آمنة على الخريطة وتلقّي تنبيه عند مغادرة الطفل لها.';
 
   @override
   String get studyRaqibOutcome3 =>
-      'إشعارات استغاثة SOS بضغطة واحدة وغرف محادثة عائلية ومكالمات صوتية ومرئية عبر PeerJS WebRTC بلغة Java الأصلية.';
+      'استطاع الأطفال إرسال استغاثة بلمسة واحدة، والتواصل مع العائلة عبر الدردشة أو المكالمات الصوتية والمرئية.';
 
   @override
   String get workBandClientEyebrow => '01 · أنظمة إنتاجية للشركات';

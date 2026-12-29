@@ -8,13 +8,13 @@ import 'package:profile/features/case_study/presentation/widgets/case_study_proo
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The written half of an architecture, beside its layer stack: what it
-/// is, why it was chosen, what it costs, its safeguards and where it ran.
+/// A practical example first. Both deep dives are optional.
 class ArchitectureDetails extends StatelessWidget {
   final ArchitectureTopic topic;
 
@@ -35,18 +35,6 @@ class ArchitectureDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          topic.category,
-          style: TextStyle(
-            fontFamily: AppTypography.monoFont,
-            fontSize: AppTypography.label,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.4,
-            color: context.sequenceLine,
-            height: 1.25,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs + 2),
         Semantics(
           header: true,
           child: Text(
@@ -66,115 +54,49 @@ class ArchitectureDetails extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _English(
-          Text(
-            topic.summary,
-            style: TextStyle(
+        Text(
+          switch (topic.id) {
+            'clean_arch' => l10n.archPlainClean,
+            'offline_first' => l10n.archPlainOffline,
+            'nfc_apdu' => l10n.archPlainNfc,
+            'ble_telemetry' => l10n.archPlainRing,
+            'security_jwt' => l10n.archPlainAuth,
+            'state_management_bloc' => l10n.archPlainState,
+            'design_system_guardrails' => l10n.archPlainDesign,
+            'media_isolates' => l10n.archPlainMedia,
+            'realtime_geo_safety' => l10n.archPlainGeoSafety,
+            'profiling_testing' => l10n.archPlainPerf,
+            _ => topic.summary,
+          },
+          style: TextStyle(
               fontSize: AppTypography.lead,
-              height: 1.6,
-              color: context.onSurface,
-            ),
-          ),
+              height: 1.55,
+              color: context.onSurface),
         ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.smd,
-            vertical: AppSpacing.sm + 2,
-          ),
-          decoration: BoxDecoration(
-            color: context.tonalSurface,
-            borderRadius: BorderRadius.circular(AppRadius.control),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Wraps cleanly at large text scales and compact widths.
-              MergeSemantics(
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.xs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    ExcludeSemantics(
-                      child: Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: context.sequenceLine,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      l10n.archUsedAtLabel,
-                      style: TextStyle(
-                        fontSize: AppTypography.caption,
-                        color: context.mutedText,
-                      ),
-                    ),
-                    Text(
-                      topic.usedAt,
-                      style: TextStyle(
-                        fontSize: AppTypography.caption,
-                        fontWeight: FontWeight.w600,
-                        color: context.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (resolveCaseStudyProofs(topic.usedAt).isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.sm),
-                CaseStudyProofLinks(
-                  source: topic.usedAt,
-                  origin: 'engineering',
-                  useCaseStudyTitle: true,
-                ),
-              ],
-            ],
-          ),
-        ),
-        if (topic.technicalHighlights.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  width: 2.5,
-                  decoration: BoxDecoration(
-                    color: context.sequenceLine,
-                    borderRadius: BorderRadius.circular(AppRadius.hairline),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.smd),
-                Expanded(
-                  child: _English(
-                    Text(
-                      topic.technicalHighlights.first,
-                      style: TextStyle(
-                        fontSize: AppTypography.body,
-                        height: 1.55,
-                        color: context.mutedText,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+        if (resolveCaseStudyProofs(topic.usedAt).isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          CaseStudyProofLinks(
+            source: topic.usedAt,
+            origin: 'engineering',
+            useCaseStudyTitle: true,
           ),
         ],
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.lg),
+        Divider(height: 1, color: context.divider),
+        DetailDisclosure(
+          label: l10n.engineeringDiagram,
+          leading: Icon(Icons.account_tree_rounded,
+              size: 18, color: context.sequenceLine),
+          children: [LayerStack(topic: topic, embedded: true)],
+        ),
+        Divider(height: 1, color: context.divider),
         DetailDisclosure(
           label: l10n.engineeringDetails,
-          subtitle: topic.whyChosen,
-          subtitleMaxLines: 2,
-          trailingBadge: '${topic.technicalHighlights.length}',
+          leading:
+              Icon(Icons.code_rounded, size: 18, color: context.sequenceLine),
           children: [
-            const SizedBox(height: AppSpacing.xs),
+            _English(Text(topic.summary, style: body)),
+            const SizedBox(height: AppSpacing.lg),
             _Subhead(l10n.uiArchRationale),
             _English(Text(topic.whyChosen, style: body)),
             const SizedBox(height: AppSpacing.lg),
@@ -184,6 +106,9 @@ class ArchitectureDetails extends StatelessWidget {
             _Subhead(l10n.uiKeySafeguards),
             for (final item in topic.technicalHighlights)
               _English(_Safeguard(text: item, style: body)),
+            const SizedBox(height: AppSpacing.lg),
+            _Subhead(l10n.archUsedAtLabel),
+            _English(Text(topic.usedAt, style: body)),
             if (topic.id == 'offline_first')
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.sm),

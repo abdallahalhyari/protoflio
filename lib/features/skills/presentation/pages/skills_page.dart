@@ -10,7 +10,6 @@ import 'package:profile/features/skills/presentation/bloc/skills_filter_state.da
 import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
-import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
@@ -121,7 +120,7 @@ class _SkillsPageViewState extends State<_SkillsPageView>
               );
 
         return ScrollableAppScreenShell(
-          maxWidth: kSectionMaxWidth,
+          maxWidth: 1080,
           verticalPadding: AppSpacing.md,
           isContinuousMobile: widget.isContinuousMobile,
           child: Column(

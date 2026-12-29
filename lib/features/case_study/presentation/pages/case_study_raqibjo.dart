@@ -36,6 +36,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
               built: l10n.studyRaqibBuilt,
               result: l10n.studyRaqibResult,
               outcomesKey: keys.outcomesKey,
+              demoLabel: l10n.studySafetyDemo,
               demoKey: keys.demoKey,
               isDesktop: isDesktop,
             ),
@@ -199,11 +200,9 @@ class RaqibJoCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.lessonsKey,
             title: l10n.studyLessons,
-            child: const Prose(
-              'Keeping a family map current taught me how quickly GPS drains a battery. '
-              'Today I’d use Android geofencing for boundary alerts, move notification '
-              'delivery to authenticated Cloud Functions, remove listeners when tracking '
-              'stops and use native WebRTC.',
+            child: Prose(
+              l10n.studyRaqibLesson,
+              localized: true,
               emphasis: true,
             ),
           ),

@@ -360,11 +360,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeEskadenia =>
-      'Při procházení záznamů pacientů během dlouhých směn aplikace méně často padala.';
+      'Zdravotníci mohli procházet rozsáhlé záznamy pacientů a aplikace méně často padala.';
 
   @override
   String get projectOutcomeFais =>
-      'Více zákazníků dokončilo nákup a méně jich kvůli neúspěšné objednávce potřebovalo pomoc.';
+      'Zákazníci mohli bezpečně zopakovat platbu. Zvuk tréninku hrál i po zamknutí telefonu.';
 
   @override
   String get contactTemplates => 'Návrhy e-mailů';
@@ -390,7 +390,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'Obě aplikace vyšly včas. Zákazníci mohli čerpat odměny a tvůrci sdílet videa.';
+      'Zákazníci mohli využít poukázky i offline. Tvůrci mohli navázat na přerušené nahrávání fotek.';
 
   @override
   String get workSwipe => 'Další projekty zobrazíte přejetím nahoru';
@@ -543,19 +543,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatBackground =>
-      'NatHealth spravuje zdravotní pojištění. V systému E-Health Gate mohou lékaři načíst kartu pojištěnce, objednat vyšetření a získat souhlas bez papírových formulářů.';
+      'V systému E-Health Gate od NatHealth lékař přiloží kartu pojištěnce k tabletu, objedná vyšetření nebo předepíše lék a elektronicky obdrží schválení.';
 
   @override
   String get studyEskBackground =>
-      'Nemocniční systém ESKA Carenet propojuje oddělení prostřednictvím sdílených záznamů pacientů. ESKA Universities podporuje správu studia od zápisu po promoci.';
+      'ESKA Carenet propojuje nemocniční oddělení od příjmu pacienta po propuštění, včetně laboratoře, radiologie a lékárny. ESKA Universities vede záznamy o studentech od zápisu po promoci.';
 
   @override
   String get studySolBackground =>
-      'Solutions Now vyvíjí aplikace ve Flutteru pro iOS a Android. Příkladem z nabídky firmy je Yalla, kde zákazníci obchodů sbírají body a mění je za odměny.';
+      'Solutions Now vyvíjí aplikace pro iOS a Android ve Flutteru. Příkladem z nabídky firmy je věrnostní aplikace Yalla, kde zákazníci sbírají body v obchodech a mění je za odměny.';
 
   @override
   String get studyFaisBackground =>
-      'Future Advanced Internet Solutions vystupuje pod názvem FuAIS. Tým v Ammánu vyvíjí firemní weby a mobilní aplikace. Firemní profil popisuje služby, zatímco obě ukázky vycházejí z mé vlastní práce.';
+      'Future Advanced Internet Solutions (FuAIS) sídlí v jordánském Ammánu a vyvíjí weby a mobilní aplikace.';
 
   @override
   String get studyMobileServices => 'Vývoj mobilních aplikací';
@@ -863,7 +863,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'V NatHealth jsem vedl návrh architektury tří mobilních aplikací pro pojistné nároky, data z chytrého prstenu a kontrolu dodržování předpisů.';
+      'V NatHealth jsem vedl návrh architektury pro E-Health Gate, aplikaci k prstenu NatRing a kontrolu dodržování předpisů.';
 
   @override
   String get studyNatChallenge =>
@@ -878,20 +878,48 @@ class AppLocalizationsCs extends AppLocalizations {
       'Na klinikách lze kartu okamžitě ověřit přiložením k telefonu, a to i u levných modelů.';
 
   @override
+  String get studyRingOutcome =>
+      'Živá křivka EKG se plynule vykreslovala, zatímco telefon ukládal šifrovaná data každé dvě sekundy.';
+
+  @override
+  String get studyNatLesson =>
+      'Pacient může kartu oddálit uprostřed čtení. Když jsem čtečku oddělil od obrazovky žádosti, mohl jsem přerušení otestovat i bez fyzické karty.';
+
+  @override
+  String get studyRingLesson =>
+      'Živý graf a databáze pracují různou rychlostí. Díky oddělenému načasování aktualizací zůstala křivka EKG plynulá i při ukládání.';
+
+  @override
+  String get studyEskLesson =>
+      'Převod po jednotlivých modulech nám umožnil ověřovat výkon na nemocničních tabletech za běžného provozu.';
+
+  @override
+  String get studySolLesson =>
+      'Fotoaparát musel být připravený na další snímek, i když se ten předchozí ještě ukládal. Proto jsem zpracování fotek přesunul na pozadí.';
+
+  @override
+  String get studyFaisLesson =>
+      'Po vypršení časového limitu víme jen to, že telefon nedostal odpověď. Platba už mohla proběhnout. Proto jsem ukládal objednávku a při každém opakování použil stejný klíč.';
+
+  @override
+  String get studyRaqibLesson =>
+      'Nepřetržité sledování GPS vybíjelo baterii. Dnes bych pro upozornění využil geofencing v Androidu, při ukončení sledování odpojil posluchače, oznámení odesílal přes ověřené Cloud Functions a použil nativní WebRTC.';
+
+  @override
   String get studyNatOutcome1 =>
-      'Okamžité bezkontaktní ověření čipové karty od vlajkových po levné telefony.';
+      'U receptů, laboratorních vyšetření a lékárenských nároků nahradilo ruční zadávání jediné přiložení karty.';
 
   @override
   String get studyNatOutcome2 =>
-      'Sjednocené obrazovky NatRing na CI hlídaných šablonách AppScreen.';
+      'Automatické kontroly udržovaly jednotný vzhled obrazovek NatRing i při přidávání funkcí.';
 
   @override
   String get studyNatOutcome3 =>
-      'Ochrana klinických a biometrických toků pomocí hardwarově vázaných JWT.';
+      'Díky tokenům vázaným na zařízení mohla služba ověřit, který telefon žádost odeslal.';
 
   @override
   String get studyNatOutcome4 =>
-      'Koordinovaní zdravotničtí klienti nasazení na jedné sdílené architektuře.';
+      'Všechny tři vydané aplikace sdílely modulární architekturu.';
 
   @override
   String get studyEskIntro =>
@@ -907,23 +935,23 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyEskResult =>
-      'Procházení klinických tabulek bylo plynulé a aplikace byly stabilnější i během dlouhých směn.';
+      'Nemocniční personál mohl procházet rozsáhlé tabulky při 60 snímcích za sekundu. Během dlouhých směn aplikace méně padala.';
 
   @override
   String get studyEskOutcome1 =>
-      'Plynulé vykreslování rozsáhlých nemocničních tabulek a zdravotních grafů.';
+      'Dlouhé seznamy reagovaly plynule, protože aplikace vytvářela řádky až při posouvání do zobrazení.';
 
   @override
   String get studyEskOutcome2 =>
-      'Vyšší stabilita klientské aplikace během mnohahodinových klinických směn.';
+      'Nedávno zobrazené léky nebo známky si pracovníci mohli znovu otevřít bez čekání na síť.';
 
   @override
   String get studyEskOutcome4 =>
-      'Nasazené podnikové platformy pro HIS, kliniky, univerzity a školy.';
+      'Během migrace týmy dál vydávaly aktualizace pro nemocnice, kliniky, univerzity a školy.';
 
   @override
   String get studySolIntro =>
-      'Vyvinul jsem dvě aplikace pro iOS a Android. Jedna sloužila k čerpání bodů v obchodech, druhá k natáčení a sdílení krátkých videí.';
+      'Ve Flutteru jsem vytvořil dvě aplikace pro iOS a Android, jednu pro zákazníky obchodů a druhou pro sdílení krátkých videí.';
 
   @override
   String get studySolChallenge =>
@@ -935,23 +963,23 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studySolResult =>
-      'Obě aplikace vyšly včas. Videa se přehrávala plynule a sdílené komponenty urychlily vývoj dalších funkcí.';
+      'Pokladní mohli načíst a uplatnit poukázku za méně než 300 ms. Obě aplikace vyšly včas.';
 
   @override
   String get studySolOutcome1 =>
-      'Silné uživatelské přijetí v App Store i Google Play.';
+      'Zákazníci mohli uplatnit uložené poukázky i při výpadku připojení v obchodě.';
 
   @override
   String get studySolOutcome2 =>
-      'Rychlejší dodávání dalších funkcí díky sdílené knihovně komponent.';
+      'Oba týmy mohly opravit společný ovládací prvek jedinou změnou.';
 
   @override
   String get studySolOutcome3 =>
-      'Plynulé posouvání karuselu příběhů bez zadrhávání.';
+      'Uživatelé mohli plynule přecházet mezi příběhy, zatímco se fotky nahrávaly na pozadí.';
 
   @override
   String get studySolOutcome4 =>
-      'Produkční spotřebitelské aplikace spuštěné společně a včas.';
+      'Po výpadku spojení aplikace pokračovala od poslední dokončené části nahrávání.';
 
   @override
   String get studyFaisIntro =>
@@ -971,15 +999,199 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyFaisOutcome1 =>
-      'Vyšší míra dokončených objednávek a méně opuštěných košíků.';
+      'Více zákazníků dokončilo nákup a méně jich opustilo košík.';
 
   @override
   String get studyFaisOutcome2 =>
-      'Méně požadavků na podporu kvůli neúspěšným objednávkám.';
+      'Podpoře chodilo méně hlášení o neúspěšných objednávkách.';
 
   @override
   String get studyFaisOutcome3 =>
-      'Problémy v provozu dohledané a opravené podle produkčních dat.';
+      'Díky záznamům přehrávání jsem odhalil a opravil výpadky při živých trénincích.';
+
+  @override
+  String get skillsBrowse => 'Procházet dovednosti';
+
+  @override
+  String get archBriefMedia =>
+      'Fotky se nahrávají na pozadí a zvuk při cvičení hraje i se zamčenou obrazovkou.';
+
+  @override
+  String get archBriefGeoSafety =>
+      'V aplikaci RaqibJo mohou rodiny sdílet polohu, volat si a posílat nouzová upozornění.';
+
+  @override
+  String get archBriefPerf =>
+      'Hledal jsem příčiny pomalých obrazovek a pádů a testoval opravy bez fyzických zařízení.';
+
+  @override
+  String get archBriefClean =>
+      'Oddělil jsem pravidla pojištění od čtečky, abych mohl testovat žádosti bez fyzické karty.';
+
+  @override
+  String get archBriefOffline =>
+      'Uložené záznamy a odměny jsou dostupné offline. Po obnovení připojení aplikace změny synchronizuje.';
+
+  @override
+  String get archBriefAuth =>
+      'Přihlášení jsem svázal s telefonem uživatele, abych chránil údaje pacientů při zkopírování tokenu.';
+
+  @override
+  String get archBriefState =>
+      'Díky jedinému zdroji dat zobrazuje aplikace stejné hodnoty na všech obrazovkách.';
+
+  @override
+  String get archBriefDesign =>
+      'Vytvořil jsem společné šablony, aby načítání, chyby a opakování akcí fungovaly v celé aplikaci stejně.';
+
+  @override
+  String get skillsCore => 'Hlavní dovednosti';
+
+  @override
+  String get skillsAll => 'Všechny dovednosti';
+
+  @override
+  String get skillsTools => 'Nástroje a postupy';
+
+  @override
+  String get skillPrevious => 'Předchozí dovednost';
+
+  @override
+  String get skillNext => 'Další dovednost';
+
+  @override
+  String get engineeringDiagram => 'Interaktivní schéma';
+
+  @override
+  String get archPlainClean =>
+      'Oddělil jsem čtečky karet a proudy BLE za repozitáře v NatHealth a rozčlenil nemocniční aplikace na samostatné balíčky v ESKADENIA Software.';
+
+  @override
+  String get archPlainOffline =>
+      'Lékařské záznamy, věrnostní poukazy i rozpracované objednávky se ukládají lokálně do šifrovaného SQLite a bezpečně synchronizují pomocí idempotence.';
+
+  @override
+  String get archPlainNfc =>
+      'Personál kliniky ověří pojištění přiložením karty bez ručního přepisování údajů.';
+
+  @override
+  String get archPlainRing =>
+      'Telefon zobrazuje živé EKG a na pozadí ukládá údaje z chytrého prstenu.';
+
+  @override
+  String get archPlainAuth =>
+      'Od hardwarově vázaných JWT v NatHealth přes role v ESKADENIA až po ověření rodinných účtů v aplikaci RaqibJo.';
+
+  @override
+  String get archPlainState =>
+      'Od striktní architektury BLoC v NatHealth po MVVM modely držící 60 FPS na hustých nemocničních seznamech v ESKADENIA Software.';
+
+  @override
+  String get archPlainDesign =>
+      'Sjednotil jsem sémantické tokeny a šablony v NatHealth i přepínatelná témata pro obchodníky v Solutions Now IT.';
+
+  @override
+  String get archPlainMedia =>
+      'Dart izoláty na pozadí kódují snímky kamery pro obnovitelné nahrávání na S3, zatímco adaptivní buffer chrání přehrávání cvičení při výpadcích sítě.';
+
+  @override
+  String get archPlainGeoSafety =>
+      'Navrženo pro RaqibJo: stálá androidová služba polohy na popředí, bezpečný okruh na mapě, nouzová SOS upozornění FCM a rodinné hovory WebRTC.';
+
+  @override
+  String get archPlainPerf =>
+      'Profilování paměti a snímků v DevTools, síťové interceptory, diagnostika pádů se záznamy serveru a testy s náhradním hardwarem napříč pěti projekty.';
+
+  @override
+  String get skillWearables => 'Bluetooth zařízení';
+
+  @override
+  String get skillOffline => 'Synchronizace';
+
+  @override
+  String get skillSecurity => 'Přihlášení';
+
+  @override
+  String get skillNfc => 'Karty NFC';
+
+  @override
+  String get skillFlutterBrief =>
+      'Ve Flutteru vyvíjím aplikace pro iOS a Android od zdravotních záznamů po věrnostní programy.';
+
+  @override
+  String get skillAndroidBrief =>
+      'V Kotlinu a Javě zajišťuji čtení karet a běh úloh na pozadí v Androidu.';
+
+  @override
+  String get skillRingBrief =>
+      'Propojil jsem chytrý prsten s telefonem pro sledování srdeční aktivity a spánku.';
+
+  @override
+  String get skillOfflineBrief =>
+      'Data zůstávají dostupná i bez připojení a po návratu do sítě se synchronizují.';
+
+  @override
+  String get skillNfcBrief =>
+      'Vytvořil jsem čtečku, kterou kliniky používají k ověření pojištění a podání žádostí.';
+
+  @override
+  String get skillAuthBrief =>
+      'Záznamy pacientů chráním tím, že každé přihlášení vážu na zařízení, ze kterého začalo.';
+
+  @override
+  String get skillQrBrief =>
+      'Do mobilních aplikací přidávám čtení QR a čárových kódů.';
+
+  @override
+  String get skillAlgoBrief =>
+      'Algoritmy a datové struktury využívám k testování a zrychlení aplikací.';
+
+  @override
+  String get skillIosBrief =>
+      'Se základy Swiftu propojuji Flutter s funkcemi iOS.';
+
+  @override
+  String get skillArchBrief =>
+      'Odděluji obrazovky od logiky aplikace, aby šlo změny testovat samostatně.';
+
+  @override
+  String get skillDesignBrief =>
+      'Vytvářím opakovaně použitelné komponenty pro rychlejší vývoj jednotných obrazovek.';
+
+  @override
+  String get skillGitBrief => 'Před vydáním kontroluji kód a testuji změny.';
+
+  @override
+  String get skillSqlBrief =>
+      'Pracuji s databázemi SQL na serveru a SQLite v telefonu.';
+
+  @override
+  String get skillCryptoBrief =>
+      'Citlivá data uložená v telefonu chráním šifrováním.';
+
+  @override
+  String get skillApiBrief =>
+      'Propojuji mobilní aplikace s firemními systémy a ošetřuji přerušené požadavky.';
+
+  @override
+  String get skillFirebaseBrief =>
+      'Firebase používám v mobilních aplikacích pro zákazníky.';
+
+  @override
+  String get skillCdnBrief =>
+      'Přes CloudFront doručuji média a soubory aplikací.';
+
+  @override
+  String get skillHealthBrief =>
+      'Vyvíjím nástroje pro pojištění, záznamy pacientů a nositelná zařízení.';
+
+  @override
+  String get skillCommerceBrief =>
+      'Pracuji na nákupních, skladových a podnikových aplikacích v arabštině a angličtině.';
+
+  @override
+  String get skillLanguageBrief =>
+      'S mezinárodními týmy pracuji v angličtině. Mým rodným jazykem je arabština.';
 
   @override
   String get skillCatAll => 'Vše';
@@ -1003,26 +1215,34 @@ class AppLocalizationsCs extends AppLocalizations {
   String get skillCatLanguages => 'Jazyky a komunikace';
 
   @override
-  String get archTopicClean => 'Čistá mobilní architektura';
+  String get archTopicClean => 'Čistá architektura';
 
   @override
-  String get archTopicOffline => 'Synchronizace offline-first';
+  String get archTopicOffline => 'Synchronizace dat';
 
   @override
-  String get archTopicNfc => 'Zpracování čipových karet ISO-7816 a NFC';
+  String get archTopicNfc => 'Chytré karty NFC';
 
   @override
-  String get archTopicKeystore =>
-      'Hardwarové úložiště klíčů a životní cyklus JWT';
+  String get archTopicKeystore => 'Bezpečné přihlášení';
 
   @override
-  String get archTopicState => 'Reaktivní správa stavu (BLoC)';
+  String get archTopicState => 'Stav aplikace';
 
   @override
-  String get archTopicTelemetry => 'BLE telemetrie a EKG';
+  String get archTopicTelemetry => 'Nositelná zařízení';
 
   @override
-  String get archTopicDesignSystem => 'Design systém a CI pojistky';
+  String get archTopicDesignSystem => 'Design systémy';
+
+  @override
+  String get archTopicMediaIsolates => 'Média v izolátech a streaming';
+
+  @override
+  String get archTopicGeoSafety => 'Živé GPS a WebRTC';
+
+  @override
+  String get archTopicPerfObservability => 'Profilování a pojistky kvality';
 
   @override
   String get uiReadCaseStudy => 'Číst případovou studii';
@@ -1274,15 +1494,15 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyRaqibOutcome1 =>
-      'Párování rolí rodiče a dítěte napříč Firebase Authentication, Cloud Firestore a Firebase Realtime Database.';
+      'Rodiče a děti se přihlašovali s různými oprávněními a jejich účty zůstaly propojené.';
 
   @override
   String get studyRaqibOutcome2 =>
-      'Nepřetržité GPS aktualizace ve foreground službě vykreslené v Google Maps s nastavitelnou zónou bezpečí a výstrahami.';
+      'Rodiče mohli na mapě vymezit bezpečnou oblast a dostat upozornění, když ji dítě opustilo.';
 
   @override
   String get studyRaqibOutcome3 =>
-      'Jednodotykové SOS výstrahy, rodinný chat se sdílením fotografií a PeerJS WebRTC audio/video hovory v nativní Javě.';
+      'Děti mohly jedním klepnutím odeslat SOS. Rodina se pak mohla spojit přes chat, hlasový hovor nebo video.';
 
   @override
   String get workBandClientEyebrow => '01 · Klientské systémy';

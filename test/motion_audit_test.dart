@@ -450,11 +450,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Open Modal'));
+      final open = find.text('Open Modal');
+      final l = AppLocalizations.of(tester.element(open))!;
+      await tester.tap(open);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text(project.name), findsOneWidget);
+      expect(find.text(l.projectNameNatHealth), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

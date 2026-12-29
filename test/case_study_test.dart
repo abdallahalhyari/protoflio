@@ -41,7 +41,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('NatHealth case study'), findsOneWidget);
-      expect(find.text('NatHealth Mobile Suite'), findsOneWidget);
+      expect(find.text('E-Health Gate claims'), findsOneWidget);
       expect(find.text('NatRing BLE & TelemetryBloc pipeline'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
@@ -78,8 +78,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('ESKADENIA case study'), findsOneWidget);
-      expect(find.text('E-Learning & Healthcare Enterprise Suite'),
-          findsOneWidget);
+      expect(find.text('Hospital and university apps'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);
@@ -109,8 +108,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('Solutions Now case study'), findsOneWidget);
-      expect(find.text('Loyalty Rewards & Ephemeral Social Media Apps'),
-          findsOneWidget);
+      expect(find.text('Loyalty rewards and video stories'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);
@@ -140,7 +138,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('FuAIS case study'), findsOneWidget);
-      expect(find.text('M-Commerce & Media-Streaming Clients'), findsOneWidget);
+      expect(find.text('Checkout and fitness streaming'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);

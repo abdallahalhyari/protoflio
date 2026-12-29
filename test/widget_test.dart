@@ -67,18 +67,16 @@ void main() {
     await tester.binding.setSurfaceSize(null);
   });
 
-  testWidgets('SkillsPage renders kinetic cloud and category filters',
-      (tester) async {
+  testWidgets('SkillsPage opens with core skills', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 900));
     await tester.pumpWidget(createTestApp(const SkillsPage()));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.textContaining('Skills'), findsWidgets);
+    expect(find.text('Core skills'), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });
 
-  testWidgets(
-      'EngineeringPage renders 4 production architectures and tabs work',
+  testWidgets('EngineeringPage shows a diagram only on request',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 900));
     await tester.pumpWidget(createTestApp(const EngineeringPage()));
@@ -90,8 +88,11 @@ void main() {
 
     // Tap second tab (Offline-First)
     await tester.tap(find.textContaining('Offline-first sync'));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
 
+    expect(find.textContaining('WorkManager pipeline'), findsNothing);
+    await tester.tap(find.text('Interactive diagram'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
 
     await tester.binding.setSurfaceSize(null);

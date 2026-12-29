@@ -14,6 +14,9 @@ abstract final class EngineeringDeepLink {
     'security-jwt',
     'bloc',
     'design-system',
+    'media-isolates',
+    'geo-webrtc',
+    'profiling-testing',
   ];
 
   static const Map<String, int> _slugToIndex = {
@@ -33,6 +36,13 @@ abstract final class EngineeringDeepLink {
     'design-system': 6,
     'design-system-guardrails': 6,
     'design_system_guardrails': 6,
+    'media-isolates': 7,
+    'media_isolates': 7,
+    'geo-webrtc': 8,
+    'realtime-geo-safety': 8,
+    'realtime_geo_safety': 8,
+    'profiling-testing': 9,
+    'profiling_testing': 9,
   };
 
   static int? indexForSlug(String? slug) {

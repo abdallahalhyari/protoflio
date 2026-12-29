@@ -139,12 +139,14 @@ class ArchitectureRailRow extends StatelessWidget {
     required this.topic,
     required this.isSelected,
     required this.onTap,
+    required this.focusNode,
   });
 
   final int index;
   final ArchitectureTopic topic;
   final bool isSelected;
   final VoidCallback onTap;
+  final FocusNode focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -162,6 +164,7 @@ class ArchitectureRailRow extends StatelessWidget {
       selected: active,
       label: label,
       child: TactileInkWell(
+        focusNode: focusNode,
         onTap: onTap,
         pressedScale: 0.98,
         borderRadius: BorderRadius.circular(AppRadius.control),
@@ -223,41 +226,18 @@ class ArchitectureRailRow extends StatelessWidget {
                               ),
                             ),
                             Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    topic.category,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: AppTypography.label,
-                                      fontWeight: FontWeight.w600,
-                                      color: active
-                                          ? context.sequenceLine
-                                          : context.mutedText,
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    label,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: AppTypography.body,
-                                      fontWeight: active
-                                          ? FontWeight.w700
-                                          : FontWeight.w600,
-                                      color: active
-                                          ? context.onSurface
-                                          : context.onSurface
-                                              .withValues(alpha: 0.86),
-                                      height: 1.25,
-                                    ),
-                                  ),
-                                ],
+                              child: Text(
+                                label,
+                                style: TextStyle(
+                                  fontSize: AppTypography.listTitle,
+                                  fontWeight: active
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: active
+                                      ? context.onSurface
+                                      : context.mutedText,
+                                  height: 1.35,
+                                ),
                               ),
                             ),
                             if (active || hovered) ...[

@@ -135,7 +135,7 @@ void main() {
   }
 
   for (final size in const [Size(1280, 800), Size(390, 844)]) {
-    testWidgets('"See all outcomes" reaches the outcomes from the top ($size)',
+    testWidgets('"All outcomes" reaches the outcomes from the top ($size)',
         (tester) async {
       await _open(tester, const NatHealthCaseStudy(), size);
       expect(_outcomesOnScreen(tester), isFalse);

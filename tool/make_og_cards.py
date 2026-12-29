@@ -178,14 +178,14 @@ def home_card():
 
 
 SUMMARIES = {
-    'nathealth': 'ISO-7816 NFC smart-card claims (E-Health Gate) and NatRing '
-                 'BLE biometric telemetry with hardware-bound JWT security.',
-    'eskadenia': 'Hospital and university apps rebuilt module by module into '
-                 'decoupled MVVM Flutter packages with DevTools profiling.',
-    'solutions': 'Loyalty rewards and ephemeral video stories built on a '
-                 'shared Flutter design system and background media isolates.',
-    'fais': 'Safer checkout retries helped more shoppers complete orders and '
-            'reduced support tickets. Playback diagnostics helped resolve buffering during live streams.',
+    'nathealth': 'At NatHealth, I built NFC card checks for E-Health Gate and kept a '
+                 '30-second ECG moving while NatRing saved encrypted readings.',
+    'eskadenia': 'I rebuilt Flutter screens at ESKADENIA so hospital staff could scroll '
+                 'through dense tables at 60 FPS and look up cached records offline.',
+    'solutions': 'At Solutions Now, I built voucher scanning and resumable photo uploads. '
+                 'Both Flutter apps launched on time for iOS and Android.',
+    'fais': 'At FuAIS, I made payment retries safe after a lost connection and kept '
+            'workout audio playing when the phone was locked.',
     'raqibjo': 'Native Android graduation project pairing foreground GPS tracking, '
                'safety-radius boundary alerts, one-tap SOS pushes and WebRTC family calls.',
 }

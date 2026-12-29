@@ -5,7 +5,6 @@ import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
-import 'package:profile/shared/utils/grid_math.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
@@ -31,308 +30,118 @@ class SkillsTileGrid extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     final grouped = <String, List<Skill>>{};
-    for (final s in skills) {
-      grouped.putIfAbsent(s.category, () => []).add(s);
+    for (final skill in skills) {
+      grouped
+          .putIfAbsent(showGroupHeaders ? skill.category : '', () => [])
+          .add(skill);
     }
-    final entries = grouped.entries.toList(growable: false);
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 60) return const SizedBox.shrink();
-        final twoCols = constraints.maxWidth >= 520 &&
-            MediaQuery.textScalerOf(context).scale(16) <= 22;
-        const gap = AppSpacing.smd;
-        final tileWidth = columnWidth(
-          constraints.maxWidth,
-          twoCols ? 2 : 1,
-          gap,
-        );
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var g = 0; g < entries.length; g++) ...[
-              if (g > 0) const SizedBox(height: AppSpacing.lg),
-              if (showGroupHeaders) ...[
-                Container(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs + 2),
-                  margin: const EdgeInsets.only(bottom: AppSpacing.sm + 2),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: context.divider),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        (g + 1).toString().padLeft(2, '0'),
-                        style: TextStyle(
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: context.accentText,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          skillCategoryLabel(l10n, entries[g].key),
-                          style: TextStyle(
-                            fontSize: AppTypography.label + 1,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.4,
-                            color: context.mutedText,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+    return LayoutBuilder(builder: (context, box) {
+      final compact = !isDesktop &&
+          box.maxWidth >= 280 &&
+          MediaQuery.textScalerOf(context).scale(16) <= 18;
+      final paired = compact || (showGroupHeaders && box.maxWidth >= 540);
+      Widget tile(Skill skill) {
+        final active = skill.name == activeSkillName;
+        final name = skillDisplayName(l10n, skill.name);
+        return Semantics(
+          key: ValueKey('skill_tile_${skill.name}'),
+          button: true,
+          selected: active,
+          label: name,
+          child: TactileInkWell(
+            onTap: () => onSelect(skill),
+            borderRadius: BorderRadius.circular(AppRadius.control),
+            builder: (context, hover, focus) => ExcludeSemantics(
+              child: AnimatedContainer(
+                duration: AppMedia.reduceMotion(context)
+                    ? Duration.zero
+                    : AppMotion.snap,
+                constraints: const BoxConstraints(minHeight: 52),
+                padding: EdgeInsets.symmetric(
+                    horizontal: compact ? AppSpacing.sm : AppSpacing.md,
+                    vertical: AppSpacing.sm),
+                decoration: BoxDecoration(
+                  color: active
+                      ? context.cardGlass
+                      : hover
+                          ? context.tonalSurface
+                          : Colors.transparent,
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  border: Border.all(
+                      width: 1.5,
+                      color: focus
+                          ? context.accentText
+                          : active
+                              ? context.accentText.withValues(alpha: 0.52)
+                              : compact
+                                  ? context.glassBorder
+                                  : Colors.transparent),
                 ),
-              ],
-              if (twoCols)
-                for (var i = 0; i < entries[g].value.length; i += 2) ...[
-                  if (i > 0) const SizedBox(height: gap),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: KeyedSubtree(
-                            key: ValueKey(
-                                'skill_tile_${entries[g].value[i].name}'),
-                            child: _SkillTile(
-                              skill: entries[g].value[i],
-                              selected:
-                                  entries[g].value[i].name == activeSkillName,
-                              showTrailingArrow: isDesktop,
-                              onTap: () => onSelect(entries[g].value[i]),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: gap),
-                        Expanded(
-                          child: i + 1 < entries[g].value.length
-                              ? KeyedSubtree(
-                                  key: ValueKey(
-                                      'skill_tile_${entries[g].value[i + 1].name}'),
-                                  child: _SkillTile(
-                                    skill: entries[g].value[i + 1],
-                                    selected: entries[g].value[i + 1].name ==
-                                        activeSkillName,
-                                    showTrailingArrow: isDesktop,
-                                    onTap: () =>
-                                        onSelect(entries[g].value[i + 1]),
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
-                    ),
-                  ),
-                ]
-              else
-                Wrap(
-                  spacing: gap,
-                  runSpacing: gap,
-                  children: [
-                    for (final skill in entries[g].value)
-                      SizedBox(
-                        key: ValueKey('skill_tile_${skill.name}'),
-                        width: tileWidth,
-                        child: _SkillTile(
-                          skill: skill,
-                          selected: skill.name == activeSkillName,
-                          showTrailingArrow: isDesktop,
-                          onTap: () => onSelect(skill),
-                        ),
-                      ),
+                child: Row(children: [
+                  if (!compact) ...[
+                    Icon(skill.icon,
+                        size: 19,
+                        color:
+                            active ? context.accentText : context.sequenceLine),
+                    const SizedBox(width: AppSpacing.smd),
                   ],
-                ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _SkillTile extends StatelessWidget {
-  const _SkillTile({
-    required this.skill,
-    required this.selected,
-    required this.showTrailingArrow,
-    required this.onTap,
-  });
-
-  final Skill skill;
-  final bool selected;
-  final bool showTrailingArrow;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-    final reduce = AppMedia.reduceMotion(context);
-    final preview =
-        skill.tags.isNotEmpty ? skill.tags.take(2).join(' · ') : null;
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: skill.name,
-      child: TactileInkWell(
-        onTap: onTap,
-        pressedScale: 0.98,
-        borderRadius: BorderRadius.circular(AppRadius.control),
-        builder: (context, hovered, _) {
-          final tint =
-              selected || hovered ? context.accentText : context.sequenceLine;
-          return ExcludeSemantics(
-            child: AnimatedContainer(
-              duration: reduce ? Duration.zero : AppMotion.snap,
-              curve: AppMotion.easeOutSnappy,
-              constraints: const BoxConstraints(minHeight: 62),
-              decoration: BoxDecoration(
-                color: selected
-                    ? context.cardGlass
-                    : (hovered
-                        ? context.tonalSurfaceHover
-                        : context.cardGlass.withValues(
-                            alpha: isDark ? 0.55 : 0.72,
-                          )),
-                gradient: selected && isDark
-                    ? const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.darkCardHover,
-                          AppColors.darkCard,
-                        ],
-                      )
-                    : null,
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                border: Border.all(
-                  color: selected
-                      ? context.accentText
-                          .withValues(alpha: isDark ? 0.48 : 0.38)
-                      : (hovered
-                          ? context.glassBorderStrong
-                          : context.glassBorder),
-                  width: selected ? 1.5 : 1.0,
-                ),
-                boxShadow: selected ? AppElevation.subtle(isDark) : null,
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AnimatedContainer(
-                      duration: reduce ? Duration.zero : AppMotion.snap,
-                      width: 2.5,
-                      color: selected ? context.accentText : Colors.transparent,
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          12,
-                          10,
-                          12,
-                          10,
-                        ),
-                        child: Row(
-                          children: [
-                            AnimatedContainer(
-                              duration: reduce ? Duration.zero : AppMotion.snap,
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                color: tint.withValues(
-                                  alpha: selected
-                                      ? (isDark ? 0.18 : 0.12)
-                                      : (isDark ? 0.11 : 0.08),
-                                ),
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: tint.withValues(
-                                    alpha: selected
-                                        ? (isDark ? 0.45 : 0.34)
-                                        : (isDark ? 0.24 : 0.18),
-                                  ),
-                                ),
-                              ),
-                              alignment: Alignment.center,
-                              child: Icon(
-                                skill.icon,
-                                size: 16,
-                                color: tint,
-                              ),
-                            ),
-                            const SizedBox(width: 11),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    skill.name,
-                                    textDirection:
-                                        textDirectionFor(context, skill.name),
-                                    textAlign:
-                                        rtlAlignedStart(context, skill.name),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: AppTypography.body,
-                                      fontWeight: selected
-                                          ? FontWeight.w700
-                                          : FontWeight.w600,
-                                      color: context.onSurface,
-                                      height: 1.3,
-                                    ),
-                                  ),
-                                  if (preview != null) ...[
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      preview,
-                                      textDirection:
-                                          textDirectionFor(context, preview),
-                                      textAlign:
-                                          rtlAlignedStart(context, preview),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: AppTypography.label,
-                                        color: context.mutedText,
-                                        height: 1.35,
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            if (showTrailingArrow && (selected || hovered)) ...[
-                              const SizedBox(width: 6),
-                              DirIcon(
-                                Icons.chevron_right_rounded,
-                                size: 16,
-                                color: selected
-                                    ? context.accentText
-                                    : context.mutedText,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  Expanded(
+                      child: Text(
+                    name,
+                    textDirection: textDirectionFor(context, name),
+                    textAlign: compact
+                        ? TextAlign.center
+                        : rtlAlignedStart(context, name),
+                    style: TextStyle(
+                        fontSize: compact
+                            ? AppTypography.body
+                            : AppTypography.listTitle,
+                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                        color: active ? context.accentText : context.onSurface,
+                        height: 1.35),
+                  )),
+                  if (!compact && (active || hover))
+                    DirIcon(Icons.chevron_right_rounded,
+                        size: 18, color: context.accentText),
+                ]),
               ),
             ),
-          );
-        },
-      ),
-    );
+          ),
+        );
+      }
+
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final group in grouped.entries) ...[
+          if (showGroupHeaders)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.smd),
+              child: Text(skillCategoryLabel(l10n, group.key),
+                  style: TextStyle(
+                      color: context.mutedText, fontWeight: FontWeight.w600)),
+            ),
+          for (int i = 0; i < group.value.length; i += paired ? 2 : 1) ...[
+            if (i > 0)
+              Divider(
+                  height: AppSpacing.xs,
+                  color: compact ? Colors.transparent : context.divider),
+            if (!paired)
+              tile(group.value[i])
+            else
+              IntrinsicHeight(
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: tile(group.value[i])),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                          child: i + 1 < group.value.length
+                              ? tile(group.value[i + 1])
+                              : const SizedBox.shrink()),
+                    ]),
+              ),
+          ],
+        ],
+      ]);
+    });
   }
 }

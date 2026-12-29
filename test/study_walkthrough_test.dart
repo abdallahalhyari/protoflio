@@ -51,6 +51,16 @@ void main() {
         (tester) async {
       await _open(tester, slug, size: const Size(390, 844));
       final jump = find.byKey(const Key('case_study_glance_demo'));
+      final l10n = AppLocalizations.of(tester.element(jump))!;
+      final demo = {
+        'nathealth': l10n.studyNfcDemo,
+        'eskadenia': l10n.studyRecordDemo,
+        'solutions': l10n.studyPhotoDemo,
+        'fais': l10n.studyOrderDemo,
+        'raqibjo': l10n.studySafetyDemo,
+      }[slug]!;
+      expect(
+          find.descendant(of: jump, matching: find.text(demo)), findsOneWidget);
       await tester.scrollUntilVisible(jump, 245,
           scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
