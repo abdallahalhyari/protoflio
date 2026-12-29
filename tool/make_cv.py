@@ -48,7 +48,7 @@ HTML_TEMPLATE = f"""<!doctype html>
 
   @page {{
     size: A4 portrait;
-    margin: 13mm 14mm 12mm 14mm;
+    margin: 12mm 13.5mm 11mm 13.5mm;
   }}
 
   * {{
@@ -65,13 +65,15 @@ HTML_TEMPLATE = f"""<!doctype html>
     --gold-deep: #7B5412;
     --rule: #E2DDD2;
     --tint: #F6F3EC;
+    --chip-bg: #F3EFE5;
+    --chip-border: #DFD5BF;
   }}
 
   body {{
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     color: var(--ink);
-    font-size: 9.15pt;
-    line-height: 1.42;
+    font-size: 8.85pt;
+    line-height: 1.38;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }}
@@ -82,7 +84,7 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .header {{
-    padding-bottom: 7pt;
+    padding-bottom: 6pt;
     border-bottom: 1.25pt solid var(--gold);
   }}
 
@@ -107,7 +109,7 @@ HTML_TEMPLATE = f"""<!doctype html>
 
   .name {{
     font-family: 'InstrumentSerif', Georgia, serif;
-    font-size: 25pt;
+    font-size: 24.5pt;
     line-height: 1.02;
     font-weight: 400;
     letter-spacing: -0.3pt;
@@ -115,20 +117,20 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .location {{
-    font-size: 8.7pt;
+    font-size: 8.5pt;
     color: var(--ink-muted);
     white-space: nowrap;
   }}
 
   .headline {{
     margin-top: 2pt;
-    font-size: 10pt;
+    font-size: 9.7pt;
     font-weight: 600;
     color: var(--gold-deep);
   }}
 
   .contacts {{
-    margin-top: 5pt;
+    margin-top: 4.5pt;
     font-size: 7.9pt;
     color: var(--ink-muted);
     display: flex;
@@ -142,23 +144,19 @@ HTML_TEMPLATE = f"""<!doctype html>
     color: #B4AC9B;
   }}
 
-  .contacts a:hover {{
-    color: var(--gold-deep);
-  }}
-
   .callout {{
-    margin-top: 8pt;
+    margin-top: 7pt;
     background: var(--tint);
     border-left: 2.25pt solid var(--gold);
     border-radius: 3pt;
-    padding: 6.5pt 9pt;
-    font-size: 8.55pt;
-    line-height: 1.42;
+    padding: 5.5pt 8.5pt;
+    font-size: 8.25pt;
+    line-height: 1.38;
     color: #242933;
   }}
 
   .callout div + div {{
-    margin-top: 2pt;
+    margin-top: 1.5pt;
   }}
 
   .callout strong {{
@@ -167,43 +165,60 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   section {{
-    margin-top: 9pt;
+    margin-top: 8pt;
   }}
 
   h2 {{
     display: flex;
     align-items: center;
     gap: 5pt;
-    font-size: 10.1pt;
+    font-size: 9.8pt;
     font-weight: 700;
     letter-spacing: 0.15pt;
     color: #12161C;
-    padding-bottom: 3pt;
+    padding-bottom: 2.5pt;
     border-bottom: 0.75pt solid var(--rule);
-    margin-bottom: 5.5pt;
+    margin-bottom: 4.5pt;
   }}
 
   h2::before {{
     content: '';
     display: inline-block;
     width: 1.75pt;
-    height: 10pt;
+    height: 9.5pt;
     background: var(--gold);
     border-radius: 1pt;
   }}
 
   .summary {{
-    font-size: 8.8pt;
-    line-height: 1.44;
+    font-size: 8.55pt;
+    line-height: 1.4;
     color: #222730;
+  }}
+
+  .core-strip {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5pt;
+    margin-bottom: 5pt;
+  }}
+
+  .core-pill {{
+    background: var(--chip-bg);
+    border: 0.6pt solid var(--chip-border);
+    border-radius: 2.5pt;
+    padding: 1.8pt 5.5pt;
+    font-size: 7.8pt;
+    font-weight: 600;
+    color: #171B21;
   }}
 
   .skills-list {{
     display: flex;
     flex-direction: column;
-    gap: 3pt;
-    font-size: 8.65pt;
-    line-height: 1.38;
+    gap: 2.5pt;
+    font-size: 8.3pt;
+    line-height: 1.35;
   }}
 
   .skills-list strong {{
@@ -212,7 +227,9 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .role {{
-    margin-top: 6.5pt;
+    margin-top: 6pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }}
 
   .role:first-of-type {{
@@ -224,11 +241,11 @@ HTML_TEMPLATE = f"""<!doctype html>
     justify-content: space-between;
     align-items: baseline;
     gap: 8pt;
-    margin-bottom: 2.5pt;
+    margin-bottom: 2pt;
   }}
 
   .role-title {{
-    font-size: 9.2pt;
+    font-size: 9pt;
     font-weight: 700;
     color: #12161C;
   }}
@@ -238,19 +255,19 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .role-meta {{
-    font-size: 8.1pt;
+    font-size: 7.95pt;
     color: var(--ink-subtle);
     white-space: nowrap;
   }}
 
   ul {{
-    padding-left: 12pt;
+    padding-left: 11.5pt;
   }}
 
   li {{
-    margin-bottom: 2.3pt;
-    font-size: 8.6pt;
-    line-height: 1.4;
+    margin-bottom: 2pt;
+    font-size: 8.3pt;
+    line-height: 1.36;
     color: #222730;
   }}
 
@@ -265,7 +282,8 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .work-item {{
-    margin-top: 6.5pt;
+    margin-top: 5.5pt;
+    break-inside: avoid;
   }}
 
   .work-item:first-of-type {{
@@ -280,22 +298,22 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .work-title {{
-    font-size: 9pt;
+    font-size: 8.8pt;
     font-weight: 700;
     color: #12161C;
   }}
 
   .work-links {{
-    font-size: 8.1pt;
+    font-size: 7.95pt;
     color: var(--gold-deep);
     font-weight: 500;
     white-space: nowrap;
   }}
 
   .work-desc {{
-    margin-top: 1.5pt;
-    font-size: 8.55pt;
-    line-height: 1.4;
+    margin-top: 1.2pt;
+    font-size: 8.25pt;
+    line-height: 1.36;
     color: #222730;
   }}
 
@@ -307,12 +325,12 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .domain-block + .domain-block {{
-    margin-top: 5pt;
+    margin-top: 4pt;
   }}
 
   .domain-block {{
-    font-size: 8.55pt;
-    line-height: 1.4;
+    font-size: 8.25pt;
+    line-height: 1.36;
   }}
 
   .domain-block strong {{
@@ -320,27 +338,27 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .edu-item + .edu-item {{
-    margin-top: 6pt;
+    margin-top: 5pt;
   }}
 
   .edu-degree {{
-    font-size: 8.85pt;
+    font-size: 8.6pt;
     font-weight: 700;
     color: #12161C;
   }}
 
   .edu-school {{
-    font-size: 8.55pt;
+    font-size: 8.25pt;
     color: #2B313B;
   }}
 
   .edu-period {{
-    font-size: 8.1pt;
+    font-size: 7.9pt;
     color: var(--ink-subtle);
   }}
 
   .languages {{
-    font-size: 8.65pt;
+    font-size: 8.35pt;
     color: #222730;
   }}
 
@@ -378,24 +396,31 @@ HTML_TEMPLATE = f"""<!doctype html>
 
   <div class="callout">
     <div><strong>Work Eligibility:</strong> Eligible to work in the Czech Republic without a separate work permit as a full-time student in an accredited Master’s programme (Mendel University in Brno).</div>
-    <div><strong>Availability:</strong> Open for remote and contract mobile engineering roles immediately; on-site in Brno from February 2027.</div>
+    <div><strong>Availability:</strong> Open immediately for remote and contract senior mobile engineering roles; available on-site in Brno from February 2027.</div>
   </div>
 
   <section>
     <h2>Professional Summary</h2>
     <p class="summary">
-      Senior mobile engineer shipping production Flutter and native Android applications since 2021 across healthcare, smart-card authentication, wearable biometrics, enterprise HIS/LMS, e-commerce, and real-time media domains. Experienced owning native hardware boundaries (ISO-7816 NFC smart cards, continuous BLE telemetry and live ECG), device-bound JWT security, encrypted SQLCipher persistence, Clean Architecture / BLoC state boundaries, and CI-enforced design-system guardrails. Relocating to Brno in February 2027 for an M.Sc. in Open Informatics at Mendel University and seeking senior mobile engineering roles within international teams.
+      Senior Mobile Engineer with <strong>5+ years of production Flutter and native Android (Kotlin/Java)</strong> delivery since 2021 across healthcare, contactless smart-card authentication, wearable biometrics, enterprise HIS/LMS, e-commerce, and real-time media. Experienced owning end-to-end client architecture and native hardware bridges — <strong>ISO-7816 APDU NFC smart cards</strong>, continuous <strong>BLE telemetry &amp; live 30s ECG</strong>, device-bound JWT security, single-writer encrypted SQLCipher ingestion, zero-downtime monolith refactors, and CI-enforced UI guardrails. Relocating to Brno in February 2027 for an M.Sc. in Open Informatics at Mendel University and targeting Senior Flutter / Android roles with international teams.
     </p>
   </section>
 
   <section>
-    <h2>Technical Skills</h2>
+    <h2>Core Expertise &amp; Technical Stack</h2>
+    <div class="core-strip">
+      <span class="core-pill">Flutter &amp; Dart (5+ yrs)</span>
+      <span class="core-pill">Native Android (Kotlin / Java)</span>
+      <span class="core-pill">ISO-7816 APDU NFC</span>
+      <span class="core-pill">BLE &amp; Live ECG Telemetry</span>
+      <span class="core-pill">Clean Architecture · BLoC · MVVM</span>
+      <span class="core-pill">SQLCipher &amp; Device-Bound JWT</span>
+    </div>
     <div class="skills-list">
-      <div><strong>Mobile &amp; Languages:</strong> Dart, Flutter, Kotlin, Java, Native Android, iOS &amp; Swift (platform channels), CustomPainter, DevTools profiling</div>
-      <div><strong>Hardware &amp; Protocols:</strong> ISO-7816 APDU NFC smart cards, BLE wearable streaming, live ECG telemetry, WorkManager, GPS &amp; Geofencing, WebRTC, FCM, QR/barcodes</div>
-      <div><strong>Architecture &amp; State:</strong> Clean Architecture, MVVM, BLoC / Cubit, GoRouter (StatefulShellRoute), ordered modular DI, ADRs, CI screen guardrails</div>
-      <div><strong>Security &amp; Data:</strong> Two-step JWT lifecycle, Keystore / encrypted secure storage, GUID device binding, RSA/AES/PBKDF2, SQLCipher, SQLite, MySQL, SQL Server</div>
-      <div><strong>Cloud, APIs &amp; Tooling:</strong> REST &amp; SOAP integration, Firebase, AWS S3 &amp; CloudFront, Git, GitHub, Bitbucket, WCAG AA accessibility, Arabic RTL</div>
+      <div><strong>Hardware &amp; Native Channels:</strong> ISO-7816 APDU NFC (NFCCardReader Kotlin/Swift bridge), BLE wearable streaming, live ECG capture, WorkManager, GPS &amp; Geofencing, WebRTC, FCM, &lt;300ms QR/barcode validation</div>
+      <div><strong>Architecture &amp; Quality:</strong> Clean Architecture, MVVM modular packages, BLoC / Cubit, GoRouter (StatefulShellRoute), ordered DI graphs, CustomPainter &amp; Slivers (60 FPS profiling), ADRs, fake-channel CI tests &amp; AppScreen guardrails</div>
+      <div><strong>Security &amp; Persistence:</strong> Two-step JWT lifecycle, Android Keystore / encrypted secure storage, GUID device binding, PII-safe logging, SQLCipher, two-level memory + SQLite caches, MySQL, SQL Server</div>
+      <div><strong>Cloud, APIs &amp; Tooling:</strong> REST &amp; SOAP integration, Firebase (Auth, Firestore, Realtime DB, FCM), AWS S3 multipart &amp; CloudFront, Git, GitHub, Bitbucket, WCAG AA accessibility, Czech/English/Arabic RTL</div>
     </div>
   </section>
 
@@ -408,10 +433,10 @@ HTML_TEMPLATE = f"""<!doctype html>
         <div class="role-meta">Amman, Jordan · Nov 2024 – Present</div>
       </div>
       <ul>
-        <li><strong>E-Health Gate (NFC Smart-Card Claims):</strong> Led native Kotlin ISO-7816 APDU NFC integration and designed the unified <strong>NFCCardReader</strong> interface across diagnosis, prescriptions, lab, radiology, physiotherapy, medical supplies, pharmacy, and claims workflows — replacing paper submissions with instant contactless validation.</li>
-        <li><strong>NatRing (BLE Smart-Ring &amp; Live ECG):</strong> Architected continuous BLE wearable pairing, connection recovery, live 30s ECG waveform capture &amp; rhythm classification, HR/SpO2/HRV tracking, sleep hypnograms, 12-mode HR-zone/GPS workouts, and PDF/CSV/FHIR medical export through a unified <strong>TelemetryBloc</strong> pipeline (ADR-0004).</li>
-        <li><strong>Encrypted Persistence &amp; Background Sync:</strong> Introduced a single-writer, 2s-batched SQLCipher ingestion service (ADR-0001) to eliminate concurrent write races under high-frequency BLE streams, paired with WorkManager background sync, status polling, and exponential-backoff retry protocols.</li>
-        <li><strong>Security &amp; Governance:</strong> Built a two-step JWT token-lifecycle framework with encrypted secure storage, GUID-based device binding, and PII-safe logging; unified feature screens onto canonical CI-enforced <strong>AppScreen</strong> templates (ADR-0003) and an ordered modular DI graph across NatRing, E-Health Gate, and Compliance System.</li>
+        <li><strong>E-Health Gate (NFC Smart-Card Claims):</strong> Led native Kotlin ISO-7816 APDU integration and architected the unified <strong>NFCCardReader</strong> interface across diagnosis, prescriptions, lab, radiology, physiotherapy, medical supplies, pharmacy, and claims workflows — replacing paper forms with instant contactless validation.</li>
+        <li><strong>NatRing (BLE Smart-Ring &amp; Live ECG):</strong> Architected continuous BLE wearable pairing, connection-gate recovery, live 30s ECG waveform recording &amp; rhythm classification, HR/SpO2/HRV tracking, sleep hypnograms, 12-mode HR-zone/GPS workouts, and PDF/CSV/FHIR export through a unified <strong>TelemetryBloc</strong> pipeline (ADR-0004).</li>
+        <li><strong>Encrypted Persistence &amp; Background Sync:</strong> Introduced a single-writer, 2s-batched <strong>SQLCipher</strong> ingestion service (ADR-0001) to eliminate concurrent write races under high-frequency BLE streams, paired with WorkManager background sync, status polling, and exponential-backoff retries.</li>
+        <li><strong>Security &amp; Governance:</strong> Built a two-step JWT token-lifecycle framework with encrypted storage, GUID device binding, PII-safe logging, and fake-channel CI tests; unified feature screens onto canonical CI-enforced <strong>AppScreen</strong> templates (ADR-0003) and an ordered DI graph across NatRing, E-Health Gate, and Compliance System.</li>
       </ul>
     </div>
 
@@ -421,9 +446,9 @@ HTML_TEMPLATE = f"""<!doctype html>
         <div class="role-meta">Amman, Jordan · Dec 2022 – Nov 2024</div>
       </div>
       <ul>
-        <li><strong>Healthcare &amp; Education Enterprise Clients:</strong> Built and refactored Flutter applications across Hospital Information Systems (HIS), Clinics, Lab/Radiology, Pharmacy, School Management, University Management, and Training Centres platforms.</li>
-        <li><strong>Incremental MVVM Architecture Refactor:</strong> Decomposed legacy monolithic mobile codebases into decoupled, testable MVVM feature packages with typed REST API layers and cached repositories while keeping production deployments running continuously.</li>
-        <li><strong>Performance &amp; Reliability:</strong> Profiled dense hospital tables and ward-tablet workflows with Flutter DevTools to reduce memory pressure, sustain smooth frame pacing, and strengthen stability across multi-hour clinical shifts.</li>
+        <li><strong>Enterprise Healthcare &amp; Education Platforms:</strong> Built and modernized Flutter mobile clients for <em>ESKA Carenet</em> (Hospital Information Systems, Clinics, Lab/Radiology, Pharmacy) and <em>ESKA Universities / Schools / Training Centres</em> serving clinical rounds and academic administration.</li>
+        <li><strong>Zero-Downtime Modular MVVM Refactor:</strong> Decomposed legacy monolithic mobile codebases feature-by-feature into isolated, testable MVVM packages with typed REST layers and two-level memory + SQLite lookup caches while keeping scheduled production releases uninterrupted.</li>
+        <li><strong>60 FPS Ward-Tablet Optimization:</strong> Audited memory pressure and jank with Flutter DevTools &amp; Android Profiler, replacing heavy nested clinical tables with CustomScrollView, SliverList, and RepaintBoundary to hold smooth frame pacing across multi-hour hospital shifts.</li>
       </ul>
     </div>
   </section>
@@ -437,9 +462,9 @@ HTML_TEMPLATE = f"""<!doctype html>
         <div class="role-meta">Amman, Jordan · Nov 2021 – Dec 2022</div>
       </div>
       <ul>
-        <li><strong>Consumer iOS &amp; Android Apps:</strong> Delivered a loyalty rewards redemption engine and a Snapchat-style ephemeral video and stories application on compressed release schedules.</li>
-        <li><strong>Shared Design System &amp; Media Pipeline:</strong> Established reusable Flutter design tokens and component libraries shared across both apps, and built hardware-accelerated camera/video pipelines with background isolate compression before AWS S3 upload.</li>
-        <li><strong>Backend Integration:</strong> Modeled dynamic REST datasets into typed client layers and documented reusable engineering patterns across iterative delivery cycles.</li>
+        <li><strong>Consumer iOS &amp; Android Delivery:</strong> Shipped a retail loyalty rewards redemption application and a Snapchat-style ephemeral short-video &amp; stories application under tight client release timelines.</li>
+        <li><strong>Isolate Media Pipeline &amp; Resumable S3 Uploads:</strong> Offloaded bitmap decoding, EXIF orientation normalization, resizing, and compression into background <strong>Dart isolates</strong> to preserve 60 FPS camera previews across Android OEM ROMs before streaming presigned <strong>AWS S3 multipart chunks</strong>.</li>
+        <li><strong>Shared Design System &amp; Fast Barcode Validation:</strong> Established reusable white-label Flutter design tokens and widget templates shared across both apps, alongside &lt;300ms camera barcode/QR checksum validation and encrypted local voucher caching for weak retail reception.</li>
       </ul>
     </div>
 
@@ -449,9 +474,9 @@ HTML_TEMPLATE = f"""<!doctype html>
         <div class="role-meta">Amman, Jordan · Jul 2021 – Nov 2021</div>
       </div>
       <ul>
-        <li><strong>M-Commerce Checkout Resilience:</strong> Coordinated end-to-end backend–frontend integration for an m-commerce platform using idempotent checkout flows, client-side state reconciliation, and defensive network interceptors to reduce failed orders and cart abandonment.</li>
-        <li><strong>Media &amp; Real-Time Streaming:</strong> Engineered streaming and peer-to-peer WebRTC modules for a fitness and media-streaming application with foreground-service playback buffering resilient to OEM battery restrictions.</li>
-        <li><strong>Production Diagnostics:</strong> Investigated and resolved live runtime issues through telemetry and data analysis, improving operational reliability and user satisfaction.</li>
+        <li><strong>Idempotent M-Commerce Checkout:</strong> Coordinated end-to-end checkout integration using client-generated <strong>UUID idempotency keys</strong>, local SQLite cart/order staging, and defensive network interceptors so payment-confirmation timeouts retry safely without duplicate charges.</li>
+        <li><strong>Adaptive Streaming &amp; WebRTC Modules:</strong> Engineered fitness streaming and peer-to-peer WebRTC modules backed by Android foreground playback services, AudioFocus handling, and throughput-adaptive buffers resilient to OEM battery restrictions and locked screens.</li>
+        <li><strong>Production Observability &amp; Triage:</strong> Instrumented HTTP latency/payload interceptors and correlated client breadcrumbs with backend logs to diagnose and resolve live checkout failures and buffer underruns, reducing transaction support tickets.</li>
       </ul>
     </div>
   </section>
@@ -481,7 +506,7 @@ HTML_TEMPLATE = f"""<!doctype html>
         </div>
       </div>
       <div class="work-desc">
-        Production Flutter Web WASM application with trilingual English, Czech, and Arabic (RTL) localization, deep-linked case studies, Command Palette navigation, interactive NFC &amp; BLE telemetry walkthroughs, reduced-motion support, and automated accessibility, design-token, and performance test suites.
+        Production Flutter Web WASM application with trilingual English, Czech, and Arabic (RTL) localization, deep-linked case studies, Command Palette navigation, interactive NFC &amp; BLE telemetry walkthroughs, reduced-motion support, and 600+ automated accessibility, design-token, and performance tests.
       </div>
     </div>
 
@@ -507,12 +532,12 @@ HTML_TEMPLATE = f"""<!doctype html>
       </div>
       <div>
         <div class="domain-block"><strong>Enterprise &amp; Education:</strong> Hospital Information Systems (HIS), University/School LMS, bilingual ERP &amp; e-invoicing</div>
-        <div class="domain-block"><strong>Consumer &amp; Media:</strong> M-commerce checkout, loyalty engines, ephemeral video/camera stories, WebRTC streaming</div>
+        <div class="domain-block"><strong>Consumer &amp; Media:</strong> Idempotent m-commerce checkout, loyalty engines, isolate video stories, WebRTC streaming</div>
       </div>
     </div>
   </section>
 
-  <section class="two-col" style="margin-top: 10pt;">
+  <section class="two-col" style="margin-top: 9pt;">
     <div>
       <h2>Education</h2>
       <div class="edu-item">
