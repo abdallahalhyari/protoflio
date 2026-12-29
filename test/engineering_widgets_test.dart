@@ -144,7 +144,7 @@ void main() {
       expect(find.text('Offline-first sync'), findsOneWidget);
       expect(
           find.text(
-              lookupAppLocalizations(const Locale('en')).archPlainOffline),
+              lookupAppLocalizations(const Locale('en')).archBriefOffline),
           findsOneWidget);
       expect(find.byType(LayerStack), findsNothing);
       expect(find.text(topic.summary), findsNothing);

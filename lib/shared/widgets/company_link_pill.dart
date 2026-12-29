@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Shared pill linking out to a company homepage or LinkedIn profile with
 /// consistent hover highlight, press scale, analytics tracking, and arrow
@@ -35,16 +33,16 @@ class CompanyLinkPill extends StatelessWidget {
   final bool isDark;
   final bool singleLine;
 
-  Future<void> _handleTap() async {
-    SoundService.instance.playClick();
-    Analytics.event(analyticsEvent, params: {
-      'company': company,
-      'type': type,
-      'url': url,
-    });
-    final uri = Uri.parse(url);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
+  Future<void> _handleTap(BuildContext context) => openExternalUrl(
+        context,
+        url,
+        analyticsEvent: analyticsEvent,
+        analyticsParams: {
+          'company': company,
+          'type': type,
+          'url': url,
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +60,7 @@ class CompanyLinkPill extends StatelessWidget {
         excludeFromSemantics: true,
         waitDuration: AppMotion.tooltipWait,
         child: TactileInkWell(
-          onTap: _handleTap,
+          onTap: () => _handleTap(context),
           pressedScale: 0.96,
           borderRadius: BorderRadius.circular(AppRadius.control),
           builder: (context, hovered, focused) {

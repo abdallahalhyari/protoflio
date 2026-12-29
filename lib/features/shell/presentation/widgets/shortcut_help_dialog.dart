@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
@@ -65,22 +64,7 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
                         ),
                       ),
                     ),
-                    IconButton(
-                      constraints:
-                          const BoxConstraints(minWidth: 44, minHeight: 44),
-                      style: IconButton.styleFrom(
-                        backgroundColor: ctx.tonalSurface,
-                        shape: const CircleBorder(),
-                        side: BorderSide(color: ctx.glassBorder),
-                      ),
-                      icon: Icon(Icons.close_rounded,
-                          size: 18, color: ctx.onSurface),
-                      tooltip: l10n.closeTooltip,
-                      onPressed: () {
-                        SoundService.instance.playClick();
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
+                    const PortfolioCloseButton(),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.sm),

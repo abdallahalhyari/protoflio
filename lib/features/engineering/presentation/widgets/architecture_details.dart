@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/config/profile_links.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
@@ -9,10 +7,10 @@ import 'package:profile/features/engineering/domain/entities/architecture_topic.
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// A practical example first. Both deep dives are optional.
 class ArchitectureDetails extends StatelessWidget {
@@ -25,6 +23,26 @@ class ArchitectureDetails extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDesktop = AppBreakpoints.isDesktop(context);
+
+    final (brief, implementation) = switch (topic.id) {
+      'clean_arch' => (l10n.archBriefClean, l10n.archPlainClean),
+      'offline_first' => (l10n.archBriefOffline, l10n.archPlainOffline),
+      'nfc_apdu' => (l10n.archPlainNfc, null),
+      'ble_telemetry' => (l10n.archPlainRing, null),
+      'security_jwt' => (l10n.archBriefAuth, l10n.archPlainAuth),
+      'state_management_bloc' => (l10n.archBriefState, l10n.archPlainState),
+      'design_system_guardrails' => (
+          l10n.archBriefDesign,
+          l10n.archPlainDesign
+        ),
+      'media_isolates' => (l10n.archBriefMedia, l10n.archPlainMedia),
+      'realtime_geo_safety' => (
+          l10n.archBriefGeoSafety,
+          l10n.archPlainGeoSafety
+        ),
+      'profiling_testing' => (l10n.archBriefPerf, l10n.archPlainPerf),
+      _ => (topic.summary, null),
+    };
 
     final body = TextStyle(
       color: context.onSurface.withValues(alpha: 0.90),
@@ -55,19 +73,7 @@ class ArchitectureDetails extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          switch (topic.id) {
-            'clean_arch' => l10n.archPlainClean,
-            'offline_first' => l10n.archPlainOffline,
-            'nfc_apdu' => l10n.archPlainNfc,
-            'ble_telemetry' => l10n.archPlainRing,
-            'security_jwt' => l10n.archPlainAuth,
-            'state_management_bloc' => l10n.archPlainState,
-            'design_system_guardrails' => l10n.archPlainDesign,
-            'media_isolates' => l10n.archPlainMedia,
-            'realtime_geo_safety' => l10n.archPlainGeoSafety,
-            'profiling_testing' => l10n.archPlainPerf,
-            _ => topic.summary,
-          },
+          brief,
           style: TextStyle(
               fontSize: AppTypography.lead,
               height: 1.55,
@@ -95,6 +101,10 @@ class ArchitectureDetails extends StatelessWidget {
           leading:
               Icon(Icons.code_rounded, size: 18, color: context.sequenceLine),
           children: [
+            if (implementation != null) ...[
+              Text(implementation, style: body),
+              const SizedBox(height: AppSpacing.md),
+            ],
             _English(Text(topic.summary, style: body)),
             const SizedBox(height: AppSpacing.lg),
             _Subhead(l10n.uiArchRationale),
@@ -114,17 +124,12 @@ class ArchitectureDetails extends StatelessWidget {
                 padding: const EdgeInsets.only(top: AppSpacing.sm),
                 child: _SampleCodeButton(
                   label: l10n.currencyCacheSample,
-                  onPressed: () {
-                    SoundService.instance.playClick();
-                    Analytics.event(
-                      'cta_code_sample',
-                      params: {'sample': 'currency_cache'},
-                    );
-                    launchUrl(
-                      Uri.parse(ProfileLinks.currencyCache),
-                      mode: LaunchMode.externalApplication,
-                    );
-                  },
+                  onPressed: () => openExternalUrl(
+                    context,
+                    ProfileLinks.currencyCache,
+                    analyticsEvent: 'cta_code_sample',
+                    analyticsParams: const {'sample': 'currency_cache'},
+                  ),
                 ),
               ),
           ],

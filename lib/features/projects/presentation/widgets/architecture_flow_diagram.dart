@@ -110,22 +110,7 @@ class ArchitectureDiagramCard extends StatelessWidget {
           child: Container(
             padding:
                 EdgeInsets.all(isDesktop ? AppSpacing.md + 2 : AppSpacing.smd),
-            decoration: BoxDecoration(
-              color: context.cardGlass,
-              gradient: isDark
-                  ? const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [AppColors.darkCardHover, AppColors.darkCard],
-                      stops: [0.0, 0.5],
-                    )
-                  : null,
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              border: Border.all(color: context.glassBorder),
-              boxShadow: isDark
-                  ? AppElevation.floating(true)
-                  : AppElevation.subtle(false),
-            ),
+            decoration: context.elevatedStockDecoration(radius: AppRadius.card),
             child: excludeInnerSemantics ? ExcludeSemantics(child: body) : body,
           ),
         ),

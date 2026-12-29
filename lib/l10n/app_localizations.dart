@@ -730,7 +730,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectOutcomeNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Clinics replaced paper forms with a contactless smart-card check.'**
+  /// **'With E-Health Gate, clinics replaced paper forms with a tap of an insurance card.'**
   String get projectOutcomeNatHealth;
 
   /// No description provided for @projectOutcomeEskadenia.
@@ -1609,16 +1609,34 @@ abstract class AppLocalizations {
   /// **'I separated the live display from storage and batched encrypted writes every two seconds.'**
   String get studyRingBuilt;
 
-  /// No description provided for @studyRingSystem.
+  /// No description provided for @studyNatRoleBrief.
   ///
   /// In en, this message translates to:
-  /// **'TelemetryBloc handles the BLE stream. A single writer saves readings to SQLCipher.'**
-  String get studyRingSystem;
+  /// **'I designed one card reader for Android and iOS so each clinical team could verify insurance the same way. I worked with security officers to tie each claim to the phone that sent it.'**
+  String get studyNatRoleBrief;
+
+  /// No description provided for @studyRingRoleBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'I designed how the phone receives and stores readings from NatRing. I kept the live ECG display independent of database writes.'**
+  String get studyRingRoleBrief;
+
+  /// No description provided for @studyNatOtherClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'How E-Health Gate reads insurance cards'**
+  String get studyNatOtherClaims;
+
+  /// No description provided for @studyNatOtherRing.
+  ///
+  /// In en, this message translates to:
+  /// **'How NatRing records a live ECG'**
+  String get studyNatOtherRing;
 
   /// No description provided for @studyNatIntro.
   ///
   /// In en, this message translates to:
-  /// **'I led mobile architecture for E-Health Gate, the NatRing smart ring and NatHealth’s compliance app.'**
+  /// **'I built the mobile card reader for E-Health Gate. My other NatHealth projects included NatRing, the compliance app and IrisGuard.'**
   String get studyNatIntro;
 
   /// No description provided for @studyNatChallenge.
@@ -1702,7 +1720,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatOutcome4.
   ///
   /// In en, this message translates to:
-  /// **'All three apps shipped with a shared modular architecture.'**
+  /// **'E-Health Gate, NatRing and the compliance app shipped with a shared modular architecture.'**
   String get studyNatOutcome4;
 
   /// No description provided for @studyEskIntro.
@@ -2239,6 +2257,18 @@ abstract class AppLocalizations {
   /// **'Read case study'**
   String get uiReadCaseStudy;
 
+  /// No description provided for @natHealthCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthcare projects'**
+  String get natHealthCardTitle;
+
+  /// No description provided for @natHealthCardProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Health Gate, NatRing, the compliance app and IrisGuard.'**
+  String get natHealthCardProjects;
+
   /// No description provided for @projectNameNatHealth.
   ///
   /// In en, this message translates to:
@@ -2605,12 +2635,6 @@ abstract class AppLocalizations {
   /// **'Certifications'**
   String get quickProfileCertifications;
 
-  /// No description provided for @skillProvenInLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Proven in'**
-  String get skillProvenInLabel;
-
   /// No description provided for @raqibEyebrow.
   ///
   /// In en, this message translates to:
@@ -2700,18 +2724,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'02 · Live prototype & capstone'**
   String get workBandIndependentEyebrow;
-
-  /// No description provided for @workSwitchHealthGate.
-  ///
-  /// In en, this message translates to:
-  /// **'Show E-Health Gate NFC preview'**
-  String get workSwitchHealthGate;
-
-  /// No description provided for @workSwitchNatRing.
-  ///
-  /// In en, this message translates to:
-  /// **'Show NatRing wearable preview'**
-  String get workSwitchNatRing;
 
   /// No description provided for @projectNameNatRing.
   ///

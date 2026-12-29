@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/core/config/profile_links.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/presentation/widgets/showcase_window_frame.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/app_toast.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/secondary_button.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// A product preview, separate from the client case studies.
 class FeaturedDemoCard extends StatelessWidget {
@@ -31,23 +28,16 @@ class FeaturedDemoCard extends StatelessWidget {
     BuildContext context,
     String url,
     String kind,
-  ) async {
-    SoundService.instance.playClick();
-    Analytics.event('featured_demo_click', params: {
-      'project': 'jordan_erp_demo',
-      'target': kind,
-    });
-    final uri = Uri.parse(url);
-    try {
-      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
-    } catch (_) {}
-    if (!context.mounted) return;
-    AppToast.showGlass(
-      context,
-      status: ToastStatus.warn,
-      message: AppLocalizations.of(context)!.projectOpenError(url),
-    );
-  }
+  ) =>
+      openExternalUrl(
+        context,
+        url,
+        analyticsEvent: 'featured_demo_click',
+        analyticsParams: {
+          'project': 'jordan_erp_demo',
+          'target': kind,
+        },
+      );
 
   @override
   Widget build(BuildContext context) {

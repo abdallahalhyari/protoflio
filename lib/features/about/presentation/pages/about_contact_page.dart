@@ -11,13 +11,13 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:profile/features/about/presentation/widgets/credential_sheet.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/utils/mailto.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/page_activity.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 import 'package:profile/shared/widgets/section_masthead.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Contact actions and a short profile, split into sections on phones.
 class AboutContactPage extends StatefulWidget {
@@ -57,18 +57,13 @@ class _AboutContactPageState extends State<AboutContactPage>
   }
 
   Future<void> _open(String url) async {
-    SoundService.instance.playClick();
-    final uri = Uri.parse(url);
-    try {
-      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (opened || uri.scheme != 'mailto') return;
-    } on PlatformException {
-      if (uri.scheme != 'mailto') rethrow;
-    }
-    if (!mounted) return;
-    AppToast.showGlass(context,
-        status: ToastStatus.warn,
-        message: AppLocalizations.of(context)!.contactMailFailure);
+    final isMailto = Uri.tryParse(url)?.scheme == 'mailto';
+    await openExternalUrl(
+      context,
+      url,
+      showErrorToast: isMailto,
+      errorMessage: AppLocalizations.of(context)!.contactMailFailure,
+    );
   }
 
   Future<void> _openMail() async {

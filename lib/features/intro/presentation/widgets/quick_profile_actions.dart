@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/contact/presentation/widgets/vcard_qr_dialog.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:profile/shared/utils/mailto.dart';
 
 class QuickProfileActions extends StatelessWidget {
@@ -23,29 +22,13 @@ class QuickProfileActions extends StatelessWidget {
     required this.linkedIn,
   });
 
-  Future<void> _open(Uri uri, String event) async {
-    SoundService.instance.playClick();
-    Analytics.event(event);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
+  Future<void> _open(BuildContext context, String url, String event) =>
+      openExternalUrl(context, url, analyticsEvent: event);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final btnStyle = OutlinedButton.styleFrom(
-      minimumSize: const Size(0, 44),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      backgroundColor: context.tonalSurface,
-      foregroundColor: context.onSurface,
-      side: BorderSide(color: context.glassBorder),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.control),
-      ),
-      textStyle: const TextStyle(
-        fontSize: AppTypography.body,
-        fontWeight: FontWeight.w600,
-      ),
-    );
+    final btnStyle = context.tonalButtonStyle();
 
     return Wrap(
       spacing: AppSpacing.sm,
@@ -63,7 +46,8 @@ class QuickProfileActions extends StatelessWidget {
           label: l10n.introDownloadResume,
         ),
         OutlinedButton.icon(
-          onPressed: () => _open(mailtoUri(email), 'quick_profile_email'),
+          onPressed: () => _open(
+              context, mailtoUri(email).toString(), 'quick_profile_email'),
           icon: Icon(
             Icons.mail_outline_rounded,
             size: 17,
@@ -73,7 +57,7 @@ class QuickProfileActions extends StatelessWidget {
           style: btnStyle,
         ),
         OutlinedButton.icon(
-          onPressed: () => _open(Uri.parse(linkedIn), 'quick_profile_linkedin'),
+          onPressed: () => _open(context, linkedIn, 'quick_profile_linkedin'),
           icon: Icon(
             Icons.open_in_new_rounded,
             size: 16,

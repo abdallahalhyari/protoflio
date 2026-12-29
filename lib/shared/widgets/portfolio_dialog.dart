@@ -1,5 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/l10n/app_localizations.dart';
+
+/// Accessible 44×44 modal/sheet dismiss button matching the circular tonal
+/// chrome used across dialogs and sheets.
+class PortfolioCloseButton extends StatelessWidget {
+  const PortfolioCloseButton({
+    super.key,
+    this.tonalFill = true,
+    this.useMaybePop = false,
+  });
+
+  final bool tonalFill;
+  final bool useMaybePop;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: AppLocalizations.of(context)!.closeTooltip,
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      style: tonalFill
+          ? IconButton.styleFrom(
+              backgroundColor: context.tonalSurface,
+              shape: const CircleBorder(),
+              side: BorderSide(color: context.glassBorder),
+            )
+          : null,
+      onPressed: () {
+        SoundService.instance.playClick();
+        final navigator = Navigator.of(context);
+        if (useMaybePop) {
+          navigator.maybePop();
+        } else {
+          navigator.pop();
+        }
+      },
+      icon: Icon(
+        Icons.close_rounded,
+        size: 18,
+        color: context.onSurface,
+      ),
+    );
+  }
+}
 
 /// Displays a dialog with composite-only scale + fade motion (`AppMotion.snap`
 /// enter / `AppMotion.xs` faster exit, `AppMotion.easeOutSnappy`) and an

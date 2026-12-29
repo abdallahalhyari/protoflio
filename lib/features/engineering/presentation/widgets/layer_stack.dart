@@ -219,64 +219,20 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              alignment: WrapAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ExcludeSemantics(
-                      child: Container(
-                        width: 2.5,
-                        height: 16,
-                        decoration: BoxDecoration(
-                          color: context.accentText,
-                          borderRadius: BorderRadius.circular(AppRadius.xxs),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      l10n.engTiers(steps.length),
-                      style: TextStyle(
-                        fontSize: AppTypography.caption,
-                        fontWeight: FontWeight.w700,
-                        color: context.accentText,
-                      ),
-                    ),
-                  ],
-                ),
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    LayerFlowModeToggle(
-                      reverse: _reverseTrace,
-                      line: line,
-                      requestLabel: l10n.engTraceRequest,
-                      recoveryLabel: l10n.engTraceRecovery,
-                      onChanged: _setReverseTrace,
-                    ),
-                    LayerTraceFlowButton(
-                      stepCount: steps.length,
-                      line: line,
-                      isTracing: isTracing,
-                      reverse: _reverseTrace,
-                      onPressed: _triggerTrace,
-                    ),
-                    LayerExpandAllButton(
-                      allExpanded: allExpanded,
-                      label:
-                          allExpanded ? l10n.engCollapseAll : l10n.engExpandAll,
-                      onPressed: _toggleExpandAll,
-                    ),
-                  ],
-                ),
-              ],
+            LayerStackHeaderBar(
+              tiersLabel: l10n.engTiers(steps.length),
+              stepCount: steps.length,
+              line: line,
+              isTracing: isTracing,
+              reverse: _reverseTrace,
+              allExpanded: allExpanded,
+              requestLabel: l10n.engTraceRequest,
+              recoveryLabel: l10n.engTraceRecovery,
+              expandLabel:
+                  allExpanded ? l10n.engCollapseAll : l10n.engExpandAll,
+              onModeChanged: _setReverseTrace,
+              onTriggerTrace: _triggerTrace,
+              onToggleExpandAll: _toggleExpandAll,
             ),
             const SizedBox(height: AppSpacing.md),
             for (var i = 0; i < steps.length; i++) ...[

@@ -207,20 +207,7 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
                         ),
                       ),
                     const SizedBox(width: AppSpacing.xs),
-                    IconButton(
-                      constraints:
-                          const BoxConstraints(minWidth: 44, minHeight: 44),
-                      icon: Icon(
-                        Icons.close_rounded,
-                        size: 18,
-                        color: context.onSurface,
-                      ),
-                      tooltip: l10n.closeTooltip,
-                      onPressed: () {
-                        SoundService.instance.playClick();
-                        Navigator.of(context).pop();
-                      },
-                    ),
+                    const PortfolioCloseButton(tonalFill: false),
                   ],
                 ),
               ),

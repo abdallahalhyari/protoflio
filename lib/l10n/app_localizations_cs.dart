@@ -356,7 +356,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeNatHealth =>
-      'Na klinikách nahradilo papírové formuláře bezkontaktní ověření karty.';
+      'S E-Health Gate kliniky nahradily papírové formuláře přiložením kartičky pojištěnce.';
 
   @override
   String get projectOutcomeEskadenia =>
@@ -858,12 +858,22 @@ class AppLocalizationsCs extends AppLocalizations {
       'Oddělil jsem živé zobrazení od ukládání a každé dvě sekundy zapisoval šifrovaná data po dávkách.';
 
   @override
-  String get studyRingSystem =>
-      'TelemetryBloc zpracovává data z BLE. Zápis do SQLCipher zajišťuje jediný proces.';
+  String get studyNatRoleBrief =>
+      'Navrhl jsem společné rozhraní pro čtení karet na Androidu a iOS, aby všechna oddělení ověřovala pojištění stejně. S bezpečnostním týmem jsem propojil každý nárok s telefonem, který ho odeslal.';
+
+  @override
+  String get studyRingRoleBrief =>
+      'Navrhl jsem, jak telefon přijímá a ukládá údaje z prstenu NatRing. Živé zobrazení EKG jsem oddělil od zápisu do databáze.';
+
+  @override
+  String get studyNatOtherClaims => 'Jak E-Health Gate čte kartičky pojištěnců';
+
+  @override
+  String get studyNatOtherRing => 'Jak NatRing zaznamenává živé EKG';
 
   @override
   String get studyNatIntro =>
-      'V NatHealth jsem vedl návrh architektury pro E-Health Gate, aplikaci k prstenu NatRing a kontrolu dodržování předpisů.';
+      'Pro E-Health Gate jsem vyvinul mobilní čtečku kartiček pojištěnců. V NatHealth jsem také pracoval na projektech NatRing a IrisGuard a na aplikaci pro dodržování předpisů.';
 
   @override
   String get studyNatChallenge =>
@@ -919,7 +929,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatOutcome4 =>
-      'Všechny tři vydané aplikace sdílely modulární architekturu.';
+      'E-Health Gate, NatRing a aplikace pro dodržování předpisů při vydání sdílely modulární architekturu.';
 
   @override
   String get studyEskIntro =>
@@ -1248,6 +1258,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get uiReadCaseStudy => 'Číst případovou studii';
 
   @override
+  String get natHealthCardTitle => 'Projekty ve zdravotnictví';
+
+  @override
+  String get natHealthCardProjects =>
+      'E-Health Gate, NatRing, aplikace pro dodržování předpisů a IrisGuard.';
+
+  @override
   String get projectNameNatHealth => 'Pojistné nároky v E-Health Gate';
 
   @override
@@ -1455,9 +1472,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickProfileCertifications => 'Certifikace';
 
   @override
-  String get skillProvenInLabel => 'Ověřeno v';
-
-  @override
   String get raqibEyebrow => 'Absolventský projekt pro Android';
 
   @override
@@ -1509,12 +1523,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get workBandIndependentEyebrow => '02 · Živý prototyp a bakalářka';
-
-  @override
-  String get workSwitchHealthGate => 'Zobrazit náhled E-Health Gate NFC';
-
-  @override
-  String get workSwitchNatRing => 'Zobrazit náhled chytrého prstenu NatRing';
 
   @override
   String get projectNameNatRing =>

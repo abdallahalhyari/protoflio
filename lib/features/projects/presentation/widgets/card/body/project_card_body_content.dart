@@ -23,7 +23,6 @@ class CardBodyContent extends StatelessWidget {
     required this.isHovered,
     required this.isDark,
     required this.isGallery,
-    this.showNatRing = false,
     required this.onOpenStudy,
   });
 
@@ -32,7 +31,6 @@ class CardBodyContent extends StatelessWidget {
   final bool isDesktop;
   final bool isHovered;
   final bool isDark;
-  final bool showNatRing;
 
   final bool isGallery;
   final VoidCallback onOpenStudy;
@@ -41,12 +39,10 @@ class CardBodyContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final isNatHealth = project.company == 'NatHealth';
-    final name = isNatHealth && showNatRing
-        ? loc.projectNameNatRing
+    final name = isNatHealth
+        ? loc.natHealthCardTitle
         : localizedProjectName(loc, project);
-    final outcome = isNatHealth && showNatRing
-        ? loc.projectOutcomeNatRing
-        : localizedProjectOutcome(loc, project);
+    final outcome = localizedProjectOutcome(loc, project);
     final figure = localizedProjectFigure(loc, project);
     final caseStudySlug = CaseStudyRouter.slugForCompany(project.company);
 
@@ -78,6 +74,11 @@ class CardBodyContent extends StatelessWidget {
           ),
           child: Semantics(header: true, child: Text(name)),
         ),
+        if (isNatHealth) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(loc.natHealthCardProjects,
+              style: TextStyle(color: context.onSurface, height: 1.45)),
+        ],
         if (outcome != null) ...[
           const SizedBox(height: 10),
           CardFigureLine(
@@ -133,13 +134,12 @@ class CardBodyContent extends StatelessWidget {
           const SizedBox(height: AppSpacing.smd),
           Divider(height: 1, color: context.divider),
           DetailDisclosure(
-            key: ValueKey((project.company, showNatRing)),
+            key: ValueKey(project.company),
             label: loc.workImplementation,
             children: [
               ProjectImplementation(
                 project: project,
                 inline: isGallery,
-                showNatRing: showNatRing,
               ),
             ],
           ),
@@ -164,26 +164,18 @@ class ProjectImplementation extends StatelessWidget {
     super.key,
     required this.project,
     this.inline = false,
-    this.showNatRing = false,
     this.collapseTechnicalDetails = false,
   });
 
   final Project project;
   final bool inline;
-  final bool showNatRing;
   final bool collapseTechnicalDetails;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final copy = showNatRing
-        ? (
-            problem: loc.studyRingChallenge,
-            role: loc.studyRingBuilt,
-            system: loc.studyRingSystem
-          )
-        : localizedProjectCase(loc, project);
-    final stack = showNatRing ? natRingStack : project.stack;
+    final copy = localizedProjectCase(loc, project);
+    final stack = project.stack;
     final details = <Widget>[
       if (copy != null)
         LabeledLine(

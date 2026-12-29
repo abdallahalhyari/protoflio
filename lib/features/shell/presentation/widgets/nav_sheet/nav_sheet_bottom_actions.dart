@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/locale/locale_event.dart';
 import 'package:profile/core/bloc/locale/locale_state.dart';
@@ -10,6 +9,7 @@ import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_audio_toggle.dart';
 
 class BottomActions extends StatelessWidget {
@@ -211,13 +211,7 @@ class SocialButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () async {
-        SoundService.instance.playClick();
-        final uri = Uri.parse(url);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri, mode: LaunchMode.externalApplication);
-        }
-      },
+      onTap: () => openExternalUrl(context, url),
       borderRadius: BorderRadius.circular(AppRadius.control),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),

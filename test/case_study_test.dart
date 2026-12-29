@@ -42,7 +42,8 @@ void main() {
 
       expect(find.text('NatHealth case study'), findsOneWidget);
       expect(find.text('E-Health Gate claims'), findsOneWidget);
-      expect(find.text('NatRing BLE & TelemetryBloc pipeline'), findsOneWidget);
+      expect(find.text('How NatRing records a live ECG'), findsOneWidget);
+      expect(find.text('NatRing BLE & TelemetryBloc pipeline'), findsNothing);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('System architecture'), findsOneWidget);
@@ -269,10 +270,13 @@ void main() {
           .pumpWidget(_wrap(const NatHealthCaseStudy(showNatRing: true)));
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-          tester
-              .getTopLeft(find.text('NatRing BLE telemetry & TelemetryBloc'))
-              .dy,
-          lessThan(tester.getTopLeft(find.text('ISO-7816 APDU protocol')).dy));
+          find.text('NatRing BLE telemetry & TelemetryBloc'), findsOneWidget);
+      expect(find.text('ISO-7816 APDU protocol'), findsNothing);
+      final otherProject = find.text('How E-Health Gate reads insurance cards');
+      await tester.ensureVisible(otherProject);
+      await tester.tap(otherProject);
+      await tester.pumpAndSettle();
+      expect(find.text('ISO-7816 APDU protocol'), findsOneWidget);
       expect(find.textContaining('NatRing had to draw'), findsOneWidget);
     });
 

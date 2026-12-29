@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
@@ -151,15 +152,7 @@ class NatHealthCaseStudy extends StatelessWidget {
             ),
             techStack: showNatRing
                 ? natRingStack
-                : const [
-                    'Flutter',
-                    'Kotlin',
-                    'NatRing BLE & TelemetryBloc',
-                    'ISO-7816 APDU NFC',
-                    'SQLCipher & WorkManager',
-                    'JWT + Keystore',
-                    'BLoC & GoRouter',
-                  ],
+                : const ['Flutter', 'Kotlin', 'Swift', 'NFC'],
             company: 'NatHealth',
             websiteUrl: 'https://www.nathealth.net',
             linkedinUrl: 'https://www.linkedin.com/company/nathealth',
@@ -206,17 +199,10 @@ class NatHealthCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.roleKey,
             title: l10n.studyRole,
-            child: const BulletList(items: [
-              'I led mobile architecture for E-Health Gate, NatRing and the '
-                  'Compliance System at NatHealth, Jordan’s largest health '
-                  'insurance administrator.',
-              'I gave Flutter one card reader interface for Kotlin and '
-                  'Swift, so each department could use the same verification '
-                  'flow.',
-              'I designed the Bluetooth and storage pipeline for NatRing, '
-                  'standardized screens and worked with security officers on '
-                  'device-bound tokens.',
-            ]),
+            child: Prose(
+              showNatRing ? l10n.studyRingRoleBrief : l10n.studyNatRoleBrief,
+              localized: true,
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
@@ -226,7 +212,14 @@ class NatHealthCaseStudy extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           if (showNatRing) ...ring else ...claims,
           const SizedBox(height: AppSpacing.xl),
-          if (showNatRing) ...claims else ...ring,
+          DetailDisclosure(
+            label:
+                showNatRing ? l10n.studyNatOtherClaims : l10n.studyNatOtherRing,
+            leading: Icon(showNatRing
+                ? Icons.contactless_rounded
+                : Icons.monitor_heart_rounded),
+            children: showNatRing ? claims : ring,
+          ),
           const SizedBox(height: AppSpacing.sm),
           const TechnicalChapter(
             title: 'Background sync & architecture governance',

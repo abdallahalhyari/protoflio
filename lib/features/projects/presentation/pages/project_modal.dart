@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:profile/l10n/app_localizations.dart';
-
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
-import 'package:profile/shared/widgets/app_toast.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/features/projects/presentation/widgets/modal/project_hero_header.dart';
 import 'package:profile/features/projects/presentation/widgets/modal/project_dateline_row.dart';
@@ -194,17 +191,6 @@ class _ProjectCaseStudyModal extends StatelessWidget {
     );
   }
 
-  static Future<void> openProjectUrl(BuildContext context, String url) async {
-    SoundService.instance.playClick();
-    final uri = Uri.parse(url);
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) {
-      final loc = AppLocalizations.of(context)!;
-      AppToast.show(
-        context,
-        message: loc.projectOpenError(url),
-        status: ToastStatus.critical,
-      );
-    }
-  }
+  static Future<void> openProjectUrl(BuildContext context, String url) =>
+      openExternalUrl(context, url);
 }

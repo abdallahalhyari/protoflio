@@ -38,13 +38,12 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   bool _isHovered = false;
   bool _isFocused = false;
   bool _pressed = false;
-  bool _showNatRing = false;
 
   void _openStudy() {
     SoundService.instance.playClick();
     final slug = CaseStudyRouter.slugForCompany(widget.project.company);
     if (slug != null) {
-      CaseStudyRouter.push(context, slug, showNatRing: _showNatRing);
+      CaseStudyRouter.push(context, slug);
     } else {
       showProjectCaseStudy(
         context,
@@ -58,7 +57,7 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
-    // The gallery and touch layouts keep the artwork and product switcher
+    // The gallery and touch layouts keep the artwork
     // visible. Standalone desktop previews use the hover/focus alternative.
     final previewOnHover = widget.isDesktop && !widget.fillHeight;
     final isActive = _isHovered || _isFocused;
@@ -72,13 +71,8 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
             isDesktop: widget.isDesktop,
             isDark: isDark,
             caseStudySlug: caseStudySlug,
-            showNatRing: _showNatRing,
             active: isActive,
             index: widget.fillHeight ? widget.index : null,
-            onToggleNatRing:
-                !previewOnHover && widget.project.company == 'NatHealth'
-                    ? (ring) => setState(() => _showNatRing = ring)
-                    : null,
           )
         : CardFallbackPlaceholder(
             project: widget.project,
@@ -94,7 +88,6 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
       isHovered: isActive,
       isDark: isDark,
       isGallery: widget.fillHeight,
-      showNatRing: _showNatRing,
       onOpenStudy: _openStudy,
     );
 

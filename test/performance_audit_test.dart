@@ -220,6 +220,7 @@ void main() {
     test('Only the compatible renderer gets early WASM requests', () {
       final loader = File('web/flutter_bootstrap.js').readAsStringSync();
       expect(loader, contains('_flutter.supportsDart2Wasm'));
+      expect(loader, contains('webgl2'));
       expect(loader, contains("document.getElementById('skwasm-hints')"));
       final hints = RegExp(r'<template id="skwasm-hints">[\s\S]*?</template>')
           .firstMatch(indexHtml)!

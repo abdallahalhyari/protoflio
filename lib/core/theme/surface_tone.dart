@@ -220,4 +220,35 @@ extension SurfaceTone on BuildContext {
               : AppElevation.subtle(false)),
     );
   }
+
+  /// Elevated dialog / sheet container surface with modal border and shadow.
+  BoxDecoration modalCardDecoration({
+    double radius = AppRadius.container,
+    bool strongBorder = false,
+  }) {
+    return BoxDecoration(
+      color: modalSurface,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: strongBorder ? glassBorderStrong : glassBorder),
+      boxShadow: AppElevation.modal(isDarkMode),
+    );
+  }
+
+  /// Shared compact secondary `OutlinedButton` style for utility actions.
+  ButtonStyle tonalButtonStyle() {
+    return OutlinedButton.styleFrom(
+      minimumSize: const Size(0, 44),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      backgroundColor: tonalSurface,
+      foregroundColor: onSurface,
+      side: BorderSide(color: glassBorder),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+      textStyle: const TextStyle(
+        fontSize: AppTypography.body,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
 }

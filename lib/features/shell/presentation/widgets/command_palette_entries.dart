@@ -20,7 +20,7 @@ import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:profile/shared/utils/external_url.dart';
 
 /// Actionable item presented inside the `Cmd+K` / `Ctrl+K` Command Palette.
 @immutable
@@ -187,16 +187,16 @@ List<PaletteEntry> _buildStudyEntries(
       subtitle: l10n.demoLiveEyebrow,
       icon: Icons.open_in_new_rounded,
       keywords: 'mizan jordan erp demo arabic english rtl distribution #work',
-      onRun: () {
-        Analytics.event('demo_click', params: {
+      onRun: () => openExternalUrl(
+        hostContext,
+        ProfileLinks.jordanErpDemo,
+        analyticsEvent: 'demo_click',
+        analyticsParams: const {
           'project': 'jordan_erp',
           'action': 'command_palette',
-        });
-        launchUrl(
-          Uri.parse(ProfileLinks.jordanErpDemo),
-          mode: LaunchMode.externalApplication,
-        );
-      },
+        },
+        playClick: false,
+      ),
     ),
   ];
 }

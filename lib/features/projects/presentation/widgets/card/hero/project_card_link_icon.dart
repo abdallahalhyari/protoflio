@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class ProjectCardLinkIcon extends StatelessWidget {
   final String tooltip;
@@ -27,21 +25,23 @@ class ProjectCardLinkIcon extends StatelessWidget {
     required this.scheme,
   });
 
-  Future<void> _handleTap() async {
+  Future<void> _handleTap(BuildContext context) async {
     if (onTap != null) {
       onTap!();
       return;
     }
-    SoundService.instance.playClick();
-    Analytics.event('project_company_link_click', params: {
-      'company': company,
-      'type': type,
-      'url': url ?? '',
-    });
-    if (url != null) {
-      final uri = Uri.parse(url!);
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+    final target = url;
+    if (target == null) return;
+    await openExternalUrl(
+      context,
+      target,
+      analyticsEvent: 'project_company_link_click',
+      analyticsParams: {
+        'company': company,
+        'type': type,
+        'url': target,
+      },
+    );
   }
 
   @override
@@ -60,7 +60,7 @@ class ProjectCardLinkIcon extends StatelessWidget {
         excludeFromSemantics: true,
         waitDuration: AppMotion.tooltipWait,
         child: TactileInkWell(
-          onTap: _handleTap,
+          onTap: () => _handleTap(context),
           pressedScale: 0.94,
           hoveredScale: 1.05,
           customBorder: const CircleBorder(),

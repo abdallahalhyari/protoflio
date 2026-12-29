@@ -12,29 +12,18 @@ import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
-import 'package:profile/features/contact/presentation/pages/contact_page.dart'
-    deferred as contact_lib;
-import 'package:profile/features/engineering/presentation/pages/engineering_page.dart'
-    deferred as engineering_lib;
-import 'package:profile/features/experience/presentation/pages/experience_page.dart'
-    deferred as experience_lib;
-import 'package:profile/features/intro/presentation/pages/intro_page.dart';
-import 'package:profile/features/projects/presentation/pages/projects_page.dart'
-    deferred as projects_lib;
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
 import 'package:profile/features/shell/presentation/controllers/mobile_scroll_coordinator.dart';
+import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
 import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
-import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_keyboard_nav.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
-import 'package:profile/features/skills/presentation/pages/skills_page.dart'
-    deferred as skills_lib;
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/app_toast.dart';
 
@@ -185,23 +174,12 @@ class _HomeScreenState extends State<HomeScreen> {
     if (WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
       return;
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final current = _pageIndex.value;
-      final loaders = <(int, Future<void> Function())>[
-        (1, projects_lib.loadLibrary),
-        (2, experience_lib.loadLibrary),
-        (3, skills_lib.loadLibrary),
-        (4, engineering_lib.loadLibrary),
-        (5, contact_lib.loadLibrary),
-      ]..sort(
-          (a, b) => (a.$1 - current).abs().compareTo((b.$1 - current).abs()));
-      for (final entry in loaders) {
-        if (!mounted) return;
-        try {
-          await DeferredPage.prefetch(entry.$2);
-        } catch (_) {}
-      }
+      unawaited(prefetchPortfolioSections(
+        currentPage: _pageIndex.value,
+        isMounted: () => mounted,
+      ));
     });
   }
 
@@ -506,49 +484,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildDesktopPage(int index) {
-    switch (index) {
-      case 0:
-        return IntroPage(
-          onScrollDown: _next,
-          onViewWork: () => _goTo(1),
-          onContact: () => _goTo(5),
-        );
-      case 1:
-        return DeferredPage(
-          mountPriority: (index - _pageIndex.value).abs(),
-          loader: projects_lib.loadLibrary,
-          builder: () => projects_lib.ProjectsPage(),
-        );
-      case 2:
-        return DeferredPage(
-          mountPriority: (index - _pageIndex.value).abs(),
-          loader: experience_lib.loadLibrary,
-          builder: () => experience_lib.ExperiencePage(
-            controller: _controller,
-            pageIndex: 2,
-          ),
-        );
-      case 3:
-        return DeferredPage(
-          mountPriority: (index - _pageIndex.value).abs(),
-          loader: skills_lib.loadLibrary,
-          builder: () => skills_lib.SkillsPage(),
-        );
-      case 4:
-        return DeferredPage(
-          mountPriority: (index - _pageIndex.value).abs(),
-          loader: engineering_lib.loadLibrary,
-          builder: () => engineering_lib.EngineeringPage(),
-        );
-      case 5:
-        return DeferredPage(
-          mountPriority: (index - _pageIndex.value).abs(),
-          loader: contact_lib.loadLibrary,
-          builder: () => contact_lib.ContactPage(),
-        );
-      default:
-        return const SizedBox.shrink();
-    }
-  }
+  Widget _buildDesktopPage(int index) => buildDesktopPortfolioPage(
+        index: index,
+        activePage: _pageIndex.value,
+        controller: _controller,
+        onNext: _next,
+        onGoTo: _goTo,
+      );
 }

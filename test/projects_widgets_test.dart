@@ -212,7 +212,7 @@ void main() {
       expect(find.text('System'), findsNothing);
       final cta = find.byType(ReadCaseStudyCta);
       final top = tester.getTopLeft(cta);
-      final outcomeText = find.textContaining('contactless smart-card');
+      final outcomeText = find.textContaining('clinics replaced paper forms');
       expect(tester.getTopLeft(outcomeText).dy, lessThan(top.dy));
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: const Offset(10, 20));
@@ -262,14 +262,14 @@ void main() {
       expect(secondRect.left, greaterThan(firstRect.right));
       expect(secondRect.height, closeTo(firstRect.height, 1.0));
 
-      // Section bands, all four case studies, and interactive toggles are present.
+      // Section bands, all four case studies, and the NatHealth project list are present.
       expect(find.text('01 · CLIENT SYSTEMS'), findsOneWidget);
       expect(find.text('02 · LIVE PROTOTYPE & CAPSTONE'), findsOneWidget);
       expect(find.text('NatHealth'), findsOneWidget);
-      expect(find.byKey(const Key('nathealth_hero_nfc_btn')), findsOneWidget);
-      expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsOneWidget);
-      final ringLayer = find.byKey(const Key('nathealth_natring_hero_layer'));
-      expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 0);
+      expect(find.byKey(const Key('nathealth_hero_nfc_btn')), findsNothing);
+      expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsNothing);
+      expect(find.textContaining('the compliance app and IrisGuard'),
+          findsOneWidget);
       final disclosure = find.text('How I built it').first;
       expect(find.text('My role'), findsNothing);
       await tester.pumpAndSettle();
@@ -281,17 +281,9 @@ void main() {
       expect(find.text('My role'), findsOneWidget);
       expect(find.text('Problem'), findsOneWidget);
       expect(find.text('System'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('nathealth_hero_ring_btn')));
+      await tester.tap(disclosure);
       await tester.pumpAndSettle();
       expect(find.text('My role'), findsNothing);
-      await tester.tap(disclosure);
-      await tester.pumpAndSettle();
-      expect(find.textContaining('TelemetryBloc handles'), findsOneWidget);
-      await tester.tap(disclosure);
-      await tester.pumpAndSettle();
-      expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 1);
-      expect(find.text('NatRing smart-ring companion'), findsOneWidget);
-      expect(find.textContaining('30-second ECG live'), findsOneWidget);
 
       expect(find.text('ESKADENIA Software'), findsOneWidget);
       expect(find.byKey(const Key('featured_demo_jordan_erp')), findsOneWidget);
@@ -310,7 +302,8 @@ void main() {
     });
 
     for (final width in [390.0, 1280.0]) {
-      testWidgets('NatRing selection survives opening and returning at $width',
+      testWidgets(
+          'NatHealth card opens its case study and returns to the project list at $width',
           (tester) async {
         final size = Size(width, 900);
         tester.view.physicalSize = size;
@@ -319,8 +312,8 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         await tester.pumpWidget(_wrap(const ProjectsPage(), size, false));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('nathealth_hero_ring_btn')));
-        await tester.pumpAndSettle();
+        expect(find.textContaining('the compliance app and IrisGuard'),
+            findsOneWidget);
         final cta = find.byType(ReadCaseStudyCta).first;
         await tester.ensureVisible(cta);
         await tester.pumpAndSettle();
@@ -329,12 +322,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         final masthead =
             tester.widget<CaseStudyMasthead>(find.byType(CaseStudyMasthead));
-        expect(masthead.heroImagePath, endsWith('/natring.webp'));
-        expect(masthead.techStack, contains('Live ECG'));
-        expect(find.textContaining('30-second ECG'), findsWidgets);
+        expect(masthead.heroImagePath, endsWith('/nathealth.webp'));
+        expect(find.text('E-Health Gate claims'), findsOneWidget);
         await tester.tap(find.byTooltip('Back to portfolio'));
         await tester.pumpAndSettle();
-        expect(find.text('NatRing smart-ring companion'), findsOneWidget);
+        expect(find.text('Healthcare projects'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

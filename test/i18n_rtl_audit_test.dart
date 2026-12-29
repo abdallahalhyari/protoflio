@@ -201,7 +201,8 @@ void main() {
       expect(tester.takeException(), isNull);
       final l10n = lookupAppLocalizations(const Locale('ar'));
       expect(find.text(l10n.workSwipe), findsOneWidget);
-      expect(find.text(l10n.projectNameNatHealth), findsOneWidget);
+      expect(find.text(l10n.natHealthCardTitle), findsOneWidget);
+      expect(find.text(l10n.natHealthCardProjects), findsOneWidget);
       expect(find.text(l10n.projectNameEskadenia), findsOneWidget);
     });
 

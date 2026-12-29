@@ -137,7 +137,6 @@ class _ProjectsPageState extends State<ProjectsPage>
                       project: projects[i],
                       index: i,
                       scheme: scheme,
-                      // The single column always exposes the product switcher.
                       isDesktop: false,
                     ),
                 ],

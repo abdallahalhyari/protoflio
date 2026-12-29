@@ -351,7 +351,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeNatHealth =>
-      'استبدلت العيادات النماذج الورقية بقراءة بطاقة التأمين دون تلامس.';
+      'مع E-Health Gate، استبدلت العيادات النماذج الورقية بتمرير بطاقة التأمين.';
 
   @override
   String get projectOutcomeEskadenia =>
@@ -851,12 +851,22 @@ class AppLocalizationsAr extends AppLocalizations {
       'فصلت العرض المباشر عن التخزين وجمّعت القراءات لحفظها مشفّرة كل ثانيتين.';
 
   @override
-  String get studyRingSystem =>
-      'يدير TelemetryBloc تدفّق بيانات BLE، وتتولى عملية واحدة حفظ القراءات في SQLCipher.';
+  String get studyNatRoleBrief =>
+      'صمّمت واجهة موحّدة لقراءة البطاقات على Android وiOS لتتحقق الفرق الطبية من التأمين بالطريقة نفسها. وعملت مع فريق الأمن لربط كل مطالبة بالهاتف الذي أرسلها.';
+
+  @override
+  String get studyRingRoleBrief =>
+      'صمّمت طريقة استقبال الهاتف لقراءات NatRing وتخزينها، وفصلت عرض تخطيط القلب المباشر عن عمليات الكتابة في قاعدة البيانات.';
+
+  @override
+  String get studyNatOtherClaims => 'كيف يقرأ E-Health Gate بطاقات التأمين';
+
+  @override
+  String get studyNatOtherRing => 'كيف يسجّل NatRing تخطيط القلب المباشر';
 
   @override
   String get studyNatIntro =>
-      'قدت تصميم البنية البرمجية لتطبيقات نات هيلث للمطالبات والخاتم الذكي NatRing والامتثال.';
+      'طوّرت قارئ بطاقات التأمين على الهاتف لتطبيق E-Health Gate. وشملت مشاريعي الأخرى في نات هيلث NatRing وتطبيق الامتثال وIrisGuard.';
 
   @override
   String get studyNatChallenge =>
@@ -912,7 +922,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatOutcome4 =>
-      'أطلقنا التطبيقات الثلاثة ببنية برمجية مشتركة مقسّمة إلى وحدات.';
+      'أُطلِقت تطبيقات E-Health Gate وNatRing والامتثال ببنية برمجية مشتركة مقسّمة إلى وحدات.';
 
   @override
   String get studyEskIntro =>
@@ -1240,6 +1250,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get uiReadCaseStudy => 'قراءة دراسة الحالة';
 
   @override
+  String get natHealthCardTitle => 'مشاريع الرعاية الصحية';
+
+  @override
+  String get natHealthCardProjects =>
+      'E-Health Gate وNatRing وتطبيق الامتثال وIrisGuard.';
+
+  @override
   String get projectNameNatHealth => 'مطالبات E-Health Gate';
 
   @override
@@ -1445,9 +1462,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickProfileCertifications => 'الشهادات';
 
   @override
-  String get skillProvenInLabel => 'مُطبّق في';
-
-  @override
   String get raqibEyebrow => 'مشروع تخرّج Android';
 
   @override
@@ -1499,12 +1513,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get workBandIndependentEyebrow => '02 · نموذج تفاعلي ومشروع تخرّج';
-
-  @override
-  String get workSwitchHealthGate => 'عرض معاينة E-Health Gate لتقنية NFC';
-
-  @override
-  String get workSwitchNatRing => 'عرض معاينة الخاتم الذكي NatRing';
 
   @override
   String get projectNameNatRing => 'تطبيق الخاتم الذكي NatRing';

@@ -82,12 +82,7 @@ class _VCardQrDialogState extends State<VCardQrDialog> {
       child: Container(
         width: 388,
         padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
-          color: context.modalSurface,
-          borderRadius: BorderRadius.circular(AppRadius.container),
-          border: Border.all(color: context.glassBorderStrong),
-          boxShadow: AppElevation.modal(isDark),
-        ),
+        decoration: context.modalCardDecoration(strongBorder: true),
         // Scrolls on short windows (a 600px-tall laptop) instead of
         // clipping the QR code and the buttons under it.
         child: SingleChildScrollView(
@@ -127,23 +122,8 @@ class _VCardQrDialogState extends State<VCardQrDialog> {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  TactilePressWrapper(
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      constraints:
-                          const BoxConstraints(minWidth: 44, minHeight: 44),
-                      style: IconButton.styleFrom(
-                        backgroundColor: context.tonalSurface,
-                        shape: const CircleBorder(),
-                        side: BorderSide(color: context.glassBorder),
-                      ),
-                      icon: Icon(
-                        Icons.close_rounded,
-                        size: 18,
-                        color: context.onSurface,
-                      ),
-                      tooltip: l10n.closeTooltip,
-                    ),
+                  const TactilePressWrapper(
+                    child: PortfolioCloseButton(),
                   ),
                 ],
               ),
