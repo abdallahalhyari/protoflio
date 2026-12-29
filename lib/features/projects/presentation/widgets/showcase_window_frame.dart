@@ -3,6 +3,92 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/utils/bidi.dart';
+import 'package:profile/shared/widgets/specular_spotlight.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
+
+/// Shared hover-lift, focus ring, and polycarbonate card-stock shell for the
+/// paired showcase cards in the Work section ([FeaturedDemoCard] and
+/// [RaqibJoShowcaseCard]).
+class ShowcaseFeatureShell extends StatefulWidget {
+  const ShowcaseFeatureShell({
+    super.key,
+    required this.cardKey,
+    required this.isDesktop,
+    required this.child,
+  });
+
+  final Key cardKey;
+  final bool isDesktop;
+  final Widget child;
+
+  @override
+  State<ShowcaseFeatureShell> createState() => _ShowcaseFeatureShellState();
+}
+
+class _ShowcaseFeatureShellState extends State<ShowcaseFeatureShell> {
+  bool _hovered = false;
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode;
+    final reduce = AppMedia.reduceMotion(context);
+    final active = _hovered || _focused;
+
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Focus(
+        canRequestFocus: false,
+        onFocusChange: (f) => setState(() => _focused = f),
+        child: MouseRegion(
+          onEnter: (e) {
+            if (e.kind == PointerDeviceKind.mouse) {
+              setState(() => _hovered = true);
+            }
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
+          child: AnimatedSlide(
+            offset: !reduce && _hovered && widget.isDesktop
+                ? const Offset(0, -0.005)
+                : Offset.zero,
+            duration: reduce
+                ? Duration.zero
+                : (_hovered ? AppMotion.snap : AppMotion.xs),
+            curve: AppMotion.easeOutSnappy,
+            child: SpecularSpotlight(
+              tint: context.sequenceLine,
+              child: AnimatedContainer(
+                key: widget.cardKey,
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                decoration: context.elevatedStockDecoration(
+                  gradientStop: 0.45,
+                  active: active,
+                  showBorder: false,
+                ),
+                foregroundDecoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.container),
+                  border: Border.all(
+                    color: active
+                        ? context.accentText
+                            .withValues(alpha: isDark ? 0.52 : 0.42)
+                        : context.glassBorder,
+                    width: active ? 1.5 : 1.0,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: widget.child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Shared vertically centered preview header row (`minHeight: 50`) so paired
 /// Work showcase cards keep identical vertical header midlines.
@@ -85,7 +171,6 @@ class ShowcaseWindowFrame extends StatefulWidget {
 class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
   bool _hovered = false;
   bool _focused = false;
-  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -157,149 +242,119 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
         button: true,
         label: widget.semanticsLabel,
         excludeSemantics: true,
-        child: MouseRegion(
+        child: TactilePressWrapper(
+          pressedScale: 0.99,
           cursor: SystemMouseCursors.click,
-          onEnter: (e) {
-            if (e.kind == PointerDeviceKind.mouse) {
-              setState(() => _hovered = true);
-            }
+          onHoverChanged: (hovered) {
+            if (mounted) setState(() => _hovered = hovered);
           },
-          onExit: (_) {
-            if (_hovered) setState(() => _hovered = false);
-          },
-          child: Listener(
-            behavior: HitTestBehavior.translucent,
-            onPointerDown: (e) {
-              if (e.kind == PointerDeviceKind.mouse ||
-                  e.kind == PointerDeviceKind.touch) {
-                setState(() => _pressed = true);
-              }
-            },
-            onPointerUp: (_) {
-              if (_pressed) setState(() => _pressed = false);
-            },
-            onPointerCancel: (_) {
-              if (_pressed) setState(() => _pressed = false);
-            },
-            child: AnimatedScale(
-              scale: !reduce && _pressed ? 0.99 : 1.0,
-              duration: reduce
-                  ? Duration.zero
-                  : (_pressed ? AppMotion.micro : AppMotion.xs),
-              curve: AppMotion.easeOutSnappy,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: widget.onTap,
-                  onFocusChange: (f) => setState(() => _focused = f),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: widget.onTap,
+              onFocusChange: (f) => setState(() => _focused = f),
+              borderRadius: BorderRadius.circular(AppRadius.control),
+              child: AnimatedContainer(
+                duration: reduce ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                decoration: BoxDecoration(
+                  color: AppColors.darkNight,
                   borderRadius: BorderRadius.circular(AppRadius.control),
-                  child: AnimatedContainer(
-                    duration: reduce ? Duration.zero : AppMotion.snap,
-                    curve: AppMotion.easeOutSnappy,
-                    decoration: BoxDecoration(
-                      color: AppColors.darkNight,
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                    ),
-                    foregroundDecoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                      border: Border.all(
-                        color: active
-                            ? context.accentText
-                                .withValues(alpha: isDark ? 0.52 : 0.45)
-                            : context.glassBorderStrong,
-                        width: active ? 1.5 : 1.0,
+                ),
+                foregroundDecoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  border: Border.all(
+                    color: active
+                        ? context.accentText
+                            .withValues(alpha: isDark ? 0.52 : 0.45)
+                        : context.glassBorderStrong,
+                    width: active ? 1.5 : 1.0,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.smd,
+                        vertical: AppSpacing.xs + 2,
                       ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.smd,
-                            vertical: AppSpacing.xs + 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: context.tonalSurface,
-                            border: Border(
-                              bottom: BorderSide(color: context.divider),
-                            ),
-                          ),
-                          child: widget.stackLargeMobileChrome
-                              ? Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    hostGroup,
-                                    const SizedBox(height: AppSpacing.xs),
-                                    badge,
-                                  ],
-                                )
-                              : Row(
-                                  children: [
-                                    Expanded(child: hostGroup),
-                                    const SizedBox(width: AppSpacing.sm),
-                                    badge,
-                                  ],
-                                ),
+                      decoration: BoxDecoration(
+                        color: context.tonalSurface,
+                        border: Border(
+                          bottom: BorderSide(color: context.divider),
                         ),
-                        RepaintBoundary(
-                          child: AspectRatio(
-                            aspectRatio: 1280 / 498,
-                            child: Stack(
-                              fit: StackFit.expand,
+                      ),
+                      child: widget.stackLargeMobileChrome
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const ColoredBox(color: AppColors.darkNight),
-                                AnimatedScale(
-                                  scale: !reduce && _hovered
-                                      ? widget.hoverScale
-                                      : 1.0,
-                                  duration: reduce
-                                      ? Duration.zero
-                                      : AppMotion.chipHover,
+                                hostGroup,
+                                const SizedBox(height: AppSpacing.xs),
+                                badge,
+                              ],
+                            )
+                          : Row(
+                              children: [
+                                Expanded(child: hostGroup),
+                                const SizedBox(width: AppSpacing.sm),
+                                badge,
+                              ],
+                            ),
+                    ),
+                    RepaintBoundary(
+                      child: AspectRatio(
+                        aspectRatio: 1280 / 498,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            const ColoredBox(color: AppColors.darkNight),
+                            AnimatedScale(
+                              scale:
+                                  !reduce && _hovered ? widget.hoverScale : 1.0,
+                              duration:
+                                  reduce ? Duration.zero : AppMotion.chipHover,
+                              curve: AppMotion.easeOutSnappy,
+                              child: widget.artwork,
+                            ),
+                            PositionedDirectional(
+                              end: AppSpacing.smd,
+                              bottom: AppSpacing.smd,
+                              child: IgnorePointer(
+                                child: AnimatedOpacity(
+                                  opacity: active ? 1.0 : 0.0,
+                                  duration:
+                                      reduce ? Duration.zero : AppMotion.snap,
                                   curve: AppMotion.easeOutSnappy,
-                                  child: widget.artwork,
-                                ),
-                                PositionedDirectional(
-                                  end: AppSpacing.smd,
-                                  bottom: AppSpacing.smd,
-                                  child: IgnorePointer(
-                                    child: AnimatedOpacity(
-                                      opacity: active ? 1.0 : 0.0,
-                                      duration: reduce
-                                          ? Duration.zero
-                                          : AppMotion.snap,
-                                      curve: AppMotion.easeOutSnappy,
-                                      child: Container(
-                                        width: 36,
-                                        height: 36,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.darkNight
-                                              .withValues(alpha: 0.86),
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: AppColors.goldSoft
-                                                .withValues(alpha: 0.45),
-                                          ),
-                                          boxShadow:
-                                              AppElevation.floating(true),
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: const Icon(
-                                          Icons.north_east_rounded,
-                                          size: 16,
-                                          color: AppColors.goldSoft,
-                                        ),
+                                  child: Container(
+                                    width: 36,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.darkNight
+                                          .withValues(alpha: 0.86),
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: AppColors.goldSoft
+                                            .withValues(alpha: 0.45),
                                       ),
+                                      boxShadow: AppElevation.floating(true),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: const Icon(
+                                      Icons.north_east_rounded,
+                                      size: 16,
+                                      color: AppColors.goldSoft,
                                     ),
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),

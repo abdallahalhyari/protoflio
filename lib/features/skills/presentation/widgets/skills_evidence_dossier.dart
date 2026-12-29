@@ -36,7 +36,6 @@ class SkillsEvidenceDossier extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isDark = context.isDarkMode;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final reduce = AppMedia.reduceMotion(context);
     final title = skillDisplayName(l10n, skill.name);
@@ -51,21 +50,7 @@ class SkillsEvidenceDossier extends StatelessWidget {
       child: Container(
         key: const Key('skill_evidence_dossier'),
         padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          gradient: isDark
-              ? const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColors.darkCardHover, AppColors.darkCard],
-                  stops: [0.0, 0.5],
-                )
-              : null,
-          borderRadius: BorderRadius.circular(AppRadius.container),
-          border: Border.all(color: context.glassBorder),
-          boxShadow:
-              isDark ? AppElevation.floating(true) : AppElevation.subtle(false),
-        ),
+        decoration: context.elevatedStockDecoration(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

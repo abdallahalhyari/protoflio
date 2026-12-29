@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart' show Animate;
 import 'package:profile/core/theme/tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/config/profile_links.dart';
@@ -85,7 +84,7 @@ void main() {
         expect(
             find.descendant(
                 of: find.byType(CredentialSheet),
-                matching: find.byType(Animate)),
+                matching: find.byKey(const Key('copy_check_pulse'))),
             reduced ? findsNothing : findsOneWidget);
         expect(tester.getRect(confirmed), before);
         await tester.pump(const Duration(seconds: 2));

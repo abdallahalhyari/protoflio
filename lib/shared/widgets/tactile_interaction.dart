@@ -120,12 +120,18 @@ class TactilePressWrapper extends StatefulWidget {
   const TactilePressWrapper({
     super.key,
     required this.child,
+    this.enabled = true,
     this.pressedScale = 0.97,
+    this.releaseDuration,
+    this.cursor,
     this.onHoverChanged,
   });
 
   final Widget child;
+  final bool enabled;
   final double pressedScale;
+  final Duration? releaseDuration;
+  final MouseCursor? cursor;
   final ValueChanged<bool>? onHoverChanged;
 
   @override
@@ -142,11 +148,29 @@ class _TactilePressWrapperState extends State<TactilePressWrapper> {
   }
 
   @override
+  void didUpdateWidget(covariant TactilePressWrapper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.enabled && (_pressed || _hovered)) {
+      _pressed = false;
+      if (_hovered) {
+        _hovered = false;
+        widget.onHoverChanged?.call(false);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final reduceMotion = AppMedia.reduceMotion(context);
+    final scaled = widget.enabled && _pressed && !reduceMotion;
+    final release = widget.releaseDuration ?? AppMotion.xs;
+
     return MouseRegion(
+      cursor: widget.enabled && widget.cursor != null
+          ? widget.cursor!
+          : MouseCursor.defer,
       onEnter: (event) {
-        if (event.kind != PointerDeviceKind.mouse) return;
+        if (!widget.enabled || event.kind != PointerDeviceKind.mouse) return;
         if (!_hovered) {
           _hovered = true;
           widget.onHoverChanged?.call(true);
@@ -160,14 +184,20 @@ class _TactilePressWrapperState extends State<TactilePressWrapper> {
       },
       child: Listener(
         behavior: HitTestBehavior.translucent,
-        onPointerDown: (_) => _setPressed(true),
+        onPointerDown: (event) {
+          if (!widget.enabled) return;
+          if (event.kind == PointerDeviceKind.mouse ||
+              event.kind == PointerDeviceKind.touch) {
+            _setPressed(true);
+          }
+        },
         onPointerUp: (_) => _setPressed(false),
         onPointerCancel: (_) => _setPressed(false),
         child: AnimatedScale(
-          scale: _pressed && !reduceMotion ? widget.pressedScale : 1.0,
+          scale: scaled ? widget.pressedScale : 1.0,
           duration: reduceMotion
               ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
+              : (_pressed ? AppMotion.micro : release),
           curve: AppMotion.easeOutSnappy,
           child: widget.child,
         ),

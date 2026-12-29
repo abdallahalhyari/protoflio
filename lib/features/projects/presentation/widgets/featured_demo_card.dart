@@ -1,6 +1,5 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
@@ -14,21 +13,12 @@ import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/secondary_button.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// A product preview, separate from the client case studies.
-class FeaturedDemoCard extends StatefulWidget {
+class FeaturedDemoCard extends StatelessWidget {
   const FeaturedDemoCard({super.key, required this.isDesktop});
   final bool isDesktop;
-
-  @override
-  State<FeaturedDemoCard> createState() => _FeaturedDemoCardState();
-}
-
-class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
-  bool _cardHovered = false;
-  bool _cardFocused = false;
 
   static const _mizanStack = [
     'Flutter Web',
@@ -37,7 +27,11 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
     'JoFotara Mock',
   ];
 
-  Future<void> _openUrl(String url, String kind) async {
+  Future<void> _openUrl(
+    BuildContext context,
+    String url,
+    String kind,
+  ) async {
     SoundService.instance.playClick();
     Analytics.event('featured_demo_click', params: {
       'project': 'jordan_erp_demo',
@@ -47,7 +41,7 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } catch (_) {}
-    if (!mounted) return;
+    if (!context.mounted) return;
     AppToast.showGlass(
       context,
       status: ToastStatus.warn,
@@ -59,156 +53,96 @@ class _FeaturedDemoCardState extends State<FeaturedDemoCard> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final isDark = context.isDarkMode;
-    final reduce = AppMedia.reduceMotion(context);
-    final active = _cardHovered || _cardFocused;
-    final inset = widget.isDesktop ? AppSpacing.lg : AppSpacing.md;
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      child: Focus(
-        canRequestFocus: false,
-        onFocusChange: (f) => setState(() => _cardFocused = f),
-        child: MouseRegion(
-          onEnter: (e) {
-            if (e.kind == PointerDeviceKind.mouse) {
-              setState(() => _cardHovered = true);
-            }
-          },
-          onExit: (_) {
-            if (_cardHovered) setState(() => _cardHovered = false);
-          },
-          child: AnimatedSlide(
-            offset: !reduce && _cardHovered && widget.isDesktop
-                ? const Offset(0, -0.005)
-                : Offset.zero,
-            duration: reduce
-                ? Duration.zero
-                : (_cardHovered ? AppMotion.snap : AppMotion.xs),
-            curve: AppMotion.easeOutSnappy,
-            child: SpecularSpotlight(
-              tint: context.sequenceLine,
-              child: AnimatedContainer(
-                key: const Key('featured_demo_jordan_erp'),
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                decoration: BoxDecoration(
-                  color: context.cardGlass,
-                  gradient: isDark
-                      ? const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [AppColors.darkCardHover, AppColors.darkCard],
-                          stops: [0.0, 0.45],
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  boxShadow: active
-                      ? AppElevation.lifted(isDark)
-                      : (isDark
-                          ? AppElevation.floating(true)
-                          : AppElevation.subtle(false)),
-                ),
-                foregroundDecoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.container),
-                  border: Border.all(
-                    color: active
-                        ? context.accentText
-                            .withValues(alpha: isDark ? 0.52 : 0.42)
-                        : context.glassBorder,
-                    width: active ? 1.5 : 1.0,
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final inset = isDesktop ? AppSpacing.lg : AppSpacing.md;
+    return ShowcaseFeatureShell(
+      cardKey: const Key('featured_demo_jordan_erp'),
+      isDesktop: isDesktop,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Padding(
+            padding: EdgeInsets.all(inset),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.all(inset),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              PulsingDot(color: context.statusPositive),
-                              const SizedBox(width: 8),
-                              Flexible(
-                                child: Text(
-                                  '${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
-                                  style: TextStyle(
-                                    color: context.sequenceLine,
-                                    fontSize: AppTypography.body,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Semantics(
-                              header: true,
-                              child: Text(loc.demoJordanErpTitle,
-                                  style: TextStyle(
-                                      fontFamily:
-                                          AppTypography.headingFamily(rtl: rtl),
-                                      color: context.onSurface,
-                                      fontSize:
-                                          rtl ? AppTypography.heading : 36,
-                                      fontWeight: rtl
-                                          ? FontWeight.w500
-                                          : FontWeight.w400,
-                                      letterSpacing: 0,
-                                      height: rtl ? 1.24 : 1.12))),
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(
-                            loc.demoJordanErpDesc,
-                            style: TextStyle(
-                              color: context.mutedText,
-                              fontSize: AppTypography.lead,
-                              height: 1.55,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.smd),
-                          const WorkTechSpecStrip(tags: _mizanStack),
-                          const SizedBox(height: AppSpacing.md),
-                          Wrap(
-                            spacing: AppSpacing.sm,
-                            runSpacing: AppSpacing.sm,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              PrimaryButton(
-                                key: const Key('jordan_erp_launch_btn'),
-                                label: loc.demoLaunchLive,
-                                trailingIcon: Icons.open_in_new_rounded,
-                                onPressed: () => _openUrl(
-                                    ProfileLinks.jordanErpDemo, 'live_demo'),
-                              ),
-                              SecondaryButton(
-                                key: const Key('jordan_erp_repo_btn'),
-                                label: loc.demoSourceRepo,
-                                icon: Icons.code_rounded,
-                                onPressed: () => _openUrl(
-                                    ProfileLinks.jordanErpRepo, 'github_repo'),
-                              ),
-                            ],
-                          ),
-                        ],
+                    PulsingDot(color: context.statusPositive),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        '${loc.demoLiveEyebrow}  ·  ${loc.demoSimulatedNote}',
+                        style: TextStyle(
+                          color: context.sequenceLine,
+                          fontSize: AppTypography.body,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    _DashboardPreview(
-                      key: ValueKey(loc.localeName),
-                      inset: inset,
-                      onOpenDemo: () => _openUrl(
-                          ProfileLinks.jordanErpDemo, 'live_preview_frame'),
                     ),
                   ],
                 ),
-              ),
+                const SizedBox(height: AppSpacing.xs),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    loc.demoJordanErpTitle,
+                    style: TextStyle(
+                      fontFamily: AppTypography.headingFamily(rtl: rtl),
+                      color: context.onSurface,
+                      fontSize: rtl
+                          ? AppTypography.heading
+                          : AppTypography.projectTitle + 4,
+                      fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
+                      letterSpacing: 0,
+                      height: rtl ? 1.24 : 1.12,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  loc.demoJordanErpDesc,
+                  style: TextStyle(
+                    color: context.mutedText,
+                    fontSize: AppTypography.lead,
+                    height: 1.55,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.smd),
+                const WorkTechSpecStrip(tags: _mizanStack),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    PrimaryButton(
+                      key: const Key('jordan_erp_launch_btn'),
+                      label: loc.demoLaunchLive,
+                      trailingIcon: Icons.open_in_new_rounded,
+                      onPressed: () => _openUrl(
+                          context, ProfileLinks.jordanErpDemo, 'live_demo'),
+                    ),
+                    SecondaryButton(
+                      key: const Key('jordan_erp_repo_btn'),
+                      label: loc.demoSourceRepo,
+                      icon: Icons.code_rounded,
+                      onPressed: () => _openUrl(
+                          context, ProfileLinks.jordanErpRepo, 'github_repo'),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-        ),
+          _DashboardPreview(
+            key: ValueKey(loc.localeName),
+            inset: inset,
+            onOpenDemo: () => _openUrl(
+                context, ProfileLinks.jordanErpDemo, 'live_preview_frame'),
+          ),
+        ],
       ),
     );
   }

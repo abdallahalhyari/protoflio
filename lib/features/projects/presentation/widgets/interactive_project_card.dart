@@ -7,8 +7,9 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/features/projects/presentation/pages/project_modal.dart';
-import 'package:profile/features/projects/presentation/widgets/card/project_card_hero.dart';
-import 'package:profile/features/projects/presentation/widgets/card/project_card_body.dart';
+import 'package:profile/features/projects/presentation/widgets/card/body/project_card_body_content.dart';
+import 'package:profile/features/projects/presentation/widgets/card/hero/project_card_fallback.dart';
+import 'package:profile/features/projects/presentation/widgets/card/hero/project_card_hero_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 class InteractiveProjectCard extends StatefulWidget {
@@ -129,25 +130,10 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                       width: isActive ? 1.5 : 1,
                     ),
                   ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.container),
-                    color: context.cardGlass,
-                    gradient: isDark
-                        ? const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.darkCardHover,
-                              AppColors.darkCard,
-                            ],
-                            stops: [0.0, 0.45],
-                          )
-                        : null,
-                    boxShadow: isActive
-                        ? AppElevation.lifted(isDark)
-                        : (isDark
-                            ? AppElevation.floating(true)
-                            : AppElevation.subtle(false)),
+                  decoration: context.elevatedStockDecoration(
+                    gradientStop: 0.45,
+                    active: isActive,
+                    showBorder: false,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(AppRadius.container),

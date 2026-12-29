@@ -1,7 +1,7 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Shared tonal secondary button matching [PrimaryButton]'s tactile press scale,
 /// fine-pointer hover contrast, and accessible minimum tap target while
@@ -45,7 +45,6 @@ class SecondaryButton extends StatefulWidget {
 
 class _SecondaryButtonState extends State<SecondaryButton> {
   bool _hovered = false;
-  bool _pressed = false;
   bool _focused = false;
 
   void _onFocus(bool focused) => setState(() => _focused = focused);
@@ -135,39 +134,12 @@ class _SecondaryButtonState extends State<SecondaryButton> {
             child: Text(widget.label),
           );
 
-    return MouseRegion(
-      onEnter: (e) {
-        if (enabled && e.kind == PointerDeviceKind.mouse) {
-          setState(() => _hovered = true);
-        }
+    return TactilePressWrapper(
+      enabled: enabled,
+      onHoverChanged: (v) {
+        if (mounted) setState(() => _hovered = v);
       },
-      onExit: (_) {
-        if (_hovered) setState(() => _hovered = false);
-      },
-      child: Listener(
-        behavior: HitTestBehavior.translucent,
-        onPointerDown: (e) {
-          if (enabled &&
-              (e.kind == PointerDeviceKind.mouse ||
-                  e.kind == PointerDeviceKind.touch)) {
-            setState(() => _pressed = true);
-          }
-        },
-        onPointerUp: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        onPointerCancel: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        child: AnimatedScale(
-          scale: !reduce && _pressed ? 0.97 : 1.0,
-          duration: reduce
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: button,
-        ),
-      ),
+      child: button,
     );
   }
 }

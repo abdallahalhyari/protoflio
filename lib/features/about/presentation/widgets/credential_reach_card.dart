@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart' show Animate, ScaleEffect;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/about/presentation/widgets/credential_email_row.dart';
 import 'package:profile/features/contact/domain/entities/inquiry_track.dart';
 import 'package:profile/features/contact/domain/repositories/contact_repository.dart';
 import 'package:profile/features/contact/presentation/widgets/contact_dispatch_art.dart';
@@ -17,9 +17,6 @@ import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/staggered_entrance.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
-
-Color _tapGold(BuildContext context) =>
-    context.isDarkMode ? AppColors.goldSoft : AppColors.goldDeep;
 
 /// Contact dispatch side of [CredentialSheet] with copyable email, inquiry
 /// presets, utility profile links, and expandable direct-reach channels.
@@ -127,7 +124,7 @@ class CredentialReachCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.smd),
-                _EmailAddress(
+                CredentialEmailRow(
                   isDesktop: isDesktop,
                   availableWidth: availableWidth -
                       (isDesktop ? AppSpacing.lg * 2 : AppSpacing.md * 2),
@@ -398,134 +395,6 @@ class CredentialReachCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Keep the copy control beside the address. When text is enlarged,
-/// wrap the labelled action onto the next line instead of shrinking text.
-class _EmailAddress extends StatelessWidget {
-  const _EmailAddress({
-    required this.isDesktop,
-    required this.availableWidth,
-    required this.copied,
-    required this.animateCheck,
-    required this.onCopy,
-  });
-
-  final bool isDesktop;
-  final double availableWidth;
-  final bool copied;
-  final bool animateCheck;
-  final VoidCallback onCopy;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final color = copied
-        ? context.adaptiveAccentText(context.statusPositive)
-        : _tapGold(context);
-    final icon = Icon(
-      copied ? Icons.check_rounded : Icons.content_copy_rounded,
-      size: 19,
-    );
-    final feedback = copied && animateCheck && !AppMedia.reduceMotion(context)
-        ? Animate(
-            effects: [
-              ScaleEffect(
-                begin: const Offset(0.88, 0.88),
-                end: const Offset(1, 1),
-                duration: AppMotion.xs,
-                curve: AppMotion.easeOutSnappy,
-              ),
-            ],
-            child: icon,
-          )
-        : icon;
-    final width = availableWidth;
-    final largeText = MediaQuery.textScalerOf(context).scale(16) > 18;
-    final compact = width < 600 && !largeText;
-    final fontSize = isDesktop && width >= 540
-        ? AppTypography.heading
-        : width < 330
-            ? AppTypography.lead
-            : AppTypography.title;
-    final address = SelectableText(
-      ltrAlways(context, ProfileLinks.email),
-      style: TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.2,
-        color: context.onSurface,
-      ),
-    );
-    if (compact) {
-      return Row(children: [
-        Flexible(child: address),
-        const SizedBox(width: AppSpacing.sm),
-        TactilePressWrapper(
-          child: IconButton(
-            tooltip: copied ? l.contactCopied : l.contactCopyAddressBtn,
-            onPressed: onCopy,
-            style: IconButton.styleFrom(
-              minimumSize: const Size.square(48),
-              visualDensity: VisualDensity.standard,
-              foregroundColor: color,
-              backgroundColor: context.tonalSurface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.control),
-              ),
-              side: BorderSide(
-                color: copied
-                    ? context.statusPositive.withValues(alpha: 0.50)
-                    : context.glassBorder,
-              ),
-            ),
-            icon: feedback,
-          ),
-        ),
-      ]);
-    }
-    return Wrap(
-      spacing: AppSpacing.smd,
-      runSpacing: AppSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        address,
-        TactilePressWrapper(
-          child: OutlinedButton.icon(
-            onPressed: onCopy,
-            icon: feedback,
-            label: IndexedStack(
-              alignment: AlignmentDirectional.centerStart,
-              index: copied ? 1 : 0,
-              children: [
-                Text(l.contactCopyAddressBtn),
-                Text(l.contactCopied),
-              ],
-            ),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: color,
-              backgroundColor: context.tonalSurface,
-              minimumSize: const Size(0, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              visualDensity: VisualDensity.standard,
-              side: BorderSide(
-                color: copied
-                    ? context.statusPositive.withValues(alpha: 0.50)
-                    : context.glassBorder,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.control),
-              ),
-              textStyle: const TextStyle(
-                fontSize: AppTypography.body,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

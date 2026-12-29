@@ -1,12 +1,11 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart'
@@ -160,7 +159,7 @@ class _MobilePagerContent extends StatelessWidget {
   }
 }
 
-class _PagerArrowButton extends StatefulWidget {
+class _PagerArrowButton extends StatelessWidget {
   const _PagerArrowButton({
     required this.icon,
     required this.label,
@@ -174,62 +173,35 @@ class _PagerArrowButton extends StatefulWidget {
   final VoidCallback? onTap;
 
   @override
-  State<_PagerArrowButton> createState() => _PagerArrowButtonState();
-}
-
-class _PagerArrowButtonState extends State<_PagerArrowButton> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    final reduce = AppMedia.reduceMotion(context);
-    final enabled = widget.onTap != null;
+    final enabled = onTap != null;
 
     return Semantics(
       button: true,
       enabled: enabled,
-      label: widget.label,
+      label: label,
       child: Tooltip(
-        message: widget.label,
-        child: Listener(
-          behavior: HitTestBehavior.translucent,
-          onPointerDown: (e) {
-            if (enabled &&
-                (e.kind == PointerDeviceKind.mouse ||
-                    e.kind == PointerDeviceKind.touch)) {
-              setState(() => _pressed = true);
-            }
-          },
-          onPointerUp: (_) {
-            if (_pressed) setState(() => _pressed = false);
-          },
-          onPointerCancel: (_) {
-            if (_pressed) setState(() => _pressed = false);
-          },
-          child: AnimatedScale(
-            scale: !reduce && enabled && _pressed ? 0.96 : 1.0,
-            duration: reduce
-                ? Duration.zero
-                : (_pressed ? AppMotion.micro : AppMotion.snap),
-            curve: AppMotion.easeOutSnappy,
-            child: InkResponse(
-              radius: 22,
-              onTap: widget.onTap,
-              child: SizedBox.square(
-                dimension: 44,
-                child: Center(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: enabled
-                          ? widget.color.withValues(alpha: .09)
-                          : Colors.transparent,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(6),
-                      child:
-                          DirIcon(widget.icon, size: 22, color: widget.color),
-                    ),
+        message: label,
+        child: TactilePressWrapper(
+          enabled: enabled,
+          pressedScale: 0.96,
+          releaseDuration: AppMotion.snap,
+          child: InkResponse(
+            radius: 22,
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: 44,
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: enabled
+                        ? color.withValues(alpha: .09)
+                        : Colors.transparent,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: DirIcon(icon, size: 22, color: color),
                   ),
                 ),
               ),

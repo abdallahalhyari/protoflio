@@ -7,7 +7,7 @@ import 'package:profile/features/case_study/presentation/widgets/case_study_proo
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 
-import 'package:profile/features/experience/presentation/widgets/card/experience_card_company_action_pill.dart';
+import 'package:profile/shared/widgets/company_link_pill.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_highlight_bullet.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
@@ -196,25 +196,25 @@ class CardContent extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (exp.websiteUrl != null)
-                      CompanyActionPill(
+                      CompanyLinkPill(
                         label: l10n.uiWebsite,
                         tooltip: l10n.studyVisitWebsite(exp.company),
                         icon: Icons.language_rounded,
                         url: exp.websiteUrl!,
                         company: exp.company,
                         type: 'website',
-                        scheme: scheme,
+                        analyticsEvent: 'company_link_click',
                         isDark: isDark,
                       ),
                     if (exp.linkedinUrl != null)
-                      CompanyActionPill(
+                      CompanyLinkPill(
                         label: 'LinkedIn',
                         tooltip: l10n.studyViewOnLinkedIn(exp.company),
                         isLinkedIn: true,
                         url: exp.linkedinUrl!,
                         company: exp.company,
                         type: 'linkedin',
-                        scheme: scheme,
+                        analyticsEvent: 'company_link_click',
                         isDark: isDark,
                       ),
                   ],

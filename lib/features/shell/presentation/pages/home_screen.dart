@@ -23,12 +23,12 @@ import 'package:profile/features/projects/presentation/pages/projects_page.dart'
     deferred as projects_lib;
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
+import 'package:profile/features/shell/presentation/controllers/mobile_scroll_coordinator.dart';
 import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_keyboard_nav.dart';
-import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const int _mobilePageCount = 7;
 
   late final PageController _controller;
-  late final ScrollController _mobileScrollController;
+  late final MobileSectionScrollCoordinator _mobileScroll;
   final List<GlobalKey> _desktopPageKeys =
       List.generate(_pageCount, (_) => GlobalKey());
   final List<GlobalKey> _sectionKeys =
@@ -69,10 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ValueNotifier<DateTime>(DateTime.fromMillisecondsSinceEpoch(0));
   int _turnId = 0;
   void Function()? _cancelHashListener;
-  double _lastMobileScrollSample = -1e9;
-  int _mobileJumpId = 0;
-  bool _mobileJumpInFlight = false;
-  bool _mobileSweepScheduled = false;
 
   HomeController get _homeController => HomeController(
         pageIndex: _pageIndex,
@@ -132,8 +128,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     _controller.addListener(_onScroll);
 
-    _mobileScrollController = ScrollController();
-    _mobileScrollController.addListener(_onMobileScroll);
+    _mobileScroll = MobileSectionScrollCoordinator(
+      pageIndex: _pageIndex,
+      sectionKeys: _sectionKeys,
+      showScrollToTop: _showScrollToTop,
+      mobilePageCount: _mobilePageCount,
+      contextOf: () => context,
+      isMounted: () => mounted,
+      focusKeyboardNav: _focusNode.requestFocus,
+      onScheduleSettle: _scheduleSettle,
+      onCancelSettle: () => _settleTimer?.cancel(),
+      onRememberSection: (page) =>
+          HomeResumePersistence.rememberSection(page, mobileLayout: true),
+    );
 
     _schedulePrefetch();
     CaseStudyRouter.pendingSectionRequest.addListener(_onCaseStudySectionJump);
@@ -367,8 +374,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _cancelHashListener?.call();
     _controller.removeListener(_onScroll);
     _controller.dispose();
-    _mobileScrollController.removeListener(_onMobileScroll);
-    _mobileScrollController.dispose();
+    _mobileScroll.dispose();
     _stopConsentListener();
     _consentInset.dispose();
     _showScrollToTop.dispose();
@@ -379,123 +385,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _onMobileScroll() {
-    if (!_mobileScrollController.hasClients) return;
-    final offset = _mobileScrollController.offset;
-    final showTop = offset > 400;
-    if (showTop != _showScrollToTop.value) {
-      _showScrollToTop.value = showTop;
-    }
-
-    if (_mobileJumpInFlight) return;
-    if ((offset - _lastMobileScrollSample).abs() < 10) return;
-    _lastMobileScrollSample = offset;
-
-    if (_mobileSweepScheduled) return;
-    _mobileSweepScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _mobileSweepScheduled = false;
-      if (mounted && !_mobileJumpInFlight) {
-        final visibleIndex = findVisibleMobileSectionIndex(_sectionKeys);
-        if (visibleIndex != null && visibleIndex != _pageIndex.value) {
-          _pageIndex.value = visibleIndex;
-          _scheduleSettle(visibleIndex);
-        }
-      }
-    });
-  }
-
-  void _scrollToMobileSection(int index, {bool syncUrl = true}) {
-    final target = index.clamp(0, _mobilePageCount - 1);
-    _pageIndex.value = target;
-    _focusNode.requestFocus();
-    if (syncUrl) {
-      _scheduleSettle(target, pushHistory: true);
-    } else {
-      _settleTimer?.cancel();
-      unawaited(HomeResumePersistence.rememberSection(
-        target,
-        mobileLayout: true,
-      ));
-    }
-    if (target == 0 && _mobileScrollController.hasClients) {
-      if (AppMedia.reduceMotion(context)) {
-        _mobileScrollController.jumpTo(0);
-        return;
-      }
-      _mobileScrollController.animateTo(
-        0,
-        duration: AppMotion.sectionScroll,
-        curve: AppMotion.standard,
-      );
-      return;
-    }
-    _animateSectionIntoView(target);
-  }
-
-  void _animateSectionIntoView(int target, {int retry = 0, int? jumpId}) {
-    final id = jumpId ?? ++_mobileJumpId;
-    if (id != _mobileJumpId) return;
-    final keyContext = _sectionKeys[target].currentContext;
-    if (keyContext == null) {
-      if (retry < 1 && _mobileScrollController.hasClients) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            _animateSectionIntoView(target, retry: retry + 1, jumpId: id);
-          }
-        });
-      }
-      return;
-    }
-    if (!_mobileScrollController.hasClients) return;
-    final box = keyContext.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize || !box.attached) return;
-
-    final currentOffset = _mobileScrollController.offset;
-    final topInViewport = box.localToGlobal(Offset.zero).dy;
-    final barClearance =
-        MobileAppBar.kBarHeight + MediaQuery.paddingOf(context).top;
-    final targetOffset = (currentOffset + (topInViewport - barClearance)).clamp(
-      _mobileScrollController.position.minScrollExtent,
-      _mobileScrollController.position.maxScrollExtent,
-    );
-
-    if ((targetOffset - currentOffset).abs() < 4) {
-      if (id == _mobileJumpId) _mobileJumpInFlight = false;
-      return;
-    }
-
-    _mobileJumpInFlight = true;
-    final Future<void> move = AppMedia.reduceMotion(context)
-        ? Future<void>.sync(() => _mobileScrollController.jumpTo(targetOffset))
-        : _mobileScrollController.animateTo(
-            targetOffset,
-            duration: retry == 0 ? AppMotion.sectionScroll : AppMotion.sm,
-            curve: AppMotion.standard,
-          );
-    move.whenComplete(() {
-      if (!mounted || id != _mobileJumpId) return;
-      if (!StaggeredMount.isIdle) {
-        StaggeredMount.idle.then((_) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
-              _animateSectionIntoView(target, retry: retry, jumpId: id);
-            }
-          });
-        });
-        return;
-      }
-      if (retry < 3) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            _animateSectionIntoView(target, retry: retry + 1, jumpId: id);
-          }
-        });
-      } else {
-        _mobileJumpInFlight = false;
-      }
-    });
-  }
+  void _scrollToMobileSection(int index, {bool syncUrl = true}) =>
+      _mobileScroll.scrollTo(index, syncUrl: syncUrl);
 
   void _goTo(int page, {bool syncUrl = true, bool instant = false}) {
     final target = page.clamp(0, _activePageCount - 1);
@@ -606,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     onShowCommandPalette: _showCommandPalette,
                   )
                 : MobileHomeLayout(
-                    scrollController: _mobileScrollController,
+                    scrollController: _mobileScroll.controller,
                     sectionKeys: _sectionKeys,
                   ),
           ),

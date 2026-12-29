@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +12,7 @@ import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
+import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:profile/shared/widgets/theme_icon_toggle_button.dart';
 
 /// Keep language and theme one click away. Group less frequent actions.
@@ -64,48 +64,29 @@ class _Puck extends StatefulWidget {
 
 class _PuckState extends State<_Puck> {
   bool _hovered = false;
-  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final reduceMotion = AppMedia.reduceMotion(context);
 
-    return MouseRegion(
-      onEnter: (e) {
-        if (e.kind == PointerDeviceKind.mouse) setState(() => _hovered = true);
+    return TactilePressWrapper(
+      pressedScale: 0.96,
+      onHoverChanged: (hovered) {
+        if (mounted) setState(() => _hovered = hovered);
       },
-      onExit: (_) {
-        if (_hovered) setState(() => _hovered = false);
-      },
-      child: Listener(
-        onPointerDown: (_) => setState(() => _pressed = true),
-        onPointerUp: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        onPointerCancel: (_) {
-          if (_pressed) setState(() => _pressed = false);
-        },
-        child: AnimatedScale(
-          scale: _pressed && !reduceMotion ? 0.96 : 1.0,
-          duration: reduceMotion
-              ? Duration.zero
-              : (_pressed ? AppMotion.micro : AppMotion.xs),
-          curve: AppMotion.easeOutSnappy,
-          child: AnimatedContainer(
-            duration: reduceMotion ? Duration.zero : AppMotion.snap,
-            curve: AppMotion.easeOutSnappy,
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _hovered ? context.tonalSurfaceHover : Colors.transparent,
-              border: Border.all(
-                color: _hovered ? context.glassBorder : Colors.transparent,
-              ),
-            ),
-            child: Center(child: widget.child),
+      child: AnimatedContainer(
+        duration: reduceMotion ? Duration.zero : AppMotion.snap,
+        curve: AppMotion.easeOutSnappy,
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: _hovered ? context.tonalSurfaceHover : Colors.transparent,
+          border: Border.all(
+            color: _hovered ? context.glassBorder : Colors.transparent,
           ),
         ),
+        child: Center(child: widget.child),
       ),
     );
   }

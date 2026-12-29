@@ -15,7 +15,6 @@ class OutcomeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
     return Semantics(
       container: true,
       label:
@@ -24,21 +23,9 @@ class OutcomeCard extends StatelessWidget {
         borderRadius: AppRadius.card,
         child: Container(
           padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: BoxDecoration(
-            color: context.cardGlass,
-            gradient: isDark
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.darkCardHover, AppColors.darkCard],
-                    stops: [0.0, 0.55],
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(color: context.glassBorder),
-            boxShadow: isDark
-                ? AppElevation.floating(true)
-                : AppElevation.subtle(false),
+          decoration: context.elevatedStockDecoration(
+            radius: AppRadius.card,
+            gradientStop: 0.55,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

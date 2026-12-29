@@ -140,6 +140,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(targetSection, 3);
     expect(skillsCategoryRequest.value, 'Security & Protocols');
+
+    // Top-level hash queries match sections directly as well.
+    targetSection = null;
+    final workField = await openPalette();
+    await tester.enterText(workField, '#work');
+    await tester.pumpAndSettle();
+    expect(find.text('Work'), findsWidgets);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(targetSection, 1);
   });
 
   testWidgets('Ctrl+K opens CommandPaletteDialog on desktop HomeScreen',

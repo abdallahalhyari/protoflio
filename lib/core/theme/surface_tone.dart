@@ -188,4 +188,36 @@ extension SurfaceTone on BuildContext {
       boxShadow: shadows ?? defaultShadows,
     );
   }
+
+  /// Editorial polycarbonate stock card surface with subtle top sheen in dark
+  /// mode and floating/subtle ink elevation.
+  BoxDecoration elevatedStockDecoration({
+    double radius = AppRadius.container,
+    double gradientStop = 0.5,
+    bool active = false,
+    bool showBorder = true,
+    Color? borderColor,
+    double borderWidth = 1.0,
+  }) {
+    return BoxDecoration(
+      color: cardGlass,
+      gradient: isDarkMode
+          ? LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: const [AppColors.darkCardHover, AppColors.darkCard],
+              stops: [0.0, gradientStop],
+            )
+          : null,
+      borderRadius: BorderRadius.circular(radius),
+      border: showBorder
+          ? Border.all(color: borderColor ?? glassBorder, width: borderWidth)
+          : null,
+      boxShadow: active
+          ? AppElevation.lifted(isDarkMode)
+          : (isDarkMode
+              ? AppElevation.floating(true)
+              : AppElevation.subtle(false)),
+    );
+  }
 }

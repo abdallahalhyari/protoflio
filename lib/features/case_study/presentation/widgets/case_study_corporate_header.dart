@@ -4,7 +4,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-import 'package:profile/features/case_study/presentation/widgets/header/case_study_action_pill.dart';
+import 'package:profile/shared/widgets/company_link_pill.dart';
 
 export 'package:profile/features/case_study/presentation/widgets/header/case_study_share_util.dart';
 
@@ -30,7 +30,6 @@ class CaseStudyCorporateHeader extends StatelessWidget {
     final hasLinkedIn = linkedinUrl != null && linkedinUrl!.isNotEmpty;
     if (!hasWebsite && !hasLinkedIn) return const SizedBox.shrink();
 
-    final scheme = Theme.of(context).colorScheme;
     final isDark = context.isDarkMode;
     final l10n = AppLocalizations.of(context)!;
 
@@ -42,26 +41,28 @@ class CaseStudyCorporateHeader extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (hasWebsite)
-            CaseStudyActionPill(
+            CompanyLinkPill(
               label: l10n.studyOfficialWebsite,
               tooltip: l10n.studyVisitWebsite(company),
               icon: Icons.language_rounded,
               url: websiteUrl!,
               company: company,
               type: 'website',
-              scheme: scheme,
+              analyticsEvent: 'case_study_company_link',
               isDark: isDark,
+              singleLine: true,
             ),
           if (hasLinkedIn)
-            CaseStudyActionPill(
+            CompanyLinkPill(
               label: l10n.studyCompanyLinkedIn,
               tooltip: l10n.studyViewOnLinkedIn(company),
               isLinkedIn: true,
               url: linkedinUrl!,
               company: company,
               type: 'linkedin',
-              scheme: scheme,
+              analyticsEvent: 'case_study_company_link',
               isDark: isDark,
+              singleLine: true,
             ),
         ],
       ),

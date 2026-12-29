@@ -1,11 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/services/url_sync_service.dart';
-import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
-import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
-import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
-import 'package:profile/features/skills/presentation/skills_navigation.dart';
-import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/locale/locale_event.dart';
@@ -15,10 +8,17 @@ import 'package:profile/core/config/profile_links.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
+import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/widgets/nav/top_nav.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
+import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
+import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -44,8 +44,8 @@ class PaletteEntry {
   final VoidCallback onRun;
 }
 
-/// Builds the localized catalog of sections, case studies, and quick actions
-/// for the Command Palette.
+/// Builds the localized catalog of sections, case studies, deep links, and
+/// quick actions for the Command Palette.
 List<PaletteEntry> buildCommandPaletteEntries(
   BuildContext dialogContext, {
   required BuildContext hostContext,
@@ -53,26 +53,51 @@ List<PaletteEntry> buildCommandPaletteEntries(
   VoidCallback? onShowHelp,
 }) {
   final l10n = AppLocalizations.of(dialogContext)!;
-  final navLabels = TopNav.getLabels(hostContext);
-  final entries = <PaletteEntry>[];
+  return [
+    if (controller != null)
+      ..._buildSectionEntries(hostContext, l10n, controller),
+    ..._buildStudyEntries(hostContext, l10n),
+    if (controller != null) ..._buildDeepLinkEntries(l10n, controller),
+    ..._buildActionEntries(dialogContext, hostContext, l10n, onShowHelp),
+  ];
+}
 
-  if (controller != null) {
-    const sectionMeta = [
-      (Icons.home_rounded, 'home intro cover hero'),
-      (Icons.grid_view_rounded, 'work projects portfolio showcase'),
-      (Icons.timeline_rounded, 'experience career timeline roles'),
-      (Icons.auto_awesome_mosaic_rounded, 'skills tech stack capabilities'),
-      (Icons.layers_rounded, 'engineering architecture blueprint layers'),
-      (Icons.alternate_email_rounded, 'about contact email brno resume'),
-      (Icons.mail_outline_rounded, 'contact reach email linkedin github'),
-    ];
-    for (var i = 0; i < navLabels.length && i < sectionMeta.length; i++) {
-      final target = i;
-      final label = navLabels[i];
-      entries.add(PaletteEntry(
+List<PaletteEntry> _buildSectionEntries(
+  BuildContext hostContext,
+  AppLocalizations l10n,
+  HomeController controller,
+) {
+  final navLabels = TopNav.getLabels(hostContext);
+  const sectionMeta = [
+    (Icons.home_rounded, 'home intro cover hero #home'),
+    (
+      Icons.grid_view_rounded,
+      'work projects portfolio showcase #work #projects'
+    ),
+    (Icons.timeline_rounded, 'experience career timeline roles #experience'),
+    (
+      Icons.auto_awesome_mosaic_rounded,
+      'skills tech stack capabilities #stack #skills'
+    ),
+    (
+      Icons.layers_rounded,
+      'engineering architecture blueprint layers #engineering'
+    ),
+    (
+      Icons.alternate_email_rounded,
+      'about contact email brno resume #about #contact'
+    ),
+    (
+      Icons.mail_outline_rounded,
+      'contact reach email linkedin github #contact'
+    ),
+  ];
+  return [
+    for (var i = 0; i < navLabels.length && i < sectionMeta.length; i++)
+      PaletteEntry(
         category: l10n.commandPaletteCategorySections,
-        title: label,
-        subtitle: l10n.navHome == label
+        title: navLabels[i],
+        subtitle: l10n.navHome == navLabels[i]
             ? l10n.navSubCover
             : switch (i) {
                 1 => l10n.navSubWork,
@@ -82,90 +107,86 @@ List<PaletteEntry> buildCommandPaletteEntries(
                 _ => l10n.navSubContact,
               },
         icon: sectionMeta[i].$1,
-        keywords: '${sectionMeta[i].$2} $label',
+        keywords: '${sectionMeta[i].$2} ${navLabels[i]}',
         badge: '${i + 1}',
         onRun: () {
-          if (hostContext.mounted) controller.goTo(target);
+          if (hostContext.mounted) controller.goTo(i);
         },
-      ));
+      ),
+  ];
+}
+
+List<PaletteEntry> _buildStudyEntries(
+  BuildContext hostContext,
+  AppLocalizations l10n,
+) {
+  void openStudy(String slug, {bool showNatRing = false}) {
+    if (hostContext.mounted) {
+      CaseStudyRouter.push(hostContext, slug, showNatRing: showNatRing);
     }
   }
 
-  entries.addAll([
+  return [
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'NatHealth — E-Health Gate',
       subtitle: l10n.projectOutcomeNatHealth,
       icon: Icons.contactless_rounded,
-      keywords: 'nathealth e-health gate nfc apdu jwt flutter kotlin swift',
-      onRun: () {
-        if (hostContext.mounted) {
-          CaseStudyRouter.push(hostContext, 'nathealth');
-        }
-      },
+      keywords:
+          'nathealth e-health gate nfc apdu jwt flutter kotlin swift #work/nathealth',
+      onRun: () => openStudy('nathealth'),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: l10n.projectNameNatRing,
       subtitle: l10n.projectOutcomeNatRing,
       icon: Icons.monitor_heart_rounded,
-      keywords: 'natring wearable ble ring ecg telemetrybloc sqlcipher',
-      onRun: () {
-        if (hostContext.mounted) {
-          CaseStudyRouter.push(hostContext, 'nathealth', showNatRing: true);
-        }
-      },
+      keywords:
+          'natring wearable ble ring ecg telemetrybloc sqlcipher #work/nathealth',
+      onRun: () => openStudy('nathealth', showNatRing: true),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: l10n.raqibTitle,
       subtitle: l10n.raqibUniversity,
       icon: Icons.radar_rounded,
-      keywords: 'raqibjo android java gps maps sos webrtc graduation capstone',
-      onRun: () {
-        if (hostContext.mounted) CaseStudyRouter.push(hostContext, 'raqibjo');
-      },
+      keywords:
+          'raqibjo android java gps maps sos webrtc graduation capstone #work/raqibjo',
+      onRun: () => openStudy('raqibjo'),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'ESKADENIA Software',
       subtitle: l10n.projectTaglineEskadenia,
       icon: Icons.apartment_rounded,
-      keywords: 'eskadenia hospital medical school erp enterprise flutter',
-      onRun: () {
-        if (hostContext.mounted) {
-          CaseStudyRouter.push(hostContext, 'eskadenia');
-        }
-      },
+      keywords:
+          'eskadenia hospital medical school erp enterprise flutter #work/eskadenia',
+      onRun: () => openStudy('eskadenia'),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'Solutions Now IT',
       subtitle: l10n.projectNameSolutions,
       icon: Icons.movie_filter_rounded,
-      keywords: 'solutions now video camera hardware loyalty ios android',
-      onRun: () {
-        if (hostContext.mounted) {
-          CaseStudyRouter.push(hostContext, 'solutions');
-        }
-      },
+      keywords:
+          'solutions now video camera hardware loyalty ios android #work/solutions',
+      onRun: () => openStudy('solutions'),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'Future Advanced Internet Solutions (FuAIS)',
       subtitle: l10n.projectNameFais,
       icon: Icons.storefront_rounded,
-      keywords: 'fuais fais ecommerce streaming hls dash checkout mobile',
-      onRun: () {
-        if (hostContext.mounted) CaseStudyRouter.push(hostContext, 'fais');
-      },
+      keywords:
+          'fuais fais ecommerce streaming hls dash checkout mobile #work/fais',
+      onRun: () => openStudy('fais'),
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: l10n.demoJordanErpTitle,
-      subtitle: l10n.demoDashboard,
+      subtitle: l10n.demoLiveEyebrow,
       icon: Icons.open_in_new_rounded,
-      keywords: 'mizan jordan erp demo arabic english rtl distribution',
+      keywords: 'mizan jordan erp demo arabic english rtl distribution #work',
       onRun: () {
         Analytics.event('demo_click', params: {
           'project': 'jordan_erp',
@@ -177,58 +198,73 @@ List<PaletteEntry> buildCommandPaletteEntries(
         );
       },
     ),
-    if (controller case final activeController?) ...[
-      for (var i = 0; i < kArchitectureTopics.length; i++)
-        PaletteEntry(
-          category: l10n.navEngineering,
-          title: architectureTopicLabel(
-            l10n,
-            kArchitectureTopics[i].title,
-          ),
-          subtitle:
-              '${kArchitectureTopics[i].usedAt} · #${EngineeringDeepLink.hashForIndex(i)}',
-          icon: kArchitectureTopics[i].diagramSteps.isEmpty
-              ? Icons.layers_rounded
-              : kArchitectureTopics[i].diagramSteps.first.icon,
-          keywords:
-              '${kArchitectureTopics[i].id} ${kArchitectureTopics[i].title} ${kArchitectureTopics[i].category} ${kArchitectureTopics[i].usedAt} #${EngineeringDeepLink.hashForIndex(i)}',
-          onRun: () {
-            final hash = EngineeringDeepLink.hashForIndex(i);
-            Analytics.event('command_palette_deep_link', params: {
-              'hash': hash,
-            });
-            if (activeController.pageIndex.value != 4) {
-              UrlSyncService.instance.pushHash(hash);
-            } else {
-              UrlSyncService.instance.updateHash(hash);
-            }
-            engineeringTopicRequest.value = i;
-            activeController.goTo(4);
-          },
+  ];
+}
+
+void _dispatchDeepLink(
+  HomeController controller, {
+  required int sectionIndex,
+  required String hash,
+  required VoidCallback applySubRoute,
+}) {
+  Analytics.event('command_palette_deep_link', params: {'hash': hash});
+  if (controller.pageIndex.value != sectionIndex) {
+    UrlSyncService.instance.pushHash(hash);
+  } else {
+    UrlSyncService.instance.updateHash(hash);
+  }
+  applySubRoute();
+  controller.goTo(sectionIndex);
+}
+
+List<PaletteEntry> _buildDeepLinkEntries(
+  AppLocalizations l10n,
+  HomeController controller,
+) {
+  return [
+    for (var i = 0; i < kArchitectureTopics.length; i++)
+      PaletteEntry(
+        category: l10n.navEngineering,
+        title: architectureTopicLabel(l10n, kArchitectureTopics[i].title),
+        subtitle:
+            '${kArchitectureTopics[i].usedAt} · #${EngineeringDeepLink.hashForIndex(i)}',
+        icon: kArchitectureTopics[i].diagramSteps.isEmpty
+            ? Icons.layers_rounded
+            : kArchitectureTopics[i].diagramSteps.first.icon,
+        keywords:
+            '${kArchitectureTopics[i].id} ${kArchitectureTopics[i].title} ${kArchitectureTopics[i].category} ${kArchitectureTopics[i].usedAt} #${EngineeringDeepLink.hashForIndex(i)}',
+        onRun: () => _dispatchDeepLink(
+          controller,
+          sectionIndex: 4,
+          hash: EngineeringDeepLink.hashForIndex(i),
+          applySubRoute: () => engineeringTopicRequest.value = i,
         ),
-      for (final category in kSkillStackOrder)
-        PaletteEntry(
-          category: l10n.navStack,
-          title: skillCategoryLabel(l10n, category),
-          subtitle: '#${SkillsDeepLink.hashForCategory(category)}',
-          icon: SkillStackIndex.iconForCategory(category),
-          keywords:
-              '$category ${skillCategoryLabel(l10n, category)} #${SkillsDeepLink.hashForCategory(category)}',
-          onRun: () {
-            final hash = SkillsDeepLink.hashForCategory(category);
-            Analytics.event('command_palette_deep_link', params: {
-              'hash': hash,
-            });
-            if (activeController.pageIndex.value != 3) {
-              UrlSyncService.instance.pushHash(hash);
-            } else {
-              UrlSyncService.instance.updateHash(hash);
-            }
-            skillsCategoryRequest.value = category;
-            activeController.goTo(3);
-          },
+      ),
+    for (final category in kSkillStackOrder)
+      PaletteEntry(
+        category: l10n.navStack,
+        title: skillCategoryLabel(l10n, category),
+        subtitle: '#${SkillsDeepLink.hashForCategory(category)}',
+        icon: SkillStackIndex.iconForCategory(category),
+        keywords:
+            '$category ${skillCategoryLabel(l10n, category)} #${SkillsDeepLink.hashForCategory(category)}',
+        onRun: () => _dispatchDeepLink(
+          controller,
+          sectionIndex: 3,
+          hash: SkillsDeepLink.hashForCategory(category),
+          applySubRoute: () => skillsCategoryRequest.value = category,
         ),
-    ],
+      ),
+  ];
+}
+
+List<PaletteEntry> _buildActionEntries(
+  BuildContext dialogContext,
+  BuildContext hostContext,
+  AppLocalizations l10n,
+  VoidCallback? onShowHelp,
+) {
+  final entries = <PaletteEntry>[
     PaletteEntry(
       category: l10n.commandPaletteCategoryActions,
       title: l10n.shortcutToggleTheme,
@@ -268,7 +304,7 @@ List<PaletteEntry> buildCommandPaletteEntries(
       badge: 'M',
       onRun: SoundService.instance.toggle,
     ),
-  ]);
+  ];
 
   LocaleBloc? localeBloc;
   try {
