@@ -92,8 +92,14 @@ class CaseStudyRouter {
   /// Swap the open case study for [slug] (related-study links) in place,
   /// reusing the current history entry instead of popping and pushing —
   /// history.back() is async and would race a following pushState.
-  static Future<void> replace(BuildContext context, String slug) async {
-    final builder = _pages[slug];
+  static Future<void> replace(
+    BuildContext context,
+    String slug, {
+    bool showNatRing = false,
+  }) async {
+    final WidgetBuilder? builder = slug == 'nathealth' && showNatRing
+        ? (_) => const NatHealthCaseStudy(showNatRing: true)
+        : _pages[slug];
     final current = _openRoute;
     if (builder == null || current == null || !current.isCurrent) return;
     UrlSyncService.instance.updateHash('work/$slug');

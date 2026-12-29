@@ -11,6 +11,7 @@ import 'package:profile/features/case_study/presentation/pages/case_study_raqibj
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
@@ -457,6 +458,7 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(1200, 900));
       addTearDown(() {
         CaseStudyRouter.pendingSectionRequest.value = null;
+        engineeringTopicRequest.value = null;
         tester.binding.setSurfaceSize(null);
       });
 
@@ -487,6 +489,58 @@ void main() {
 
       expect(CaseStudyRouter.pendingSectionRequest.value, 'contact');
       expect(find.text('Open CTA'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Ctrl+K / toolbar search inside CaseStudyScaffold opens Command Palette and jumps to section',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 900));
+      addTearDown(() {
+        CaseStudyRouter.pendingSectionRequest.value = null;
+        engineeringTopicRequest.value = null;
+        tester.binding.setSurfaceSize(null);
+      });
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: RepositoryProvider<ProjectRepository>(
+          create: (_) => TestProjectRepository(),
+          child: Builder(
+            builder: (ctx) => Scaffold(
+              body: ElevatedButton(
+                onPressed: () => Navigator.of(ctx).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const EskadeniaCaseStudy(),
+                  ),
+                ),
+                child: const Text('Open Study'),
+              ),
+            ),
+          ),
+        ),
+      ));
+
+      await tester.tap(find.text('Open Study'));
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+
+      final searchField = find.byKey(const Key('command_palette_search_field'));
+      expect(searchField, findsOneWidget);
+
+      await tester.enterText(searchField, '#engineering/nfc-apdu');
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      expect(CaseStudyRouter.pendingSectionRequest.value, isNotNull);
+      expect(engineeringTopicRequest.value, 2);
+      expect(find.text('Open Study'), findsOneWidget);
     });
   });
 }

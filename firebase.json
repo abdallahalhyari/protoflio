@@ -63,6 +63,24 @@
           ]
         },
         {
+          "source": "assets/@(fonts|assets/images)/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=86400, stale-while-revalidate=604800"
+            }
+          ]
+        },
+        {
+          "source": "assets/assets/my_image*.webp",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=86400, stale-while-revalidate=604800"
+            }
+          ]
+        },
+        {
           "source": "canvaskit/**",
           "headers": [
             {

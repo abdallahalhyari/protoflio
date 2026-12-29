@@ -21,11 +21,13 @@ void main() {
         () {
       final assets = <String, int>{
         'assets/my_image.webp': 64 * 1024,
+        'assets/my_image_sm.webp': 24 * 1024,
         'assets/images/projects/nathealth.webp': 180 * 1024,
         'assets/images/projects/natring.webp': 180 * 1024,
         'assets/images/projects/eskadenia.webp': 180 * 1024,
         'assets/images/projects/solutions.webp': 180 * 1024,
         'assets/images/projects/fais.webp': 180 * 1024,
+        'assets/images/projects/raqibjo.webp': 180 * 1024,
         'assets/images/projects/mizan_en.webp': 180 * 1024,
         'assets/images/projects/mizan_ar.webp': 180 * 1024,
       };

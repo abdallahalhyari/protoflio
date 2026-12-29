@@ -271,6 +271,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (section == null || !mounted) return;
     CaseStudyRouter.pendingSectionRequest.value = null;
     HomeRouteParser.applyAboutTabFromSection(section);
+    HomeRouteParser.applySectionSubRoute(
+      section,
+      HomeRouteParser.sectionFromHash(section),
+    );
     final target = UrlSyncService.instance
         .hashToIndex(section)
         .clamp(0, _activePageCount - 1);

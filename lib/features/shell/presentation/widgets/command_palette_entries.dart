@@ -121,7 +121,10 @@ List<PaletteEntry> _buildStudyEntries(
   AppLocalizations l10n,
 ) {
   void openStudy(String slug, {bool showNatRing = false}) {
-    if (hostContext.mounted) {
+    if (!hostContext.mounted) return;
+    if (CaseStudyRouter.hasOpen) {
+      CaseStudyRouter.replace(hostContext, slug, showNatRing: showNatRing);
+    } else {
       CaseStudyRouter.push(hostContext, slug, showNatRing: showNatRing);
     }
   }

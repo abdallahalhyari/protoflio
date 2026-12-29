@@ -138,6 +138,7 @@ void precacheDeferredProjectArtwork(BuildContext context) {
     'assets/images/projects/eskadenia.webp',
     'assets/images/projects/solutions.webp',
     'assets/images/projects/fais.webp',
+    'assets/images/projects/raqibjo.webp',
     if (isAr)
       'assets/images/projects/mizan_ar.webp'
     else

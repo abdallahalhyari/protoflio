@@ -58,7 +58,7 @@
     <link rel="modulepreload" href="main.dart.mjs" crossorigin>
     <link rel="modulepreload" href="canvaskit/skwasm.js" crossorigin>
   </template>
-  <link rel="preload" href="assets/assets/my_image.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/assets/my_image.webp" as="image" type="image/webp" imagesrcset="assets/assets/my_image_sm.webp 320w, assets/assets/my_image.webp 544w" imagesizes="(max-width: 600px) 180px, 544px" fetchpriority="high">
   <!-- The engine only asks for these once main.dart.wasm has downloaded,
        then fetches them one after another before the first frame (~1 s on
        slow 4G). Preloading overlaps them with the wasm download. Roboto is
@@ -117,8 +117,12 @@
     // the name, pushed Firefox/Safari off Flutter's own correct fallback.
     // The native API only costs a console deprecation note (Lighthouse
     // best-practices is a warning, not a gate).
-    // Warm image cache so browser consumes the image preload
-    try { new Image().src = "assets/assets/my_image.webp"; } catch(_) {}
+    // Warm desktop portrait cache without triggering duplicate mobile downloads
+    try {
+      if (window.matchMedia('(min-width: 601px)').matches) {
+        new Image().src = "assets/assets/my_image.webp";
+      }
+    } catch(_) {}
   </script>
 
   <!-- Favicon & Manifest -->
@@ -574,7 +578,7 @@
       <div class="boot-statement">
         <h1 class="boot-name"><span data-boot="first">Abdallah</span><span data-boot="last">Alhyari</span></h1>
         <div class="boot-photo" aria-hidden="true">
-          <img src="assets/assets/my_image.webp" alt="" width="544" height="650" fetchpriority="high" decoding="sync">
+          <img src="assets/assets/my_image.webp" srcset="assets/assets/my_image_sm.webp 320w, assets/assets/my_image.webp 544w" sizes="(max-width: 600px) 180px, 544px" alt="" width="544" height="650" fetchpriority="high" decoding="sync">
         </div>
         <div class="boot-info">
         <p class="boot-role" data-boot="role">Senior Flutter &amp; Android engineer</p>

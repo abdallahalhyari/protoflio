@@ -34,24 +34,44 @@ class DesktopKeyboardNav extends StatelessWidget {
     this.onTryScrollActivePage,
   });
 
+  /// True when `Cmd+K` (macOS) or `Ctrl+K` (Windows/Linux) is pressed
+  /// without `Alt`. Shared cleanly by [DesktopKeyboardNav] and case studies.
+  static bool isCommandPaletteShortcut(KeyEvent event) {
+    if (event is! KeyDownEvent) return false;
+    final keys = HardwareKeyboard.instance;
+    return event.logicalKey == LogicalKeyboardKey.keyK &&
+        (keys.isMetaPressed || keys.isControlPressed) &&
+        !keys.isAltPressed;
+  }
+
+  /// True when text input currently owns focus.
+  static bool isTypingInField() {
+    final focused = FocusManager.instance.primaryFocus?.context;
+    if (focused == null) return false;
+    return focused.widget is EditableText ||
+        focused.findAncestorWidgetOfExactType<EditableText>() != null;
+  }
+
+  /// True when Control, Meta, or Alt is held alongside another key.
+  static bool hasModifierKey() {
+    final keys = HardwareKeyboard.instance;
+    return keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed;
+  }
+
   KeyEventResult _handleKey(BuildContext context, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final modalRoute = ModalRoute.of(context);
     if (modalRoute != null && !modalRoute.isCurrent) {
       return KeyEventResult.ignored;
     }
-    final keys = HardwareKeyboard.instance;
-    if (event.logicalKey == LogicalKeyboardKey.keyK &&
-        (keys.isMetaPressed || keys.isControlPressed) &&
-        !keys.isAltPressed &&
-        onShowCommandPalette != null) {
+    if (isCommandPaletteShortcut(event) && onShowCommandPalette != null) {
       onShowCommandPalette!();
       return KeyEventResult.handled;
     }
     // Typing belongs to the text field: "5" in the skills search jumped to
     // Engineering, Space paged down. Modified keys stay the browser's
     // (Ctrl+1 switches tabs).
-    if (_typingInField() || _modified()) return KeyEventResult.ignored;
+    if (isTypingInField() || hasModifierKey()) return KeyEventResult.ignored;
     final k = event.logicalKey;
 
     // Hotkey: T toggles theme (Light / Dark)
@@ -147,21 +167,9 @@ class DesktopKeyboardNav extends StatelessWidget {
     return KeyEventResult.ignored;
   }
 
-  static bool _typingInField() {
-    final focused = FocusManager.instance.primaryFocus?.context;
-    if (focused == null) return false;
-    return focused.widget is EditableText ||
-        focused.findAncestorWidgetOfExactType<EditableText>() != null;
-  }
-
   bool _focusedControlActive() {
     final primary = FocusManager.instance.primaryFocus;
     return primary != null && primary != focusNode && primary.context != null;
-  }
-
-  static bool _modified() {
-    final keys = HardwareKeyboard.instance;
-    return keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed;
   }
 
   int? _digitKeyToIndex(LogicalKeyboardKey k) {
