@@ -18,7 +18,6 @@ import 'package:profile/features/shell/presentation/controllers/home_controller.
 import 'package:profile/features/shell/presentation/widgets/nav/top_nav.dart';
 import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/external_url.dart';
 
@@ -248,7 +247,7 @@ List<PaletteEntry> _buildDeepLinkEntries(
         category: l10n.navStack,
         title: skillCategoryLabel(l10n, category),
         subtitle: '#${SkillsDeepLink.hashForCategory(category)}',
-        icon: SkillStackIndex.iconForCategory(category),
+        icon: skillCategoryIcon(category),
         keywords:
             '$category ${skillCategoryLabel(l10n, category)} #${SkillsDeepLink.hashForCategory(category)}',
         onRun: () => _dispatchDeepLink(

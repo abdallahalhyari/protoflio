@@ -196,7 +196,7 @@ void main() {
     });
 
     testWidgets(
-        'Desktop topic strip supports ArrowRight, ArrowLeft, End, and Home keys',
+        'Desktop topic list supports ArrowRight, ArrowLeft, End, and Home keys',
         (tester) async {
       int selected = 0;
       await tester.pumpWidget(_wrap(
@@ -205,7 +205,7 @@ void main() {
             return ArchitectureTopicTabs(
               topics: kArchitectureTopics,
               selectedIndex: selected,
-              horizontalStrip: true,
+              vertical: true,
               onSelectTopic: (i) => setState(() => selected = i),
             );
           },

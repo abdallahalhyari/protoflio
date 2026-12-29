@@ -1,14 +1,6 @@
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-const natRingStack = [
-  'Flutter',
-  'BLE',
-  'TelemetryBloc',
-  'SQLCipher',
-  'Live ECG'
-];
-
 /// The project's title. Descriptive, so it is translated; the company
 /// name inside it is not.
 String localizedProjectName(AppLocalizations loc, Project project) {
@@ -42,12 +34,6 @@ String? localizedProjectOutcome(AppLocalizations loc, Project project) {
     _ => project.results!.first,
   };
 }
-
-/// Metric numbers are intentionally omitted on Work cards so each entry leads
-/// with its plain qualitative outcome instead of headline figures.
-({String value, String label})? localizedProjectFigure(
-        AppLocalizations loc, Project project) =>
-    null;
 
 /// The case study in three lines: what was hard, how it was built, and
 /// what I personally did.

@@ -8,7 +8,6 @@ class CardHeroImage extends StatelessWidget {
   const CardHeroImage({
     super.key,
     required this.project,
-    required this.scheme,
     required this.isDesktop,
     required this.isDark,
     required this.caseStudySlug,
@@ -17,7 +16,6 @@ class CardHeroImage extends StatelessWidget {
   });
 
   final Project project;
-  final ColorScheme scheme;
   final bool isDesktop;
   final bool isDark;
   final String? caseStudySlug;

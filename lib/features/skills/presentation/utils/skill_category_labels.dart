@@ -1,4 +1,33 @@
+import 'package:flutter/material.dart';
 import 'package:profile/l10n/app_localizations.dart';
+
+const List<String> kSkillStackOrder = [
+  'Mobile Systems',
+  'Architecture & State',
+  'Security & Protocols',
+  'Cloud & Infrastructure',
+  'Domain Expertise',
+  'Languages & Comm',
+];
+
+IconData skillCategoryIcon(String category) {
+  switch (category) {
+    case 'Architecture & State':
+      return Icons.layers_rounded;
+    case 'Mobile Systems':
+      return Icons.phone_android_rounded;
+    case 'Security & Protocols':
+      return Icons.security_rounded;
+    case 'Cloud & Infrastructure':
+      return Icons.cloud_queue_rounded;
+    case 'Domain Expertise':
+      return Icons.business_center_rounded;
+    case 'Languages & Comm':
+      return Icons.terminal_rounded;
+    default:
+      return Icons.category_rounded;
+  }
+}
 
 /// Display name for a skill category. The English names stay the keys
 /// (filtering, counts and colours switch on them); only the label is

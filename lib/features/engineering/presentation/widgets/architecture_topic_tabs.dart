@@ -7,12 +7,9 @@ import 'package:profile/features/engineering/presentation/utils/architecture_lab
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_rail.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
-import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 import 'package:profile/shared/widgets/tactile_step_button.dart';
 
-/// Architecture topic selector: renders as a horizontal numbered blueprint
-/// studio strip on desktop ([horizontalStrip]), a vertical rail when
-/// [vertical] is true, or a compact topic menu on mobile / narrow screens.
+/// A vertical topic list on desktop and a compact menu on narrow screens.
 class ArchitectureTopicTabs extends StatefulWidget {
   final List<ArchitectureTopic> topics;
   final int selectedIndex;
@@ -26,11 +23,6 @@ class ArchitectureTopicTabs extends StatefulWidget {
   /// When true, renders a numbered vertical index rail.
   final bool vertical;
 
-  /// When true (desktop Blueprint Studio layout), renders a sleek horizontal
-  /// numbered topic strip with pinned `01 / 07` prev/next controls and
-  /// instant arrow-key navigation.
-  final bool horizontalStrip;
-
   const ArchitectureTopicTabs({
     super.key,
     required this.topics,
@@ -38,7 +30,6 @@ class ArchitectureTopicTabs extends StatefulWidget {
     required this.onSelectTopic,
     this.onKeyboardSelectTopic,
     this.vertical = false,
-    this.horizontalStrip = false,
   });
 
   @override
@@ -46,20 +37,20 @@ class ArchitectureTopicTabs extends StatefulWidget {
 }
 
 class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
-  final Map<int, GlobalKey> _pillKeys = {};
-  final Map<int, FocusNode> _pillFocusNodes = {};
+  final Map<int, GlobalKey> _topicKeys = {};
+  final Map<int, FocusNode> _topicFocusNodes = {};
 
   GlobalKey _keyFor(int i) =>
-      _pillKeys.putIfAbsent(i, () => GlobalKey(debugLabel: 'arch_strip_$i'));
+      _topicKeys.putIfAbsent(i, () => GlobalKey(debugLabel: 'arch_strip_$i'));
 
-  FocusNode _focusNodeFor(int i) => _pillFocusNodes.putIfAbsent(
+  FocusNode _focusNodeFor(int i) => _topicFocusNodes.putIfAbsent(
         i,
         () => FocusNode(debugLabel: 'arch_strip_focus_$i'),
       );
 
   @override
   void dispose() {
-    for (final node in _pillFocusNodes.values) {
+    for (final node in _topicFocusNodes.values) {
       node.dispose();
     }
     super.dispose();
@@ -68,19 +59,15 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
   @override
   void didUpdateWidget(ArchitectureTopicTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if ((widget.horizontalStrip || widget.vertical) &&
-        widget.selectedIndex != oldWidget.selectedIndex) {
+    if (widget.vertical && widget.selectedIndex != oldWidget.selectedIndex) {
       final instant = HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        final ctx = _pillKeys[widget.selectedIndex]?.currentContext;
+        final ctx = _topicKeys[widget.selectedIndex]?.currentContext;
         if (ctx == null || !ctx.mounted) return;
         Scrollable.ensureVisible(
           ctx,
-          alignment: 0.35,
-          alignmentPolicy: widget.vertical
-              ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
-              : ScrollPositionAlignmentPolicy.explicit,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
           duration: (instant || AppMedia.reduceMotion(context))
               ? Duration.zero
               : AppMotion.snap,
@@ -129,102 +116,6 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
-
-    if (widget.horizontalStrip) {
-      final forwardKey =
-          isRtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight;
-      final backwardKey =
-          isRtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft;
-
-      return Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: context.glassBorder),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: CallbackShortcuts(
-                bindings: <ShortcutActivator, VoidCallback>{
-                  SingleActivator(forwardKey): () => _stepByKeyboard(safe + 1),
-                  SingleActivator(backwardKey): () => _stepByKeyboard(safe - 1),
-                  const SingleActivator(LogicalKeyboardKey.home): () =>
-                      _stepByKeyboard(0),
-                  const SingleActivator(LogicalKeyboardKey.end): () =>
-                      _stepByKeyboard(total - 1),
-                },
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final pills = [
-                      for (int i = 0; i < total; i++)
-                        KeyedSubtree(
-                          key: _keyFor(i),
-                          child: BlueprintStripPill(
-                            index: i,
-                            topic: topics[i],
-                            isSelected: safe == i,
-                            focusNode: _focusNodeFor(i),
-                            onTap: (keyboard) => _select(i, keyboard: keyboard),
-                          ),
-                        ),
-                    ];
-                    if (constraints.maxWidth >= 560) {
-                      return Wrap(
-                        spacing: AppSpacing.xs,
-                        runSpacing: AppSpacing.xs,
-                        children: pills,
-                      );
-                    }
-                    return EdgeFadeScroller(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (int i = 0; i < pills.length; i++) ...[
-                            if (i > 0) const SizedBox(width: AppSpacing.xs),
-                            pills[i],
-                          ],
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-            Container(
-              width: 1,
-              height: 24,
-              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 2),
-              color: context.divider,
-            ),
-            progress,
-            const SizedBox(width: AppSpacing.sm),
-            TactileStepButton(
-              tooltip: l10n.previousTopic,
-              icon: Icons.arrow_back_rounded,
-              iconSize: 18,
-              nudgeDirection: true,
-              onStepPressed: (keyboard) => _select(
-                (safe - 1 + total) % total,
-                keyboard: keyboard,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            TactileStepButton(
-              tooltip: l10n.nextTopic,
-              icon: Icons.arrow_forward_rounded,
-              iconSize: 18,
-              nudgeDirection: true,
-              onStepPressed: (keyboard) => _select(
-                (safe + 1) % total,
-                keyboard: keyboard,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
 
     if (widget.vertical) {
       return CallbackShortcuts(

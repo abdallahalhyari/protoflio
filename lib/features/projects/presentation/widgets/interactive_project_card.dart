@@ -67,7 +67,6 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
     final art = widget.project.heroImagePath != null
         ? CardHeroImage(
             project: widget.project,
-            scheme: widget.scheme,
             isDesktop: widget.isDesktop,
             isDark: isDark,
             caseStudySlug: caseStudySlug,

@@ -10,7 +10,6 @@ import 'package:profile/shared/widgets/labeled_line.dart';
 
 import 'package:profile/features/projects/presentation/widgets/card/body/project_card_cta.dart';
 import 'package:profile/features/projects/presentation/widgets/card/body/project_card_tech_chip.dart';
-import 'package:profile/features/projects/presentation/widgets/card/body/project_card_figure_line.dart';
 import 'package:profile/features/projects/presentation/widgets/card/hero/project_card_quick_links.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 
@@ -43,7 +42,6 @@ class CardBodyContent extends StatelessWidget {
         ? loc.natHealthCardTitle
         : localizedProjectName(loc, project);
     final outcome = localizedProjectOutcome(loc, project);
-    final figure = localizedProjectFigure(loc, project);
     final caseStudySlug = CaseStudyRouter.slugForCompany(project.company);
 
     final rtl = Directionality.of(context) == TextDirection.rtl;
@@ -81,16 +79,15 @@ class CardBodyContent extends StatelessWidget {
         ],
         if (outcome != null) ...[
           const SizedBox(height: 10),
-          CardFigureLine(
-            value: figure?.value,
-            label: figure?.label ?? outcome,
-            scheme: scheme,
-            isDark: isDark,
-            stacked:
-                !isDesktop || MediaQuery.textScalerOf(context).scale(14) > 18,
+          Text(
+            ltrContent(context, outcome),
+            style: TextStyle(
+              color: context.onSurface.withValues(alpha: isDark ? 0.92 : 0.88),
+              fontSize: AppTypography.lead,
+              height: 1.50,
+            ),
           ),
-        ],
-        if (outcome == null) ...[
+        ] else ...[
           const SizedBox(height: AppSpacing.sm),
           Text(ltrContent(context, localizedProjectTagline(loc, project)),
               style: TextStyle(color: context.mutedText, height: 1.5)),
@@ -164,36 +161,16 @@ class ProjectImplementation extends StatelessWidget {
     super.key,
     required this.project,
     this.inline = false,
-    this.collapseTechnicalDetails = false,
   });
 
   final Project project;
   final bool inline;
-  final bool collapseTechnicalDetails;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final copy = localizedProjectCase(loc, project);
     final stack = project.stack;
-    final details = <Widget>[
-      if (copy != null)
-        LabeledLine(
-          label: loc.projectLblSystem,
-          text: copy.system,
-          inline: inline,
-        ),
-      if (stack.isNotEmpty) ...[
-        const SizedBox(height: AppSpacing.xs),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final tag in stack) CardTechTagChip(tag: tag),
-          ],
-        ),
-      ],
-    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,14 +186,22 @@ class ProjectImplementation extends StatelessWidget {
             text: copy.role,
             inline: inline,
           ),
+          LabeledLine(
+            label: loc.projectLblSystem,
+            text: copy.system,
+            inline: inline,
+          ),
         ],
-        if (collapseTechnicalDetails && details.isNotEmpty)
-          DetailDisclosure(
-            label: loc.engineeringDetails,
-            children: details,
-          )
-        else
-          ...details,
+        if (stack.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final tag in stack) CardTechTagChip(tag: tag),
+            ],
+          ),
+        ],
       ],
     );
   }

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_domain_filter_bar.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_evidence_dossier.dart';

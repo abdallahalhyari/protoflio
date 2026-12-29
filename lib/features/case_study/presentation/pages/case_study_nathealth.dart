@@ -4,7 +4,6 @@ import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
-import 'package:profile/features/projects/presentation/utils/project_copy.dart';
 import 'package:profile/features/projects/presentation/widgets/natring_telemetry_diagram.dart';
 import 'package:profile/features/projects/presentation/widgets/nfc_architecture_diagram.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -151,7 +150,13 @@ class NatHealthCaseStudy extends StatelessWidget {
               isDesktop: isDesktop,
             ),
             techStack: showNatRing
-                ? natRingStack
+                ? const [
+                    'Flutter',
+                    'BLE',
+                    'TelemetryBloc',
+                    'SQLCipher',
+                    'Live ECG'
+                  ]
                 : const ['Flutter', 'Kotlin', 'Swift', 'NFC'],
             company: 'NatHealth',
             websiteUrl: 'https://www.nathealth.net',

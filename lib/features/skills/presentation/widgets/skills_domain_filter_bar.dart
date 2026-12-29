@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
-import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 /// A single menu keeps the full list and all categories within reach.
