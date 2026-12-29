@@ -116,7 +116,7 @@ This reference document compiles all the abbreviations, acronyms, technical init
 | **JSON** | **JavaScript Object Notation** | Lightweight human-readable data interchange format used for network payloads and local asset data. |
 | **JSON-LD** | **JavaScript Object Notation for Linked Data** | Structured data format embedded in `web/index.html` for search engines (SEO) and schema graph discovery. |
 | **OG** | **Open Graph** | Protocol used by social platforms (LinkedIn, Slack, WhatsApp) to generate rich social media preview cards. |
-| **KB / MB** | **Kilobyte / Megabyte** | Units of digital data storage (e.g., `PDF · 22 KB`, `Tenada.ttf < 32 KB`). |
+| **KB / MB** | **Kilobyte / Megabyte** | Units of digital data storage (e.g., `PDF · 244 KB`, `InstrumentSerif-Regular.ttf ≤ 80 KB`). |
 
 ---
 

@@ -21,7 +21,7 @@ See `lib/core/theme/tokens.dart` for:
 - `AppMotion` — durations + M3 easing
 - `AppColors` — issuer-ink ramp, contact-plate gold, guilloche teal, signal red, WCAG helpers
 - `AppElevation` — ink-tinted shadow scale (`none`, `subtle`, `floating`, `lifted`, `modal`, `sheet`)
-- `AppTypography` — Readex Pro 7-step scale + Tenada cover wordmark + Share Tech Mono MRZ
+- `AppTypography` — Readex Pro 7-step scale + Instrument Serif cover wordmark + Share Tech Mono MRZ
 
 Prefer semantic getters on `SurfaceTone` (`context.tonalSurface`, `context.accentText`, `context.sequenceLine`, `context.guillocheRule`) and intent-named tokens (`AppMotion.cardHover`, `AppRadius.pill`) over inline `isDark ?` checks.
 

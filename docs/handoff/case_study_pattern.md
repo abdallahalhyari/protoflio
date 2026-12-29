@@ -19,7 +19,7 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 
 | Token | Where |
 |---|---|
-| `AppTypography.displayFont` (Tenada) | Section numbers, headline, outcome metric |
+| `AppTypography.editorialFont` (Instrument Serif) | Section numbers, headline, outcome metric |
 | `AppTypography.subtitle` | Body-of-chapter titles, hero subtitle |
 | `AppTypography.body`, `body + 1` | Prose |
 | `AppTypography.overline`, `editorial` | Kickers, layer labels |

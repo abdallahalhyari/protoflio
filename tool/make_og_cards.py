@@ -155,10 +155,10 @@ def home_card():
                         outline=RULE, width=2)
 
     x = 72
-    name = ImageFont.truetype(DISPLAY, 92)
-    d.text((x, 118), 'ABDALLAH', font=name, fill=TEXT)
-    d.text((x, 208), 'ALHYARI', font=name, fill=GOLD)
-    d.text((x, 338), 'Senior mobile engineer, Flutter & Android',
+    name = ImageFont.truetype(DISPLAY, 112)
+    d.text((x, 102), 'Abdallah', font=name, fill=TEXT)
+    d.text((x, 206), 'Alhyari', font=name, fill=GOLD)
+    d.text((x, 342), 'Senior Flutter & Android engineer',
            font=sans(30, 'SemiBold'), fill=TEXT)
     y = 394
     for line in wrap(d, 'Available now for remote and contract work. '

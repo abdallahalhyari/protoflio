@@ -27,7 +27,7 @@ Live: [alhyari.web.app](https://alhyari.web.app)
 - **Firebase Hosting** — deploy target only; the Flutter app itself has no `firebase_core`/Firebase SDK dependency. Analytics ships via `web/index.html`'s `gtag` snippet, called from Dart through `dart:js_interop` (`lib/service/analytics_service_web.dart`) — no Dart-side Firebase init needed.
 - **url_launcher** — email / phone / social channel deep links.
 - **shared_preferences** — persisted theme mode + locale.
-- **Custom `Tenada` display font** (`fonts/Tenada.ttf`, subsetted, <32 KB) + system font stack for body text — no `google_fonts` dependency.
+- **Bundled variable & editorial fonts** (`fonts/InstrumentSerif-Regular.ttf` editorial display serif, `fonts/ReadexPro.ttf` Latin/Arabic/Czech variable UI font, and `fonts/ShareTechMono-Regular.ttf` mono badges) — no `google_fonts` dependency.
 - **flutter_localizations + intl** — `en`, `ar`, `cs` locales (see `lib/l10n/`).
 
 ## Architecture

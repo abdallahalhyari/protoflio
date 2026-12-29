@@ -4,7 +4,7 @@ The HTML cover in `web/index.html` displays the name, role, summary, availabilit
 
 ## Handoff
 
-- The HTML cover uses Tenada for the name. The progress line and entrance animations respect reduced motion.
+- The HTML cover uses Instrument Serif (`font-display: swap`) for Latin display headings and Readex Pro for body and Arabic text. The progress line and entrance animations respect reduced motion.
 - The first Flutter frame can still show the loading screen. It stops the HTML progress animation and schedules a fallback dismissal six seconds later.
 - The app calls `window.portfolioReady()` when the first real screen is ready. The HTML cover is removed immediately to avoid showing two copies of the text.
 - After eight seconds of loading, the cover offers direct CV and email links. These work independently of Flutter.
@@ -12,7 +12,7 @@ The HTML cover in `web/index.html` displays the name, role, summary, availabilit
 
 ## Startup downloads
 
-The page requests the deferred Flutter bootstrap script and the Tenada font early. The bootstrap script activates the `skwasm-hints` template only for browsers that support the standard Skwasm build. Flutter selects the renderer. Fallback clients avoid speculative downloads of the app and renderer WASM files.
+The page requests the deferred Flutter bootstrap script and warms the bundled font/manifest assets via `fetch()` while `ReadexPro.ttf` and `InstrumentSerif-Regular.ttf` load via `@font-face`. The bootstrap script activates the `skwasm-hints` template only for browsers that support the standard Skwasm build. Flutter selects the renderer. Fallback clients avoid speculative downloads of the app and renderer WASM files.
 
 Flutter loads deferred JavaScript on demand. Release builds include only the Material icons the app uses. Use `make build` to build the release and check the engine's fallback font URL.
 

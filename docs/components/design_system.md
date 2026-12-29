@@ -10,7 +10,7 @@ lib/core/theme/
 ├── tokens/
 │   ├── colors.dart              # Ink ramp, brand accents, WCAG contrast helpers
 │   ├── elevation.dart           # Ink-tinted AppElevation shadow tiers
-│   ├── typography.dart          # Readex Pro scale + Tenada wordmark + Share Tech Mono MRZ
+│   ├── typography.dart          # Readex Pro scale + Instrument Serif wordmark + Share Tech Mono MRZ
 │   ├── spacing.dart             # 4pt AppSpacing scale + section rhythm tokens
 │   ├── radius.dart              # Tier + intent AppRadius tokens
 │   ├── motion.dart              # AppMotion durations + M3 easing curves
