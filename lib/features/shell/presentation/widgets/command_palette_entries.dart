@@ -67,7 +67,7 @@ List<PaletteEntry> _buildSectionEntries(
   HomeController controller,
 ) {
   final navLabels = TopNav.getLabels(hostContext);
-  const sectionMeta = [
+  final sectionMeta = [
     (Icons.home_rounded, 'home intro cover hero #home'),
     (
       Icons.grid_view_rounded,
@@ -84,7 +84,9 @@ List<PaletteEntry> _buildSectionEntries(
     ),
     (
       Icons.alternate_email_rounded,
-      'about contact email brno resume #about #contact'
+      navLabels.length > 6
+          ? 'about background brno resume #about'
+          : 'about contact email brno resume #about #contact'
     ),
     (
       Icons.mail_outline_rounded,
@@ -217,7 +219,8 @@ void _dispatchDeepLink(
     UrlSyncService.instance.updateHash(hash);
   }
   applySubRoute();
-  controller.goTo(sectionIndex);
+  // The sub-route above already owns the URL and its history entry.
+  controller.goTo(sectionIndex, syncUrl: false);
 }
 
 List<PaletteEntry> _buildDeepLinkEntries(

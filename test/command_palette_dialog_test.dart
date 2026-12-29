@@ -171,11 +171,12 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
+    int? selected;
     final controller = HomeController(
       pageIndex: ValueNotifier<int>(0),
       showScrollToTop: ValueNotifier<bool>(false),
       pageCount: 7,
-      goTo: (int _, {bool syncUrl = true}) {},
+      goTo: (int index, {bool syncUrl = true}) => selected = index,
       next: () {},
       prev: () {},
       scrollToMobileSection: (int _, {bool syncUrl = true}) {},
@@ -202,6 +203,12 @@ void main() {
     expect(find.text('Background and availability'), findsOneWidget);
     expect(find.text('Email, phone and profiles'), findsOneWidget);
     expect(find.text('ESC'), findsNothing);
+    await tester.enterText(
+        find.byKey(const Key('command_palette_search_field')), '#contact');
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(selected, 6);
   });
 
   testWidgets('Ctrl+K opens CommandPaletteDialog on desktop HomeScreen',
