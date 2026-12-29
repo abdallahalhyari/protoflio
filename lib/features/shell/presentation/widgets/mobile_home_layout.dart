@@ -224,7 +224,7 @@ class MobileHomeLayout extends StatelessWidget {
             const PositionedDirectional(
               top: 60,
               bottom: 0,
-              end: 0,
+              end: AppSpacing.xs,
               child: Center(child: MobileProgressRail()),
             ),
         ],
@@ -235,8 +235,12 @@ class MobileHomeLayout extends StatelessWidget {
         SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-                vertical: 6, horizontal: AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.sm,
+              AppSpacing.xs + 2,
+              AppSpacing.sm,
+              AppSpacing.sm + AppSpacing.xs,
+            ),
             child: Row(children: [
               const SizedBox(width: 48),
               const Expanded(child: Center(child: MobilePager())),

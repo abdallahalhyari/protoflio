@@ -90,10 +90,16 @@ class CaseStudyAtAGlance extends StatelessWidget {
                         const Icon(Icons.play_circle_outline_rounded, size: 18),
                     label: Text(demoLabel ?? l10n.studyShowDemo),
                     style: actionStyle.copyWith(
-                      backgroundColor:
-                          const WidgetStatePropertyAll(Colors.transparent),
+                      backgroundColor: WidgetStatePropertyAll(
+                        context.sequenceLine.withValues(alpha: .10),
+                      ),
                       foregroundColor:
                           WidgetStatePropertyAll(context.sequenceLine),
+                      side: WidgetStatePropertyAll(
+                        BorderSide(
+                          color: context.sequenceLine.withValues(alpha: .28),
+                        ),
+                      ),
                     ),
                   )),
           ],
