@@ -610,7 +610,10 @@ void main() {
         ),
       );
 
-      for (var i = 0; i < 8; i++) {
+      // Pump past AppMotion.idleMount (4000ms) so lazily mounted background
+      // mobile sections (including AboutContactPage) finish mounting while the
+      // case study is open and cannot steal primary focus.
+      for (var i = 0; i < 24; i++) {
         await tester.pump(const Duration(milliseconds: 200));
       }
 
@@ -632,10 +635,11 @@ void main() {
       final searchField = find.byKey(const Key('command_palette_search_field'));
       expect(searchField, findsOneWidget);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.enterText(searchField, '#work');
       await tester.pumpAndSettle();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
+      expect(UrlSyncService.instance.getInitialHash(), 'work');
       expect(CaseStudyRouter.hasOpen, isFalse);
     });
   });

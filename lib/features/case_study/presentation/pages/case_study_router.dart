@@ -46,6 +46,15 @@ class CaseStudyRouter {
   static String? _openSlug;
   static Route<void>? _openRoute;
 
+  /// Reactive flag mirroring [hasOpen] so background shells can exclude focus
+  /// while a case study route is presented on top.
+  static final ValueNotifier<bool> hasOpenNotifier = ValueNotifier<bool>(false);
+
+  static void _setOpenSlug(String? slug) {
+    _openSlug = slug;
+    hasOpenNotifier.value = slug != null;
+  }
+
   /// Pending top-level section navigation requested while closing a case study
   /// (e.g. "Discuss a similar project" -> `'contact'`). Consumed by HomeScreen
   /// because `history.replaceState` does not fire `hashchange`.
@@ -112,7 +121,7 @@ class CaseStudyRouter {
   static void closeFromUrl() {
     final route = _openRoute;
     if (route == null || !route.isActive) return;
-    _openSlug = null;
+    _setOpenSlug(null);
     final navigator = route.navigator!;
     if (route.isCurrent) {
       navigator.pop();
@@ -127,7 +136,7 @@ class CaseStudyRouter {
     WidgetBuilder builder, {
     Route<void>? replacing,
   }) async {
-    _openSlug = slug;
+    _setOpenSlug(slug);
     Analytics.event('case_study_open', params: {'study': slug});
     final route = PageRouteBuilder<void>(
       transitionDuration: AppMotion.sm,
@@ -171,7 +180,7 @@ class CaseStudyRouter {
     // Replaced by a related study — the new route owns the state now.
     if (_openRoute != route) return;
     _openRoute = null;
-    _openSlug = null;
+    _setOpenSlug(null);
     // Closed from the UI (back arrow, Esc): drop the `#work/<slug>` entry
     // this page pushed. Closed by the URL: the browser already moved.
     if (UrlSyncService.instance.getInitialHash() == 'work/$slug') {

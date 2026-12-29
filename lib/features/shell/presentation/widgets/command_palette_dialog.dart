@@ -132,7 +132,10 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
 
     return Dialog(
       backgroundColor: context.modalSurface,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      insetPadding: EdgeInsets.symmetric(
+        horizontal: isDesktop ? AppSpacing.md : AppSpacing.sm + 4,
+        vertical: AppSpacing.lg,
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.container),
         side: BorderSide(color: context.glassBorderStrong),
@@ -178,7 +181,7 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
                             color: context.mutedText,
                             fontSize: isDesktop
                                 ? AppTypography.lead
-                                : AppTypography.body,
+                                : AppTypography.caption,
                           ),
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,

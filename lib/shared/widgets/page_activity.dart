@@ -30,17 +30,27 @@ class PageActivity extends InheritedWidget {
 mixin ActivePageFocusMixin<T extends StatefulWidget> on State<T> {
   FocusNode get pageFocusNode;
 
+  /// Subclasses embedded in continuous mobile scrolls can disable automatic
+  /// focus claims so lazy mounting below the fold never steals focus.
+  bool get shouldClaimFocus => true;
+
   bool _isActivePage = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final active = PageActivity.isActiveOf(context);
+    final route = ModalRoute.of(context);
+    final isCurrentRoute = route == null || route.isCurrent;
+    final active =
+        PageActivity.isActiveOf(context) && shouldClaimFocus && isCurrentRoute;
     if (active && !_isActivePage) {
       // Post-frame: the pager hands focus back to section navigation
       // during the same frame; this claim must land after it.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _isActivePage) pageFocusNode.requestFocus();
+        if (!mounted || !_isActivePage || !shouldClaimFocus) return;
+        final currentRoute = ModalRoute.of(context);
+        if (currentRoute != null && !currentRoute.isCurrent) return;
+        pageFocusNode.requestFocus();
       });
     }
     _isActivePage = active;

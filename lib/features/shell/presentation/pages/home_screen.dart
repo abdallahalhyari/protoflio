@@ -462,33 +462,40 @@ class _HomeScreenState extends State<HomeScreen> {
           valueListenable: _consentInset,
           builder: (context, height, _) => SizedBox(height: height),
         ),
-        body: DesktopKeyboardNav(
-          focusNode: _focusNode,
-          pageCount: isDesktop ? _pageCount : _mobilePageCount,
-          onNext: () => _goTo(_pageIndex.value + 1, instant: true),
-          onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
-          onGoTo: (page) => _goTo(page, instant: true),
-          onShowHelp: _showShortcutHelp,
-          onShowCommandPalette: _showCommandPalette,
-          onTryScrollActivePage: _tryScrollActiveDesktopPage,
-          child: PageBackground(
-            child: isDesktop
-                ? DesktopHomeLayout(
-                    controller: _controller,
-                    pageIndex: _pageIndex,
-                    pageCount: _pageCount,
-                    desktopPageKeys: _desktopPageKeys,
-                    isPageTransitioning: _isPageTransitioning,
-                    lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
-                    onNext: _next,
-                    onPrev: _prev,
-                    buildDesktopPage: _buildDesktopPage,
-                    onShowCommandPalette: _showCommandPalette,
-                  )
-                : MobileHomeLayout(
-                    scrollController: _mobileScroll.controller,
-                    sectionKeys: _sectionKeys,
-                  ),
+        body: ValueListenableBuilder<bool>(
+          valueListenable: CaseStudyRouter.hasOpenNotifier,
+          builder: (context, studyOpen, child) => ExcludeFocus(
+            excluding: studyOpen,
+            child: child!,
+          ),
+          child: DesktopKeyboardNav(
+            focusNode: _focusNode,
+            pageCount: isDesktop ? _pageCount : _mobilePageCount,
+            onNext: () => _goTo(_pageIndex.value + 1, instant: true),
+            onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
+            onGoTo: (page) => _goTo(page, instant: true),
+            onShowHelp: _showShortcutHelp,
+            onShowCommandPalette: _showCommandPalette,
+            onTryScrollActivePage: _tryScrollActiveDesktopPage,
+            child: PageBackground(
+              child: isDesktop
+                  ? DesktopHomeLayout(
+                      controller: _controller,
+                      pageIndex: _pageIndex,
+                      pageCount: _pageCount,
+                      desktopPageKeys: _desktopPageKeys,
+                      isPageTransitioning: _isPageTransitioning,
+                      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
+                      onNext: _next,
+                      onPrev: _prev,
+                      buildDesktopPage: _buildDesktopPage,
+                      onShowCommandPalette: _showCommandPalette,
+                    )
+                  : MobileHomeLayout(
+                      scrollController: _mobileScroll.controller,
+                      sectionKeys: _sectionKeys,
+                    ),
+            ),
           ),
         ),
       ),

@@ -108,6 +108,13 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
     _keys = CaseStudyChapterKeys();
     _stopConsentListener =
         watchConsentInset((height) => _consentInset.value = height);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final route = ModalRoute.of(context);
+      if ((route == null || route.isCurrent) && !_focusNode.hasFocus) {
+        _focusNode.requestFocus();
+      }
+    });
   }
 
   @override
@@ -141,7 +148,8 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
           mobileLayout: mobileLayout,
         );
         final currentHash = UrlSyncService.instance.getInitialHash();
-        final keepSubRoute = currentHash != null &&
+        final keepSubRoute = !syncUrl &&
+            currentHash != null &&
             UrlSyncService.instance.hashToIndex(currentHash) == page &&
             HomeRouteParser.subSlugFromHash(currentHash) != null;
         CaseStudyRouter.popToSection(
