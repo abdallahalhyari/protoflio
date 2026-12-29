@@ -28,6 +28,8 @@ abstract final class EngineeringDeepLink {
     'nfc_apdu': 2,
     'ble-telemetry': 3,
     'ble_telemetry': 3,
+    'ble-wearables': 3,
+    'ble_wearables': 3,
     'security-jwt': 4,
     'security_jwt': 4,
     'bloc': 5,
@@ -59,4 +61,8 @@ abstract final class EngineeringDeepLink {
 
   static String hashForIndex(int index) =>
       index <= 0 ? 'engineering' : 'engineering/${slugForIndex(index)}';
+
+  static String searchKeywordsForIndex(int index) => index == 3
+      ? '#${hashForIndex(index)} wearables #engineering/ble-wearables'
+      : '#${hashForIndex(index)}';
 }

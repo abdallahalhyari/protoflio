@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
       mobilePageCount: _mobilePageCount,
       contextOf: () => context,
       isMounted: () => mounted,
-      focusKeyboardNav: _focusNode.requestFocus,
+      focusKeyboardNav: _requestKeyboardFocusIfActive,
       onScheduleSettle: _scheduleSettle,
       onCancelSettle: () => _settleTimer?.cancel(),
       onRememberSection: (page) =>
@@ -367,6 +367,13 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  void _requestKeyboardFocusIfActive() {
+    if (!mounted || CaseStudyRouter.hasOpen) return;
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) return;
+    _focusNode.requestFocus();
+  }
+
   void _scrollToMobileSection(int index, {bool syncUrl = true}) =>
       _mobileScroll.scrollTo(index, syncUrl: syncUrl);
 
@@ -379,7 +386,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     _pageIndex.value = target;
-    _focusNode.requestFocus();
+    _requestKeyboardFocusIfActive();
     _scheduleSettle(target, pushHistory: syncUrl);
 
     if (_controller.hasClients && _controller.positions.length == 1) {

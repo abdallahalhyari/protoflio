@@ -141,6 +141,17 @@ void main() {
     expect(targetSection, 3);
     expect(skillsCategoryRequest.value, 'Security & Protocols');
 
+    // Jump directly to Engineering BLE topic via wearable alias hash query.
+    targetSection = null;
+    final bleField = await openPalette();
+    await tester.enterText(bleField, '#engineering/ble-wearables');
+    await tester.pumpAndSettle();
+    expect(find.text('Wearable devices'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(targetSection, 4);
+    expect(engineeringTopicRequest.value, 3);
+
     // Top-level hash queries match sections directly as well.
     targetSection = null;
     final workField = await openPalette();
@@ -150,6 +161,47 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(targetSection, 1);
+  });
+
+  testWidgets(
+      'Mobile CommandPaletteDialog gives About its distinct subtitle and hides desktop ESC chip',
+      (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final controller = HomeController(
+      pageIndex: ValueNotifier<int>(0),
+      showScrollToTop: ValueNotifier<bool>(false),
+      pageCount: 7,
+      goTo: (int _, {bool syncUrl = true}) {},
+      next: () {},
+      prev: () {},
+      scrollToMobileSection: (int _, {bool syncUrl = true}) {},
+      downloadResume: () async {},
+    );
+
+    await tester.pumpWidget(_wrapHost(
+      child: Builder(
+        builder: (context) => Scaffold(
+          body: Center(
+            child: ElevatedButton(
+              onPressed: () =>
+                  showCommandPaletteDialog(context, controller: controller),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ));
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Background and availability'), findsOneWidget);
+    expect(find.text('Email, phone and profiles'), findsOneWidget);
+    expect(find.text('ESC'), findsNothing);
   });
 
   testWidgets('Ctrl+K opens CommandPaletteDialog on desktop HomeScreen',

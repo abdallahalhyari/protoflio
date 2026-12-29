@@ -127,6 +127,7 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
     _currentFiltered = filtered;
     final activeIndex =
         filtered.isEmpty ? 0 : _selectedIndex.clamp(0, filtered.length - 1);
+    final isDesktop = AppBreakpoints.isDesktop(context);
     final maxH = (MediaQuery.sizeOf(context).height * 0.72).clamp(260.0, 520.0);
 
     return Dialog(
@@ -166,12 +167,19 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
                         focusNode: _inputFocus,
                         style: TextStyle(
                           color: context.onSurface,
-                          fontSize: AppTypography.lead,
+                          fontSize: isDesktop
+                              ? AppTypography.lead
+                              : AppTypography.body,
                         ),
                         decoration: InputDecoration(
                           isDense: true,
                           hintText: l10n.commandPaletteHint,
-                          hintStyle: TextStyle(color: context.mutedText),
+                          hintStyle: TextStyle(
+                            color: context.mutedText,
+                            fontSize: isDesktop
+                                ? AppTypography.lead
+                                : AppTypography.body,
+                          ),
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -186,7 +194,9 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
                         },
                       ),
                     ),
-                    if (defaultTargetPlatform == TargetPlatform.macOS || kIsWeb)
+                    if (isDesktop &&
+                        (defaultTargetPlatform == TargetPlatform.macOS ||
+                            kIsWeb))
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 7,

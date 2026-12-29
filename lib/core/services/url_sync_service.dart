@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:profile/core/services/url_sync_service_stub.dart'
     if (dart.library.js_interop) 'url_sync_service_web.dart';
 
 abstract class UrlSyncService {
   static UrlSyncService? _instance;
   static UrlSyncService get instance => _instance ??= createUrlSyncService();
+
+  /// Overrides [instance] in widget tests to simulate cold deep-link hashes.
+  @visibleForTesting
+  static set debugInstance(UrlSyncService? value) => _instance = value;
 
   static const List<String> sectionHashes = [
     'home',

@@ -3,6 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:profile/core/bloc/locale/locale_bloc.dart';
+import 'package:profile/core/bloc/theme/theme_bloc.dart';
+import 'package:profile/core/services/url_sync_service.dart';
+import 'package:profile/core/services/url_sync_service_stub.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
@@ -12,7 +16,10 @@ import 'package:profile/features/case_study/presentation/pages/case_study_router
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
+import 'package:profile/features/shell/presentation/pages/home_screen.dart';
+import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'helpers/test_data.dart';
@@ -30,6 +37,26 @@ Widget _wrap(Widget child, [Size size = const Size(1200, 900)]) {
       ),
     ),
   );
+}
+
+class _DeepLinkUrlSyncStub extends UrlSyncServiceStub {
+  _DeepLinkUrlSyncStub(this._hash);
+  String? _hash;
+
+  @override
+  String? getInitialHash() => _hash;
+
+  @override
+  void updateHash(String hash) {
+    _hash = hash;
+    super.updateHash(hash);
+  }
+
+  @override
+  void pushHash(String hash) {
+    _hash = hash;
+    super.pushHash(hash);
+  }
 }
 
 void main() {
@@ -541,6 +568,75 @@ void main() {
       expect(CaseStudyRouter.pendingSectionRequest.value, isNotNull);
       expect(engineeringTopicRequest.value, 2);
       expect(find.text('Open Study'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Mobile cold deep-link to #work/nathealth keeps focus inside CaseStudyScaffold so Ctrl+K opens Command Palette',
+        (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(390, 844);
+      final prevSync = UrlSyncService.instance;
+      UrlSyncService.debugInstance = _DeepLinkUrlSyncStub('work/nathealth');
+      addTearDown(() {
+        UrlSyncService.debugInstance = prevSync;
+        CaseStudyRouter.pendingSectionRequest.value = null;
+        engineeringTopicRequest.value = null;
+        tester.view.resetDevicePixelRatio();
+        tester.view.resetPhysicalSize();
+      });
+
+      await tester.pumpWidget(
+        MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<ProjectRepository>(
+                create: (_) => TestProjectRepository()),
+            RepositoryProvider<ExperienceRepository>(
+                create: (_) => TestExperienceRepository()),
+            RepositoryProvider<SkillRepository>(
+                create: (_) => TestSkillRepository()),
+          ],
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<ThemeBloc>(create: (_) => ThemeBloc()),
+              BlocProvider<LocaleBloc>(create: (_) => LocaleBloc()),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.dark(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const HomeScreen(),
+            ),
+          ),
+        ),
+      );
+
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+
+      expect(CaseStudyRouter.isOpen('nathealth'), isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focusCtx = FocusManager.instance.primaryFocus?.context;
+      expect(
+        focusCtx?.findAncestorWidgetOfExactType<CaseStudyScaffold>(),
+        isNotNull,
+      );
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+
+      final searchField = find.byKey(const Key('command_palette_search_field'));
+      expect(searchField, findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(CaseStudyRouter.hasOpen, isFalse);
     });
   });
 }

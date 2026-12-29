@@ -103,6 +103,7 @@ List<PaletteEntry> _buildSectionEntries(
                 2 => l10n.navSubExperience,
                 3 => l10n.navSubStack,
                 4 => l10n.navSubEngineering,
+                5 when navLabels.length > 6 => l10n.navSubAbout,
                 _ => l10n.navSubContact,
               },
         icon: sectionMeta[i].$1,
@@ -234,7 +235,7 @@ List<PaletteEntry> _buildDeepLinkEntries(
             ? Icons.layers_rounded
             : kArchitectureTopics[i].diagramSteps.first.icon,
         keywords:
-            '${kArchitectureTopics[i].id} ${kArchitectureTopics[i].title} ${kArchitectureTopics[i].category} ${kArchitectureTopics[i].usedAt} #${EngineeringDeepLink.hashForIndex(i)}',
+            '${kArchitectureTopics[i].id} ${kArchitectureTopics[i].title} ${kArchitectureTopics[i].category} ${kArchitectureTopics[i].usedAt} ${EngineeringDeepLink.searchKeywordsForIndex(i)}',
         onRun: () => _dispatchDeepLink(
           controller,
           sectionIndex: 4,
