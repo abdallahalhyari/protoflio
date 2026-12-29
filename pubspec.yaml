@@ -48,6 +48,3 @@ flutter:
     - family: ShareTechMono
       fonts:
         - asset: fonts/ShareTechMono-Regular.ttf
-    - family: Tenada
-      fonts:
-        - asset: fonts/Tenada.ttf

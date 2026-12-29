@@ -60,9 +60,13 @@ void main() {
       final text = File('fonts/ReadexPro.ttf');
       expect(text.existsSync(), isTrue);
       expect(text.lengthSync(), lessThanOrEqualTo(170 * 1024));
+      final serif = File('fonts/InstrumentSerif-Regular.ttf');
+      expect(serif.existsSync(), isTrue);
+      expect(serif.lengthSync(), lessThanOrEqualTo(80 * 1024));
       final mono = File('fonts/ShareTechMono-Regular.ttf');
       expect(mono.existsSync(), isTrue);
       expect(mono.lengthSync(), lessThanOrEqualTo(48 * 1024));
+      expect(File('fonts/Tenada.ttf').existsSync(), isFalse);
     });
 
     // A character none of the bundled fonts has makes the web engine fetch
@@ -71,9 +75,9 @@ void main() {
     test('Every character in the copy is in a bundled font', () {
       final covered = <int>{
         for (final font in [
+          'fonts/InstrumentSerif-Regular.ttf',
           'fonts/ReadexPro.ttf',
           'fonts/ShareTechMono-Regular.ttf',
-          'fonts/Tenada.ttf',
         ])
           ..._cmapCodePoints(File(font).readAsBytesSync()),
       };

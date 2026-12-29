@@ -29,7 +29,7 @@ STUDIES = {
     'raqibjo': ('RaqibJo — Android Family Safety', None,
                 'Foreground GPS tracking, geofence boundary alerts and SOS WebRTC'),
 }
-DISPLAY = 'fonts/Tenada.ttf'  # the name only, as on the site's cover
+DISPLAY = 'fonts/InstrumentSerif-Regular.ttf'  # cover display serif
 SANS = 'fonts/ReadexPro.ttf'     # everything else (variable weight)
 
 # The site's dark theme (lib/core/theme/tokens/colors.dart).
