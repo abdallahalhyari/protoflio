@@ -224,7 +224,7 @@ class MobileHomeLayout extends StatelessWidget {
             const PositionedDirectional(
               top: 60,
               bottom: 0,
-              end: AppSpacing.xs,
+              end: AppSpacing.sm + AppSpacing.xs,
               child: Center(child: MobileProgressRail()),
             ),
         ],
