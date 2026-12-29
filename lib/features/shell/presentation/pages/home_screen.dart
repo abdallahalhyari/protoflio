@@ -457,6 +457,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return HomeControllerScope(
       controller: _homeController,
       child: Scaffold(
+        extendBody: true,
         backgroundColor: Colors.transparent,
         bottomNavigationBar: ValueListenableBuilder<double>(
           valueListenable: _consentInset,

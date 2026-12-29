@@ -28,6 +28,12 @@ void reopenAnalyticsConsent() => _resetAnalyticsConsent();
 @JS('resetAnalyticsConsent')
 external void _resetAnalyticsConsent();
 
+/// Syncs Light/Dark styling on the external HTML shell and consent pill.
+void syncWebTheme(bool isLight) => _syncPortfolioTheme(isLight.toJS);
+
+@JS('syncPortfolioTheme')
+external void _syncPortfolioTheme(JSBoolean isLight);
+
 // The existing consent controls live outside Flutter. Measure their actual
 // height, including wrapping and device insets, as the window changes.
 void Function() watchConsentInset(void Function(double) update) {

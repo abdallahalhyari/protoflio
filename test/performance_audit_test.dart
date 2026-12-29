@@ -239,9 +239,10 @@ void main() {
     });
 
     test('Contains critical cover and startup resource hints', () {
-      // The text fonts are preloaded once the boot screen has painted.
-      expect(indexHtml.contains('"assets/fonts/ReadexPro.ttf"'), isTrue);
-      expect(indexHtml.contains("link.rel = 'preload'"), isTrue);
+      // Fonts used on #boot-loader load directly via @font-face; startup data
+      // & manifest assets are warmed over fetch() without duplicate preload warnings.
+      expect(indexHtml.contains("url('assets/fonts/ReadexPro.ttf')"), isTrue);
+      expect(indexHtml.contains('"assets/assets/data/projects.json"'), isTrue);
       expect(
           indexHtml.contains('rel="preload" href="main.dart.wasm" as="fetch"'),
           isTrue);

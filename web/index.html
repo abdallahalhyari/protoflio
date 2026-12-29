@@ -65,48 +65,76 @@
        the engine's hard-coded fallback text font; patch_flutter_js.js fails
        the build if that URL ever changes. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
-  <!-- Portfolio content: main() waits for these before the first frame,
-       so fetch them alongside the app instead of after it boots. -->
-  <link rel="preload" href="assets/assets/data/projects.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/data/skills.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/data/experience.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/data/education.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/data/certifications.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
   <script>
-    // The two text fonts (Readex Pro, the engine's fallback Roboto) are the
-    // heaviest preloads, ~140 KB. Started here they landed before the boot
-    // screen painted, and Lighthouse's simulated LCP charged their bytes to
-    // that paint (2.9 s on mobile). Requested once the boot screen has
-    // painted, they still download alongside main.dart.wasm, long before
-    // the engine asks for them.
+    // Warm Flutter's startup manifests, JSON bundles, MaterialIcons, and fallback
+    // Roboto over native fetch() and serve cloned responses to the engine's first
+    // GET requests. Avoids Chrome's 3s unused-<link rel="preload"> console
+    // warnings during cold WASM startup and prevents duplicate downloads of
+    // InstrumentSerif / ReadexPro (already fetched once by @font-face CSS).
     (function () {
-      var fonts = [
-        "assets/fonts/InstrumentSerif-Regular.ttf",
-        "assets/fonts/ReadexPro.ttf",
-        "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2"
-      ];
-      var started = false;
-      function preloadFonts() {
-        if (started) return;
-        started = true;
-        fonts.forEach(function (href) {
-          var link = document.createElement('link');
-          link.rel = 'preload';
-          link.as = 'fetch';
-          link.crossOrigin = 'anonymous';
-          link.href = href;
-          document.head.appendChild(link);
+      if (typeof window.fetch !== 'function' || typeof Response !== 'function') return;
+      var nativeFetch = window.fetch.bind(window);
+      var warmed = Object.create(null);
+      function keyFor(input) {
+        try {
+          var raw = typeof input === 'string' ? input : (input && input.url) || '';
+          return raw ? new URL(raw, location.href).href : '';
+        } catch (_) { return ''; }
+      }
+      function warm(urls, mode) {
+        urls.forEach(function (href) {
+          var key = keyFor(href);
+          if (!key || warmed[key]) return;
+          warmed[key] = nativeFetch(key, {
+            mode: mode || 'same-origin',
+            credentials: mode === 'cors' ? 'omit' : 'same-origin'
+          }).then(function (res) {
+            return res && res.ok ? res : null;
+          }).catch(function () {
+            delete warmed[key];
+            return null;
+          });
         });
+      }
+      window.fetch = function (input, init) {
+        var method = (init && init.method) || (input && typeof input !== 'string' && input.method) || 'GET';
+        if (String(method).toUpperCase() === 'GET') {
+          var key = keyFor(input);
+          var pending = key && warmed[key];
+          if (pending) {
+            delete warmed[key];
+            return pending.then(function (res) {
+              return res ? res.clone() : nativeFetch(input, init);
+            });
+          }
+        }
+        return nativeFetch(input, init);
+      };
+      warm([
+        "assets/FontManifest.json",
+        "assets/AssetManifest.bin.json",
+        "assets/assets/data/projects.json",
+        "assets/assets/data/skills.json",
+        "assets/assets/data/experience.json",
+        "assets/assets/data/education.json",
+        "assets/assets/data/certifications.json",
+        "assets/fonts/MaterialIcons-Regular.otf"
+      ], 'same-origin');
+      var robotoWarmed = false;
+      function warmRoboto() {
+        if (robotoWarmed) return;
+        robotoWarmed = true;
+        warm(["https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2"], 'cors');
       }
       try {
         new PerformanceObserver(function (list) {
-          if (list.getEntriesByName('first-contentful-paint').length) preloadFonts();
+          if (list.getEntriesByName('first-contentful-paint').length) warmRoboto();
         }).observe({ type: 'paint', buffered: true });
       } catch (e) {}
-      setTimeout(preloadFonts, 1500);
+      setTimeout(warmRoboto, 1500);
+      setTimeout(function () {
+        for (var k in warmed) delete warmed[k];
+      }, 30000);
     })();
   </script>
   <script>
@@ -279,6 +307,7 @@
        canvas can present a frame or two after the boot screen starts to
        fade, and the body showing through must not flash a different dark. */
     html, body { margin: 0; padding: 0; height: 100%; background: #090C11; }
+    html.light, html.light body { background: #F7F5F0; }
     .skip-link {
       position: fixed; left: -9999px; top: 8px;
       background: #E7C078; color: #0D1117; padding: 10px 14px;
@@ -484,6 +513,23 @@
     }
     #consent-banner button.primary:hover { background: #E6CC9E; border-color: #E6CC9E; }
     #consent-banner button:focus-visible { outline: 2px solid #DEBF8A; outline-offset: 2px; }
+    #consent-banner.light #consent-options {
+      background: rgba(255, 255, 255, 0.94); color: #111827;
+      border-color: rgba(17, 24, 39, 0.12);
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.10);
+    }
+    #consent-banner.light button {
+      border-color: rgba(17, 24, 39, 0.14);
+      background: rgba(17, 24, 39, 0.05); color: #111827;
+    }
+    #consent-banner.light button:hover { background: rgba(17, 24, 39, 0.10); }
+    #consent-banner.light button.primary {
+      background: #825517; border-color: #825517; color: #FFFFFF;
+    }
+    #consent-banner.light button.primary:hover {
+      background: #6D4612; border-color: #6D4612;
+    }
+    #consent-banner.light button:focus-visible { outline-color: #825517; }
     @media (max-width: 640px) {
       #consent-banner {
         inset-inline: 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom));
@@ -631,9 +677,17 @@
       var l = q && q.get('lang');
       if (!l || (l !== 'en' && !COPY[l])) l = stored('localeCode');
       if (!l || (l !== 'en' && !COPY[l])) l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      window.syncPortfolioTheme = function (isLight) {
+        var light = !!isLight;
+        document.documentElement.classList.toggle('light', light);
+        var b = document.getElementById('boot-loader');
+        if (b) b.classList.toggle('light', light);
+        var c = document.getElementById('consent-banner');
+        if (c) c.classList.toggle('light', light);
+      };
       var boot = document.getElementById('boot-loader');
       var theme = (q && q.get('theme')) || stored('themeMode');
-      if (String(theme).toLowerCase() === 'light') boot.classList.add('light');
+      window.syncPortfolioTheme(String(theme).toLowerCase() === 'light');
       var t = COPY[l];
       if (!t) return;
       boot.setAttribute('lang', l);
@@ -921,6 +975,9 @@
         var code = lang(), t = COPY[code];
         var bar = document.createElement('div');
         bar.id = 'consent-banner';
+        if (document.documentElement.classList.contains('light')) {
+          bar.classList.add('light');
+        }
         bar.setAttribute('role', 'region');
         bar.setAttribute('aria-label', t.label);
         bar.setAttribute('lang', code);

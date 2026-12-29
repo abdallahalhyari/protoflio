@@ -11,6 +11,7 @@ class Analytics {
   Analytics._();
 
   static bool _enabled = true;
+  static bool? _lastLightTheme;
   static const int _kMaxDebugLogs = 3;
   static int _debugLogCount = 0;
 
@@ -25,6 +26,18 @@ class Analytics {
   }
 
   static void setEnabled(bool enabled) => _enabled = enabled;
+
+  /// Mirrors the active Light/Dark theme to the external HTML shell and
+  /// analytics consent pill. No-op when unchanged or off the web.
+  static void syncTheme({required bool isLight}) {
+    if (_lastLightTheme == isLight) return;
+    _lastLightTheme = isLight;
+    try {
+      syncWebTheme(isLight);
+    } catch (e) {
+      _logIfDebug('Analytics.syncTheme failed: $e');
+    }
+  }
 
   /// Shows the consent banner again so visitors can change their choice
   /// (GDPR: withdrawing must be as easy as giving). No-op off the web.

@@ -7,3 +7,6 @@ void emitAnalyticsEvent(String name, Map<String, Object>? params) {}
 void reopenAnalyticsConsent() {}
 
 void Function() watchConsentInset(void Function(double) update) => () {};
+
+/// No HTML shell theme to sync off the web.
+void syncWebTheme(bool isLight) {}

@@ -8,6 +8,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:profile/app/bootstrap.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
+import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/features/contact/domain/repositories/contact_repository.dart';
 import 'package:profile/features/engineering/domain/repositories/architecture_repository.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
@@ -128,6 +129,7 @@ class PortfolioApp extends StatelessWidget {
           builder: (context) {
             final locale = context.select((LocaleBloc b) => b.state.locale);
             final themeMode = context.select((ThemeBloc b) => b.state.mode);
+            Analytics.syncTheme(isLight: themeMode == ThemeMode.light);
 
             return MaterialApp(
               debugShowCheckedModeBanner: false,

@@ -208,6 +208,7 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
       autofocus: true,
       onKeyEvent: (_, event) => _handleKeyEvent(event),
       child: Scaffold(
+        extendBody: true,
         backgroundColor: Colors.transparent,
         bottomNavigationBar: ValueListenableBuilder<double>(
           valueListenable: _consentInset,
