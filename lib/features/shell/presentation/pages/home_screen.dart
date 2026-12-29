@@ -309,10 +309,22 @@ class _HomeScreenState extends State<HomeScreen> {
     _settleTimer = Timer(AppMotion.sm, () {
       if (!mounted) return;
       final mobileLayout = !AppBreakpoints.isDesktop(context);
-      final hash = UrlSyncService.instance.indexToHash(
-        page,
-        mobileLayout: mobileLayout,
-      );
+      final currentHash = UrlSyncService.instance.getInitialHash();
+      final currentSection = HomeRouteParser.sectionFromHash(currentHash);
+      final hasSectionSubRoute = currentHash != null &&
+          HomeRouteParser.subSlugFromHash(currentHash) != null &&
+          (currentSection == 'engineering' ||
+              currentSection == 'stack' ||
+              currentSection == 'skills');
+      final preserveSubRoute = !CaseStudyRouter.hasOpen &&
+          hasSectionSubRoute &&
+          UrlSyncService.instance.hashToIndex(currentHash) == page;
+      final hash = preserveSubRoute
+          ? currentHash
+          : UrlSyncService.instance.indexToHash(
+              page,
+              mobileLayout: mobileLayout,
+            );
       if (!CaseStudyRouter.hasOpen) {
         if (pushHistory) {
           UrlSyncService.instance.pushHash(hash);

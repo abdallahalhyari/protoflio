@@ -6,9 +6,11 @@ import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/features/case_study/presentation/widgets/natring_telemetry_demo.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/pages/home_screen.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
 Widget _wrapHost({required Widget child, ThemeBloc? themeBloc}) {
@@ -74,6 +76,70 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(targetSection, 3);
+  });
+
+  testWidgets(
+      'CommandPaletteDialog deep-links into #engineering/* and #stack/* sub-routes',
+      (tester) async {
+    int? targetSection;
+    final pageIndex = ValueNotifier<int>(0);
+    addTearDown(pageIndex.dispose);
+    addTearDown(() {
+      engineeringTopicRequest.value = null;
+      skillsCategoryRequest.value = null;
+    });
+
+    final controller = HomeController(
+      pageIndex: pageIndex,
+      showScrollToTop: ValueNotifier<bool>(false),
+      pageCount: 6,
+      goTo: (int page, {bool syncUrl = true}) => targetSection = page,
+      next: () {},
+      prev: () {},
+      scrollToMobileSection: (int _, {bool syncUrl = true}) {},
+      downloadResume: () async {},
+    );
+
+    Future<Finder> openPalette() async {
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      return find.byKey(const Key('command_palette_search_field'));
+    }
+
+    await tester.pumpWidget(_wrapHost(
+      child: Builder(
+        builder: (context) => Scaffold(
+          body: Center(
+            child: ElevatedButton(
+              onPressed: () =>
+                  showCommandPaletteDialog(context, controller: controller),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ));
+
+    // Jump directly to Engineering NFC topic via deep-link hash query.
+    final engField = await openPalette();
+    await tester.enterText(engField, '#engineering/nfc-apdu');
+    await tester.pumpAndSettle();
+    expect(find.text('NFC smart cards'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(targetSection, 4);
+    expect(engineeringTopicRequest.value, 2);
+
+    // Jump directly to Skills Security category via deep-link hash query.
+    targetSection = null;
+    final stackField = await openPalette();
+    await tester.enterText(stackField, '#stack/security');
+    await tester.pumpAndSettle();
+    expect(find.text('Security & protocols'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(targetSection, 3);
+    expect(skillsCategoryRequest.value, 'Security & Protocols');
   });
 
   testWidgets('Ctrl+K opens CommandPaletteDialog on desktop HomeScreen',

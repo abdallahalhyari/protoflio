@@ -79,6 +79,8 @@ class _SkillsPageViewState extends State<_SkillsPageView>
     if (requested == null || !mounted) return;
     skillsCategoryRequest.value = null;
     context.read<SkillsFilterBloc>().add(SkillCategorySelected(requested));
+    UrlSyncService.instance
+        .updateHash(SkillsDeepLink.hashForCategory(requested));
   }
 
   @override

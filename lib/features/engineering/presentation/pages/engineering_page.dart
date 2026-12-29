@@ -100,6 +100,8 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     context
         .read<ArchitectureSimulatorBloc>()
         .add(SimulatorTopicSelected(clamped));
+    UrlSyncService.instance
+        .updateHash(EngineeringDeepLink.hashForIndex(clamped));
   }
 
   void _selectTopic(

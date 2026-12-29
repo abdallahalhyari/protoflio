@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/services/url_sync_service.dart';
+import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
+import 'package:profile/features/skills/presentation/skills_navigation.dart';
+import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
+import 'package:profile/features/skills/presentation/widgets/skill_stack_index.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/locale/locale_event.dart';
@@ -170,6 +177,58 @@ List<PaletteEntry> buildCommandPaletteEntries(
         );
       },
     ),
+    if (controller case final activeController?) ...[
+      for (var i = 0; i < kArchitectureTopics.length; i++)
+        PaletteEntry(
+          category: l10n.navEngineering,
+          title: architectureTopicLabel(
+            l10n,
+            kArchitectureTopics[i].title,
+          ),
+          subtitle:
+              '${kArchitectureTopics[i].usedAt} · #${EngineeringDeepLink.hashForIndex(i)}',
+          icon: kArchitectureTopics[i].diagramSteps.isEmpty
+              ? Icons.layers_rounded
+              : kArchitectureTopics[i].diagramSteps.first.icon,
+          keywords:
+              '${kArchitectureTopics[i].id} ${kArchitectureTopics[i].title} ${kArchitectureTopics[i].category} ${kArchitectureTopics[i].usedAt} #${EngineeringDeepLink.hashForIndex(i)}',
+          onRun: () {
+            final hash = EngineeringDeepLink.hashForIndex(i);
+            Analytics.event('command_palette_deep_link', params: {
+              'hash': hash,
+            });
+            if (activeController.pageIndex.value != 4) {
+              UrlSyncService.instance.pushHash(hash);
+            } else {
+              UrlSyncService.instance.updateHash(hash);
+            }
+            engineeringTopicRequest.value = i;
+            activeController.goTo(4);
+          },
+        ),
+      for (final category in kSkillStackOrder)
+        PaletteEntry(
+          category: l10n.navStack,
+          title: skillCategoryLabel(l10n, category),
+          subtitle: '#${SkillsDeepLink.hashForCategory(category)}',
+          icon: SkillStackIndex.iconForCategory(category),
+          keywords:
+              '$category ${skillCategoryLabel(l10n, category)} #${SkillsDeepLink.hashForCategory(category)}',
+          onRun: () {
+            final hash = SkillsDeepLink.hashForCategory(category);
+            Analytics.event('command_palette_deep_link', params: {
+              'hash': hash,
+            });
+            if (activeController.pageIndex.value != 3) {
+              UrlSyncService.instance.pushHash(hash);
+            } else {
+              UrlSyncService.instance.updateHash(hash);
+            }
+            skillsCategoryRequest.value = category;
+            activeController.goTo(3);
+          },
+        ),
+    ],
     PaletteEntry(
       category: l10n.commandPaletteCategoryActions,
       title: l10n.shortcutToggleTheme,
