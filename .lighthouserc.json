@@ -5,6 +5,7 @@
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",
+        "maxWaitForLoad": 60000,
         "onlyCategories": ["performance", "accessibility", "best-practices", "seo"]
       }
     },

@@ -8,56 +8,60 @@ Live: [alhyari.web.app](https://alhyari.web.app)
 
 ## Sections
 
-| # | Section | Content |
-|---|---------|---------|
-| 01 | Intro | Wordmark cover, role kicker, CTAs |
-| 02 | Selected Work | 4 enterprise case studies with architectural dossiers |
-| 03 | Engineering | 4 production architecture flowcharts (Clean, Offline-First, NFC APDU, JWT/Keystore) |
-| 04 | Experience | Career timeline + academic annex + certifications |
-| 05 | Skills & Stack | 13 disciplines with mastery levels + flip-card details |
-| 06 | Roles & Advisory | Six-hat perspective deck (draggable poker fan on desktop) |
-| 07 | Contact | Live-ticking Amman clock, engagement matrix, one-tap presets, verified channels |
+Desktop displays **6 horizontal/keyboard-navigated chapters** (combining About & Contact cleanly on one tabbed screen); compact mobile viewports expand into **7 continuous vertical sections**:
+
+| Desktop | Mobile | Section | Content |
+|---|---|---|---|
+| 01 | 01 | Intro | Editorial cover, live availability status, CTAs, credential card |
+| 02 | 02 | Work | 4 enterprise case studies + Mizan ERP Flutter Web demo + RaqibJo capstone |
+| 03 | 03 | Experience | Career timeline + academic annex + certifications |
+| 04 | 04 | Skills | 20 skills across 6 categories with evidence dossier & filter bar |
+| 05 | 05 | Engineering | 10 interactive 4-tier architecture topics + live pipeline trace simulator |
+| 06 | 06 / 07 | About & Contact | Profile summary + CV preview tabs; verified contact channels & vCard QR |
+
+Supports `Cmd+K` / `Ctrl+K` Command Palette (`Quick jump`), `?` Keyboard Shortcuts modal, and `#<section>` / `#work/<slug>` URL deep linking.
 
 ## Tech Stack
 
-- **Flutter 3.6+ / Dart 3** — single codebase for web, iOS, Android, desktop (macOS runner included for local dev/testing).
-- **flutter_bloc + equatable** — BLoC state management (`lib/core/bloc/{navigation,theme,locale}`, plus per-feature blocs under `lib/features/*/bloc/`).
-- **Material 3** theming — `AppTheme` derived from a seed color with per-brightness `ColorScheme`.
-- **Design tokens** (`lib/theme/tokens.dart`) — `AppSpacing`, `AppRadius`, `AppMotion`, `AppTypography`, `AppColors` (slate scale + editorial accents).
-- **Firebase Hosting** — deploy target only; the Flutter app itself has no `firebase_core`/Firebase SDK dependency. Analytics ships via `web/index.html`'s `gtag` snippet, called from Dart through `dart:js_interop` (`lib/service/analytics_service_web.dart`) — no Dart-side Firebase init needed.
-- **url_launcher** — email / phone / social channel deep links.
-- **shared_preferences** — persisted theme mode + locale.
-- **Bundled variable & editorial fonts** (`fonts/InstrumentSerif-Regular.ttf` editorial display serif, `fonts/ReadexPro.ttf` Latin/Arabic/Czech variable UI font, and `fonts/ShareTechMono-Regular.ttf` mono badges) — no `google_fonts` dependency.
-- **flutter_localizations + intl** — `en`, `ar`, `cs` locales (see `lib/l10n/`).
+- **Flutter 3.6+ / Dart 3** — single codebase targeting web (WASM), iOS, Android, and desktop (`macOS` runner included for local dev/testing).
+- **flutter_bloc + equatable** — BLoC state management (`lib/core/bloc/{theme,locale}`, plus per-feature BLoCs under `lib/features/*/presentation/bloc/`).
+- **Material 3** theming — `AppTheme.light()` / `AppTheme.dark()` paired with a custom `AppPalette` `ThemeExtension` and `SurfaceTone` context helpers.
+- **Design tokens** (`lib/core/theme/tokens.dart`) — `AppSpacing`, `AppRadius`, `AppMotion`, `AppTypography`, `AppColors`, `AppElevation`, `AppBreakpoints` (`lib/core/theme/tokens/`).
+- **Firebase Hosting** — deploy target only; the Flutter app itself has no `firebase_core`/Firebase SDK dependency. Consent-gated analytics ships via `web/index.html`'s `gtag` snippet, called from Dart through `dart:js_interop` (`lib/core/services/analytics_service_web.dart`) — no Dart-side Firebase init needed.
+- **url_launcher / shared_preferences / qr_flutter** — external channel links, persisted theme + locale preferences, and scannable vCard QR contact sheet.
+- **Bundled variable & editorial fonts** (`fonts/InstrumentSerif-Regular.ttf` editorial display serif, `fonts/ReadexPro.ttf` Latin/Arabic/Czech variable UI font, and `fonts/ShareTechMono-Regular.ttf` monospace badges) — no `google_fonts` dependency.
+- **flutter_localizations + intl** — `en`, `cs`, `ar` (RTL) locales (see `lib/l10n/`).
 
 ## Architecture
 
-Feature-first: each top-level section owns its `page/`, `widget/`, `bloc/`, `model/`, and `data/` — cross-cutting app shell and state live in `core/` and `features/shell/`.
+Feature-first Clean Architecture: each feature separates `presentation/`, `domain/`, and `data/` layers where applicable, while cross-cutting app startup, state, services, and tokens live in `app/`, `core/`, and `shared/`.
 
 ```
 lib/
-├── main.dart                       # MaterialApp bootstrap + global scroll behavior
+├── main.dart                       # PortfolioApp bootstrap, smooth scroll & focus ring
+├── app/
+│   ├── boot_screens.dart           # Branded startup handoff overlay matching HTML cover
+│   └── bootstrap.dart              # AppBootstrapper (prefs, URL params, local repos)
 ├── core/
-│   ├── services/                    # Cross-cutting platform services (analytics, audio, linking)
-│   ├── theme/                       # Design tokens + ThemeData (AppTheme, AppColors, AppSpacing, AppMotion...)
-│   └── bloc/                        # Global state (theme, locale)
-│       ├── theme/                   # ThemeBloc — light/dark mode, live section-accent seed color
-│       └── locale/                  # LocaleBloc — en / ar / cs
-├── shared/                          # Cross-feature utilities and UI components
-│   ├── util/                        # Helpers, math, pure Dart utils
-│   └── widget/                      # Cross-feature components (PrimaryButton, HolographicCardPhysics, AppToast...)
-├── l10n/                            # ARB files + generated AppLocalizations (en, ar, cs)
+│   ├── bloc/                       # Global state (theme, locale)
+│   ├── config/                     # Canonical public URLs and coordinates (ProfileLinks)
+│   ├── di/                         # Service / repository locator wiring
+│   ├── services/                   # Analytics, boot handoff, CV, sound, URL hash sync
+│   └── theme/                      # AppTheme, AppPalette, SurfaceTone & tokens/
+├── shared/
+│   ├── utils/                      # Bidi helpers, CareerFacts, bundled JSON, mailto/URL
+│   └── widgets/                    # Shared UI (PrimaryButton, SpecularSpotlight, EditorialChip, AppToast...)
+├── l10n/                           # ARB files + generated AppLocalizations (en, ar, cs)
 └── features/
-    ├── shell/                       # HomeScreen: desktop PageView + mobile continuous scroll,
-    │                                 #   HomeController (real nav state), keyboard nav, scroll interceptor
-    ├── intro/                       # Hero section (presentation/)
-    ├── projects/                    # Selected Work grid, domain filters, case-study modal (presentation/domain/data)
-    ├── case_study/                  # Dedicated full-page case studies (routed via CaseStudyRouter, not the modal)
-    ├── engineering/                 # Architecture flowcharts + simulator (presentation/domain/data)
-    ├── experience/                  # Career timeline (presentation/domain/data)
-    ├── skills/                      # Skill tiles + category filters (presentation/domain/data)
-    ├── hats/                        # Perspective card deck (presentation/domain/data)
-    └── contact/                     # Contact channels + inquiry composer (presentation/)
+    ├── intro/                      # Editorial cover, hero statement, credential card (presentation/)
+    ├── projects/                   # Work gallery, interactive diagrams, Mizan ERP & RaqibJo showcase
+    ├── case_study/                 # Full-page `#work/<slug>` deep-dive case studies (CaseStudyRouter)
+    ├── experience/                 # Career timeline, education & certifications
+    ├── skills/                     # Category filters, Bento skill grid & evidence dossier
+    ├── engineering/                # 10 architecture flowcharts + request/recovery simulator
+    ├── about/                      # About / profile summary, CV preview & credential sheet
+    ├── contact/                    # Verified contact channels & quick-copy actions
+    └── shell/                      # HomeScreen, HomeController, TopNav, Command Palette & keyboard nav
 ```
 
 Notable architectural detail: Global navigation state is managed by `HomeController`/`_HomeScreenState` instead of a BLoC. `HomeController` exposes `ValueListenable` properties (`pageIndex`, `showScrollToTop`) which are observed via `ValueListenableBuilder` to surgically rebuild UI elements like nav pills, dots, and the folio bar without prop-drilling or relying on heavier state management. Use `HomeController.of(context).goTo(...)` / `.scrollToMobileSection(...)` to drive navigation.
@@ -90,10 +94,10 @@ make hooks            # enable the pre-push checks (once per clone; see CONTRIBU
 
 ```bash
 flutter analyze     # 0 static analysis issues
-flutter test        # ~280 passing tests across 44 files in test/
+flutter test        # 87 *_test.dart suites in test/
 ```
 
-Test suites cover, per feature: widget rendering across light/dark theme (`theme_audit_test.dart`), responsive breakpoints (`responsive_audit_test.dart`), RTL layout (`rtl_smoke_test.dart`), keyboard navigation (`home_screen_keyboard_test.dart`), motion/reduced-motion behavior (`motion_audit_test.dart`), accessibility semantics (`accessibility_audit_test.dart`), scroll/repaint performance (`scroll_performance_test.dart`, `performance_audit_test.dart`), each BLoC (`test/bloc/*_test.dart`), and per-feature widget suites (`*_widgets_test.dart`). See `test/` for the full list.
+Test suites cover: widget rendering across light/dark theme (`theme_audit_test.dart`), design-token linting (`token_lint_test.dart`), WCAG contrast ratios (`color_contrast_audit_test.dart`), responsive breakpoints (`responsive_audit_test.dart`), zero-width/text-scale layouts (`zero_width_layout_test.dart`, `text_scale_layout_test.dart`), i18n & RTL layout (`i18n_rtl_audit_test.dart`, `rtl_smoke_test.dart`), keyboard navigation & Command Palette (`desktop_keyboard_nav_test.dart`, `home_screen_keyboard_test.dart`, `command_palette_dialog_test.dart`), motion/reduced-motion (`motion_audit_test.dart`, `reduced_motion_test.dart`), accessibility semantics (`accessibility_audit_test.dart`, `semantics_audit_test.dart`), SEO/boot copy (`seo_audit_test.dart`, `boot_copy_test.dart`), scroll/repaint budgets (`scroll_performance_test.dart`, `performance_audit_test.dart`), each BLoC (`test/bloc/*_test.dart`), and per-feature widget suites. See `test/` for the full list.
 
 ## Deploying
 

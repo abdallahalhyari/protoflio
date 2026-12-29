@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Historical architecture note:** The portfolio later standardized onto unified Quiet Luxury light/dark themes (`ThemeBloc`, `AppTheme.light()`, `AppTheme.dark()`, and `AppPalette`) animated directly by `MaterialApp` (`themeAnimationDuration: AppMotion.heroEntry`), replacing per-section `ThemeController.seedColor` hues. The scoping principle below (`Builder` / `context.select` avoiding unnecessary work above `HomeScreen`) remains valid.
+
 # Handoff: `_AccentTheme` Section Accent System
 
 Portfolio has a per-section accent color that shifts smoothly as the user navigates between sections. This spec captures the non-obvious perf pattern behind it so future changes don't reintroduce the "whole app refreshes" bug.

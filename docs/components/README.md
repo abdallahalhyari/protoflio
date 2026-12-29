@@ -10,6 +10,7 @@ Living documentation for high-frequency portfolio widgets and the design system.
 | [PrimaryButton](primary_button.md) | Hero CTA with tactile press + magnetic pull + haptics | Action |
 | [EditorialChip](editorial_chip.md) | Pill-shaped meta / stack / status label | Data |
 | [PageBackground](page_background.md) | Ambient architectural stage — zenith glow + fading micro-dot grid | Layout |
+| [SpecularSpotlight](specular_spotlight.md) | Pointer-tracked card sheen + top rim catch-light (replaces removed `HolographicCardPhysics`) | Motion / Surface |
 | [PulsingDot](pulsing_dot.md) | 14×14 live availability status pip (reduced-motion aware) | Feedback |
 
 ## Tokens

@@ -5,7 +5,7 @@ Hero CTA: gradient fill, hover parallax, press haptics, optional loading spinner
 ## Import
 
 ```dart
-import 'package:profile/module/home/widget/primary_button.dart';
+import 'package:profile/shared/widgets/primary_button.dart';
 ```
 
 ## Variants
@@ -19,7 +19,7 @@ import 'package:profile/module/home/widget/primary_button.dart';
 
 | Size | fontSize | Horizontal padding | Vertical padding | Icon size |
 |---|---|---|---|---|
-| `sm` | 13 | 18 | 6 | 14 |
+| `sm` | 14 | 18 | 6 | 14 |
 | `md` (default) | 16 | 28 | 8 | 16 |
 | `lg` | 18 | 36 | 12 | 20 |
 
@@ -47,7 +47,7 @@ import 'package:profile/module/home/widget/primary_button.dart';
 ## Tokens Used
 
 - **Motion**: `AppMotion.xs` (hover scale)
-- **Radius**: `AppRadius.sm`
+- **Radius**: `AppRadius.control` (or `pill` when `isPill: true`)
 - **Colors**: `Theme.of(context).colorScheme.{primary,error}` (via `_baseColor`)
 
 ## Accessibility

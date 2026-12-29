@@ -1,6 +1,6 @@
 # Handoff: Case-Study Page Pattern
 
-Full-screen scrollable deep-dive on a single portfolio project. First shipped for NatHealth (`#35`); reused for ESKADENIA, Solutions Now, FAIS.
+Full-screen scrollable deep-dive on a single portfolio project. First shipped for NatHealth; reused for ESKADENIA, Solutions Now, FAIS, and RaqibJo.
 
 ## Overview
 
@@ -69,8 +69,7 @@ Prose lines wrap freely — no explicit max-character; body font stays constant 
 
 - **Long project name in masthead**: Flutter Text wraps automatically; no truncation. Verified on the FAIS 5-word title.
 - **Missing hero image**: masthead has no image slot in current pattern; if added, fall back to `PageBackground` orbs.
-- **Deep-linking**: not implemented — `#work/nathealth` hash is not deep-linked yet. Back button relies on `Navigator.maybePop`. Follow-up.
-- **Reload while on case study**: currently returns user to `/#work` (Projects section). Fix pending URL routing.
+- **Deep-linking**: Implemented via `CaseStudyRouter` (`#work/<slug>` for `nathealth`, `eskadenia`, `solutions`, `fais`, `raqibjo`) and `HomeRouteParser`; page reloads preserve the active case study route.
 - **Reduced motion**: page-push fade still fires (chose visual continuity over pure snap); step-card animations don't exist. Verified with `MediaQuery.disableAnimationsOf`.
 
 ## Animation / Motion
@@ -91,23 +90,6 @@ Prose lines wrap freely — no explicit max-character; body font stays constant 
 
 ## Adding a new case study
 
-1. Create `lib/module/case_study/case_study_<name>.dart` — mirror `case_study_solutions.dart` (simplest of the four).
-2. Import shared widgets from `case_study/case_study_widgets.dart`.
-3. Build sections: masthead → `SectionKicker`s → `TechnicalChapter`s → `OutcomeGrid` → CTA.
-4. Wire in `lib/module/home/page/project_modal.dart` `showProjectCaseStudy`:
-   ```dart
-   if (project.company == 'YourCompany') {
-     await Navigator.of(context, rootNavigator: true).push(
-       PageRouteBuilder(
-         transitionDuration: AppMotion.md,
-         pageBuilder: (_, __, ___) => const YourCaseStudy(),
-         transitionsBuilder: (_, a, __, c) => FadeTransition(
-           opacity: CurvedAnimation(parent: a, curve: AppMotion.emphasizedDecel),
-           child: c,
-         ),
-       ),
-     );
-     return;
-   }
-   ```
-5. Fire `Analytics.event('case_study_back')` / `case_study_cta` in matching handlers.
+1. Create `lib/features/case_study/presentation/pages/case_study_<name>.dart` mirroring an existing study (e.g. `case_study_solutions.dart`).
+2. Import shared widgets from `package:profile/features/case_study/presentation/widgets/case_study_widgets.dart` and wrap the root in `CaseStudyScaffold`.
+3. Register the route slug and widget builder in `CaseStudyRouter` (`lib/features/case_study/presentation/pages/case_study_router.dart`), plus its title mapping in `UrlSyncService` (`lib/core/services/url_sync_service.dart`).

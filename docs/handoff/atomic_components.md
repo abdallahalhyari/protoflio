@@ -12,11 +12,11 @@ Hero CTA — gradient fill, hover parallax, press haptics, optional inline spinn
 
 | Size | fontSize | Horizontal padding | Vertical padding | Icon size |
 |---|---|---|---|---|
-| `sm` | `AppTypography.small` (13) | 18 | `xs+2` (6) | 14 |
-| `md` (default) | `AppTypography.subtitle` (16) | 28 | `AppSpacing.sm` (8) | `AppSpacing.md` (16) |
-| `lg` | `AppTypography.subtitle+2` (18) | 36 | `AppSpacing.smd` (12) | 20 |
+| `sm` | `AppTypography.body` (14) | 18 | `xs+2` (6) | 14 |
+| `md` (default) | `AppTypography.lead` (16) | 28 | `AppSpacing.sm` (8) | `AppSpacing.md` (16) |
+| `lg` | `AppTypography.lead+2` (18) | 36 | `AppSpacing.smd` (12) | 20 |
 
-Corner radius: `AppRadius.sm` (8). Icon gap: `AppSpacing.sm` (8).
+Corner radius: `AppRadius.control` (10), or pill when `isPill: true`. Icon gap: `AppSpacing.sm` (8).
 
 ### Props
 
@@ -73,11 +73,11 @@ Auto-adapts light/dark:
 | Tone | Dark | Light |
 |---|---|---|
 | `primary` | `scheme.primary` | `scheme.primary` |
-| `amber` | `accentAmber` | `accentAmberDeep` |
-| `green` | `accentGreen` | `accentGreenDeep` |
-| `sky` | `accentSky` | `accentSkyDeep` |
-| `indigo` | `accentIndigo` | `accentIndigoDeepText` |
-| `neutral` | `onSurface × 0.7` | `slate700` |
+| `amber` | `AppColors.goldSoft` | `AppColors.goldDeep` |
+| `green` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `sky` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `indigo` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `neutral` | `onSurface × 0.7` | `AppColors.ink700` |
 
 ### Variants
 
@@ -85,7 +85,7 @@ Auto-adapts light/dark:
 |---|---|---|---|
 | `filled` (default) | tone × 0.18 (dark) / 0.14 (light) | tone × 0.5 / 0.4 | tone |
 | `outline` | transparent | tone × 0.6 / 0.5 | tone |
-| `glass` | `Colors.white × 0.05 (dark) / 0.85 (light)` | white × 0.12 / `slate200` | white / `slate900` |
+| `glass` | `context.cardGlass` | `context.divider` | `context.onSurface` |
 
 ### States
 
@@ -154,8 +154,8 @@ Fixed 14×14 outer, 6×6 inner static dot, halo scales `8 + 6·t` (px) where `t 
 
 | Component | Tokens |
 |---|---|
-| `PrimaryButton` | `AppTypography.small/subtitle`, `AppSpacing.xs/sm/smd/md`, `AppRadius.sm`, `AppMotion.xs`, `scheme.primary/error` |
-| `EditorialChip` | `AppTypography.editorial/editorialSm`, `AppRadius.pill`, `AppColors.accent*` (via `ChipTone`), `slate*` |
+| `PrimaryButton` | `AppTypography.body/lead`, `AppSpacing.xs/sm/smd/md`, `AppRadius.control`, `AppMotion.xs`, `scheme.primary/error` |
+| `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/teal*/ink700` |
 | `PulsingDot` | `AppMotion.pulse` |
 
 ### Reduce-motion posture

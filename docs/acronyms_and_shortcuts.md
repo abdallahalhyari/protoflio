@@ -15,7 +15,7 @@ This reference document compiles all the abbreviations, acronyms, technical init
 | **M.Sc.** | **Master of Science** | Graduate master's degree in Open Informatics at Mendel University in Brno, Czech Republic (from 2027). |
 | **CTA** | **Call To Action** | Interactive buttons or prompts encouraging user engagement (e.g., `VIEW MY WORK`, `DOWNLOAD RESUME`, `CONTACT ME`). |
 | **TPA** | **Third Party Administrator** | An organization that processes insurance claims and provider networks (referenced in NatHealth's enterprise healthcare role). |
-| **SLA** | **Service Level Agreement** | Contractual performance or availability guarantee (referenced as `100% Offline SLA` in the NatHealth Mobile Suite). |
+| **SLA** | **Service Level Agreement** | Contractual uptime, latency, or availability target for enterprise and clinical workflows. |
 | **HIPAA** | **Health Insurance Portability and Accountability Act** | United States national standard for safeguarding sensitive patient medical data and records. |
 | **MENA** | **Middle East & North Africa** | Geographic business region where enterprise solutions for ESKADENIA and FAIS were deployed. |
 | **CZ** | **Czech Republic** | Country code; referenced in work eligibility and academic transition (`CZ WORK ELIGIBLE · STUDENT`). |
@@ -63,7 +63,7 @@ This reference document compiles all the abbreviations, acronyms, technical init
 | **ACID** | **Atomicity, Consistency, Isolation, Durability** | Set of standard database properties that guarantee transactions are processed reliably in local SQLite stores. |
 | **SQL** | **Structured Query Language** | Standard domain-specific language for managing relational database schemas and records. |
 | **MySQL** | **My Structured Query Language** | Open-source relational database management system referenced under technical backend competencies. |
-| **SQLite** | **Structured Query Language Lite** | Embedded, serverless local database engine used for atomic offline data persistence and claims queues. |
+| **SQLite** | **Structured Query Language Lite** | Embedded, serverless local database engine used for transactional local persistence and queued workflows. |
 | **DS** | **Data Structures** | Methods of organizing and storing data in memory (Trees, Graphs, Queues, Hash Tables). |
 | **LRU** | **Least Recently Used** | Cache eviction policy that discards the least recently accessed items first to preserve memory constraints. |
 | **CI / CD** | **Continuous Integration / Continuous Deployment** | Automated engineering pipeline for code linting, automated testing, artifact bundling, and release delivery. |
@@ -116,39 +116,38 @@ This reference document compiles all the abbreviations, acronyms, technical init
 | **JSON** | **JavaScript Object Notation** | Lightweight human-readable data interchange format used for network payloads and local asset data. |
 | **JSON-LD** | **JavaScript Object Notation for Linked Data** | Structured data format embedded in `web/index.html` for search engines (SEO) and schema graph discovery. |
 | **OG** | **Open Graph** | Protocol used by social platforms (LinkedIn, Slack, WhatsApp) to generate rich social media preview cards. |
-| **KB / MB** | **Kilobyte / Megabyte** | Units of digital data storage (e.g., `PDF · 244 KB`, `InstrumentSerif-Regular.ttf ≤ 80 KB`). |
+| **KB / MB** | **Kilobyte / Megabyte** | Units of digital data storage (e.g., `PDF · 208 KB`, `InstrumentSerif-Regular.ttf ≤ 80 KB`). |
 
 ---
 
 ## 6. Website Keyboard Shortcuts (Interactive Hotkeys)
 
-In addition to linguistic acronyms, the website features a complete suite of global keyboard shortcuts accessible on desktop viewports:
+In addition to linguistic acronyms, the website features global keyboard shortcuts accessible on desktop viewports:
 
 | Shortcut Key | Action | Context / Scope |
 |---|---|---|
-| **`1`** | Jump to **Home / Cover** (`01 / Intro`) | Global Navigation |
-| **`2`** | Jump to **Experience** (`02 / Experience`) | Global Navigation |
-| **`3`** | Jump to **Selected Work** (`03 / Selected Work`) | Global Navigation |
-| **`4`** | Jump to **Skills & Stack** (`04 / Skills`) | Global Navigation |
-| **`5`** | Jump to **Engineering** (`05 / Engineering`) | Global Navigation |
-| **`6`** | Jump to **Perspectives (Hats)** (`06 / Hats`) | Global Navigation |
-| **`7`** | Jump to **Contact** (`07 / Contact`) | Global Navigation |
-| **`W`** | Jump to **Selected Work** (`03 / Selected Work`) | Mnemonic Section Hotkey |
-| **`E`** | Jump to **Engineering** (`05 / Engineering`) | Mnemonic Section Hotkey |
-| **`X`** | Jump to **Experience** (`02 / Experience`) | Mnemonic Section Hotkey |
-| **`S`** | Jump to **Skills & Stack** (`04 / Skills`) *(when not typing in search)* | Mnemonic Section Hotkey |
-| **`H`** | Jump to **Perspectives (Hats)** (`06 / Hats`) | Mnemonic Section Hotkey |
-| **`C`** | Jump to **Contact** (`07 / Contact`) | Mnemonic Section Hotkey |
+| **`Cmd+K` / `Ctrl+K`** | Open **Quick Jump** Command Palette | Global Navigation & Case Studies |
+| **`1`** | Jump to **Intro / Cover** (`01`) | Global Navigation |
+| **`2`** | Jump to **Work** (`02`) | Global Navigation |
+| **`3`** | Jump to **Experience** (`03`) | Global Navigation |
+| **`4`** | Jump to **Skills** (`04`) | Global Navigation |
+| **`5`** | Jump to **Engineering** (`05`) | Global Navigation |
+| **`6`** | Jump to **About & Contact** (`06` Desktop) / **About** (`06` Compact) | Global Navigation |
+| **`7`** | Jump to **Contact** (`07` Compact) | Compact / Mobile Navigation |
+| **`W`** | Jump to **Work** (`02`) | Mnemonic Section Hotkey |
+| **`X`** | Jump to **Experience** (`03`) | Mnemonic Section Hotkey |
+| **`S`** | Jump to **Skills** (`04`) *(when not typing in a text field)* | Mnemonic Section Hotkey |
+| **`E`** | Jump to **Engineering** (`05`) | Mnemonic Section Hotkey |
+| **`A`** | Jump to **About & Contact** (`06` Desktop) / **About** | Mnemonic Section Hotkey |
+| **`C`** | Jump to **Contact** (`07` Compact, or `06` About & Contact on Desktop) | Mnemonic Section Hotkey |
 | **`T`** | **Toggle Theme** (Light / Dark mode) | Global System Command |
-| **`M`** | **Mute / Unmute** Audio sound effects | Global System Command |
-| **`?`** | Open **Keyboard Shortcuts Modal** | Global Help |
-| **`↓` / `PageDown` / `Space`** | Advance to Next Section | Sequential Scroll Navigation |
-| **`↑` / `PageUp`** | Return to Previous Section | Sequential Scroll Navigation |
+| **`M`** | **Mute / Unmute** audio sound effects | Global System Command |
+| **`R`** | Open / Download **CV (PDF)** | Global System Command |
+| **`?` / `/`** | Open **Keyboard Shortcuts Modal** | Global Help |
+| **`↓`** | Advance to Next Section | Sequential Page Navigation |
+| **`↑`** | Return to Previous Section | Sequential Page Navigation |
+| **`PageDown` / `Space`** | Scroll active page content, or advance at bottom edge | Sequential Scroll & Page Navigation |
+| **`PageUp`** | Scroll active page content, or return at top edge | Sequential Scroll & Page Navigation |
 | **`Home`** | Jump to First Page (`01 / Intro`) | Quick Navigation |
-| **`End`** | Jump to Last Page (`07 / Contact`) | Quick Navigation |
-| **`S`** | **Spread / Shuffle** hat cards | Perspectives Deck Console |
-| **`R`** | **Reset / Align** hat cards | Perspectives Deck Console |
-| **`←` / `A`** | Previous Perspective Card | Perspectives Deck Console |
-| **`→` / `D`** | Next Perspective Card | Perspectives Deck Console |
-| **`Tab` + `Enter`** | **Flip Card** (Front / Back mastery) | Bento Skill Tiles & Hat Deck |
-| **`Esc`** | Close Open Modal / Dialog | Case Study & Inquiry Composer Modals |
+| **`End`** | Jump to Last Page | Quick Navigation |
+| **`Esc`** | Close Open Modal, Dialog, or Case Study | Modals & Case Study Routes |

@@ -15,11 +15,11 @@ import 'package:profile/shared/widgets/editorial_chip.dart';
 | Tone | Dark mode | Light mode |
 |---|---|---|
 | `primary` | `scheme.primary` | `scheme.primary` |
-| `amber` | `accentAmber` | `accentAmberDeep` |
-| `green` | `accentGreen` | `accentGreenDeep` |
-| `sky` | `accentSky` | `accentSkyDeep` |
-| `indigo` | `accentIndigo` | `accentIndigoDeepText` |
-| `neutral` | `onSurface × 0.7` | `slate700` |
+| `amber` | `AppColors.goldSoft` | `AppColors.goldDeep` |
+| `green` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `sky` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `indigo` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `neutral` | `onSurface × 0.7` | `AppColors.ink700` |
 
 ## Variants
 
@@ -55,7 +55,7 @@ No hover/disabled states — chip is decorative unless `onTap` is set.
 
 - **Typography**: `AppTypography.editorial` / `editorialSm`
 - **Radius**: `AppRadius.pill`
-- **Colors**: theme scheme + `AppColors.accent*` + `AppColors.slate*`
+- **Colors**: `Theme.of(context).colorScheme.primary`, `AppColors.gold*`, `AppColors.teal*`, `AppColors.ink700`
 
 ## Accessibility
 
