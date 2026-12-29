@@ -18,6 +18,7 @@ class DetailDisclosure extends StatefulWidget {
     this.leading,
     this.trailingBadge,
     this.expanded,
+    this.initiallyExpanded = false,
     this.onExpandedChanged,
     this.onPressChanged,
     this.scaleOnPress = true,
@@ -39,6 +40,15 @@ class DetailDisclosure extends StatefulWidget {
 
   /// Optional controlled expansion state; when non-null, syncs the row open/closed.
   final bool? expanded;
+
+  /// Initial uncontrolled open state (checked once at mount).
+  final bool initiallyExpanded;
+
+  /// True on wide desktop viewports (`>= 1440px`) at standard text scale where
+  /// progressive disclosures can stay open without crowding the viewport.
+  static bool autoExpandWide(BuildContext context) =>
+      AppBreakpoints.isWideDesktop(context) &&
+      MediaQuery.textScalerOf(context).scale(AppTypography.body) <= 20;
 
   /// Notifies the parent when the disclosure opens or closes.
   final ValueChanged<bool>? onExpandedChanged;
@@ -79,7 +89,7 @@ class _DetailDisclosureState extends State<DetailDisclosure>
   @override
   void initState() {
     super.initState();
-    if (widget.expanded == true) {
+    if (widget.expanded ?? widget.initiallyExpanded) {
       _open = true;
       _reveal.value = 1;
     }

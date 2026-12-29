@@ -134,6 +134,8 @@ class SkillsEvidenceDossier extends StatelessWidget {
                     Divider(height: 1, color: context.divider),
                     DetailDisclosure(
                       label: l10n.skillsTools,
+                      initiallyExpanded:
+                          DetailDisclosure.autoExpandWide(context),
                       leading: Icon(Icons.code_rounded,
                           size: 18, color: context.sequenceLine),
                       children: [

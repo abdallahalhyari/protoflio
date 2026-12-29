@@ -326,6 +326,29 @@ void main() {
       expect(find.byType(LayerStack), findsNothing);
     });
 
+    testWidgets(
+        'EngineeringPage auto-expands Interactive diagram on wide 1440px desktop and allows collapsing',
+        (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1440, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: EngineeringPage()),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LayerStack), findsOneWidget);
+
+      await tester.tap(find.text('Interactive diagram'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LayerStack), findsNothing);
+    });
+
     test('engineering topics cover every portfolio company and RaqibJo', () {
       final combinedUsedAt =
           kArchitectureTopics.map((t) => t.usedAt).join(' | ');
