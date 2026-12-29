@@ -79,6 +79,16 @@ void main() {
                 : locale == 'ar'
                     ? lessThan(0)
                     : greaterThan(0));
+        final mail = find.byIcon(Icons.mail_outline_rounded);
+        final contact =
+            find.text(lookupAppLocalizations(Locale(locale)).introEmailMe);
+        final iconPosition = tester.getCenter(mail);
+        final contactPosition = tester.getCenter(contact);
+        await mouse.moveTo(contactPosition);
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(contact), contactPosition);
+        expect(tester.getCenter(mail).dy,
+            reduced ? equals(iconPosition.dy) : lessThan(iconPosition.dy));
       });
     }
   }

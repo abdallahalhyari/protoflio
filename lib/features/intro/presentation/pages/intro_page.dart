@@ -71,6 +71,10 @@ class _IntroPageState extends State<IntroPage>
     final size = MediaQuery.sizeOf(context);
     final isWide = AppBreakpoints.isDesktop(context);
 
+    // Balance the space above and below the statement on tall phones.
+    final inset = !isWide && widget.isContinuousMobile
+        ? ((size.height - 720) * 0.24).clamp(0.0, 56.0)
+        : 0.0;
     final profile = ProfilePanel(isWide: isWide, reveal: _coverReveal);
     final statement = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,8 +96,9 @@ class _IntroPageState extends State<IntroPage>
         ),
         HeroStep(
           animation: _coverReveal,
-          begin: 0.55,
-          end: 0.95,
+          begin: 0.34,
+          end: 1,
+          rise: 0.10,
           child: IntroCtaRow(
             alignStart: true,
             onViewWork: widget.onViewWork ?? widget.onScrollDown,
@@ -125,8 +130,10 @@ class _IntroPageState extends State<IntroPage>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                SizedBox(height: inset),
                 statement,
-                const SizedBox(height: AppSpacing.lg),
+                SizedBox(
+                    height: size.height < 800 ? AppSpacing.lg : AppSpacing.xl),
                 ProfileFacts(reveal: _reveal),
               ],
             ),

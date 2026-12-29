@@ -216,8 +216,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get introSeniorEngineer => 'مهندس تطبيقات جوال أول';
 
   @override
-  String get introSummary =>
-      'أطوّر تطبيقات آمنة لبطاقات NFC الذكية وأجهزة BLE القابلة للارتداء.';
+  String get introSummary => 'أطوّر تطبيقات جوّال آمنة وسهلة الاستخدام.';
 
   @override
   String get introAvailability => 'في عمّان. متاح الآن للعمل عن بُعد وبعقود.';
@@ -336,30 +335,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'منظومة صحية حيوية: قياس حيوي عبر الخاتم الذكي BLE (تطبيق Ring)، ومطالبات البطاقات الذكية NFC (E-Health Gate)، والامتثال التنظيمي.';
+      'مطالبات التأمين الصحي وقراءات الخاتم الذكي وأدوات الامتثال.';
 
   @override
   String get projectTaglineEskadenia =>
-      'تطبيقات مؤسسية عالية الأداء لأنظمة معلومات المستشفيات ومنصات التعليم.';
+      'الوصول إلى سجلات المرضى وقوائم الطلاب عبر الهاتف.';
 
   @override
   String get projectTaglineSolutions =>
-      'منصة لمكافآت الولاء وتجربة لمقاطع الفيديو والقصص المؤقتة، مصممتان للتوسع.';
+      'تطبيقان لاستبدال نقاط الولاء ومشاركة قصص الفيديو القصيرة.';
 
   @override
   String get projectTaglineFais =>
-      'تجارب دفع تجارية عالية السعة وتطبيقات بث وسائط متواصل.';
+      'الدفع عبر الهاتف وتشغيل التمارين عند ضعف الاتصال.';
 
   @override
   String get projectOutcomeNatHealth =>
-      'استبدال المطالبات الورقية بالتحقق الفوري واللاتلامسي عبر البطاقات الذكية.';
+      'استبدلت العيادات النماذج الورقية بقراءة بطاقة التأمين دون تلامس.';
 
   @override
   String get projectOutcomeEskadenia =>
-      'الحفاظ على 60 إطارًا في الثانية ضمن سير عمل المستشفيات والجامعات كثيف البيانات.';
+      'أصبح تصفّح سجلات المرضى أكثر سلاسة وقلّت الأعطال خلال المناوبات الطويلة.';
 
   @override
-  String get projectOutcomeFais => 'أكمل عدد أكبر من المتسوقين الشراء.';
+  String get projectOutcomeFais =>
+      'أتمّ عدد أكبر من المتسوّقين الشراء وقلّت طلبات الدعم للطلبات المتعثّرة.';
 
   @override
   String get contactTemplates => 'مسودات البريد';
@@ -384,7 +384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'أطلقت تطبيقي الولاء والفيديو في الموعد المحدد.';
+      'أطلقنا التطبيقين في موعدهما ليتمكّن العملاء من استبدال النقاط وصنّاع المحتوى من مشاركة الفيديو.';
 
   @override
   String get workSwipe => 'اسحب للأعلى لمزيد من المشاريع';
@@ -531,6 +531,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String studyChapter(String chapter) {
     return 'الفصل $chapter';
   }
+
+  @override
+  String get studyCompanySources => 'عن الشركة والمصادر';
+
+  @override
+  String get studyNatBackground =>
+      'تدير نات هيلث خدمات التأمين الصحي. تتيح بوابة E-Health Gate لمقدّمي الرعاية قراءة بطاقة المؤمّن وطلب الفحوصات والحصول على الموافقات دون نماذج ورقية.';
+
+  @override
+  String get studyEskBackground =>
+      'يربط نظام ESKA Carenet أقسام المستشفى عبر سجلات المرضى المشتركة، ويدعم ESKA Universities شؤون الطلاب من التسجيل حتى التخرّج.';
+
+  @override
+  String get studySolBackground =>
+      'تطوّر Solutions Now تطبيقات Flutter لنظامَي iOS وAndroid. ومن أمثلة برامج الولاء في دليل الشركة تطبيق Yalla الذي يتيح لعملاء المتاجر جمع النقاط واستبدالها بمكافآت.';
+
+  @override
+  String get studyFaisBackground =>
+      'تستخدم شركة Future Advanced Internet Solutions اسم FuAIS. يطوّر فريقها في عمّان مواقع وتطبيقات جوّال للشركات. يصف ملفّ الشركة خدماتها، وأعرض هنا تجربتي الشخصية في المشروعين.';
+
+  @override
+  String get studyMobileServices => 'تطوير تطبيقات الجوّال';
+
+  @override
+  String get studyCardWorkflow => 'كيف تعمل بوابة E-Health Gate';
+
+  @override
+  String get studyLoyaltyExample => 'برنامج الولاء Yalla';
 
   @override
   String get studyOfficialWebsite => 'الموقع الرسمي';
@@ -808,7 +836,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyRingIntro =>
-      'يربط تطبيق NatRing الخاتم الذكي بالهاتف لمتابعة قراءات القلب لحظيًا ومراجعة بيانات النوم.';
+      'ربطت الخاتم بالهاتف عبر البلوتوث ليتابع المستخدمون نشاط القلب والنوم.';
 
   @override
   String get studyRingResult =>
@@ -828,7 +856,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'ثلاثة تطبيقات لأكبر جهة لإدارة التأمين الصحي في الأردن للمطالبات عبر NFC وقراءات الخاتم الذكي والامتثال.';
+      'قدت تصميم البنية البرمجية لثلاثة تطبيقات جوّال لدى نات هيلث للمطالبات وقراءات الخاتم الذكي والامتثال.';
 
   @override
   String get studyNatChallenge =>
@@ -836,7 +864,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatBuilt =>
-      'طوّرت التحقّق من البطاقات عبر NFC في E-Health Gate والبث المباشر لتخطيط القلب في NatRing.';
+      'ربطت قارئ بطاقات NFC نفسه بالوصفات وطلبات التحاليل ومطالبات الصيدليات.';
 
   @override
   String get studyNatResult =>
@@ -860,7 +888,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyEskIntro =>
-      'أعدت بناء تطبيقات المستشفيات والجامعات تدريجيًا، مع استمرار عمل المنصات الإنتاجية طوال فترة التحديث.';
+      'أعدت بناء شاشات Flutter التي تستخدمها الفرق الطبية لمراجعة التحاليل وموظفو الجامعات لإدارة قوائم الطلاب.';
 
   @override
   String get studyEskChallenge =>
@@ -888,7 +916,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studySolIntro =>
-      'طوّرت تطبيقَين لنظامَي iOS وAndroid، أحدهما لاستبدال المكافآت والآخر لمشاركة قصص الفيديو القصيرة.';
+      'طوّرت تطبيقين لنظامَي iOS وAndroid، أحدهما لاستبدال النقاط في المتاجر والآخر لتسجيل مقاطع فيديو قصيرة ومشاركتها.';
 
   @override
   String get studySolChallenge =>
@@ -896,7 +924,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studySolBuilt =>
-      'طوّرت نظامًا لمعالجة الفيديو بتسريع عتادي ومكتبة مكوّنات مشتركة في Flutter.';
+      'طوّرت مسح القسائم ورفع الصور في الخلفية ومكوّنات Flutter مشتركة.';
 
   @override
   String get studySolResult =>
@@ -920,11 +948,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyFaisIntro =>
-      'طوّرت خطوات الدفع في تطبيق للتسوّق وبثّ الوسائط في تطبيق للياقة البدنية.';
+      'في FuAIS، طوّرت ميزات تحافظ على استمرارية الدفع ومتابعة التمارين عند ضعف الاتصال.';
 
   @override
   String get studyFaisChallenge =>
-      'أدى ضعف الاتصال إلى تكرار الخصم، وتسببت أوضاع توفير البطارية في انقطاع التشغيل.';
+      'قد يؤدي فقدان تأكيد الدفع إلى تكرار الخصم، وقد يوقف توفير الطاقة تشغيل التمرين.';
 
   @override
   String get studyFaisBuilt =>
@@ -992,17 +1020,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get uiReadCaseStudy => 'قراءة دراسة الحالة';
 
   @override
-  String get projectNameNatHealth =>
-      'المطالبات عبر NFC والأجهزة القابلة للارتداء';
+  String get projectNameNatHealth => 'مطالبات E-Health Gate';
 
   @override
   String get projectNameEskadenia => 'تطبيقات المستشفيات والجامعات';
 
   @override
-  String get projectNameSolutions => 'الولاء والقصص المصوّرة';
+  String get projectNameSolutions => 'مكافآت الولاء وقصص الفيديو';
 
   @override
-  String get projectNameFais => 'الدفع والبث';
+  String get projectNameFais => 'الدفع وبثّ التمارين';
 
   @override
   String get uiPortfolioSections => 'أقسام الملف';
@@ -1067,51 +1094,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'أبطأت النماذج الورقية والتحقق اليدوي معالجة المطالبات وزادت مخاطر الاحتيال.';
+      'انتظر المرضى بينما أعاد الموظفون إدخال بيانات التأمين.';
 
   @override
   String get projectSystemNatHealth =>
-      'Kotlin لتقنية NFC وJWT في E-Health Gate، ومنصة NatRing عبر BLE وTelemetryBloc مع SQLCipher المجمّع وWorkManager.';
+      'يتصل Flutter بكود Kotlin وSwift عبر واجهة موحّدة لقراءة البطاقات.';
 
   @override
   String get projectRoleNatHealth =>
-      'قدت بنية التطبيقات عبر E-Health Gate (NFC وJWT) ومنصة NatRing (BLE وBLoC).';
+      'قدت دمج تقنية NFC في الوصفات الطبية والتحاليل والمطالبات.';
 
   @override
   String get projectProblemEskadenia =>
-      'تطبيقات المستشفيات والجامعات القديمة كانت تُسقط الإطارات وتخلط الحالة وتستهلك ذاكرة كبيرة.';
+      'أبطأت السجلات الطبية وقوائم الطلاب الطويلة الأجهزة اللوحية القديمة.';
 
   @override
   String get projectSystemEskadenia =>
-      'حزم ميزات MVVM منفصلة، وطبقات REST مُنمَّطة، ومستودعات مخزّنة مؤقتاً.';
+      'تُحمّل القوائم الصفوف الظاهرة أولًا وتعيد استخدام السجلات المخزّنة مؤقتًا.';
 
   @override
   String get projectRoleEskadenia =>
-      'قدت إعادة الهيكلة المعمارية والتحليل واستخراج الحزم.';
+      'حلّلت أداء الشاشات البطيئة وأعدت بناء كل ميزة على حدة.';
 
   @override
   String get projectProblemSolutions =>
-      'تطبيقان استهلاكيان كبيران، محرك ولاء وقصص فورية، كان عليهما الإطلاق في مواعيد ضيقة.';
+      'احتاج موظفو الصندوق إلى مسح سريع للرموز. وكان رفع الصور الكبيرة يجمّد الكاميرا أحيانًا.';
 
   @override
   String get projectSystemSolutions =>
-      'مكتبة مكوّنات Flutter مشتركة، ومسارات كاميرا وفيديو بتسريع عتادي، ونماذج REST ديناميكية.';
+      'يتشارك التطبيقان مكوّنات Flutter، ويُستأنف رفع الصور بعد عودة الاتصال.';
 
   @override
   String get projectRoleSolutions =>
-      'وضعت معايير تصميم الهواتف وبنيت مسارات الكاميرا وتكامل الخلفية.';
+      'طوّرت ماسح القسائم ونقلت معالجة الصور إلى الخلفية.';
 
   @override
   String get projectProblemFais =>
-      'كان على الدفع متعدد الخطوات وبث الوسائط المستمر أن يعملا دون تسرّب ذاكرة أو تسابق حالات.';
+      'قد يخفي انقطاع الاتصال نجاح الدفع أو يوقف بثّ التمرين.';
 
   @override
   String get projectSystemFais =>
-      'تكامل شامل لواجهات الدفع مع مفاتيح idempotency، وتشخيص المشكلات الحية من بيانات القياس.';
+      'تستخدم المحاولات مفتاح الدفع نفسه ويتكيّف التخزين المؤقت للفيديو مع سرعة الشبكة.';
 
   @override
   String get projectRoleFais =>
-      'نسّقت التكامل بين الخلفية والواجهة وحللت مشكلات الإنتاج.';
+      'جعلت إعادة محاولة الدفع آمنة وحافظت على تشغيل صوت التمرين عند قفل الشاشة.';
 
   @override
   String engTiers(int count) {
@@ -1264,7 +1291,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'يمكن للمستخدمين متابعة تخطيط القلب المباشر ومراجعة مراحل النوم المسجّلة بخاتمهم الذكي.';
+      'أصبح بإمكان المستخدمين متابعة تخطيط القلب مباشرةً لمدة 30 ثانية ومراجعة مراحل النوم.';
 
   @override
   String get raqibPreviewHeader => 'بنية الأمان والقياس اللحظي';

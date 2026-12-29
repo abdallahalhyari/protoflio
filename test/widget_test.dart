@@ -58,11 +58,11 @@ void main() {
 
     // Mobile stacks every case study in one column; scroll down to the last.
     await tester.scrollUntilVisible(
-      find.text('Checkout and streaming'),
+      find.text('Checkout and fitness streaming'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Checkout and streaming'), findsOneWidget);
+    expect(find.text('Checkout and fitness streaming'), findsOneWidget);
 
     await tester.binding.setSurfaceSize(null);
   });

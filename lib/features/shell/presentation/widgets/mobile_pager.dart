@@ -47,7 +47,7 @@ class _MobilePagerContent extends StatelessWidget {
     final canNext = page < pageCount - 1;
     final reduce = AppMedia.reduceMotion(context);
 
-    final radius = BorderRadius.circular(AppRadius.control);
+    final radius = BorderRadius.circular(AppRadius.container);
 
     return Material(
       color: Colors.transparent,
@@ -60,7 +60,8 @@ class _MobilePagerContent extends StatelessWidget {
           sigma: 14,
           borderRadius: radius,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            constraints: const BoxConstraints.tightFor(width: 240),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
             decoration: BoxDecoration(
               color: context.cardGlass.withValues(alpha: isDark ? 0.88 : 0.94),
               borderRadius: radius,
@@ -72,9 +73,8 @@ class _MobilePagerContent extends StatelessWidget {
                 _PagerArrowButton(
                   icon: Icons.chevron_left_rounded,
                   label: l10n.previousSection,
-                  color: !canPrev
-                      ? context.glassBorderStrong
-                      : (isDark ? Colors.white : AppColors.ink700),
+                  color:
+                      !canPrev ? context.glassBorderStrong : context.onSurface,
                   onTap: canPrev
                       ? () {
                           SoundService.instance.playPageTurn();
@@ -82,10 +82,10 @@ class _MobilePagerContent extends StatelessWidget {
                         }
                       : null,
                 ),
-                const SizedBox(width: 6),
-                Flexible(
+                const SizedBox(width: 2),
+                Expanded(
                   child: AnimatedSwitcher(
-                    duration: reduce ? AppMotion.reducedFade : AppMotion.micro,
+                    duration: reduce ? Duration.zero : AppMotion.micro,
                     switchInCurve: AppMotion.easeOutSnappy,
                     switchOutCurve: AppMotion.easeOutSnappy,
                     layoutBuilder: (currentChild, _) =>
@@ -102,9 +102,11 @@ class _MobilePagerContent extends StatelessWidget {
                               child: child,
                             ),
                     ),
-                    child: Column(
+                    child: Wrap(
                       key: ValueKey<int>(page),
-                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.sm,
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         if (page < sections.length)
                           Text(
@@ -128,21 +130,20 @@ class _MobilePagerContent extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppTypography.monoFont,
                             fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w800,
-                            color: Theme.of(context).colorScheme.primary,
+                            fontWeight: FontWeight.w600,
+                            color: context.accentText,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 2),
                 _PagerArrowButton(
                   icon: Icons.chevron_right_rounded,
                   label: l10n.nextSection,
-                  color: !canNext
-                      ? context.glassBorderStrong
-                      : (isDark ? Colors.white : AppColors.ink700),
+                  color:
+                      !canNext ? context.glassBorderStrong : context.accentText,
                   onTap: canNext
                       ? () {
                           SoundService.instance.playPageTurn();
@@ -206,7 +207,7 @@ class _PagerArrowButtonState extends State<_PagerArrowButton> {
             if (_pressed) setState(() => _pressed = false);
           },
           child: AnimatedScale(
-            scale: !reduce && enabled && _pressed ? 0.90 : 1.0,
+            scale: !reduce && enabled && _pressed ? 0.96 : 1.0,
             duration: reduce
                 ? Duration.zero
                 : (_pressed ? AppMotion.micro : AppMotion.snap),
@@ -214,13 +215,22 @@ class _PagerArrowButtonState extends State<_PagerArrowButton> {
             child: InkResponse(
               radius: 22,
               onTap: widget.onTap,
-              // 44×44 tap target (was 30×30) around the 18px chevron.
-              child: Padding(
-                padding: const EdgeInsets.all(13),
-                child: DirIcon(
-                  widget.icon,
-                  size: 18,
-                  color: widget.color,
+              child: SizedBox.square(
+                dimension: 44,
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: enabled
+                          ? widget.color.withValues(alpha: .09)
+                          : Colors.transparent,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child:
+                          DirIcon(widget.icon, size: 22, color: widget.color),
+                    ),
+                  ),
                 ),
               ),
             ),

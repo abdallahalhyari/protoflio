@@ -35,7 +35,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
               built: l10n.studyEskBuilt,
               result: l10n.studyEskResult,
               outcomesKey: keys.outcomesKey,
-              demoKey: keys.demoKey,
+              demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -62,17 +62,17 @@ class EskadeniaCaseStudy extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Prose(
-                  'Staff in hospitals and clinics saw patient records stutter as they '
-                  'scrolled. On older tablets, rising memory use could crash the app '
-                  'during a long shift. University staff faced similar delays when '
-                  'opening large rosters.',
+                  'A clinician opening a lab result and a university '
+                  'administrator checking a class list faced the same delay. '
+                  'Long lists stuttered as they scrolled. On older ward '
+                  'tablets, memory use could build up until the app crashed.',
                 ),
                 SizedBox(height: AppSpacing.md),
                 Prose(
-                  'Across ESKADENIA’s healthcare and education apps in the MENA region, '
-                  'screens depended directly on SQL models. Widgets handled business '
-                  'rules, and network responses lacked consistent schemas. A change to '
-                  'shared logic could break unrelated features.',
+                  'In the existing Flutter apps, screens depended directly on '
+                  'database models. A change to a shared data format could '
+                  'break an unrelated screen. We needed to replace those '
+                  'dependencies while the apps stayed in use.',
                 ),
               ],
             ),
@@ -82,12 +82,14 @@ class EskadeniaCaseStudy extends StatelessWidget {
             key: keys.roleKey,
             title: l10n.studyRole,
             child: const BulletList(items: [
-              'I led the Flutter refactor for healthcare and education, moving one '
-                  'feature at a time so teams could keep shipping updates.',
-              'I used Flutter DevTools and Android Profiler to trace memory growth, '
-                  'widget rebuilds and slow GPU rendering.',
-              'I split the app into feature packages with MVVM views, cached repositories'
-                  ' and typed responses.',
+              'I led the Flutter refactor across hospital, clinic, '
+                  'laboratory, radiology and pharmacy screens, as well as '
+                  'school, university and training centre apps.',
+              'I used Flutter DevTools and Android Profiler to find memory '
+                  'growth and unnecessary redraws on ward tablets.',
+              'I moved one feature at a time into a separate package with a '
+                  'view model, typed API responses and a cache. Teams could '
+                  'keep releasing updates during the migration.',
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -96,7 +98,7 @@ class EskadeniaCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
-          InteractivePipelineTrace(StudyExample.record, key: keys.demoKey),
+          const InteractivePipelineTrace(StudyExample.record),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'Views listen to their view models through streams and ValueNotifiers. A '
@@ -111,20 +113,23 @@ class EskadeniaCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Audit',
                 title: 'Mapping the dependencies',
-                body:
-                    'Profiled the legacy monolithic codebase to map circular dependencies, shared static singletons, and leaky UI state. Identified core domain boundaries between clinical operations (HIS, Pharmacy, Radiology) and administrative flows.',
+                body: 'I mapped circular dependencies and shared state before '
+                    'separating clinical features such as pharmacy and '
+                    'radiology from administrative screens.',
               ),
               TechStep(
                 layer: 'Decoupling',
                 title: 'One package per feature',
-                body:
-                    'Extracted monolithic modules into standalone Dart/Flutter packages with explicitly defined public API boundaries. Common logic (networking, auth, theme tokens, storage) was abstracted into a shared enterprise foundation package.',
+                body: 'Each feature became a Dart package with a small public '
+                    'interface. A shared package handled authentication, '
+                    'networking, styling and storage.',
               ),
               TechStep(
                 layer: 'Injection',
                 title: 'Service locator & repositories',
-                body:
-                    'Implemented lightweight dependency injection isolating concrete REST consumers from business logic. Feature squads could develop, mock, and unit-test modules independently without running full application builds.',
+                body: 'I put the REST client behind a repository. Tests could '
+                    'substitute a fake repository and run a single feature '
+                    'without starting the entire app.',
               ),
             ],
           ),
@@ -135,20 +140,24 @@ class EskadeniaCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Viewport',
                 title: 'Custom slivers & lazy loading',
-                body:
-                    'Replaced naive nested list builders with customized CustomScrollView and SliverList implementations. Roster items, laboratory test cards, and course catalogs allocate only visible elements, maintaining a fixed memory envelope regardless of roster size.',
+                body: 'I replaced nested lists with CustomScrollView and '
+                    'SliverList. A long roster, a set of lab results or a '
+                    'course catalogue builds rows as they enter the viewport.',
               ),
               TechStep(
                 layer: 'Cache',
                 title: 'Two-level cache & duplicate queries',
-                body:
-                    'An in-memory LRU cache backed by indexed local SQLite storage. Repeated lookups for doctor rosters, medication formularies, and student grades come from the cache without redundant network roundtrips.',
+                body: 'The app checks a small in-memory cache first, then an '
+                    'indexed SQLite store. Repeat lookups for doctors, '
+                    'medicines and grades avoid an extra network request.',
               ),
               TechStep(
                 layer: 'Raster',
                 title: 'Cheaper painting & clipping',
-                body:
-                    'Eliminated expensive saveLayer triggers caused by unnecessary Opacity and ClipRRect wrappers on data tables. Cached static table headers with RepaintBoundary, locking continuous 60 FPS scrolling on data-dense hospital screens.',
+                body: 'I removed unnecessary opacity and clipping layers. A '
+                    'RepaintBoundary keeps static headers out of the work '
+                    'needed for each scroll frame. Dense hospital tables '
+                    'maintained 60 FPS.',
               ),
             ],
           ),
@@ -159,20 +168,25 @@ class EskadeniaCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Network',
                 title: 'Network interceptors',
-                body:
-                    'Standardized HTTP client pipelines with automated token refresh, transparent timeout envelopes, and exponential backoff retry policies for intermittent hospital Wi-Fi zones.',
+                body: 'I added timeouts, token refresh and retries with '
+                    'increasing delays to handle unreliable Wi-Fi on hospital '
+                    'wards.',
               ),
               TechStep(
                 layer: 'Validation',
                 title: 'Typed API contracts',
                 body:
-                    'Eliminated dynamic type casting by generating immutable Dart models with runtime validation. Invalid API responses fail fast at the network boundary rather than causing unhandled null pointer exceptions in UI trees.',
+                    'Generated Dart models validate responses before they reach '
+                    'the screen. The repository can report an invalid field '
+                    'without the view failing during rendering.',
               ),
               TechStep(
                 layer: 'Diagnostics',
                 title: 'Crash reporting & logging',
                 body:
-                    'Integrated structured error reporting with breadcrumb logging across clinical shifts, enabling the engineering squad to diagnose and resolve production anomalies before users encounter disruptions.',
+                    'Crash reports include the sequence of events leading up to '
+                    'a failure. That gave us a way to investigate issues that '
+                    'appeared only after hours of use.',
               ),
             ],
           ),

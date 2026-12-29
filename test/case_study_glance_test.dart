@@ -8,6 +8,7 @@ import 'package:profile/features/case_study/presentation/pages/case_study_nathea
 import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_prose.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/widgets/company_link_pill.dart';
 import 'package:profile/core/theme/app_theme.dart';
 
 Future<void> _open(WidgetTester tester, Widget study, Size size) async {
@@ -57,6 +58,49 @@ void main() {
     'fais': FaisCaseStudy(),
     'raqibjo': RaqibJoCaseStudy(),
   };
+
+  const sources = {
+    'nathealth': [
+      'https://www.nathealth.net/en/Pages/51/HealthGate?category=42'
+    ],
+    'eskadenia': [
+      'https://eskadenia.com/hospital',
+      'https://eskadenia.com/universities'
+    ],
+    'solutions': [
+      'https://itsolutions-now.com/mobility-development/',
+      'https://itsolutions-now.com/yalla/'
+    ],
+    'fais': ['https://www.linkedin.com/company/futureadvnced'],
+  };
+
+  for (final entry in sources.entries) {
+    testWidgets('${entry.key}: company references open separately from results',
+        (tester) async {
+      await _open(tester, studies[entry.key]!, const Size(390, 844));
+      final target = find.byKey(ValueKey('company_background_${entry.key}'));
+      await tester.scrollUntilVisible(target, 280,
+          scrollable: find.byType(Scrollable).first);
+      await Scrollable.ensureVisible(tester.element(target), alignment: .3);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      final links =
+          find.descendant(of: target, matching: find.byType(CompanyLinkPill));
+      expect(links, findsNothing);
+      await tester.tap(find.text('Company background and sources'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.widgetList<CompanyLinkPill>(links).map((w) => w.url),
+          unorderedEquals(entry.value));
+      if (entry.key == 'fais') {
+        expect(
+            tester
+                .widgetList<CompanyLinkPill>(find.byType(CompanyLinkPill))
+                .any((w) => w.url.contains('fuais.com')),
+            isFalse);
+      }
+    });
+  }
 
   for (final entry in studies.entries) {
     testWidgets('${entry.key}: at-a-glance summary sits under the masthead',

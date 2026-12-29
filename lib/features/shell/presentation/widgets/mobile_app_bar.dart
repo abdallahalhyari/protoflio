@@ -6,7 +6,6 @@ import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_brand_signature.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_language_toggle.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_theme_toggle.dart';
-import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_audio_toggle.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_menu_pill.dart';
 
 class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -70,10 +69,6 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(width: 6),
               ],
               const AppBarThemeToggle(),
-              if (!ultraTight) ...[
-                const SizedBox(width: 6),
-                const AppBarAudioToggle(),
-              ],
               const SizedBox(width: 6),
               AppBarMenuPill(
                 tight: ultraTight,

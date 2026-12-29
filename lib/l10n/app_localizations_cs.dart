@@ -220,7 +220,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get introSummary =>
-      'Vyvíjím bezpečné aplikace pro čipové karty NFC a nositelná zařízení s BLE.';
+      'Vyvíjím bezpečné mobilní aplikace, které se snadno ovládají.';
 
   @override
   String get introAvailability =>
@@ -340,30 +340,31 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Kritická zdravotnická sada: BLE biometrická telemetrie chytrého prstenu (Ring App), NFC čipové karty (E-Health Gate) a soulad s předpisy.';
+      'Zdravotní pojištění, data z chytrého prstenu a kontrola dodržování předpisů.';
 
   @override
   String get projectTaglineEskadenia =>
-      'Výkonné podnikové mobilní aplikace pro nemocniční informační systémy a vzdělávací platformy.';
+      'Přístup ke zdravotním záznamům a seznamům studentů z mobilu.';
 
   @override
   String get projectTaglineSolutions =>
-      'Platforma věrnostních odměn a aplikace pro dočasná videa a příběhy navržené pro široké využití.';
+      'Dvě aplikace pro čerpání věrnostních bodů a sdílení krátkých videí.';
 
   @override
   String get projectTaglineFais =>
-      'Výkonné mobilní nákupní procesy a aplikace pro nepřetržité streamování médií.';
+      'Platby a přehrávání tréninků při nestabilním připojení.';
 
   @override
   String get projectOutcomeNatHealth =>
-      'Papírové žádosti o pojistné nároky nahradilo okamžité bezkontaktní ověření čipovou kartou.';
+      'Na klinikách nahradilo papírové formuláře bezkontaktní ověření karty.';
 
   @override
   String get projectOutcomeEskadenia =>
-      'Udržení 60 snímků za sekundu ve složitých datově náročných nemocničních a univerzitních procesech.';
+      'Při procházení záznamů pacientů během dlouhých směn aplikace méně často padala.';
 
   @override
-  String get projectOutcomeFais => 'Více zákazníků dokončilo nákup.';
+  String get projectOutcomeFais =>
+      'Více zákazníků dokončilo nákup a méně jich kvůli neúspěšné objednávce potřebovalo pomoc.';
 
   @override
   String get contactTemplates => 'Návrhy e-mailů';
@@ -389,7 +390,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'Věrnostní i video aplikace byly spuštěny včas.';
+      'Obě aplikace vyšly včas. Zákazníci mohli čerpat odměny a tvůrci sdílet videa.';
 
   @override
   String get workSwipe => 'Další projekty zobrazíte přejetím nahoru';
@@ -536,6 +537,34 @@ class AppLocalizationsCs extends AppLocalizations {
   String studyChapter(String chapter) {
     return 'Kapitola $chapter';
   }
+
+  @override
+  String get studyCompanySources => 'O firmě a zdroje';
+
+  @override
+  String get studyNatBackground =>
+      'NatHealth spravuje zdravotní pojištění. V systému E-Health Gate mohou lékaři načíst kartu pojištěnce, objednat vyšetření a získat souhlas bez papírových formulářů.';
+
+  @override
+  String get studyEskBackground =>
+      'Nemocniční systém ESKA Carenet propojuje oddělení prostřednictvím sdílených záznamů pacientů. ESKA Universities podporuje správu studia od zápisu po promoci.';
+
+  @override
+  String get studySolBackground =>
+      'Solutions Now vyvíjí aplikace ve Flutteru pro iOS a Android. Příkladem z nabídky firmy je Yalla, kde zákazníci obchodů sbírají body a mění je za odměny.';
+
+  @override
+  String get studyFaisBackground =>
+      'Future Advanced Internet Solutions vystupuje pod názvem FuAIS. Tým v Ammánu vyvíjí firemní weby a mobilní aplikace. Firemní profil popisuje služby, zatímco obě ukázky vycházejí z mé vlastní práce.';
+
+  @override
+  String get studyMobileServices => 'Vývoj mobilních aplikací';
+
+  @override
+  String get studyCardWorkflow => 'Jak funguje E-Health Gate';
+
+  @override
+  String get studyLoyaltyExample => 'Věrnostní program Yalla';
 
   @override
   String get studyOfficialWebsite => 'Oficiální web';
@@ -814,7 +843,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyRingIntro =>
-      'NatRing propojuje chytrý prsten s telefonem. Uživatelé mohou sledovat srdeční aktivitu v reálném čase a prohlížet si údaje o spánku.';
+      'Propojil jsem prsten s telefonem přes Bluetooth, aby lidé mohli sledovat srdeční aktivitu a spánek.';
 
   @override
   String get studyRingResult =>
@@ -834,7 +863,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'Tři aplikace pro největšího správce zdravotního pojištění v Jordánsku řeší žádosti přes NFC, data z chytrého prstenu a dodržování předpisů.';
+      'V NatHealth jsem vedl návrh architektury tří mobilních aplikací pro pojistné nároky, data z chytrého prstenu a kontrolu dodržování předpisů.';
 
   @override
   String get studyNatChallenge =>
@@ -842,7 +871,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatBuilt =>
-      'Pro E-Health Gate jsem vytvořil ověřování karet přes NFC a pro NatRing živý přenos EKG.';
+      'Propojil jsem jednu čtečku NFC s recepty, žádankami o vyšetření a úhradami v lékárnách.';
 
   @override
   String get studyNatResult =>
@@ -866,7 +895,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyEskIntro =>
-      'Nemocniční a univerzitní aplikace jsem přepracoval modul po modulu při plném provozu produkčních platforem.';
+      'Přepracoval jsem obrazovky ve Flutteru pro zdravotníky kontrolující výsledky testů a pro studijní oddělení pracující se seznamy studentů.';
 
   @override
   String get studyEskChallenge =>
@@ -894,7 +923,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studySolIntro =>
-      'Pro iOS a Android jsem vytvořil dvě aplikace, jednu pro čerpání odměn a druhou pro sdílení krátkých videí.';
+      'Vyvinul jsem dvě aplikace pro iOS a Android. Jedna sloužila k čerpání bodů v obchodech, druhá k natáčení a sdílení krátkých videí.';
 
   @override
   String get studySolChallenge =>
@@ -902,7 +931,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studySolBuilt =>
-      'Vytvořil jsem hardwarově akcelerované zpracování videa a společnou knihovnu komponent ve Flutteru.';
+      'Vytvořil jsem čtečku poukazů, nahrávání fotek na pozadí a sdílené ovládací prvky ve Flutteru.';
 
   @override
   String get studySolResult =>
@@ -926,11 +955,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyFaisIntro =>
-      'Vytvořil jsem platební proces pro nákupní aplikaci a streamování pro fitness aplikaci.';
+      'Ve FuAIS jsem řešil výpadky spojení při placení objednávek a přehrávání tréninků.';
 
   @override
   String get studyFaisChallenge =>
-      'Při slabém připojení se platby strhávaly dvakrát a úsporný režim přerušoval přehrávání.';
+      'Ztracené potvrzení mohlo vést k dvojí platbě. Úsporný režim mohl zastavit trénink.';
 
   @override
   String get studyFaisBuilt =>
@@ -999,16 +1028,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get uiReadCaseStudy => 'Číst případovou studii';
 
   @override
-  String get projectNameNatHealth => 'NFC a nositelná elektronika';
+  String get projectNameNatHealth => 'Pojistné nároky v E-Health Gate';
 
   @override
   String get projectNameEskadenia => 'Aplikace pro nemocnice a školy';
 
   @override
-  String get projectNameSolutions => 'Věrnostní program a videa';
+  String get projectNameSolutions => 'Věrnostní odměny a videopříběhy';
 
   @override
-  String get projectNameFais => 'Platby a streamování';
+  String get projectNameFais => 'Platby a přenos fitness lekcí';
 
   @override
   String get uiPortfolioSections => 'Sekce portfolia';
@@ -1074,51 +1103,51 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'Papírové formuláře a ruční ověřování zpomalovaly vyřizování žádostí a zvyšovaly riziko podvodů.';
+      'Pacienti čekali, než personál znovu přepíše údaje o pojištění.';
 
   @override
   String get projectSystemNatHealth =>
-      'Kotlin ISO-7816 NFC a JWT pro E-Health Gate; NatRing BLE + TelemetryBloc s 2s dávkovaným SQLCipher a WorkManager synchronizací.';
+      'Flutter komunikuje se čtečkou v Kotlinu a Swiftu přes společné rozhraní.';
 
   @override
   String get projectRoleNatHealth =>
-      'Vedl jsem mobilní architekturu napříč E-Health Gate (NFC/JWT) a NatRing (BLE/BLoC telemetrie).';
+      'Vedl jsem integraci NFC pro recepty, laboratorní testy a pojistné nároky.';
 
   @override
   String get projectProblemEskadenia =>
-      'Starší nemocniční a univerzitní aplikace zahazovaly snímky, měly propletený stav a zabíraly příliš paměti.';
+      'Dlouhé zdravotní záznamy a seznamy studentů zpomalovaly starší tablety.';
 
   @override
   String get projectSystemEskadenia =>
-      'Oddělené funkční balíčky MVVM, typované vrstvy REST a cachované repozitáře.';
+      'Seznamy načítají nejdřív viditelné řádky a využívají záznamy z mezipaměti.';
 
   @override
   String get projectRoleEskadenia =>
-      'Vedl jsem architektonický refaktoring, profilování a vyčleňování balíčků.';
+      'Změřil jsem výkon pomalých obrazovek a postupně přepracoval jednotlivé funkce.';
 
   @override
   String get projectProblemSolutions =>
-      'Dvě spotřebitelské aplikace s vysokým provozem, věrnostní systém a živé příběhy, bylo třeba dodat v těsných termínech.';
+      'Pokladní potřebovali rychle skenovat kódy. Nahrávání velkých souborů blokovalo kameru.';
 
   @override
   String get projectSystemSolutions =>
-      'Sdílená knihovna komponent ve Flutteru, hardwarově urychlené pipeline kamery a videa, dynamické modely REST.';
+      'Obě aplikace sdílejí komponenty Flutteru. Po výpadku připojení nahrávání fotek pokračuje.';
 
   @override
   String get projectRoleSolutions =>
-      'Stanovil jsem standardy mobilního designu a vytvořil pipeline kamery a integraci backendu.';
+      'Vytvořil jsem čtečku poukazů a přesunul zpracování fotek mimo hlavní vlákno.';
 
   @override
   String get projectProblemFais =>
-      'Vícekrokový nákup a nepřetržité streamování médií musely běžet bez úniků paměti a souběhů stavů.';
+      'Při výpadku spojení mohlo zmizet potvrzení platby nebo se zastavit přehrávání tréninku.';
 
   @override
   String get projectSystemFais =>
-      'Integrace nákupních API od začátku do konce s klíči idempotence a diagnostika živých problémů z telemetrie.';
+      'Opakovaná platba používá původní klíč. Vyrovnávací paměť videa se přizpůsobuje rychlosti sítě.';
 
   @override
   String get projectRoleFais =>
-      'Koordinoval jsem integraci backendu a frontendu a řešil produkční problémy.';
+      'Zajistil jsem bezpečné opakování platby a přehrávání zvuku i při zamčené obrazovce.';
 
   @override
   String engTiers(int count) {
@@ -1273,7 +1302,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'Uživatelé mohli sledovat živou křivku EKG a prohlížet si fáze spánku zaznamenané prstenem.';
+      'Uživatelé mohli sledovat 30 sekund EKG v reálném čase a prohlížet si fáze spánku.';
 
   @override
   String get raqibPreviewHeader => 'Architektura bezpečnosti a telemetrie';

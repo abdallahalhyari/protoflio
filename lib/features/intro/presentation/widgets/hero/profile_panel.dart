@@ -8,7 +8,7 @@ import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
-/// The portrait sits over the fine arcs of the contactless signature.
+/// The portrait shares its soft studio backdrop with the web loading screen.
 class ProfilePanel extends StatelessWidget {
   const ProfilePanel({super.key, required this.isWide, required this.reveal});
 
@@ -23,14 +23,24 @@ class ProfilePanel extends StatelessWidget {
     final cardFace = Container(
       decoration: BoxDecoration(
         borderRadius: radius,
+        gradient: const RadialGradient(
+          center: Alignment(-0.28, -0.32),
+          radius: 0.94,
+          colors: [
+            AppColors.portraitStockLight,
+            AppColors.portraitStock,
+            AppColors.portraitStockDeep,
+          ],
+          stops: [0, 0.48, 1],
+        ),
         boxShadow: AppElevation.floating(isDark),
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: radius,
         border: Border.all(
           color: isDark
-              ? AppColors.goldSoft.withValues(alpha: 0.42)
-              : AppColors.ink900.withValues(alpha: 0.10),
+              ? AppColors.goldSoft.withValues(alpha: 0.20)
+              : AppColors.ink900.withValues(alpha: 0.08),
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -38,17 +48,14 @@ class ProfilePanel extends StatelessWidget {
         borderRadius: radiusValue,
         tint: Colors.white,
         radius: 300,
-        intensity: isDark ? 0.10 : 0.12,
-        showTopRim: isWide,
-        child: CustomPaint(
-          painter: const _Antenna(),
-          child: RetryingAssetImage(
-            'assets/my_image.webp',
-            fit: BoxFit.cover,
-            alignment: Alignment.topCenter,
-            filterQuality: FilterQuality.high,
-            semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
-          ),
+        intensity: isDark ? 0.045 : 0.06,
+        showTopRim: false,
+        child: RetryingAssetImage(
+          'assets/my_image.webp',
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
+          filterQuality: FilterQuality.high,
+          semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
         ),
       ),
     );
@@ -75,7 +82,7 @@ class ProfilePanel extends StatelessWidget {
   }
 }
 
-/// Subtle physical card tilt on desktop mouse hover (<= 2.2 degrees), giving
+/// Subtle physical card tilt on desktop mouse hover (<= 1 degree), giving
 /// the contactless credential portrait tactile depth without hurting reading
 /// stillness. Disabled under [AppMedia.reduceMotion].
 class _CredentialTilt extends StatefulWidget {
@@ -118,7 +125,7 @@ class _CredentialTiltState extends State<_CredentialTilt> {
                 _normalized == Offset.zero ? AppMotion.entry : AppMotion.xs,
             curve: AppMotion.easeOutSnappy,
             builder: (context, offset, child) {
-              const maxTilt = 0.036; // ~2.1 degrees
+              const maxTilt = 0.017; // ~1 degree
               final matrix = Matrix4.identity()
                 ..setEntry(3, 2, 0.0012)
                 ..rotateX(-offset.dy * maxTilt)
@@ -150,7 +157,7 @@ class ProfileFacts extends StatelessWidget {
       end: 0.94,
       rise: 0.12,
       child: Container(
-        padding: const EdgeInsets.only(top: AppSpacing.sm + 2),
+        padding: const EdgeInsets.only(top: AppSpacing.md),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: context.divider)),
         ),
@@ -158,7 +165,7 @@ class ProfileFacts extends StatelessWidget {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: AppSpacing.smd,
-          runSpacing: AppSpacing.xs,
+          runSpacing: AppSpacing.sm,
           children: [
             Text(l.aboutExperienceValue(CareerFacts.yearsOfExperience()),
                 style: TextStyle(
@@ -175,42 +182,4 @@ class ProfileFacts extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Antenna extends CustomPainter {
-  const _Antenna();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
-    // Keep the warmest light behind the head. The fine concentric arcs
-    // echo the two strokes of the signature in the header.
-    final stock = Paint()
-      ..shader = const RadialGradient(
-        center: Alignment(-0.35, -0.48),
-        radius: 0.82,
-        colors: [
-          AppColors.portraitStockLight,
-          AppColors.portraitStock,
-          AppColors.portraitStockDeep,
-        ],
-        stops: [0, 0.52, 1],
-      ).createShader(bounds);
-    canvas.drawRect(bounds, stock);
-
-    final unit = size.shortestSide;
-    final center = Offset(size.width * .44, size.height * .68);
-    final stroke = Paint()..style = PaintingStyle.stroke;
-    for (final radius in const [.445, .465, .59]) {
-      stroke
-        ..strokeWidth = unit > 250 ? 1 : .65
-        ..color = AppColors.portraitTrace.withValues(
-          alpha: radius == .445 ? .7 : .34,
-        );
-      canvas.drawCircle(center, unit * radius, stroke);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Antenna oldDelegate) => false;
 }

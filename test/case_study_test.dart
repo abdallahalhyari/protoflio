@@ -139,7 +139,7 @@ void main() {
       await tester.pumpWidget(_wrap(const FaisCaseStudy()));
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('FAIS case study'), findsOneWidget);
+      expect(find.text('FuAIS case study'), findsOneWidget);
       expect(find.text('M-Commerce & Media-Streaming Clients'), findsOneWidget);
       expect(find.text('The problem'), findsOneWidget);
       expect(find.text('My role'), findsOneWidget);
@@ -159,7 +159,7 @@ void main() {
       await tester
           .pumpWidget(_wrap(const FaisCaseStudy(), const Size(390, 844)));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('FAIS case study'), findsOneWidget);
+      expect(find.text('FuAIS case study'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(null);
     });

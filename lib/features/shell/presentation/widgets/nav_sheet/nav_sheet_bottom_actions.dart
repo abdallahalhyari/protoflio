@@ -10,6 +10,7 @@ import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_audio_toggle.dart';
 
 class BottomActions extends StatelessWidget {
   const BottomActions({super.key, required this.onDownloadResume});
@@ -51,14 +52,14 @@ class BottomActions extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          const Wrap(
+            alignment: WrapAlignment.center,
+            spacing: AppSpacing.smd,
             children: [
               SocialButton(
                 label: 'LinkedIn',
                 url: ProfileLinks.linkedIn,
               ),
-              SizedBox(width: 12),
               SocialButton(
                 label: 'GitHub',
                 url: ProfileLinks.github,
@@ -183,62 +184,13 @@ class _SheetPreferencesRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          ValueListenableBuilder<bool>(
-            valueListenable: SoundService.instance.isEnabled,
-            builder: (context, enabled, _) => Semantics(
-              button: true,
-              toggled: enabled,
-              label: enabled ? l10n.muteSoundEffects : l10n.enableSoundEffects,
-              child: Tooltip(
-                message: enabled
-                    ? l10n.soundEffectsOnTooltip
-                    : l10n.soundEffectsMutedTooltip,
-                excludeFromSemantics: true,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    SoundService.instance.toggle();
-                  },
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: context.tonalSurface,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: context.glassBorder),
-                    ),
-                    alignment: Alignment.center,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Icon(
-                          enabled
-                              ? Icons.volume_up_rounded
-                              : Icons.volume_off_rounded,
-                          size: 18,
-                          color:
-                              enabled ? context.onSurface : context.mutedText,
-                        ),
-                        if (enabled)
-                          Positioned(
-                            right: -1,
-                            top: -1,
-                            child: Container(
-                              width: 5,
-                              height: 5,
-                              decoration: const BoxDecoration(
-                                color: AppColors.teal,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: context.tonalSurface,
+              shape: BoxShape.circle,
+              border: Border.all(color: context.glassBorder),
             ),
+            child: const AppBarAudioToggle(),
           ),
         ],
       ),
@@ -268,7 +220,7 @@ class SocialButton extends StatelessWidget {
       },
       borderRadius: BorderRadius.circular(AppRadius.control),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

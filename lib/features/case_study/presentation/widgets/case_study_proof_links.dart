@@ -41,7 +41,7 @@ const _allTargets = <CaseStudyProofTarget>[
   CaseStudyProofTarget(
     slug: 'fais',
     company: 'Future Advanced Internet Solutions',
-    shortLabel: 'FAIS',
+    shortLabel: 'FuAIS',
   ),
 ];
 
@@ -57,7 +57,7 @@ List<CaseStudyProofTarget> resolveCaseStudyProofs(String source) {
   if (lower.contains('eskadenia')) matches.add(_allTargets[1]);
   if (lower.contains('solutions now')) matches.add(_allTargets[2]);
   if (lower.contains('future advanced internet solutions') ||
-      RegExp(r'\bfais\b').hasMatch(lower)) {
+      RegExp(r'\bfu?ais\b').hasMatch(lower)) {
     matches.add(_allTargets[3]);
   }
   return matches;

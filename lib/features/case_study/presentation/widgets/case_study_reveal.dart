@@ -15,6 +15,7 @@ Future<void> revealCaseStudySection(
   GlobalKey key, {
   bool reduceMotion = false,
   bool forward = true,
+  double alignment = 0.08,
 }) async {
   Future<bool> sweep({required bool down}) async {
     while (key.currentContext == null && controller.hasClients) {
@@ -44,6 +45,6 @@ Future<void> revealCaseStudySection(
     context,
     duration: reduceMotion ? Duration.zero : AppMotion.sectionScroll,
     curve: AppMotion.easeInOutCubic,
-    alignment: 0.08,
+    alignment: alignment,
   );
 }

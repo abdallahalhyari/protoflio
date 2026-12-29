@@ -88,7 +88,7 @@ List<PaletteEntry> buildCommandPaletteEntries(
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'NatHealth — E-Health Gate',
-      subtitle: 'ISO-7816 APDU NFC & hardware-backed JWT claims',
+      subtitle: l10n.projectOutcomeNatHealth,
       icon: Icons.contactless_rounded,
       keywords: 'nathealth e-health gate nfc apdu jwt flutter kotlin swift',
       onRun: () {
@@ -100,7 +100,7 @@ List<PaletteEntry> buildCommandPaletteEntries(
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: l10n.projectNameNatRing,
-      subtitle: 'BLE smart-ring ECG waveform & 2s SQLCipher batching',
+      subtitle: l10n.projectOutcomeNatRing,
       icon: Icons.monitor_heart_rounded,
       keywords: 'natring wearable ble ring ecg telemetrybloc sqlcipher',
       onRun: () {
@@ -122,7 +122,7 @@ List<PaletteEntry> buildCommandPaletteEntries(
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'ESKADENIA Software',
-      subtitle: 'Enterprise ERP, LIS & campus mobile modules',
+      subtitle: l10n.projectTaglineEskadenia,
       icon: Icons.apartment_rounded,
       keywords: 'eskadenia hospital medical school erp enterprise flutter',
       onRun: () {
@@ -134,7 +134,7 @@ List<PaletteEntry> buildCommandPaletteEntries(
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
       title: 'Solutions Now IT',
-      subtitle: 'Video stories & loyalty rewards apps',
+      subtitle: l10n.projectNameSolutions,
       icon: Icons.movie_filter_rounded,
       keywords: 'solutions now video camera hardware loyalty ios android',
       onRun: () {
@@ -145,10 +145,10 @@ List<PaletteEntry> buildCommandPaletteEntries(
     ),
     PaletteEntry(
       category: l10n.commandPaletteCategoryStudies,
-      title: 'Future Advanced Internet Solutions (FAIS)',
-      subtitle: 'M-Commerce checkout & live streaming players',
+      title: 'Future Advanced Internet Solutions (FuAIS)',
+      subtitle: l10n.projectNameFais,
       icon: Icons.storefront_rounded,
-      keywords: 'fais ecommerce streaming hls dash checkout mobile',
+      keywords: 'fuais fais ecommerce streaming hls dash checkout mobile',
       onRun: () {
         if (hostContext.mounted) CaseStudyRouter.push(hostContext, 'fais');
       },

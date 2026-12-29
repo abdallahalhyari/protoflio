@@ -74,7 +74,7 @@ void main() {
         find.text('التفاصيل التقنية أدناه باللغة الإنجليزية.'), 300,
         scrollable: find.byType(Scrollable).first);
     final englishBody =
-        find.textContaining('Future Advanced Internet Solutions (FAIS)');
+        find.textContaining('Future Advanced Internet Solutions (FuAIS)');
     await tester.scrollUntilVisible(englishBody, 300,
         scrollable: find.byType(Scrollable).first);
     expect(Directionality.of(tester.element(englishBody)), TextDirection.ltr);

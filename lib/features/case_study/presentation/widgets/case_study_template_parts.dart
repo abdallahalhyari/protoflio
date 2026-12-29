@@ -5,6 +5,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
+import 'package:profile/features/case_study/presentation/widgets/company_background.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
@@ -204,6 +205,9 @@ class CaseStudyMasthead extends StatelessWidget {
           WorkTechSpecStrip(tags: techStack),
         ],
         if (!split && hasLinks) links,
+        if (hasLinks)
+          CompanyBackground(
+              slug: slug, company: company, linkedinUrl: linkedinUrl),
       ],
     );
   }

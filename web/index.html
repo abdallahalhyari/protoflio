@@ -321,12 +321,12 @@
       width: 100%; max-width: 1280px; margin: auto;
       padding-inline: 48px; box-sizing: border-box;
       display: grid; grid-template-columns: minmax(0,53fr) minmax(0,47fr); grid-template-rows: auto auto;
-      gap: 24px 32px; align-items: center;
+      gap: 32px; align-items: center;
     }
     .boot-statement { display: contents; }
     .boot-name {
       grid-column: 1; align-self: end; margin: 0;
-      --name-size: clamp(84px,9.6vw,136px);
+      --name-size: clamp(80px,8.4vw,120px);
       font: 400 var(--name-size)/1.02 'InstrumentSerif', Georgia, serif;
       letter-spacing: -.008em;
     }
@@ -339,32 +339,39 @@
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
       width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
-      background: radial-gradient(ellipse 80% 82% at 32.5% 26%, #A6907C, #5D4F44 52%, #1B222C);
+      background: radial-gradient(ellipse 90% 94% at 36% 34%, #857566, #5D4F44 48%, #1B222C);
       overflow: hidden; border-radius: 16px;
-      border: 1px solid rgba(242, 210, 145, 0.42);
-      position: relative; margin-bottom: 42px;
+      border: 1px solid rgba(242, 210, 145, 0.20);
+      position: relative; margin-bottom: 52px;
     }
     #boot-loader.light .boot-photo {
-      border-color: rgba(17, 24, 39, 0.10);
+      border-color: rgba(17, 24, 39, 0.08);
     }
-    .boot-photo img, .boot-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .boot-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    @keyframes portrait-settle {
+      from { opacity: .55; transform: scale(.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
     @keyframes cover-rise {
-      from { opacity: .55; transform: translateY(.16em); }
+      from { opacity: .55; transform: translateY(.10em); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (prefers-reduced-motion: no-preference) {
+      .boot-photo { animation: portrait-settle 330ms 34ms cubic-bezier(.23,1,.32,1) backwards; }
       .boot-name span { animation: cover-rise 260ms cubic-bezier(.23,1,.32,1) backwards; }
-      .boot-name span + span { animation-delay: 60ms; }
-      .boot-info { animation: cover-rise 220ms 100ms cubic-bezier(.23,1,.32,1) backwards; }
+      .boot-name span + span { animation-delay: 50ms; }
+      .boot-info { animation: cover-rise 270ms 92ms cubic-bezier(.23,1,.32,1) backwards; }
+      .boot-actions a { transition: transform 150ms cubic-bezier(.23,1,.32,1); }
+      .boot-actions a:active { transform: scale(.975); }
     }
     .boot-role { margin: 0; font-size: 26px; line-height: 1.28; letter-spacing: -.25px; font-weight: 500; color: var(--boot-role); }
-    .boot-summary { max-width: 540px; margin: 12px 0 0; font-size: 18px; line-height: 1.56; }
+    .boot-summary { max-width: 540px; margin: 16px 0 0; font-size: 18px; line-height: 1.56; }
     .boot-availability { max-width: 540px; margin: 24px 0 0; display: flex; gap: 11px; font-size: 15px; line-height: 1.5; color: var(--boot-muted); }
     .boot-availability::before { content: ""; flex: none; width: 7px; height: 7px; margin: 7px 0 0 4px; border-radius: 100%; background: var(--boot-line); }
-    .boot-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 24px; }
+    .boot-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .boot-actions a {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 0 28px; box-sizing: border-box;
+      min-height: 46px; padding: 0 28px; box-sizing: border-box;
       border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600;
       color: var(--boot-ink); border: 1px solid var(--boot-ghost);
     }
@@ -375,23 +382,27 @@
     .boot-actions a:focus-visible { outline: 2px solid var(--boot-accent); outline-offset: 3px; }
     .boot-actions a:hover { text-decoration: underline; }
     @media (max-height: 799px) {
-      .boot-cover { row-gap: 16px; }
-      .boot-name { --name-size: clamp(84px,9.6vw,108px); }
+      .boot-cover { row-gap: 24px; }
+      .boot-info .boot-summary { margin-top: 12px; }
+      .boot-name { --name-size: clamp(80px,8.4vw,100px); }
       .boot-availability { margin-top: 12px; }
       .boot-actions { margin-top: 16px; }
     }
     @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-      #boot-loader { padding: calc(76px + env(safe-area-inset-top)) 0 24px; }
-      .boot-cover { grid-template-columns: minmax(0,62fr) minmax(0,38fr); margin-block: 0; padding-inline: 24px 32px; column-gap: 12px; }
+      #boot-loader { padding: calc(76px + clamp(0px, 24vh - 172.8px, 56px) + env(safe-area-inset-top)) 0 24px; }
+      .boot-cover { grid-template-columns: minmax(0,58fr) minmax(0,42fr); margin-block: 0; padding-inline: 24px 32px; column-gap: 12px; }
       .boot-photo { grid-row: 1; margin: 0; aspect-ratio: .88; border-radius: 10px; }
       .boot-name { --name-size: clamp(42px,15.2vw,100px); align-self: center; }
       .boot-info { grid-column: 1 / -1; }
       .boot-role { font-size: 20px; }
-      .boot-summary { max-width: 460px; font-size: 16px; }
+      .boot-summary { max-width: 460px; font-size: 15px; }
       .boot-availability { font-size: 14px; }
     }
     @media (max-width: 899px) and (min-width: 420px), (max-aspect-ratio: 1/1) and (min-width: 420px) {
       .boot-role { font-size: 24px; }
+    }
+    @media (max-width: 899px) and (max-height: 649px) {
+      .boot-cover { grid-template-columns: minmax(0,62fr) minmax(0,38fr); row-gap: 16px; }
     }
     @media (max-width: 599px) { .boot-cover { padding-inline: 16px 24px; } }
     @media (max-width: 359px) { .boot-cover { padding-inline: 12px 20px; } }
@@ -563,16 +574,11 @@
       <div class="boot-statement">
         <h1 class="boot-name"><span data-boot="first">Abdallah</span><span data-boot="last">Alhyari</span></h1>
         <div class="boot-photo" aria-hidden="true">
-          <svg viewBox="0 0 420 400" preserveAspectRatio="none" fill="none" stroke="#F9DAA5">
-            <circle cx="185" cy="272" r="178" opacity=".7"/>
-            <circle cx="185" cy="272" r="186" opacity=".34"/>
-            <circle cx="185" cy="272" r="236" opacity=".34"/>
-          </svg>
           <img src="assets/assets/my_image.webp" alt="" width="544" height="650" fetchpriority="high" decoding="sync">
         </div>
         <div class="boot-info">
         <p class="boot-role" data-boot="role">Senior Flutter &amp; Android engineer</p>
-        <p class="boot-summary" data-boot="summary">I build secure apps for NFC smart cards and BLE wearables.</p>
+        <p class="boot-summary" data-boot="summary">I build secure mobile apps that are easy to use.</p>
         <p class="boot-availability" data-boot="availability">Based in Amman. Available now for remote and contract work.</p>
         <nav class="boot-actions" aria-label="Quick links">
           <a class="primary" href="#work" data-boot="work">View work</a>
@@ -595,7 +601,7 @@
       var COPY = {
         cs: {
           role: 'Seniorní vývojář pro Flutter a Android',
-          summary: 'Vyvíjím bezpečné aplikace pro čipové karty NFC a nositelná zařízení s BLE.',
+          summary: 'Vyvíjím bezpečné mobilní aplikace, které se snadno ovládají.',
           availability: 'Sídlím v Ammánu. Mohu ihned pracovat na dálku i na zakázku.',
           work: 'Prohlédnout projekty', email: 'Napište mi',
           slow: 'Stránka se stále načítá. Už teď si můžete stáhnout můj životopis nebo mi napsat.',
@@ -605,7 +611,7 @@
         ar: {
           first: 'عبدالله', last: 'الحياري',
           role: 'مهندس أول لتطبيقات Flutter و Android',
-          summary: 'أطوّر تطبيقات آمنة لبطاقات NFC الذكية وأجهزة BLE القابلة للارتداء.',
+          summary: 'أطوّر تطبيقات جوّال آمنة وسهلة الاستخدام.',
           availability: 'في عمّان. متاح الآن للعمل عن بُعد وبعقود.',
           work: 'عرض المشاريع', email: 'تواصل معي',
           slow: 'ما زال التحميل جارياً. يمكنك الآن تنزيل سيرتي الذاتية أو مراسلتي.',
@@ -640,7 +646,7 @@
   <!-- Accessible semantic DOM representation for search engines & web crawlers -->
   <main class="sr-only" id="main-content">
     <h1>Abdallah Alhyari — Senior mobile engineer, Flutter &amp; Android</h1>
-    <p>I build secure apps for NFC smart cards and BLE wearables.</p>
+    <p>I build secure mobile apps that are easy to use.</p>
     <p>Based in Amman. Available now for remote and contract work. On-site in Brno from February 2027.</p>
     
     <nav>

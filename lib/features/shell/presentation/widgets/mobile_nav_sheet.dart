@@ -122,37 +122,41 @@ class MobileNavSheet extends StatelessWidget {
                 SheetHeader(isDark: isDark),
                 const SizedBox(height: 14),
                 Container(height: 1, color: context.divider),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: MediaQuery.sizeOf(context).height * 0.52,
-                  ),
-                  child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      vertical: AppSpacing.sm,
-                    ),
-                    shrinkWrap: true,
-                    itemCount: navItems.length,
-                    separatorBuilder: (_, __) =>
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: AppSpacing.sm),
+                          child: Column(
+                            children: [
+                              for (final item in navItems) ...[
+                                if (item.index != 0)
+                                  Divider(height: 1, color: context.divider),
+                                NavSectionRow(
+                                  item: item,
+                                  isActive: activeIndex == item.index,
+                                  onSelect: () {
+                                    HapticFeedback.selectionClick();
+                                    SoundService.instance.playClick();
+                                    Navigator.of(context).pop();
+                                    onSelectSection(item.index);
+                                  },
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
                         Divider(height: 1, color: context.divider),
-                    itemBuilder: (context, index) {
-                      final item = navItems[index];
-                      return NavSectionRow(
-                        item: item,
-                        isActive: activeIndex == item.index,
-                        onSelect: () {
-                          HapticFeedback.selectionClick();
-                          SoundService.instance.playClick();
-                          Navigator.of(context).pop();
-                          onSelectSection(item.index);
-                        },
-                      );
-                    },
+                        const SizedBox(height: AppSpacing.smd),
+                        BottomActions(onDownloadResume: onDownloadResume),
+                      ],
+                    ),
                   ),
                 ),
-                Container(height: 1, color: context.divider),
-                const SizedBox(height: 12),
-                BottomActions(onDownloadResume: onDownloadResume),
               ],
             ),
           ),

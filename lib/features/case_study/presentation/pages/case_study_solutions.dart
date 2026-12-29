@@ -35,7 +35,7 @@ class SolutionsCaseStudy extends StatelessWidget {
               built: l10n.studySolBuilt,
               result: l10n.studySolResult,
               outcomesKey: keys.outcomesKey,
-              demoKey: keys.demoKey,
+              demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -61,16 +61,17 @@ class SolutionsCaseStudy extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Prose(
-                  'At Solutions Now IT, we were preparing two apps for launch. On mid-'
-                  'range phones, capturing high-resolution stories stalled the interface. '
-                  'Uploading several images at once could exhaust the available memory '
-                  'and crash the app.',
+                  'A shopper presents a voucher at the register. The cashier '
+                  'needs to scan it and confirm it is valid, even when store '
+                  'reception is poor. Different merchants also need their own '
+                  'branding on phones and tablets.',
                 ),
                 SizedBox(height: AppSpacing.md),
                 Prose(
-                  'The loyalty app had to scan barcodes, validate coupons securely and '
-                  'switch between merchant brands in real time. Those interactions needed '
-                  'to work across a mix of tablets and phones.',
+                  'The second app had a different bottleneck. Capturing a story '
+                  'could freeze the preview on a mid-range phone. Uploading '
+                  'several high-resolution photos together could exhaust '
+                  'memory. Both apps had to launch on schedule.',
                 ),
               ],
             ),
@@ -80,12 +81,14 @@ class SolutionsCaseStudy extends StatelessWidget {
             key: keys.roleKey,
             title: l10n.studyRole,
             child: const BulletList(items: [
-              'I built the camera preview, flash controls and direct multipart uploads to'
-                  ' S3.',
-              'I moved compression and EXIF removal to background Dart isolates to keep '
-                  'capture responsive.',
-              'I built shared Flutter components that switch merchant branding and light '
-                  'or dark themes at runtime.',
+              'I built barcode and QR scanning for vouchers and cached '
+                  'rewards in encrypted storage for use when coverage dropped.',
+              'I built the camera preview and flash controls, moved '
+                  'compression and metadata cleanup off the main thread, and '
+                  'added resumable uploads to S3.',
+              'I created shared Flutter controls and typed REST models. '
+                  'Merchants could change their branding without rebuilding the '
+                  'app.',
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -94,7 +97,7 @@ class SolutionsCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
-          InteractivePipelineTrace(StudyExample.photo, key: keys.demoKey),
+          const InteractivePipelineTrace(StudyExample.photo),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'The camera sends raw frames through a platform channel. Background '
@@ -110,19 +113,24 @@ class SolutionsCaseStudy extends StatelessWidget {
                 layer: 'Camera',
                 title: 'Hardware-accelerated camera',
                 body:
-                    'Wired low-level camera preview controllers with custom exposure locks, tap-to-focus indicators, and flash triggers optimized for low-light social story captures.',
+                    'I connected the preview to the camera controller and added '
+                    'tap-to-focus, exposure lock and flash controls for '
+                    'low-light recording.',
               ),
               TechStep(
                 layer: 'Isolates',
                 title: 'Encoding in a background isolate',
                 body:
-                    'Offloaded heavy JPEG byte manipulation, image downsampling, and EXIF orientation normalization to isolated worker threads, keeping the main UI thread completely jank-free.',
+                    'A Dart isolate corrects orientation, resizes the image and '
+                    'encodes it as JPEG. The camera screen stays responsive '
+                    'while that work runs.',
               ),
               TechStep(
                 layer: 'Upload',
                 title: 'Direct S3 multipart uploads',
-                body:
-                    'Chunked background uploads straight to AWS S3 with presigned URLs, resuming automatically after a dropped connection.',
+                body: 'The app uploads images directly to S3 in parts using '
+                    'presigned URLs. A dropped connection only interrupts the '
+                    'unfinished parts.',
               ),
             ],
           ),
@@ -134,19 +142,24 @@ class SolutionsCaseStudy extends StatelessWidget {
                 layer: 'Tokens',
                 title: 'Per-tenant theme tokens',
                 body:
-                    'Constructed a flexible design system with runtime brand token injection (primary accents, typography scales, card radii), allowing merchant brands to skin the white-label app instantly.',
+                    'The merchant configuration supplies colors, type sizes and '
+                    'corner radii at runtime. Only components affected by a '
+                    'change need to rebuild.',
               ),
               TechStep(
                 layer: 'Barcode',
                 title: 'Barcode & QR scanning',
                 body:
-                    'Integrated real-time optical camera scanning with client-side checksum validation, enabling merchant cashiers to scan and redeem loyalty vouchers in under 300 milliseconds.',
+                    'The camera reads the voucher code and checks its checksum '
+                    'locally. Cashiers could scan and redeem a voucher in under '
+                    '300 milliseconds.',
               ),
               TechStep(
                 layer: 'Cache',
                 title: 'Offline coupon storage',
-                body:
-                    'Cached earned loyalty rewards and barcode tokens in encrypted local storage, permitting offline redemptions when store cellular coverage was degraded.',
+                body: 'The app stores earned rewards and barcode tokens in '
+                    'encrypted local storage so redemption can continue when a '
+                    'store loses coverage.',
               ),
             ],
           ),
@@ -157,20 +170,22 @@ class SolutionsCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Raster',
                 title: 'Social feed virtualization',
-                body:
-                    'Implemented custom sliver list views with image memory caching horizons, preventing high-resolution story feeds from exceeding device RAM thresholds.',
+                body: 'I limited how many images the feed keeps in memory and '
+                    'built story cards as they entered the viewport.',
               ),
               TechStep(
                 layer: 'Animation',
                 title: 'Gesture feedback',
                 body:
-                    'Designed subtle spring animations and haptic feedback triggers for voucher redemptions, story likes, and reward card flips.',
+                    'Short animations and haptic feedback confirm when someone '
+                    'redeems a voucher, likes a story or flips a reward card.',
               ),
               TechStep(
                 layer: 'Governance',
                 title: 'Shared component library',
-                body:
-                    'Package-ified core UI components (buttons, input fields, modal sheets, toast alerts), accelerating feature delivery across both project teams.',
+                body: 'Both teams used the same buttons, inputs, sheets and '
+                    'notifications. We could ship a fix once and use it in both '
+                    'apps.',
               ),
             ],
           ),

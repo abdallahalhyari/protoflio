@@ -41,6 +41,8 @@ class CaseStudyAtAGlance extends StatelessWidget {
       controller,
       target,
       reduceMotion: AppMedia.reduceMotion(context),
+      // Keep the demo just below the pinned bar, clear of the previous section.
+      alignment: target == demoKey ? 0.01 : 0.08,
     );
   }
 

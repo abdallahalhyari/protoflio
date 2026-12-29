@@ -484,7 +484,7 @@ abstract class AppLocalizations {
   /// No description provided for @introSummary.
   ///
   /// In en, this message translates to:
-  /// **'I build secure apps for NFC smart cards and BLE wearables.'**
+  /// **'I build secure mobile apps that are easy to use.'**
   String get introSummary;
 
   /// No description provided for @introAvailability.
@@ -706,43 +706,43 @@ abstract class AppLocalizations {
   /// No description provided for @projectTaglineNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Mission-critical healthcare suite: NatRing BLE smart-ring biometric telemetry (TelemetryBloc), E-Health Gate NFC smart-card claims, and regulatory compliance.'**
+  /// **'Health insurance claims, smart-ring readings and compliance tools.'**
   String get projectTaglineNatHealth;
 
   /// No description provided for @projectTaglineEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'High-performance enterprise mobile applications for hospital information systems and education platforms.'**
+  /// **'Mobile access to patient records and student rosters.'**
   String get projectTaglineEskadenia;
 
   /// No description provided for @projectTaglineSolutions.
   ///
   /// In en, this message translates to:
-  /// **'A loyalty rewards platform and an ephemeral video and stories experience, built for consumer scale.'**
+  /// **'Two apps for redeeming loyalty points and sharing short video stories.'**
   String get projectTaglineSolutions;
 
   /// No description provided for @projectTaglineFais.
   ///
   /// In en, this message translates to:
-  /// **'High-throughput commerce checkouts and continuous media-streaming applications.'**
+  /// **'Mobile checkout and workout playback on unreliable connections.'**
   String get projectTaglineFais;
 
   /// No description provided for @projectOutcomeNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Replaced paper claim submissions with instant contactless smart-card validation.'**
+  /// **'Clinics replaced paper forms with a contactless smart-card check.'**
   String get projectOutcomeNatHealth;
 
   /// No description provided for @projectOutcomeEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Smooth rendering and stronger stability across dense hospital and university workflows.'**
+  /// **'Staff could scroll through patient records with fewer crashes on long shifts.'**
   String get projectOutcomeEskadenia;
 
   /// No description provided for @projectOutcomeFais.
   ///
   /// In en, this message translates to:
-  /// **'More shoppers completed checkout.'**
+  /// **'More shoppers completed checkout and fewer needed help with failed orders.'**
   String get projectOutcomeFais;
 
   /// No description provided for @contactTemplates.
@@ -790,7 +790,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectOutcomeSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Launched both the loyalty and video apps on schedule.'**
+  /// **'Both apps shipped on time. Customers could redeem rewards and creators could share videos.'**
   String get projectOutcomeSolutions;
 
   /// No description provided for @workSwipe.
@@ -1056,6 +1056,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chapter {chapter}'**
   String studyChapter(String chapter);
+
+  /// No description provided for @studyCompanySources.
+  ///
+  /// In en, this message translates to:
+  /// **'Company background and sources'**
+  String get studyCompanySources;
+
+  /// No description provided for @studyNatBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'NatHealth administers health insurance. Its E-Health Gate system lets providers read a member’s card, request tests and get approvals without paper forms.'**
+  String get studyNatBackground;
+
+  /// No description provided for @studyEskBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'ESKADENIA’s hospital system, ESKA Carenet, connects clinical departments through shared patient records. ESKA Universities supports students from registration to graduation.'**
+  String get studyEskBackground;
+
+  /// No description provided for @studySolBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Solutions Now develops Flutter apps for iOS and Android. Its public catalogue includes Yalla, an example of how stores let customers collect points and redeem rewards.'**
+  String get studySolBackground;
+
+  /// No description provided for @studyFaisBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Future Advanced Internet Solutions uses the name FuAIS. The Amman team builds websites and mobile apps for businesses. Its public profile describes the company’s services, while the two projects here come from my own work.'**
+  String get studyFaisBackground;
+
+  /// No description provided for @studyMobileServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile development'**
+  String get studyMobileServices;
+
+  /// No description provided for @studyCardWorkflow.
+  ///
+  /// In en, this message translates to:
+  /// **'How E-Health Gate works'**
+  String get studyCardWorkflow;
+
+  /// No description provided for @studyLoyaltyExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Yalla loyalty program'**
+  String get studyLoyaltyExample;
 
   /// No description provided for @studyOfficialWebsite.
   ///
@@ -1540,7 +1588,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyRingIntro.
   ///
   /// In en, this message translates to:
-  /// **'NatRing connects a smart ring to a phone so people can follow live heart readings and review their sleep.'**
+  /// **'I connected a Bluetooth ring to a phone so people could follow their heart activity and sleep.'**
   String get studyRingIntro;
 
   /// No description provided for @studyRingResult.
@@ -1570,7 +1618,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatIntro.
   ///
   /// In en, this message translates to:
-  /// **'Three apps for Jordan’s largest health insurance administrator handle NFC claims, smart-ring readings and compliance.'**
+  /// **'I led the mobile architecture for three NatHealth apps covering claims, smart-ring readings and compliance.'**
   String get studyNatIntro;
 
   /// No description provided for @studyNatChallenge.
@@ -1582,7 +1630,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatBuilt.
   ///
   /// In en, this message translates to:
-  /// **'I built NFC card verification for E-Health Gate and live ECG streaming for NatRing.'**
+  /// **'I connected the same NFC reader to prescriptions, lab orders and pharmacy claims.'**
   String get studyNatBuilt;
 
   /// No description provided for @studyNatResult.
@@ -1618,7 +1666,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyEskIntro.
   ///
   /// In en, this message translates to:
-  /// **'I rebuilt hospital and university apps module by module, keeping production platforms running throughout the rollout.'**
+  /// **'I rebuilt Flutter screens for clinical teams reviewing lab results and university staff managing class lists.'**
   String get studyEskIntro;
 
   /// No description provided for @studyEskChallenge.
@@ -1660,7 +1708,7 @@ abstract class AppLocalizations {
   /// No description provided for @studySolIntro.
   ///
   /// In en, this message translates to:
-  /// **'I built two apps for iOS and Android, one for redeeming rewards and one for sharing short video stories.'**
+  /// **'I built two apps for iOS and Android. One let shoppers redeem points in stores. The other let people record and share short videos.'**
   String get studySolIntro;
 
   /// No description provided for @studySolChallenge.
@@ -1672,7 +1720,7 @@ abstract class AppLocalizations {
   /// No description provided for @studySolBuilt.
   ///
   /// In en, this message translates to:
-  /// **'I built a hardware-accelerated video pipeline and a shared Flutter component library.'**
+  /// **'I built voucher scanning, background photo uploads and shared Flutter controls.'**
   String get studySolBuilt;
 
   /// No description provided for @studySolResult.
@@ -1708,13 +1756,13 @@ abstract class AppLocalizations {
   /// No description provided for @studyFaisIntro.
   ///
   /// In en, this message translates to:
-  /// **'I built checkout for a shopping app and streaming for a fitness app.'**
+  /// **'At FuAIS, I built checkout for a shopping app and workout streaming for a fitness app. Both had to handle dropped connections.'**
   String get studyFaisIntro;
 
   /// No description provided for @studyFaisChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Weak connections led to duplicate charges. Battery saving modes interrupted playback.'**
+  /// **'A lost payment confirmation could lead to a second charge. Battery saving could stop a workout.'**
   String get studyFaisChallenge;
 
   /// No description provided for @studyFaisBuilt.
@@ -1840,7 +1888,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectNameNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'NFC claims and wearables'**
+  /// **'E-Health Gate claims'**
   String get projectNameNatHealth;
 
   /// No description provided for @projectNameEskadenia.
@@ -1852,13 +1900,13 @@ abstract class AppLocalizations {
   /// No description provided for @projectNameSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Loyalty and video stories'**
+  /// **'Loyalty rewards and video stories'**
   String get projectNameSolutions;
 
   /// No description provided for @projectNameFais.
   ///
   /// In en, this message translates to:
-  /// **'Checkout and streaming'**
+  /// **'Checkout and fitness streaming'**
   String get projectNameFais;
 
   /// No description provided for @uiPortfolioSections.
@@ -1978,73 +2026,73 @@ abstract class AppLocalizations {
   /// No description provided for @projectProblemNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Paper forms and manual verification slowed claims processing and invited fraud.'**
+  /// **'Staff retyped insurance details while patients waited.'**
   String get projectProblemNatHealth;
 
   /// No description provided for @projectSystemNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Kotlin ISO-7816 NFC & JWT for E-Health Gate; NatRing BLE + TelemetryBloc with 2s-batched SQLCipher and WorkManager sync.'**
+  /// **'Flutter uses one card reader interface for Kotlin and Swift.'**
   String get projectSystemNatHealth;
 
   /// No description provided for @projectRoleNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Led mobile architecture across E-Health Gate (NFC/JWT) and NatRing (BLE/BLoC telemetry).'**
+  /// **'I led the NFC integration for prescriptions, lab tests and claims.'**
   String get projectRoleNatHealth;
 
   /// No description provided for @projectProblemEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Legacy hospital and university apps dropped frames, tangled state together and used too much memory.'**
+  /// **'Long patient histories and class lists slowed older tablets.'**
   String get projectProblemEskadenia;
 
   /// No description provided for @projectSystemEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Decoupled MVVM feature packages, typed REST layers and cached repositories.'**
+  /// **'Lists load visible rows first and reuse cached records.'**
   String get projectSystemEskadenia;
 
   /// No description provided for @projectRoleEskadenia.
   ///
   /// In en, this message translates to:
-  /// **'Led the architectural refactor, profiling and package extraction.'**
+  /// **'I profiled slow screens and rebuilt one feature at a time.'**
   String get projectRoleEskadenia;
 
   /// No description provided for @projectProblemSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Two high-volume consumer apps, a loyalty engine and real-time stories, had to ship on tight timelines.'**
+  /// **'Cashiers needed quick scans. Large uploads could freeze the camera.'**
   String get projectProblemSolutions;
 
   /// No description provided for @projectSystemSolutions.
   ///
   /// In en, this message translates to:
-  /// **'A shared Flutter component library, hardware-accelerated camera and video pipelines, dynamic REST models.'**
+  /// **'Both apps share Flutter components. Photo uploads resume after a dropped connection.'**
   String get projectSystemSolutions;
 
   /// No description provided for @projectRoleSolutions.
   ///
   /// In en, this message translates to:
-  /// **'Set the mobile design standards, built the camera pipelines and backend integration.'**
+  /// **'I built the voucher scanner and moved photo processing off the main thread.'**
   String get projectRoleSolutions;
 
   /// No description provided for @projectProblemFais.
   ///
   /// In en, this message translates to:
-  /// **'Multi-step checkout and continuous media streaming had to run without memory leaks or state races.'**
+  /// **'A dropped connection could hide a successful payment or stall a workout.'**
   String get projectProblemFais;
 
   /// No description provided for @projectSystemFais.
   ///
   /// In en, this message translates to:
-  /// **'End-to-end checkout API integration with idempotency keys, and live issue diagnosis from telemetry.'**
+  /// **'Retries reuse the original payment key. Video buffering adapts to network speed.'**
   String get projectSystemFais;
 
   /// No description provided for @projectRoleFais.
   ///
   /// In en, this message translates to:
-  /// **'Coordinated backend and frontend integration and resolved production issues.'**
+  /// **'I made payment retries safe and kept workout audio playing with the screen locked.'**
   String get projectRoleFais;
 
   /// No description provided for @engTiers.
@@ -2320,7 +2368,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectOutcomeNatRing.
   ///
   /// In en, this message translates to:
-  /// **'Users could follow continuous ECG waveforms and review sleep stages from their smart ring.'**
+  /// **'People could watch a 30-second ECG live and review their sleep stages.'**
   String get projectOutcomeNatRing;
 
   /// No description provided for @raqibPreviewHeader.

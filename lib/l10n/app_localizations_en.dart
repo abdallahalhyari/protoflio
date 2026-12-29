@@ -217,8 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introSeniorEngineer => 'Senior mobile engineer';
 
   @override
-  String get introSummary =>
-      'I build secure apps for NFC smart cards and BLE wearables.';
+  String get introSummary => 'I build secure mobile apps that are easy to use.';
 
   @override
   String get introAvailability =>
@@ -338,30 +337,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Mission-critical healthcare suite: NatRing BLE smart-ring biometric telemetry (TelemetryBloc), E-Health Gate NFC smart-card claims, and regulatory compliance.';
+      'Health insurance claims, smart-ring readings and compliance tools.';
 
   @override
   String get projectTaglineEskadenia =>
-      'High-performance enterprise mobile applications for hospital information systems and education platforms.';
+      'Mobile access to patient records and student rosters.';
 
   @override
   String get projectTaglineSolutions =>
-      'A loyalty rewards platform and an ephemeral video and stories experience, built for consumer scale.';
+      'Two apps for redeeming loyalty points and sharing short video stories.';
 
   @override
   String get projectTaglineFais =>
-      'High-throughput commerce checkouts and continuous media-streaming applications.';
+      'Mobile checkout and workout playback on unreliable connections.';
 
   @override
   String get projectOutcomeNatHealth =>
-      'Replaced paper claim submissions with instant contactless smart-card validation.';
+      'Clinics replaced paper forms with a contactless smart-card check.';
 
   @override
   String get projectOutcomeEskadenia =>
-      'Smooth rendering and stronger stability across dense hospital and university workflows.';
+      'Staff could scroll through patient records with fewer crashes on long shifts.';
 
   @override
-  String get projectOutcomeFais => 'More shoppers completed checkout.';
+  String get projectOutcomeFais =>
+      'More shoppers completed checkout and fewer needed help with failed orders.';
 
   @override
   String get contactTemplates => 'Email drafts';
@@ -387,7 +387,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeSolutions =>
-      'Launched both the loyalty and video apps on schedule.';
+      'Both apps shipped on time. Customers could redeem rewards and creators could share videos.';
 
   @override
   String get workSwipe => 'Swipe up for more projects';
@@ -534,6 +534,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String studyChapter(String chapter) {
     return 'Chapter $chapter';
   }
+
+  @override
+  String get studyCompanySources => 'Company background and sources';
+
+  @override
+  String get studyNatBackground =>
+      'NatHealth administers health insurance. Its E-Health Gate system lets providers read a member’s card, request tests and get approvals without paper forms.';
+
+  @override
+  String get studyEskBackground =>
+      'ESKADENIA’s hospital system, ESKA Carenet, connects clinical departments through shared patient records. ESKA Universities supports students from registration to graduation.';
+
+  @override
+  String get studySolBackground =>
+      'Solutions Now develops Flutter apps for iOS and Android. Its public catalogue includes Yalla, an example of how stores let customers collect points and redeem rewards.';
+
+  @override
+  String get studyFaisBackground =>
+      'Future Advanced Internet Solutions uses the name FuAIS. The Amman team builds websites and mobile apps for businesses. Its public profile describes the company’s services, while the two projects here come from my own work.';
+
+  @override
+  String get studyMobileServices => 'Mobile development';
+
+  @override
+  String get studyCardWorkflow => 'How E-Health Gate works';
+
+  @override
+  String get studyLoyaltyExample => 'Yalla loyalty program';
 
   @override
   String get studyOfficialWebsite => 'Company website';
@@ -811,7 +839,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyRingIntro =>
-      'NatRing connects a smart ring to a phone so people can follow live heart readings and review their sleep.';
+      'I connected a Bluetooth ring to a phone so people could follow their heart activity and sleep.';
 
   @override
   String get studyRingResult =>
@@ -831,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatIntro =>
-      'Three apps for Jordan’s largest health insurance administrator handle NFC claims, smart-ring readings and compliance.';
+      'I led the mobile architecture for three NatHealth apps covering claims, smart-ring readings and compliance.';
 
   @override
   String get studyNatChallenge =>
@@ -839,7 +867,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatBuilt =>
-      'I built NFC card verification for E-Health Gate and live ECG streaming for NatRing.';
+      'I connected the same NFC reader to prescriptions, lab orders and pharmacy claims.';
 
   @override
   String get studyNatResult =>
@@ -863,7 +891,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyEskIntro =>
-      'I rebuilt hospital and university apps module by module, keeping production platforms running throughout the rollout.';
+      'I rebuilt Flutter screens for clinical teams reviewing lab results and university staff managing class lists.';
 
   @override
   String get studyEskChallenge =>
@@ -891,7 +919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolIntro =>
-      'I built two apps for iOS and Android, one for redeeming rewards and one for sharing short video stories.';
+      'I built two apps for iOS and Android. One let shoppers redeem points in stores. The other let people record and share short videos.';
 
   @override
   String get studySolChallenge =>
@@ -899,7 +927,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studySolBuilt =>
-      'I built a hardware-accelerated video pipeline and a shared Flutter component library.';
+      'I built voucher scanning, background photo uploads and shared Flutter controls.';
 
   @override
   String get studySolResult =>
@@ -923,11 +951,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyFaisIntro =>
-      'I built checkout for a shopping app and streaming for a fitness app.';
+      'At FuAIS, I built checkout for a shopping app and workout streaming for a fitness app. Both had to handle dropped connections.';
 
   @override
   String get studyFaisChallenge =>
-      'Weak connections led to duplicate charges. Battery saving modes interrupted playback.';
+      'A lost payment confirmation could lead to a second charge. Battery saving could stop a workout.';
 
   @override
   String get studyFaisBuilt =>
@@ -994,16 +1022,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiReadCaseStudy => 'Read case study';
 
   @override
-  String get projectNameNatHealth => 'NFC claims and wearables';
+  String get projectNameNatHealth => 'E-Health Gate claims';
 
   @override
   String get projectNameEskadenia => 'Hospital and university apps';
 
   @override
-  String get projectNameSolutions => 'Loyalty and video stories';
+  String get projectNameSolutions => 'Loyalty rewards and video stories';
 
   @override
-  String get projectNameFais => 'Checkout and streaming';
+  String get projectNameFais => 'Checkout and fitness streaming';
 
   @override
   String get uiPortfolioSections => 'Sections';
@@ -1069,51 +1097,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectProblemNatHealth =>
-      'Paper forms and manual verification slowed claims processing and invited fraud.';
+      'Staff retyped insurance details while patients waited.';
 
   @override
   String get projectSystemNatHealth =>
-      'Kotlin ISO-7816 NFC & JWT for E-Health Gate; NatRing BLE + TelemetryBloc with 2s-batched SQLCipher and WorkManager sync.';
+      'Flutter uses one card reader interface for Kotlin and Swift.';
 
   @override
   String get projectRoleNatHealth =>
-      'Led mobile architecture across E-Health Gate (NFC/JWT) and NatRing (BLE/BLoC telemetry).';
+      'I led the NFC integration for prescriptions, lab tests and claims.';
 
   @override
   String get projectProblemEskadenia =>
-      'Legacy hospital and university apps dropped frames, tangled state together and used too much memory.';
+      'Long patient histories and class lists slowed older tablets.';
 
   @override
   String get projectSystemEskadenia =>
-      'Decoupled MVVM feature packages, typed REST layers and cached repositories.';
+      'Lists load visible rows first and reuse cached records.';
 
   @override
   String get projectRoleEskadenia =>
-      'Led the architectural refactor, profiling and package extraction.';
+      'I profiled slow screens and rebuilt one feature at a time.';
 
   @override
   String get projectProblemSolutions =>
-      'Two high-volume consumer apps, a loyalty engine and real-time stories, had to ship on tight timelines.';
+      'Cashiers needed quick scans. Large uploads could freeze the camera.';
 
   @override
   String get projectSystemSolutions =>
-      'A shared Flutter component library, hardware-accelerated camera and video pipelines, dynamic REST models.';
+      'Both apps share Flutter components. Photo uploads resume after a dropped connection.';
 
   @override
   String get projectRoleSolutions =>
-      'Set the mobile design standards, built the camera pipelines and backend integration.';
+      'I built the voucher scanner and moved photo processing off the main thread.';
 
   @override
   String get projectProblemFais =>
-      'Multi-step checkout and continuous media streaming had to run without memory leaks or state races.';
+      'A dropped connection could hide a successful payment or stall a workout.';
 
   @override
   String get projectSystemFais =>
-      'End-to-end checkout API integration with idempotency keys, and live issue diagnosis from telemetry.';
+      'Retries reuse the original payment key. Video buffering adapts to network speed.';
 
   @override
   String get projectRoleFais =>
-      'Coordinated backend and frontend integration and resolved production issues.';
+      'I made payment retries safe and kept workout audio playing with the screen locked.';
 
   @override
   String engTiers(int count) {
@@ -1267,7 +1295,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectOutcomeNatRing =>
-      'Users could follow continuous ECG waveforms and review sleep stages from their smart ring.';
+      'People could watch a 30-second ECG live and review their sleep stages.';
 
   @override
   String get raqibPreviewHeader => 'Safety architecture & telemetry';

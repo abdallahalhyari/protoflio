@@ -23,9 +23,10 @@ class HeroStatement extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final short = size.height < 800;
+    final compact = !isWide && size.height < 650;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final nameSize = isWide
-        ? (size.width * .096).clamp(84.0, short ? 108.0 : 136.0)
+        ? (size.width * .084).clamp(80.0, short ? 100.0 : 120.0)
         : (size.width * .152).clamp(42.0, 100.0);
     final nameStyle = TextStyle(
       fontFamily: AppTypography.headingFamily(rtl: rtl),
@@ -41,15 +42,15 @@ class HeroStatement extends StatelessWidget {
       children: [
         HeroStep(
             animation: reveal,
-            begin: 0.08,
-            end: 0.5,
-            mask: true,
+            begin: 0,
+            end: 0.64,
+            rise: 0.1,
             child: Text(l.cardGivenName, style: nameStyle)),
         HeroStep(
             animation: reveal,
-            begin: 0.2,
-            end: 0.62,
-            mask: true,
+            begin: 0.12,
+            end: 0.76,
+            rise: 0.1,
             child: Text(l.cardSurname, style: nameStyle)),
       ],
     );
@@ -72,15 +73,19 @@ class HeroStatement extends StatelessWidget {
           name
         else
           Row(children: [
-            Expanded(flex: 62, child: name),
+            Expanded(flex: compact ? 62 : 58, child: name),
             const SizedBox(width: AppSpacing.smd),
-            Expanded(flex: 38, child: portrait!),
+            Expanded(flex: compact ? 38 : 42, child: portrait!),
           ]),
-        SizedBox(height: short ? AppSpacing.md : AppSpacing.lg),
+        SizedBox(
+            height: compact
+                ? AppSpacing.md
+                : (short ? AppSpacing.lg : AppSpacing.xl)),
         HeroStep(
           animation: reveal,
-          begin: 0.42,
-          end: 0.80,
+          begin: 0.22,
+          end: 0.86,
+          rise: 0.06,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 540),
             child: Column(
@@ -98,12 +103,12 @@ class HeroStatement extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       color: context.accentText,
                     )),
-                const SizedBox(height: AppSpacing.smd),
+                SizedBox(height: short ? AppSpacing.smd : AppSpacing.md),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 540),
                   child: Text(l.introSummary,
                       style: TextStyle(
-                        fontSize: isWide ? 18 : AppTypography.lead,
+                        fontSize: isWide ? 18 : AppTypography.listTitle,
                         height: 1.56,
                         color: context.onSurface,
                       )),

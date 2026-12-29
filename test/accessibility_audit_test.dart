@@ -19,6 +19,9 @@ import 'package:profile/features/experience/presentation/widgets/experience_head
 import 'package:profile/features/shell/presentation/widgets/folio_bar.dart';
 import 'package:profile/features/intro/presentation/widgets/intro_cta_row.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
+import 'package:profile/features/shell/presentation/widgets/mobile_nav_sheet.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_audio_toggle.dart';
+import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
@@ -94,15 +97,24 @@ void main() {
       );
       expect(themeSemantics, findsOneWidget);
 
-      // Audio toggle puck
-      final audioSemantics = find.byWidgetPredicate(
-        (w) =>
-            w is Semantics &&
-            w.properties.button == true &&
-            w.properties.toggled != null &&
-            (w.properties.label?.contains('sound effects') ?? false),
-      );
-      expect(audioSemantics, findsOneWidget);
+      final sound = SoundService.instance.isEnabled;
+      final initial = sound.value;
+      addTearDown(() => sound.value = initial);
+      final menu = find.byKey(const Key('toolbar_more'));
+      expect(find.text('Enable sound effects'), findsNothing);
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(
+          find.ancestor(
+            of: find.textContaining('sound effects'),
+            matching: find.byWidgetPredicate(
+                (w) => w is Semantics && w.properties.toggled == initial),
+          ),
+          findsOneWidget);
+      await tester.tap(find.textContaining('sound effects'));
+      await tester.pumpAndSettle();
+      expect(sound.value, !initial);
+      expect(find.textContaining('sound effects'), findsNothing);
     });
 
     testWidgets('MobileAppBar declares semantics for quick controls and menu',
@@ -141,14 +153,8 @@ void main() {
         findsOneWidget,
       );
 
-      // Audio quick control
-      expect(
-        find.byWidgetPredicate((w) =>
-            w is Semantics &&
-            w.properties.button == true &&
-            (w.properties.label?.contains('sound effects') ?? false)),
-        findsOneWidget,
-      );
+      expect(find.byIcon(Icons.volume_off_rounded), findsNothing);
+      expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
 
       // Menu button
       expect(
@@ -158,6 +164,29 @@ void main() {
             (w.properties.label?.contains('navigation menu') ?? false)),
         findsOneWidget,
       );
+    });
+
+    testWidgets('Mobile menu exposes a labeled sound switch', (tester) async {
+      const size = Size(320, 568);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_wrapWithHarness(
+        size: size,
+        child: MobileNavSheet(
+            activeIndex: 0, onSelectSection: (_) {}, onDownloadResume: () {}),
+      ));
+      await tester.pumpAndSettle();
+      final audio = find.byType(AppBarAudioToggle);
+      await tester.ensureVisible(audio);
+      await tester.pumpAndSettle();
+      expect(audio.hitTestable(), findsOneWidget);
+      expect(
+          find.byWidgetPredicate((w) =>
+              w is Semantics &&
+              w.properties.button == true &&
+              w.properties.toggled != null &&
+              (w.properties.label?.contains('sound effects') ?? false)),
+          findsOneWidget);
     });
 
     testWidgets(
@@ -199,21 +228,25 @@ void main() {
       }
     });
 
-    testWidgets('toolbar shortcuts button declares button semantics',
-        (tester) async {
+    testWidgets('toolbar menu opens keyboard shortcut help', (tester) async {
       await tester.pumpWidget(_wrapWithHarness(
         child: const DesktopToolbar(),
       ));
       await tester.pumpAndSettle();
 
-      final chipSemantics = find.byWidgetPredicate(
-        (w) =>
-            w is Semantics &&
-            w.properties.button == true &&
-            (w.properties.label?.toLowerCase().contains('keyboard shortcuts') ??
-                false),
-      );
-      expect(chipSemantics, findsOneWidget);
+      final more = find.byKey(const Key('toolbar_more'));
+      expect(
+          find.byTooltip(
+              MaterialLocalizations.of(tester.element(more)).moreButtonTooltip),
+          findsOneWidget);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      final item = find.text('Keyboard shortcuts');
+      expect(item, findsOneWidget);
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget);
+      expect(item, findsOneWidget);
     });
 
     testWidgets('IntroCtaRow names its contact action', (tester) async {

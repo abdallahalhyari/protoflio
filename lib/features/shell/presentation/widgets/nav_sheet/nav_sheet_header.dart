@@ -17,7 +17,8 @@ class SheetHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Semantics(
+          Flexible(
+              child: Semantics(
             header: true,
             child: Text(
               AppLocalizations.of(context)!.uiPortfolioSections,
@@ -30,7 +31,7 @@ class SheetHeader extends StatelessWidget {
                 height: 1.12,
               ),
             ),
-          ),
+          )),
           IconButton(
             tooltip: AppLocalizations.of(context)!.closeTooltip,
             constraints: const BoxConstraints(minWidth: 44, minHeight: 44),

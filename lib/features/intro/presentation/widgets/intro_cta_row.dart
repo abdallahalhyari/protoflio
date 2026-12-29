@@ -34,6 +34,7 @@ class IntroCtaRow extends StatelessWidget {
       SecondaryButton(
         label: loc.introEmailMe,
         icon: Icons.mail_outline_rounded,
+        minHeight: 52,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         tintBackgroundOnRest: false,
         accentForegroundOnHover: true,
@@ -50,7 +51,7 @@ class IntroCtaRow extends StatelessWidget {
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [actions.first, const SizedBox(height: 10), actions.last],
+          children: [actions.first, const SizedBox(height: 12), actions.last],
         );
       }
       return Wrap(

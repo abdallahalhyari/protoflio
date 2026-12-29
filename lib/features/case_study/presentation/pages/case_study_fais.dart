@@ -5,7 +5,7 @@ import 'package:profile/features/case_study/presentation/widgets/case_study_widg
 import 'package:profile/features/case_study/presentation/widgets/interactive_pipeline_trace.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
-/// Deep-dive case study on FAIS's M-Commerce & Media-Streaming Clients.
+/// Deep-dive case study on FuAIS's M-Commerce & Media-Streaming Clients.
 /// Full-screen scrollable narrative matching the NatHealth case-study pattern.
 class FaisCaseStudy extends StatelessWidget {
   const FaisCaseStudy({super.key});
@@ -17,7 +17,7 @@ class FaisCaseStudy extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return CaseStudyScaffold(
       slug: 'fais',
-      appBarTitle: l10n.studyCaseStudy('FAIS'),
+      appBarTitle: l10n.studyCaseStudy('FuAIS'),
       shareTitle: 'M-Commerce & Media-Streaming Clients',
       sliversBuilder: (context, keys, isDesktop) {
         return [
@@ -34,7 +34,7 @@ class FaisCaseStudy extends StatelessWidget {
               built: l10n.studyFaisBuilt,
               result: l10n.studyFaisResult,
               outcomesKey: keys.outcomesKey,
-              demoKey: keys.demoKey,
+              demoKey: keys.archKey,
               isDesktop: isDesktop,
             ),
             techStack: const [
@@ -47,7 +47,6 @@ class FaisCaseStudy extends StatelessWidget {
               'Idempotency',
             ],
             company: 'Future Advanced Internet Solutions',
-            websiteUrl: 'http://www.fuais.com/',
             linkedinUrl: 'https://www.linkedin.com/company/futureadvnced',
             isDesktop: isDesktop,
           ),
@@ -60,17 +59,16 @@ class FaisCaseStudy extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Prose(
-                  'At Future Advanced Internet Solutions (FAIS), a connection drop during '
-                  'checkout could leave shoppers unsure whether payment had gone through. '
-                  'Some tried again and risked a duplicate charge. Others abandoned their '
-                  'carts.',
+                  'At Future Advanced Internet Solutions (FuAIS), a shopper '
+                  'could pay successfully and lose the connection before the '
+                  'confirmation appeared. Retrying risked a second charge. '
+                  'Leaving the app could mean starting over.',
                 ),
                 SizedBox(height: AppSpacing.md),
                 Prose(
-                  'The fitness app had a different interruption problem. Android battery '
-                  'savers could stop audio in the background, and changing mobile '
-                  'bandwidth made workout videos stutter. Playback needed to survive '
-                  'both.',
+                  'For someone following a workout, locking the phone could '
+                  'stop the audio. A sudden drop in network speed could also '
+                  'stall the video mid-exercise.',
                 ),
               ],
             ),
@@ -80,12 +78,14 @@ class FaisCaseStudy extends StatelessWidget {
             key: keys.roleKey,
             title: l10n.studyRole,
             child: const BulletList(items: [
-              'I connected Flutter and native Android screens to the checkout APIs and '
-                  'made payment retries safe with idempotency keys.',
-              'I built the adaptive media buffer and managed playback through an Android '
-                  'foreground service.',
-              'I traced production failures using crash reports, network timings and '
-                  'playback data.',
+              'I connected Flutter and native Android checkout screens to '
+                  'the payment APIs. I saved each order locally and reused its '
+                  'payment key on retries.',
+              'I built WebRTC streaming features for the fitness app, '
+                  'adapted buffering to network speed and used an Android '
+                  'foreground service for playback.',
+              'I matched crash reports with server logs and playback '
+                  'timings to find failures that only appeared in production.',
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -94,7 +94,7 @@ class FaisCaseStudy extends StatelessWidget {
             child: ChapterHeading(l10n.studyArchitecture, withRule: true),
           ),
           const SizedBox(height: AppSpacing.md),
-          InteractivePipelineTrace(StudyExample.order, key: keys.demoKey),
+          const InteractivePipelineTrace(StudyExample.order),
           const SizedBox(height: AppSpacing.md),
           const Prose(
             'Checkout saves each state change in local SQL so an interrupted order can '
@@ -108,20 +108,24 @@ class FaisCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Integrity',
                 title: 'Client-generated idempotency keys',
-                body:
-                    'Assigned unique cryptographically secure UUID transaction tokens to every payment submission. Retried requests following network timeouts carried identical tokens, allowing backend gateways to recognize replays and prevent double-charging.',
+                body: 'The app generates a UUID for each new payment. If the '
+                    'response times out, the retry carries the original UUID so '
+                    'the server can recognize the same payment.',
               ),
               TechStep(
                 layer: 'State machine',
                 title: 'Predictable checkout navigation',
-                body:
-                    'Structured checkout steps (Cart › Delivery › Payment Gateway › Order Confirmation) as a strict finite state machine. Impossible state transitions and accidental back-navigation during payment processing were blocked defensively.',
+                body: 'I modeled cart, delivery, payment and confirmation as '
+                    'separate states. While a payment is pending, navigation '
+                    'cannot accidentally start another payment.',
               ),
               TechStep(
                 layer: 'Persistence',
                 title: 'Orders staged locally first',
                 body:
-                    'Staged cart and order payloads in local SQLite storage before initiating network requests. If the app process was interrupted mid-funnel, the checkout session recovered without losing the order.',
+                    'The app saves the cart and order in SQLite before making a '
+                    'request. If Android stops the process, checkout can resume '
+                    'with the same order.',
               ),
             ],
           ),
@@ -132,20 +136,23 @@ class FaisCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Lifecycle',
                 title: 'Foreground service & audio focus',
-                body:
-                    'Implemented native Android foreground services with persistent playback notifications and system audio-focus listeners. Media streaming continued uninterrupted when users locked their screens or switched apps.',
+                body: 'I used a foreground service, playback notification and '
+                    'audio-focus listener to keep audio playing when someone '
+                    'switched apps or locked the phone.',
               ),
               TechStep(
                 layer: 'Buffering',
                 title: 'Adaptive buffering',
-                body:
-                    'Constructed a predictive buffer controller that adjusted audio and video cache horizons dynamically based on moving-average network throughput, eliminating stutter on intermittent connections.',
+                body: 'The player estimates connection speed from recent '
+                    'transfers. It adjusts the audio and video buffers as '
+                    'throughput changes to avoid pauses.',
               ),
               TechStep(
                 layer: 'Telemetry',
                 title: 'Playback quality telemetry',
-                body:
-                    'Monitored buffer underrun occurrences, playback start latencies, and stream bitrates to identify ISP peering bottlenecks and optimize CDN distribution rules.',
+                body: 'I tracked playback start time, bitrate and buffer '
+                    'underruns. Those measurements helped isolate network '
+                    'bottlenecks and tune content delivery.',
               ),
             ],
           ),
@@ -157,19 +164,22 @@ class FaisCaseStudy extends StatelessWidget {
                 layer: 'Monitoring',
                 title: 'Network interceptors',
                 body:
-                    'Wired network interceptors logging response latencies, payload sizes, and HTTP status codes, flagging degrading endpoints before user reports arrived.',
+                    'I recorded response times, payload sizes and status codes '
+                    'to find slow endpoints before customers reported them.',
               ),
               TechStep(
                 layer: 'Triage',
                 title: 'Root-cause diagnosis',
-                body:
-                    'Correlated client crash reports with server access logs to pinpoint edge-case serialization anomalies in legacy backend microservices.',
+                body: 'I matched crash reports with server logs to find cases '
+                    'where the app and older services interpreted the same '
+                    'response differently.',
               ),
               TechStep(
                 layer: 'Efficiency',
                 title: 'Faster JSON parsing',
                 body:
-                    'Refactored catalog models to use lazy JSON decoding and selective deserialization, slashing memory footprint during large search result page loads.',
+                    'I decoded catalogue fields only as the screen needed them. '
+                    'Large search results used less memory.',
               ),
             ],
           ),

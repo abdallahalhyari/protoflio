@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/theme/app_theme.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
-
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
 import 'package:profile/features/case_study/presentation/widgets/interactive_pipeline_trace.dart';
 import 'package:profile/l10n/app_localizations.dart';
 
@@ -60,6 +59,13 @@ void main() {
       final trace = find.byType(InteractivePipelineTrace);
       expect(trace, findsOneWidget);
       expect(tester.getTopLeft(trace).dy, inInclusiveRange(55, 180));
+      if (const {'eskadenia', 'solutions', 'fais'}.contains(slug)) {
+        final l = AppLocalizations.of(tester.element(trace))!;
+        final heading = find.text(l.studyArchitecture);
+        expect(tester.getTopLeft(heading).dy, greaterThanOrEqualTo(56));
+        expect(tester.getBottomLeft(heading).dy,
+            lessThan(tester.getTopLeft(trace).dy));
+      }
       final id = slug == 'nathealth' ? 'natring' : slug;
       final next = find.byKey(Key('${id}_demo_step_btn'));
       await tester.ensureVisible(next);
@@ -83,7 +89,7 @@ void main() {
     expect(tester.widget<PopupMenuItem<String>>(current).enabled, isFalse);
     await tester.tap(find.byKey(const ValueKey('switch_fais')));
     await tester.pumpAndSettle();
-    expect(find.text('FAIS case study'), findsOneWidget);
+    expect(find.text('FuAIS case study'), findsOneWidget);
     expect(CaseStudyRouter.isOpen('fais'), isTrue);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
@@ -113,5 +119,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l.studyRing1), findsOneWidget);
     expect(find.text('01 / 04'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Czech walkthrough supports keyboard and reduced motion at 320px with doubled text',
+      (tester) async {
+    const size = Size(320, 640);
+    await tester.binding.setSurfaceSize(size);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('cs'),
+      theme: AppTheme.light(),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      home: const Scaffold(
+        body: MediaQuery(
+          data: MediaQueryData(
+              size: size,
+              disableAnimations: true,
+              textScaler: TextScaler.linear(2)),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(24),
+            child: InteractivePipelineTrace(StudyExample.order),
+          ),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Další krok'), findsOneWidget);
+    for (var i = 0; i < 2; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+    }
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(find.text('02 / 04'), findsOneWidget);
+    final transition = find.byType(TweenAnimationBuilder<double>);
+    expect(tester.widget<TweenAnimationBuilder<double>>(transition).duration,
+        Duration.zero);
+    final previous = find.byKey(const ValueKey('fais_previous'));
+    await tester.ensureVisible(previous);
+    await tester.pumpAndSettle();
+    await tester.tap(previous);
+    await tester.pump();
+    expect(find.text('01 / 04'), findsOneWidget);
+    expect(tester.widget<TweenAnimationBuilder<double>>(transition).duration,
+        Duration.zero);
+    expect(tester.takeException(), isNull);
   });
 }

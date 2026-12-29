@@ -15,8 +15,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
 import 'package:profile/shared/widgets/theme_icon_toggle_button.dart';
 
-/// Top-right desktop utility dock: language picker, theme toggle, audio mute
-/// and keyboard shortcuts share the main navigation baseline.
+/// Keep language and theme one click away. Group less frequent actions.
 class DesktopToolbar extends StatelessWidget {
   const DesktopToolbar({super.key});
 
@@ -40,8 +39,7 @@ class DesktopToolbar extends StatelessWidget {
               children: [
                 _LanguagePickerPuck(dark: dark),
                 _ThemeTogglePuck(dark: dark),
-                _AudioTogglePuck(dark: dark),
-                _ShortcutsPuck(dark: dark),
+                const _MoreMenu(),
               ],
             ),
           ),
@@ -88,7 +86,7 @@ class _PuckState extends State<_Puck> {
           if (_pressed) setState(() => _pressed = false);
         },
         child: AnimatedScale(
-          scale: _pressed && !reduceMotion ? 0.92 : 1.0,
+          scale: _pressed && !reduceMotion ? 0.96 : 1.0,
           duration: reduceMotion
               ? Duration.zero
               : (_pressed ? AppMotion.micro : AppMotion.xs),
@@ -224,108 +222,72 @@ class _ThemeTogglePuck extends StatelessWidget {
   }
 }
 
-/// Opens the keyboard-shortcuts help, the same dialog the `?` key opens.
-class _ShortcutsPuck extends StatelessWidget {
-  const _ShortcutsPuck({required this.dark});
-  final bool dark;
+enum _Utility { sound, shortcuts }
+
+class _MoreMenu extends StatelessWidget {
+  const _MoreMenu();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        label: l10n.keyboardHintTitle,
-        child: _Puck(
-          dark: dark,
-          child: Tooltip(
-            message: l10n.keyboardHintTitle,
-            excludeFromSemantics: true,
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              icon: Icon(
-                Icons.keyboard_rounded,
-                color: dark ? Colors.white : AppColors.ink900,
-                size: 18,
-              ),
-              onPressed: () {
-                SoundService.instance.playClick();
-                showShortcutHelpDialog(context);
-              },
+    final l = AppLocalizations.of(context)!;
+    final reduce = AppMedia.reduceMotion(context);
+    return PopupMenuButton<_Utility>(
+      key: const Key('toolbar_more'),
+      tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+      icon: const Icon(Icons.more_horiz_rounded),
+      iconColor: context.onSurface,
+      constraints: const BoxConstraints(minWidth: 210, maxWidth: 304),
+      position: PopupMenuPosition.under,
+      color: context.modalSurface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: context.glassBorder),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+      popUpAnimationStyle: reduce
+          ? AnimationStyle.noAnimation
+          : const AnimationStyle(
+              duration: AppMotion.xs, reverseDuration: AppMotion.micro),
+      onSelected: (action) {
+        switch (action) {
+          case _Utility.sound:
+            HapticFeedback.lightImpact();
+            SoundService.instance.toggle();
+          case _Utility.shortcuts:
+            SoundService.instance.playClick();
+            showShortcutHelpDialog(context);
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _Utility.sound,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: SoundService.instance.isEnabled,
+            builder: (_, enabled, __) => Semantics(
+              toggled: enabled,
+              child: Row(children: [
+                Icon(
+                    enabled
+                        ? Icons.volume_up_rounded
+                        : Icons.volume_off_rounded,
+                    size: 20),
+                const SizedBox(width: AppSpacing.smd),
+                Expanded(
+                    child: Text(
+                        enabled ? l.muteSoundEffects : l.enableSoundEffects)),
+              ]),
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _AudioTogglePuck extends StatelessWidget {
-  const _AudioTogglePuck({required this.dark});
-  final bool dark;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return ValueListenableBuilder<bool>(
-      valueListenable: SoundService.instance.isEnabled,
-      builder: (context, enabled, _) {
-        return MergeSemantics(
-          child: Semantics(
-            button: true,
-            toggled: enabled,
-            label: enabled ? l10n.muteSoundEffects : l10n.enableSoundEffects,
-            child: _Puck(
-              dark: dark,
-              child: Tooltip(
-                message: enabled
-                    ? l10n.soundEffectsOnTooltip
-                    : l10n.soundEffectsMutedTooltip,
-                excludeFromSemantics: true,
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
-                  icon: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Icon(
-                        enabled
-                            ? Icons.volume_up_rounded
-                            : Icons.volume_off_rounded,
-                        color: enabled
-                            ? (dark ? Colors.white : AppColors.ink900)
-                            : (dark
-                                ? Colors.white.withValues(alpha: 0.60)
-                                : AppColors.ink400),
-                        size: 18,
-                      ),
-                      if (enabled)
-                        Positioned(
-                          right: -1,
-                          top: -1,
-                          child: Container(
-                            width: 5,
-                            height: 5,
-                            decoration: const BoxDecoration(
-                              color: AppColors.teal,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    SoundService.instance.toggle();
-                  },
-                ),
-              ),
-            ),
-          ),
-        );
-      },
+        PopupMenuItem(
+          value: _Utility.shortcuts,
+          child: Row(children: [
+            const Icon(Icons.keyboard_rounded, size: 20),
+            const SizedBox(width: AppSpacing.smd),
+            Expanded(child: Text(l.keyboardHintTitle)),
+          ]),
+        ),
+      ],
     );
   }
 }

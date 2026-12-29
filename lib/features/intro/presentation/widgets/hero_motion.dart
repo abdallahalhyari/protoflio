@@ -10,7 +10,6 @@ class HeroStep extends StatelessWidget {
   final Animation<double> animation;
   final double begin;
   final double end;
-  final bool mask;
   final double rise;
   final Widget child;
 
@@ -20,7 +19,6 @@ class HeroStep extends StatelessWidget {
     required this.begin,
     required this.end,
     required this.child,
-    this.mask = false,
     this.rise = 0.20,
   });
 
@@ -32,17 +30,16 @@ class HeroStep extends StatelessWidget {
     ));
     final slide = SlideTransition(
       position: Tween<Offset>(
-        begin: Offset(0, mask ? 1.0 : rise),
+        begin: Offset(0, rise),
         end: Offset.zero,
       ).animate(curved),
       child: child,
     );
-    if (mask) return ClipRect(child: slide);
     return FadeTransition(opacity: curved, child: slide);
   }
 }
 
-/// Smooth composite-only portrait entrance: subtle scale (0.96 -> 1.0) and
+/// Smooth composite-only portrait entrance: subtle scale (0.98 -> 1.0) and
 /// opacity settle without per-frame custom clipping.
 class PortraitReveal extends StatelessWidget {
   const PortraitReveal({
@@ -64,8 +61,7 @@ class PortraitReveal extends StatelessWidget {
       child: FadeTransition(
         opacity: curved,
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
-          alignment: Alignment.topCenter,
+          scale: Tween<double>(begin: 0.98, end: 1.0).animate(curved),
           child: child,
         ),
       ),

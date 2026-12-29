@@ -35,7 +35,7 @@ class CompanyQuickLinks extends StatelessWidget {
             scheme: scheme,
           ),
         if (project.linkedinUrl != null) ...[
-          const SizedBox(width: 6),
+          if (project.url != null) const SizedBox(width: 6),
           ProjectCardLinkIcon(
             tooltip: l10n.studyViewOnLinkedIn(project.company),
             url: project.linkedinUrl,

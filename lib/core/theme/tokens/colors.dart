@@ -51,7 +51,7 @@ class AppColors {
   // Contact gold — luminous 18k champagne gold interactive accent.
   static const Color gold = Color(0xFFE7C078);
   static const Color portraitStock = Color(0xFF5D4F44);
-  static const Color portraitStockLight = Color(0xFFA6907C);
+  static const Color portraitStockLight = Color(0xFF857566);
   static const Color portraitStockDeep = Color(0xFF1B222C);
   static const Color portraitTrace = Color(0xFFF9DFA8);
   static const Color goldSoft = Color(0xFFF2D291); // on midnight obsidian

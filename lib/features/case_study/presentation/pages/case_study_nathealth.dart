@@ -52,19 +52,27 @@ class NatHealthCaseStudy extends StatelessWidget {
                 layer: 'Hardware',
                 title: 'Raw APDU & E-Health Gate workflows',
                 body:
-                    'Built thread-safe Kotlin/Swift platform channels behind NFCCardReader (SELECT AID, VERIFY PIN, READ BINARY), feeding card reads into diagnosis, prescriptions, lab, radiology, physiotherapy, pharmacy, and claims inquiry.',
+                    'I built NFCCardReader around three ISO-7816 commands. The '
+                    'reader selects the application, verifies the PIN and reads '
+                    'the data. Kotlin and Swift return the result to Flutter '
+                    'for prescriptions, lab tests, radiology, physiotherapy, '
+                    'pharmacy and claims.',
               ),
               TechStep(
                 layer: 'Security',
                 title: 'Hardware-backed signing',
                 body:
-                    'Stored private keys inside Android Keystore / iOS Secure Enclave. Every card read generates a cryptographically signed JWT bound to the device GUID, preventing replay attacks.',
+                    'I kept private keys in Android Keystore or the iOS Secure '
+                    'Enclave. Each read produces a signed token tied to the '
+                    'device so the service can check where it came from.',
               ),
               TechStep(
                 layer: 'Resilience',
                 title: 'Recovering from a card pulled away early',
                 body:
-                    'Defensive timeout envelopes, retries, and state reconciliation recover cleanly when a card is pulled away mid-APDU exchange.',
+                    'If the card leaves the reader mid-command, the app times '
+                    'out, reconciles its state and retries the interrupted '
+                    'exchange.',
               ),
             ],
           ),
@@ -90,19 +98,27 @@ class NatHealthCaseStudy extends StatelessWidget {
                 layer: 'Ingestion',
                 title: 'Single-writer batched SQLCipher (ADR-0001)',
                 body:
-                    'VitalsIngestionService buffers BLE packets (BleEventDto -> TelemetryMapper -> metric processors) over a 2-second window into atomic SQLCipher batches, eliminating write races behind a compile-time rollback flag.',
+                    'VitalsIngestionService collects readings for two seconds. '
+                    'TelemetryMapper converts packets into measurements and a '
+                    'single writer commits each batch to SQLCipher. A build '
+                    'flag lets the team roll back the change.',
               ),
               TechStep(
                 layer: 'Biometrics',
                 title: 'Live 30s ECG, workouts & FHIR medical export',
                 body:
-                    'Live 30-second ECG recording with signal-quality checks and rhythm classification (Sinus Rhythm / AFib / Unclassified), HR, SpO2, HRV, stepped sleep hypnograms, TripleHealthRing readiness, 12-mode GPS/HR-zone workouts, and PDF/CSV/FHIR medical export.',
+                    'The app checks signal quality during a 30-second ECG and '
+                    'handles sinus rhythm, AFib and unclassified results. It '
+                    'also tracks heart rate, oxygen saturation, HRV, sleep and '
+                    '12 workout modes. Users can export data as PDF, CSV or '
+                    'FHIR.',
               ),
               TechStep(
                 layer: 'Consolidation',
                 title: 'Phased telemetry unification (ADR-0004)',
-                body:
-                    'Merged overlapping on-demand measurement flows and continuous BLE streams into one canonical TelemetryBloc pipeline incrementally without big-bang regressions.',
+                body: 'On-demand measurements and continuous Bluetooth updates '
+                    'used separate code paths. I moved them into TelemetryBloc '
+                    'in stages so we could test each change independently.',
               ),
             ],
           ),
@@ -163,17 +179,24 @@ class NatHealthCaseStudy extends StatelessWidget {
                   )
                 else
                   const Prose(
-                    'Clinics, pharmacies and hospitals in Jordan, Palestine and Iraq relied '
-                    'on paper vouchers or slow desktop portals to verify NatHealth claims. '
-                    'Patients waited at check-in while staff retyped information, '
-                    'increasing the risk of mistakes and fraud.',
+                    'Before E-Health Gate, clinic and pharmacy staff retyped '
+                    'insurance details from paper vouchers. A patient could be '
+                    'waiting while the provider checked a prescription or '
+                    'requested approval for a test.',
                   ),
                 const SizedBox(height: AppSpacing.md),
-                const Prose(
-                  'E-Health Gate needed to verify smart cards on Android '
-                  'and iOS. Both apps had to protect stored records and '
-                  'sign tokens using device hardware.',
-                ),
+                if (showNatRing)
+                  const Prose(
+                    'A Bluetooth connection can drop halfway through a reading. '
+                    'I needed to handle reconnection and encrypted storage '
+                    'without blocking the live display.',
+                  )
+                else
+                  const Prose(
+                    'The same card check had to work across diagnosis, lab, '
+                    'radiology and pharmacy screens on Android and iOS. Pulling '
+                    'a card away early could interrupt any of those checks.',
+                  ),
               ],
             ),
           ),
@@ -182,13 +205,15 @@ class NatHealthCaseStudy extends StatelessWidget {
             key: keys.roleKey,
             title: l10n.studyRole,
             child: const BulletList(items: [
-              'I led mobile architecture for E-Health Gate, NatRing and the Compliance '
-                  'System.',
-              'I built the provider workflows and native Kotlin and Swift channels that '
-                  'read ISO-7816 smart cards.',
-              'I designed the NatRing Bluetooth pipeline and its encrypted storage, then '
-                  'standardized screens and worked with security officers on device-bound '
-                  'tokens.',
+              'I led mobile architecture for E-Health Gate, NatRing and the '
+                  'Compliance System at NatHealth, Jordan’s largest health '
+                  'insurance administrator.',
+              'I gave Flutter one card reader interface for Kotlin and '
+                  'Swift, so each department could use the same verification '
+                  'flow.',
+              'I designed the Bluetooth and storage pipeline for NatRing, '
+                  'standardized screens and worked with security officers on '
+                  'device-bound tokens.',
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -207,22 +232,29 @@ class NatHealthCaseStudy extends StatelessWidget {
               TechStep(
                 layer: 'Background Sync',
                 title: 'Encrypted SQLCipher & WorkManager jobs',
-                body:
-                    'Encrypted local persistence in AES-256 SQLCipher paired with WorkManager / BGTaskScheduler background status polling, scheduled biometric sync, token refresh, and exponential-backoff retries.',
+                body: 'SQLCipher encrypts local data with AES-256. WorkManager '
+                    'and BGTaskScheduler handle status checks, token refresh '
+                    'and scheduled sync. Failed jobs wait progressively longer '
+                    'between retries.',
               ),
               TechStep(
                 layer: 'Governance',
                 title:
                     'Glass-dark UI & canonical AppScreen templates (ADR-0003)',
                 body:
-                    'Dark-glass dashboard with semantic vitals coding, TripleHealthRing readiness, streak/milestone badges, and CI-enforced AppScreen templates behind an ordered DI graph and BLoC/Cubit state boundaries.',
+                    'I standardized screens on AppScreen templates and added CI '
+                    'checks. The dashboard uses the same components for '
+                    'readings, readiness and milestones. Startup checks enforce '
+                    'dependency order.',
               ),
               TechStep(
                 layer: 'A11y & Tests',
                 title:
                     'Reduce-motion ECG bloom & fake hardware tests (ADR-0002)',
                 body:
-                    'Gated custom EcgRingPainter and biometric tickers on MediaQuery.disableAnimations, scoped rebuilds with BlocSelector and RepaintBoundary, enforced PII-safe AppLogger, and tested NFC flows via a mock channel.',
+                    'I used a mock NFC channel to test interrupted reads. The '
+                    'ECG view respects reduced motion and limits repaints to '
+                    'the changing trace. AppLogger excludes personal data.',
               ),
             ],
           ),

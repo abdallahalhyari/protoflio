@@ -46,16 +46,19 @@ class SecondaryButton extends StatefulWidget {
 class _SecondaryButtonState extends State<SecondaryButton> {
   bool _hovered = false;
   bool _pressed = false;
+  bool _focused = false;
+
+  void _onFocus(bool focused) => setState(() => _focused = focused);
 
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
     final reduce = AppMedia.reduceMotion(context);
     final accent = context.accentText;
+    final highlight = widget.accentForegroundOnHover && (_hovered || _focused);
 
     final Color foreground;
-    if (widget.accentForeground ||
-        (_hovered && widget.accentForegroundOnHover)) {
+    if (widget.accentForeground || highlight) {
       foreground = accent;
     } else {
       foreground = context.onSurface;
@@ -73,7 +76,9 @@ class _SecondaryButtonState extends State<SecondaryButton> {
     }
 
     final Color borderColor;
-    if (_hovered) {
+    if (_focused) {
+      borderColor = accent;
+    } else if (_hovered) {
       borderColor = accent.withValues(alpha: 0.55);
     } else if (widget.accentBorder) {
       borderColor = accent.withValues(alpha: 0.42);
@@ -96,26 +101,35 @@ class _SecondaryButtonState extends State<SecondaryButton> {
         fontSize: AppTypography.body,
         fontWeight: FontWeight.w600,
       ),
-      animationDuration: reduce ? Duration.zero : AppMotion.micro,
+      animationDuration: reduce || _focused ? Duration.zero : AppMotion.micro,
     );
 
     final resolvedIconColor = widget.iconColor ??
-        (widget.accentForeground || (_hovered && widget.accentForegroundOnHover)
+        (widget.accentForeground || highlight
             ? accent
             : (_hovered ? context.onSurface : context.mutedText));
 
     final button = widget.icon != null
         ? OutlinedButton.icon(
             onPressed: widget.onPressed,
-            icon: Icon(
-              widget.icon,
-              size: widget.iconSize,
-              color: resolvedIconColor,
+            onFocusChange: _onFocus,
+            icon: AnimatedSlide(
+              duration: reduce || _focused ? Duration.zero : AppMotion.xs,
+              curve: AppMotion.easeOutSnappy,
+              offset: highlight && _hovered && !reduce
+                  ? const Offset(0, -0.12)
+                  : Offset.zero,
+              child: Icon(
+                widget.icon,
+                size: widget.iconSize,
+                color: resolvedIconColor,
+              ),
             ),
             label: Text(widget.label),
             style: style,
           )
         : OutlinedButton(
+            onFocusChange: _onFocus,
             onPressed: widget.onPressed,
             style: style,
             child: Text(widget.label),

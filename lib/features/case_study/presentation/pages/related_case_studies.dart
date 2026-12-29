@@ -180,7 +180,7 @@ class _RelatedCardState extends State<_RelatedCard> {
         MediaQuery.textScalerOf(context).scale(16) > 21;
     final company = CaseStudyRouter.slugToCompany[widget.slug]!;
     final label = switch (widget.slug) {
-      'fais' => 'FAIS',
+      'fais' => 'FuAIS',
       'raqibjo' => AppLocalizations.of(context)!.raqibUniversity,
       _ => company,
     };

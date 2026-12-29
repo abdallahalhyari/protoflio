@@ -291,7 +291,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.widget<AnimatedOpacity>(ringLayer).opacity, 1);
       expect(find.text('NatRing smart-ring companion'), findsOneWidget);
-      expect(find.textContaining('continuous ECG waveforms'), findsOneWidget);
+      expect(find.textContaining('30-second ECG live'), findsOneWidget);
 
       expect(find.text('ESKADENIA Software'), findsOneWidget);
       expect(find.byKey(const Key('featured_demo_jordan_erp')), findsOneWidget);

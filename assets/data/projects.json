@@ -2,7 +2,7 @@
   {
     "name": "NatHealth Mobile Suite",
     "company": "NatHealth",
-    "tagline": "Mission-critical healthcare mobile suite: NatRing BLE smart-ring biometric telemetry (BLoC / TelemetryBloc), E-Health Gate NFC smart-card clinical claims, and regulatory compliance.",
+    "tagline": "Health insurance claims, smart-ring readings and compliance tools.",
     "highlights": [
       "NatRing (Ring App): BLE smart-ring biometric platform with live 30s ECG waveform recording & rhythm classification (Sinus Rhythm / AFib / Unclassified), continuous HR/SpO2/HRV, TripleHealthRing readiness, stepped sleep hypnograms, 12-mode HR-zone/GPS workouts, PDF/CSV/FHIR medical export, unified TelemetryBloc pipeline (ADR-0004), and single-writer 2s-batched SQLCipher ingestion (ADR-0001).",
       "E-Health Gate: contactless ISO-7816 NFC smart-card provider app (NFCCardReader interface) spanning doctor diagnosis, prescriptions, lab, radiology, office procedures, physiotherapy, medical supplies, pharmacy dispensing, and claims inquiry.",
@@ -24,7 +24,7 @@
     "url": "https://www.nathealth.net",
     "linkedinUrl": "https://www.linkedin.com/company/nathealth",
     "problem": "Health insurance claim submission suffered from paper bottlenecks and fraud risk, while continuous NatRing smart-ring biometric streaming risked dual-write SQLite races and UI frame drops.",
-    "context": "Jordan's leading health insurance Third Party Administrator (TPA), serving beneficiaries across Jordan, Palestine, and Iraq through hospitals, clinics, diagnostic centers, and pharmacies.",
+    "context": "NatHealth administers health insurance across Jordan, Palestine and Iraq. E-Health Gate lets providers verify a member’s card, order tests and request approvals electronically.",
     "role": "Senior mobile engineer leading cross-platform architecture across NatRing, E-Health Gate, and Compliance System — owning native NFC/BLE integration, TelemetryBloc ingestion, and JWT security.",
     "architecture": "Modular Clean Architecture with an ordered DI graph, BLoC/TelemetryBloc state boundaries, native Kotlin/Swift ISO-7816 APDU channels, single-writer batched SQLCipher telemetry ingestion (ADR-0001), WorkManager background queues, and CI-enforced AppScreen templates (ADR-0003).",
     "solution": "Designed the NFCCardReader interface for multi-card clinical claims in E-Health Gate, built NatRing's unified BLE biometric & live ECG TelemetryBloc pipeline (ADR-0004) with single-writer batched SQLCipher storage, and standardized feature screens behind CI-checked templates alongside hardware-bound JWT security.",
@@ -47,7 +47,7 @@
   {
     "name": "E-Learning & Healthcare Enterprise Suite",
     "company": "ESKADENIA Software",
-    "tagline": "High-performance enterprise mobile clients across Hospital Information Systems and Education platforms.",
+    "tagline": "Mobile access to patient records and student rosters.",
     "highlights": [
       "Education dept: mobile clients tied to School Management, University Management, and Training Centres platforms.",
       "Health dept: mobile clients for Hospital Information System, Clinics Management, Laboratory & Radiology, and Pharmacy Management.",
@@ -66,7 +66,7 @@
     "url": "https://www.eskadenia.com",
     "linkedinUrl": "https://www.linkedin.com/company/eskadenia-software",
     "problem": "Legacy mobile clients suffered from UI frame drops, tightly coupled monolithic state, and high memory footprints across Hospital Information Systems (HIS) and University platforms.",
-    "context": "ESKADENIA Software, a premier enterprise software vendor in the MENA region providing mission-critical systems in education, telecom, and healthcare.",
+    "context": "ESKADENIA builds software for hospitals, clinics, schools and universities. Clinical teams need patient records during rounds, while university staff work through long class lists.",
     "role": "Flutter developer leading architectural refactoring, performance profiling, and modular package extraction.",
     "architecture": "Decoupled MVVM architecture with service locators, typed REST API data layers, and cached repositories.",
     "solution": "Rebuilt legacy monoliths into isolated, testable feature packages; implemented memory profiling, lazy-loading viewports, and custom cached view models.",
@@ -86,7 +86,7 @@
   {
     "name": "Loyalty Rewards & Ephemeral Social Media Apps",
     "company": "Solutions Now IT",
-    "tagline": "Loyalty rewards redemption engine and Snapchat-style ephemeral video/story client.",
+    "tagline": "Two apps for redeeming loyalty points and sharing short video stories.",
     "highlights": [
       "Loyalty app: points, rewards, and redemption flow tied to a REST backend.",
       "Snapchat-style social app: camera capture, stories, ephemeral media, feed.",
@@ -104,7 +104,7 @@
     "url": "https://itsolutions-now.com",
     "linkedinUrl": "https://www.linkedin.com/company/solutionsnowit",
     "problem": "Rapid client delivery required building distinct high-volume consumer applications (loyalty point engine and real-time social stories) under strict timelines.",
-    "context": "Digital consultancy delivering client-facing consumer iOS and Android applications with dynamic real-time features.",
+    "context": "Solutions Now IT builds Flutter apps for iOS and Android. My two projects served shoppers redeeming points and people sharing short video stories.",
     "role": "Mobile developer establishing core mobile design standards, camera pipelines, and backend integration.",
     "architecture": "Layered Component Architecture with a reusable UI design system and typed REST consumers.",
     "solution": "Authored a unified reusable Flutter component library; built hardware-accelerated video/camera pipelines and dynamic REST models.",
@@ -124,7 +124,7 @@
   {
     "name": "M-Commerce & Media-Streaming Clients",
     "company": "Future Advanced Internet Solutions",
-    "tagline": "High-throughput checkout funnels & continuous media-streaming applications.",
+    "tagline": "Mobile checkout and workout playback on unreliable connections.",
     "highlights": [
       "Coordinated integration across M-Commerce checkout flow.",
       "Fitness + media-streaming client wired to REST APIs.",
@@ -138,10 +138,9 @@
       "Media Streaming"
     ],
     "domain": "M-Commerce & Streaming",
-    "url": "https://www.fuais.com/",
     "linkedinUrl": "https://www.linkedin.com/company/futureadvnced",
     "problem": "Integrating complex multi-step checkout funnels and continuous media streaming without memory leaks or state race conditions.",
-    "context": "Regional engineering team building high-traffic commercial commerce platforms and media-streaming fitness applications.",
+    "context": "Future Advanced Internet Solutions (FuAIS) builds web and mobile apps in Amman, Jordan. I worked on checkout for a shopping app and streaming for a fitness app.",
     "role": "Mobile developer (Flutter & Android) coordinating backend–frontend integration and issue resolution.",
     "architecture": "Service-oriented client architecture with REST APIs, SQL database storage, and reactive event streams.",
     "solution": "Coordinated end-to-end checkout API integrations with idempotency keys; diagnosed and resolved live runtime issues via telemetry data.",
