@@ -10,6 +10,8 @@ import 'package:profile/features/engineering/presentation/widgets/layer_stack_pa
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 
+part 'layer_stack_frame.dart';
+
 /// Interactive architectural blueprint topology: renders the architecture's
 /// layers as connected pipeline node cards over an engraved dot-matrix canvas.
 /// Each layer expands independently on tap to inspect its implementation notes,
@@ -196,7 +198,6 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     final l10n = AppLocalizations.of(context)!;
     final line = context.sequenceLine;
     final steps = widget.topic.diagramSteps;
-    final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
     final allExpanded =
         steps.isNotEmpty && _expandedIndices.length == steps.length;
@@ -287,28 +288,6 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
       },
     );
 
-    final framed = SpecularSpotlight(
-      tint: line,
-      child: Container(
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          borderRadius: BorderRadius.circular(AppRadius.container),
-          border: Border.all(color: context.glassBorder),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: CustomPaint(
-          painter: BlueprintDotGridPainter(
-            dotColor: (isDark ? AppColors.tealLight : AppColors.ink400)
-                .withValues(alpha: isDark ? 0.09 : 0.14),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: body,
-          ),
-        ),
-      ),
-    );
-
     // The layers are written in English, so they read left to right in
     // every language, as the case studies' English chapters do.
     return Semantics(
@@ -317,46 +296,9 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
           '${l10n.engTiers(steps.length)}',
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: widget.embedded ? body : framed,
-      ),
-    );
-  }
-}
-
-/// GPU-composited entrance wrapper for each layer card (opacity + subtle lift +
-/// 0.985 -> 1.0 scale). Never blocks pointer interaction while playing.
-class _StaggeredLayerItem extends StatelessWidget {
-  const _StaggeredLayerItem({
-    required this.animation,
-    required this.skipAnimation,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final bool skipAnimation;
-  final Widget child;
-
-  static final Animatable<Offset> _slideTween = Tween<Offset>(
-    begin: const Offset(0, 0.045),
-    end: Offset.zero,
-  );
-  static final Animatable<double> _scaleTween = Tween<double>(
-    begin: 0.985,
-    end: 1.0,
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    if (skipAnimation) return child;
-
-    return FadeTransition(
-      opacity: animation,
-      child: SlideTransition(
-        position: _slideTween.animate(animation),
-        child: ScaleTransition(
-          scale: _scaleTween.animate(animation),
-          child: child,
-        ),
+        child: widget.embedded
+            ? body
+            : _LayerBlueprintFrame(line: line, child: body),
       ),
     );
   }

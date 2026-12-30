@@ -5,6 +5,8 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/utils/bidi.dart';
 
+part 'detail_disclosure_parts.dart';
+
 /// State stays local to each row. It never shares a storage key with the
 /// surrounding scroll view, including when switching between page layouts.
 class DetailDisclosure extends StatefulWidget {
@@ -209,116 +211,27 @@ class _DetailDisclosureState extends State<DetailDisclosure>
                                 ),
                               ),
                               if (widget.subtitle != null)
-                                ExcludeSemantics(
-                                  child: SizeTransition(
-                                    sizeFactor: _preview,
-                                    alignment: AlignmentDirectional.topStart,
-                                    child: SizedBox(
-                                      width: double.infinity,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 2),
-                                        child: Text(
-                                          widget.subtitle!,
-                                          textDirection: textDirectionFor(
-                                            context,
-                                            widget.subtitle!,
-                                          ),
-                                          textAlign: rtlAlignedStart(
-                                            context,
-                                            widget.subtitle!,
-                                          ),
-                                          maxLines: widget.subtitleMaxLines,
-                                          overflow:
-                                              widget.subtitleMaxLines != null
-                                                  ? TextOverflow.ellipsis
-                                                  : null,
-                                          style: TextStyle(
-                                            fontSize: AppTypography.caption,
-                                            color: context.mutedText,
-                                            height: 1.4,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                _DisclosureSubtitle(
+                                  subtitle: widget.subtitle!,
+                                  maxLines: widget.subtitleMaxLines,
+                                  preview: _preview,
                                 ),
                             ],
                           ),
                         ),
                         if (widget.trailingBadge != null) ...[
                           const SizedBox(width: AppSpacing.sm),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: context.tonalSurface,
-                              borderRadius: BorderRadius.circular(
-                                AppRadius.control - 2,
-                              ),
-                              border: Border.all(
-                                color: _open
-                                    ? context.accentText.withValues(
-                                        alpha: context.isDarkMode ? 0.34 : 0.26,
-                                      )
-                                    : context.glassBorder,
-                              ),
-                            ),
-                            child: Text(
-                              widget.trailingBadge!,
-                              style: TextStyle(
-                                fontFamily: AppTypography.monoFont,
-                                fontSize: AppTypography.label,
-                                fontWeight: FontWeight.w600,
-                                color: _open
-                                    ? context.accentText
-                                    : context.mutedText,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
+                          _DisclosureCountBadge(
+                            badge: widget.trailingBadge!,
+                            open: _open,
                           ),
                         ],
                         const SizedBox(width: AppSpacing.sm),
-                        AnimatedContainer(
-                          duration: instant ? Duration.zero : AppMotion.snap,
-                          curve: AppMotion.easeOutSnappy,
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: _open
-                                ? context.accentText.withValues(
-                                    alpha: context.isDarkMode ? 0.14 : 0.10,
-                                  )
-                                : (_hovered
-                                    ? context.tonalSurfaceHover
-                                    : Colors.transparent),
-                            border: Border.all(
-                              color: _open || _hovered
-                                  ? context.accentText.withValues(
-                                      alpha: context.isDarkMode ? 0.38 : 0.28,
-                                    )
-                                  : context.divider,
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: AnimatedRotation(
-                            turns: _open ? .5 : 0,
-                            duration: instant
-                                ? Duration.zero
-                                : (_open ? AppMotion.snap : AppMotion.xs),
-                            curve: AppMotion.easeOutSnappy,
-                            child: Icon(
-                              Icons.expand_more_rounded,
-                              size: 20,
-                              color: _open || _hovered
-                                  ? context.accentText
-                                  : color,
-                            ),
-                          ),
+                        _DisclosureChevron(
+                          open: _open,
+                          hovered: _hovered,
+                          instant: instant,
+                          idleColor: color,
                         ),
                       ],
                     ),
