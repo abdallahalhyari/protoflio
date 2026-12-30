@@ -373,18 +373,6 @@ abstract class AppLocalizations {
   /// **'Enable sound effects'**
   String get enableSoundEffects;
 
-  /// No description provided for @soundEffectsOnTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Sound Effects: ON (Click to mute)'**
-  String get soundEffectsOnTooltip;
-
-  /// No description provided for @soundEffectsMutedTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Sound Effects: MUTED (Click to enable)'**
-  String get soundEffectsMutedTooltip;
-
   /// No description provided for @openNavigationMenu.
   ///
   /// In en, this message translates to:
@@ -811,23 +799,11 @@ abstract class AppLocalizations {
   /// **'Start a conversation'**
   String get contactHeaderTitle;
 
-  /// No description provided for @contactHeaderSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hiring for a senior mobile role or planning a project? Write directly or choose an email draft to edit before sending.'**
-  String get contactHeaderSubtitle;
-
   /// No description provided for @skillsHeaderTitle.
   ///
   /// In en, this message translates to:
   /// **'Skills'**
   String get skillsHeaderTitle;
-
-  /// No description provided for @skillsHeaderSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What I work with and where I used it — organized from mobile platforms down to protocols and domains.'**
-  String get skillsHeaderSubtitle;
 
   /// Desktop footer link to the next section.
   ///
@@ -2352,12 +2328,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Abdallah'**
   String get cardGivenName;
-
-  /// No description provided for @coverWorkedAtLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Worked at'**
-  String get coverWorkedAtLabel;
 
   /// No description provided for @heroFactPermitLabel.
   ///

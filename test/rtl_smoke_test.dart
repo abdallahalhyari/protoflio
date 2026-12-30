@@ -44,8 +44,7 @@ void main() {
     expect(find.text(l10n.introSummary), findsOneWidget);
     expect(find.text(l10n.introAvailability), findsOneWidget);
     expect(find.text(l10n.coverBrno), findsOneWidget);
-    expect(find.textContaining(l10n.coverWorkedAtLabel, findRichText: true),
-        findsNothing);
+    expect(find.textContaining('عملت لدى', findRichText: true), findsNothing);
     // No exceptions during layout.
     expect(tester.takeException(), isNull);
   });

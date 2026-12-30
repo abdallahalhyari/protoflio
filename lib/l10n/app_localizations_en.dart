@@ -158,13 +158,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableSoundEffects => 'Enable sound effects';
 
   @override
-  String get soundEffectsOnTooltip => 'Sound Effects: ON (Click to mute)';
-
-  @override
-  String get soundEffectsMutedTooltip =>
-      'Sound Effects: MUTED (Click to enable)';
-
-  @override
   String get openNavigationMenu => 'Open navigation menu';
 
   @override
@@ -401,15 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactHeaderTitle => 'Start a conversation';
 
   @override
-  String get contactHeaderSubtitle =>
-      'Hiring for a senior mobile role or planning a project? Write directly or choose an email draft to edit before sending.';
-
-  @override
   String get skillsHeaderTitle => 'Skills';
-
-  @override
-  String get skillsHeaderSubtitle =>
-      'What I work with and where I used it — organized from mobile platforms down to protocols and domains.';
 
   @override
   String get folioNext => 'Next';
@@ -1301,9 +1286,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardGivenName => 'Abdallah';
-
-  @override
-  String get coverWorkedAtLabel => 'Worked at';
 
   @override
   String get heroFactPermitLabel => 'Work permit';

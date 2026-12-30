@@ -19,7 +19,6 @@ void main() {
         localized.introSeniorEngineer,
         localized.introSummary,
         localized.introAvailability,
-        localized.coverWorkedAtLabel,
         localized.studyProblem,
         localized.studyArchitecture,
         localized.studyBuilt,
@@ -37,8 +36,6 @@ void main() {
         localized.switchToDarkMode,
         localized.muteSoundEffects,
         localized.enableSoundEffects,
-        localized.soundEffectsOnTooltip,
-        localized.soundEffectsMutedTooltip,
         localized.openNavigationMenu,
         localized.menuLabel,
         localized.sectionNavigationLabel,
@@ -47,13 +44,11 @@ void main() {
         localized.nextSection,
         localized.scrollToTop,
         localized.contactHeaderTitle,
-        localized.contactHeaderSubtitle,
       ];
       final englishCopy = [
         english.introSeniorEngineer,
         english.introSummary,
         english.introAvailability,
-        english.coverWorkedAtLabel,
         english.studyProblem,
         english.studyArchitecture,
         english.studyBuilt,
@@ -71,8 +66,6 @@ void main() {
         english.switchToDarkMode,
         english.muteSoundEffects,
         english.enableSoundEffects,
-        english.soundEffectsOnTooltip,
-        english.soundEffectsMutedTooltip,
         english.openNavigationMenu,
         english.menuLabel,
         english.sectionNavigationLabel,
@@ -81,7 +74,6 @@ void main() {
         english.nextSection,
         english.scrollToTop,
         english.contactHeaderTitle,
-        english.contactHeaderSubtitle,
       ];
 
       for (var index = 0; index < localizedCopy.length; index++) {

@@ -157,13 +157,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enableSoundEffects => 'تشغيل المؤثرات الصوتية';
 
   @override
-  String get soundEffectsOnTooltip => 'المؤثرات الصوتية: تعمل (انقر للكتم)';
-
-  @override
-  String get soundEffectsMutedTooltip =>
-      'المؤثرات الصوتية: مكتومة (انقر للتشغيل)';
-
-  @override
   String get openNavigationMenu => 'فتح قائمة التنقل';
 
   @override
@@ -398,15 +391,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contactHeaderTitle => 'تواصل معي';
 
   @override
-  String get contactHeaderSubtitle =>
-      'هل تبحث عن مهندس تطبيقات أول أو تخطط لمشروع؟ راسلني مباشرة أو اختر مسودة لتعديلها قبل الإرسال.';
-
-  @override
   String get skillsHeaderTitle => 'المهارات';
-
-  @override
-  String get skillsHeaderSubtitle =>
-      'ما أعمل به وأين استخدمته — مرتّب من منصات الهواتف إلى البروتوكولات والمجالات.';
 
   @override
   String get folioNext => 'التالي';
@@ -1298,9 +1283,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardGivenName => 'عبدالله';
-
-  @override
-  String get coverWorkedAtLabel => 'عملت لدى';
 
   @override
   String get heroFactPermitLabel => 'تصريح العمل';

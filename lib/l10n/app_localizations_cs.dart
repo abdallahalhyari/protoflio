@@ -159,14 +159,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get enableSoundEffects => 'Zapnout zvukové efekty';
 
   @override
-  String get soundEffectsOnTooltip =>
-      'Zvukové efekty: zapnuté (kliknutím ztlumíte)';
-
-  @override
-  String get soundEffectsMutedTooltip =>
-      'Zvukové efekty: ztlumené (kliknutím zapnete)';
-
-  @override
   String get openNavigationMenu => 'Otevřít navigační nabídku';
 
   @override
@@ -404,15 +396,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get contactHeaderTitle => 'Napište mi';
 
   @override
-  String get contactHeaderSubtitle =>
-      'Hledáte seniorního mobilního vývojáře nebo plánujete projekt? Napište mi přímo nebo si před odesláním upravte návrh e-mailu.';
-
-  @override
   String get skillsHeaderTitle => 'Dovednosti';
-
-  @override
-  String get skillsHeaderSubtitle =>
-      'S čím pracuji a kde jsem to použil — uspořádáno od mobilních platforem po protokoly a obory.';
 
   @override
   String get folioNext => 'Dále';
@@ -1306,9 +1290,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get cardGivenName => 'Abdallah';
-
-  @override
-  String get coverWorkedAtLabel => 'Pracoval v';
 
   @override
   String get heroFactPermitLabel => 'Pracovní povolení';

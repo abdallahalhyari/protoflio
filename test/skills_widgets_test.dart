@@ -51,11 +51,9 @@ void main() {
 
       final arabic = await AppLocalizations.delegate.load(const Locale('ar'));
       expect(arabic.skillsHeaderTitle, 'المهارات');
-      expect(arabic.skillsHeaderSubtitle, contains('منصات'));
 
       final czech = await AppLocalizations.delegate.load(const Locale('cs'));
       expect(czech.skillsHeaderTitle, 'Dovednosti');
-      expect(czech.skillsHeaderSubtitle, contains('uspořádáno'));
     });
 
     testWidgets('SkillsEmptyState renders and triggers onShowAll',
