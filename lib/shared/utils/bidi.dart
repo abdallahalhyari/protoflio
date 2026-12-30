@@ -36,9 +36,3 @@ TextDirection? textDirectionFor(BuildContext context, String text) =>
 /// RTL container's right margin while honoring LTR punctuation/ellipses.
 TextAlign? rtlAlignedStart(BuildContext context, String text) =>
     needsLtrIsolate(context, text) ? TextAlign.right : null;
-
-/// Letter spacing for uppercase label styles. Arabic is a joined script:
-/// tracking pulls its letters apart and breaks the joins, so right-to-left
-/// text gets none.
-double latinTracking(BuildContext context, double spacing) =>
-    Directionality.of(context) == TextDirection.rtl ? 0 : spacing;

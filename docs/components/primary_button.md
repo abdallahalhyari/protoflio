@@ -8,13 +8,6 @@ Hero CTA: gradient fill, hover parallax, press haptics, optional loading spinner
 import 'package:profile/shared/widgets/primary_button.dart';
 ```
 
-## Variants
-
-| Variant | Use When |
-|---|---|
-| `PrimaryButtonVariant.primary` | Main call to action — "View my work", "Download resume" |
-| `PrimaryButtonVariant.destructive` | Irreversible actions — uses `ColorScheme.error` |
-
 ## Sizes
 
 | Size | fontSize | Horizontal padding | Vertical padding | Icon size |
@@ -30,9 +23,10 @@ import 'package:profile/shared/widgets/primary_button.dart';
 | `label` | `String` | — | Button text (required) |
 | `onPressed` | `VoidCallback?` | — | `null` disables the button |
 | `size` | `PrimaryButtonSize` | `md` | Preset spacing scale |
-| `variant` | `PrimaryButtonVariant` | `primary` | Semantic intent |
 | `loading` | `bool` | `false` | Renders spinner, blocks input |
 | `icon` | `IconData?` | `null` | Leading icon |
+| `trailingIcon` | `IconData?` | `null` | Trailing animated icon |
+| `isPill` | `bool` | `false` | Uses full capsule radius when set |
 
 ## States
 
@@ -48,7 +42,7 @@ import 'package:profile/shared/widgets/primary_button.dart';
 
 - **Motion**: `AppMotion.xs` (hover scale)
 - **Radius**: `AppRadius.control` (or `pill` when `isPill: true`)
-- **Colors**: `Theme.of(context).colorScheme.{primary,error}` (via `_baseColor`)
+- **Colors**: `Theme.of(context).colorScheme.primary` (and `onPrimary`)
 
 ## Accessibility
 

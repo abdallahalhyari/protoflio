@@ -82,18 +82,6 @@ void main() {
     expect(find.byIcon(Icons.download_rounded), findsOneWidget);
   });
 
-  testWidgets('destructive variant maps to error color', (tester) async {
-    await tester.pumpWidget(_host(
-      PrimaryButton(
-        label: 'DEL',
-        variant: PrimaryButtonVariant.destructive,
-        onPressed: () {},
-      ),
-    ));
-    // Just verify it builds and semantic label is intact.
-    expect(find.text('DEL'), findsOneWidget);
-  });
-
   testWidgets('icon + long label wraps instead of overflowing when narrow',
       (tester) async {
     await tester.pumpWidget(_host(SizedBox(

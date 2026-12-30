@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 class PrimaryButtonGradientShell extends StatelessWidget {
@@ -25,7 +26,7 @@ class PrimaryButtonGradientShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
     final fill = !enabled
         ? base.withValues(alpha: AppAlpha.border)
         : hover

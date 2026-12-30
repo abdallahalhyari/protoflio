@@ -168,9 +168,7 @@ class DesktopHomeLayout extends StatelessWidget {
                                 ),
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
-                                    color: isDark
-                                        ? AppColors.goldSoft
-                                        : AppColors.goldDeep,
+                                    color: context.accentText,
                                     gradient: isDark
                                         ? const LinearGradient(
                                             colors: [

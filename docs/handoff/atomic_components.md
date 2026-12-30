@@ -25,7 +25,6 @@ Corner radius: `AppRadius.control` (10), or pill when `isPill: true`. Icon gap: 
 | `label` | String | required | |
 | `onPressed` | `VoidCallback?` | required | `null` disables |
 | `size` | `PrimaryButtonSize` | `md` | `sm`/`md`/`lg` |
-| `variant` | `PrimaryButtonVariant` | `primary` | `primary`/`destructive` |
 | `loading` | bool | false | Renders spinner, blocks tap |
 | `icon` | `IconData?` | null | Leading |
 
@@ -154,7 +153,7 @@ Fixed 14×14 outer, 6×6 inner static dot, halo scales `8 + 6·t` (px) where `t 
 
 | Component | Tokens |
 |---|---|
-| `PrimaryButton` | `AppTypography.body/lead`, `AppSpacing.xs/sm/smd/md`, `AppRadius.control`, `AppMotion.xs`, `scheme.primary/error` |
+| `PrimaryButton` | `AppTypography.body/lead`, `AppSpacing.xs/sm/smd/md`, `AppRadius.control`, `AppMotion.xs`, `scheme.primary` |
 | `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/teal*/ink700` |
 | `PulsingDot` | `AppMotion.pulse` |
 
@@ -167,6 +166,6 @@ All three respect `MediaQuery.disableAnimationsOf`:
 
 ### Testing
 
-Existing tests: `test/primary_button_test.dart` (loading, size variants, icon rendering, destructive), `test/skills_widgets_test.dart` (chip filter interaction, empty state).
+Existing tests: `test/primary_button_test.dart` (loading, size variants, icon rendering), `test/skills_widgets_test.dart` (chip filter interaction, empty state).
 
 Add tests when you extend variants — Chip's tone × variant matrix is 6 × 3 = 18 combinations. Focus new tests on newly added ones only.

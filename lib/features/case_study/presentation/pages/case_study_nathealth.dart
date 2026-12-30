@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
@@ -29,7 +30,7 @@ class NatHealthCaseStudy extends StatelessWidget {
       shareTitle:
           showNatRing ? l10n.projectNameNatRing : l10n.projectNameNatHealth,
       sliversBuilder: (context, keys, isDesktop) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final isDark = context.isDarkMode;
         final claims = <Widget>[
           EnglishContent(
             child: NfcArchitectureDiagram(
@@ -209,6 +210,14 @@ class NatHealthCaseStudy extends StatelessWidget {
               localized: true,
             ),
           ),
+          if (!showNatRing) ...[
+            const SizedBox(height: AppSpacing.md),
+            DetailDisclosure(
+              label: l10n.studyNatTicketsTitle,
+              leading: const Icon(Icons.confirmation_number_rounded),
+              children: [Prose(l10n.studyNatTickets, localized: true)],
+            ),
+          ],
           const SizedBox(height: AppSpacing.xxl),
           KeyedSubtree(
             key: keys.archKey,

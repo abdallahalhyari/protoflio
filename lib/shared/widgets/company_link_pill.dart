@@ -47,9 +47,7 @@ class CompanyLinkPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduceMotion = AppMedia.reduceMotion(context);
-    final primary = isLinkedIn
-        ? AppColors.linkedIn
-        : (isDark ? AppColors.goldSoft : AppColors.goldDeep);
+    final primary = isLinkedIn ? AppColors.linkedIn : context.accentText;
 
     return Semantics(
       link: true,
@@ -73,12 +71,8 @@ class CompanyLinkPill extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
                 decoration: BoxDecoration(
                   color: active
-                      ? (isDark
-                          ? primary.withValues(alpha: 0.16)
-                          : primary.withValues(alpha: 0.10))
-                      : (isDark
-                          ? Colors.white.withValues(alpha: AppAlpha.whisper)
-                          : AppColors.ink100),
+                      ? primary.withValues(alpha: isDark ? 0.16 : 0.10)
+                      : context.tonalSurface,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(
                     color: active

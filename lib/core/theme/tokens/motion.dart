@@ -33,18 +33,9 @@ class AppMotion {
   /// Brief opacity-only fade used for state swaps under reduced motion.
   static const Duration reducedFade = Duration(milliseconds: 140);
 
-  /// The cover reader: the card docks, the APDU exchange streams, 90 00
-  /// lands and the iris opens onto the work. The site's one orchestrated
-  /// motion.
-  static const Duration coverRead = Duration(milliseconds: 3400);
-
   /// One staggered entrance for the name, portrait, role and actions.
   static const Duration coverEntrance = Duration(milliseconds: 420);
 
-  /// Idle bob of the floating card on the cover.
-  static const Duration coverFloat = Duration(seconds: 6);
-  static const Duration cardFlip =
-      Duration(milliseconds: 400); // skill / hat card flip
   static const Duration sectionScroll =
       Duration(milliseconds: 480); // mobile section jump
   static const Duration entry =
@@ -62,14 +53,8 @@ class AppMotion {
   static const Duration idleMount =
       Duration(milliseconds: 4000); // off-screen sections build after intro
 
-  // Typewriter text animation tokens
-  static const Duration typewriterChar = Duration(milliseconds: 28);
-  static const Duration typewriterBlink = Duration(milliseconds: 530);
-  static const Duration typewriterCursorHold = Duration(milliseconds: 800);
-
   // Scroll reveal animation tokens
   static const Duration scrollReveal = Duration(milliseconds: 280);
-  static const Duration scrollRevealStagger = Duration(milliseconds: 50);
 
   // Strong ease-out curve for crisp UI entrances and hover/press responses.
   static const Cubic easeOutSnappy = Cubic(0.23, 1.0, 0.32, 1.0);

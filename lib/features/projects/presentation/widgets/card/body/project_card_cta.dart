@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
@@ -41,7 +42,7 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
 
   @override
   Widget build(BuildContext context) {
-    final goldText = widget.isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    final goldText = context.accentText;
     final reduceMotion = AppMedia.reduceMotion(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final hovered = widget.isHovered || _selfHovered;

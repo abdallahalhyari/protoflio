@@ -335,7 +335,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'مطالبات التأمين الصحي وقراءات الخاتم الذكي وأدوات الامتثال.';
+      'التحقق من بطاقات التأمين وقراءات الخاتم الذكي ومتابعة الشكاوى.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -810,11 +810,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studyEnglishNote => 'التفاصيل التقنية أدناه باللغة الإنجليزية.';
 
   @override
-  String studyOutcomeSemantics(String headline, String body) {
-    return 'مقياس نتيجة رئيسي: $headline. $body';
-  }
-
-  @override
   String get studyPresent => 'حتى الآن';
 
   @override
@@ -852,7 +847,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatRoleBrief =>
-      'صمّمت واجهة موحّدة لقراءة البطاقات على Android وiOS لتتحقق الفرق الطبية من التأمين بالطريقة نفسها. وعملت مع فريق الأمن لربط كل مطالبة بالهاتف الذي أرسلها.';
+      'صمّمت واجهة قراءة واحدة تدعم عدة أنواع من البطاقات الذكية. وعملت مع فريق الأمن لربط كل مطالبة بالهاتف الذي أرسلها.';
 
   @override
   String get studyRingRoleBrief =>
@@ -865,8 +860,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studyNatOtherRing => 'كيف يسجّل NatRing تخطيط القلب المباشر';
 
   @override
+  String get studyNatTicketsTitle => 'متابعة شكاوى شركات التأمين';
+
+  @override
+  String get studyNatTickets =>
+      'يتيح نظام الشكاوى (Compliance System) لشركات التأمين تقديم الشكوى ومتابعتها برقم التذكرة. تُظهر التذكرة تاريخ فتحها وحالتها والقسم المسؤول عنها. ويمكن تصفية القائمة حسب الحالة أو القسم.';
+
+  @override
   String get studyNatIntro =>
-      'طوّرت قارئ بطاقات التأمين على الهاتف لتطبيق E-Health Gate. وشملت مشاريعي الأخرى في نات هيلث NatRing وتطبيق الامتثال وIrisGuard.';
+      'طوّرت قارئ البطاقات في تطبيق E-Health Gate ليتمكّن العاملون في العيادات من التحقق من بطاقات التأمين على Android وiOS. وعملت في نات هيلث أيضًا على NatRing وIrisGuard ونظام الشكاوى.';
 
   @override
   String get studyNatChallenge =>
@@ -922,7 +924,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyNatOutcome4 =>
-      'أُطلِقت تطبيقات E-Health Gate وNatRing والامتثال ببنية برمجية مشتركة مقسّمة إلى وحدات.';
+      'تعتمد تطبيقات E-Health Gate وNatRing ونظام الشكاوى على بنية برمجية مشتركة مقسّمة إلى وحدات.';
 
   @override
   String get studyEskIntro =>
@@ -1254,7 +1256,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get natHealthCardProjects =>
-      'E-Health Gate وNatRing وتطبيق الامتثال وIrisGuard.';
+      'E-Health Gate وNatRing وIrisGuard ونظام متابعة شكاوى شركات التأمين.';
 
   @override
   String get projectNameNatHealth => 'مطالبات E-Health Gate';

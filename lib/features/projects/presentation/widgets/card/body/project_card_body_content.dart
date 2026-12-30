@@ -60,11 +60,7 @@ class CardBodyContent extends StatelessWidget {
               AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
           style: TextStyle(
             fontFamily: AppTypography.headingFamily(rtl: rtl),
-            color: isHovered
-                ? (isDark
-                    ? scheme.primary
-                    : AppColors.toAccessibleLightText(scheme.primary))
-                : (context.onSurface),
+            color: isHovered ? context.accentText : context.onSurface,
             fontSize: isDesktop ? (rtl ? 24 : 34) : (rtl ? 22 : 30),
             fontWeight: rtl ? FontWeight.w500 : FontWeight.w400,
             letterSpacing: 0,
@@ -75,14 +71,14 @@ class CardBodyContent extends StatelessWidget {
         if (isNatHealth) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(loc.natHealthCardProjects,
-              style: TextStyle(color: context.onSurface, height: 1.45)),
+              style: TextStyle(color: context.mutedText, height: 1.45)),
         ],
         if (outcome != null) ...[
           const SizedBox(height: 10),
           Text(
             ltrContent(context, outcome),
             style: TextStyle(
-              color: context.onSurface.withValues(alpha: isDark ? 0.92 : 0.88),
+              color: context.onSurface,
               fontSize: AppTypography.lead,
               height: 1.50,
             ),

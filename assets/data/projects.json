@@ -2,11 +2,11 @@
   {
     "name": "NatHealth Mobile Suite",
     "company": "NatHealth",
-    "tagline": "Health insurance claims, smart-ring readings and compliance tools.",
+    "tagline": "Insurance card checks, smart-ring readings and complaint tracking.",
     "highlights": [
       "NatRing (Ring App): BLE smart-ring biometric platform with live 30s ECG waveform recording & rhythm classification (Sinus Rhythm / AFib / Unclassified), continuous HR/SpO2/HRV, TripleHealthRing readiness, stepped sleep hypnograms, 12-mode HR-zone/GPS workouts, PDF/CSV/FHIR medical export, unified TelemetryBloc pipeline (ADR-0004), and single-writer 2s-batched SQLCipher ingestion (ADR-0001).",
       "E-Health Gate: contactless ISO-7816 NFC smart-card provider app (NFCCardReader interface) spanning doctor diagnosis, prescriptions, lab, radiology, office procedures, physiotherapy, medical supplies, pharmacy dispensing, and claims inquiry.",
-      "Compliance System: workflows for regulatory and audit compliance across the mobile clients.",
+      "Compliance System: insurance partners can file complaints and track tickets by status and responsible department.",
       "Architecture governance & audits: ordered modular DI graph with startup validation, strict BLoC and Cubit state boundaries, GoRouter StatefulShellRoute navigation, semantic token architecture with CI-enforced AppScreen templates (ADR-0003), and structured security, accessibility, performance, and chart audits.",
       "Token-lifecycle security framework: two-step JWT issuance, encrypted secure storage, GUID device binding, and PII-safe structured logging.",
       "Background WorkManager pipeline for status polling, scheduled biometric sync, and token refresh with exponential-backoff retries."

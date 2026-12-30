@@ -88,7 +88,7 @@ class _ProjectCaseStudyModal extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isDesktop = AppBreakpoints.isDesktop(context);
-    final isDark = scheme.brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
 
     return Stack(
       children: [
@@ -111,12 +111,7 @@ class _ProjectCaseStudyModal extends StatelessWidget {
                 sigma: 16,
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 800),
-                  decoration: BoxDecoration(
-                    color: context.modalSurface,
-                    borderRadius: BorderRadius.circular(AppRadius.container),
-                    border: Border.all(color: context.glassBorderStrong),
-                    boxShadow: AppElevation.modal(isDark),
-                  ),
+                  decoration: context.modalCardDecoration(strongBorder: true),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,

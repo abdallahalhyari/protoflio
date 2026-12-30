@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
@@ -46,7 +47,7 @@ class ProjectCardLinkIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
     final activeColor = isLinkedIn ? AppColors.linkedIn : scheme.primary;
 

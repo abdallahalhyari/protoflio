@@ -340,7 +340,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Zdravotní pojištění, data z chytrého prstenu a kontrola dodržování předpisů.';
+      'Ověřování průkazů pojištěnců, měření chytrým prstenem a sledování stížností.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -817,11 +817,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Podrobný technický rozbor níže je v angličtině.';
 
   @override
-  String studyOutcomeSemantics(String headline, String body) {
-    return 'Klíčový výsledek: $headline. $body';
-  }
-
-  @override
   String get studyPresent => 'Současnost';
 
   @override
@@ -859,7 +854,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatRoleBrief =>
-      'Navrhl jsem společné rozhraní pro čtení karet na Androidu a iOS, aby všechna oddělení ověřovala pojištění stejně. S bezpečnostním týmem jsem propojil každý nárok s telefonem, který ho odeslal.';
+      'Navrhl jsem jednotné rozhraní pro čtení několika typů čipových karet. S bezpečnostním týmem jsem také propojil každý nárok s telefonem, který ho odeslal.';
 
   @override
   String get studyRingRoleBrief =>
@@ -872,8 +867,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyNatOtherRing => 'Jak NatRing zaznamenává živé EKG';
 
   @override
+  String get studyNatTicketsTitle => 'Sledování stížností pojišťoven';
+
+  @override
+  String get studyNatTickets =>
+      'V aplikaci Compliance System mohou pojišťovny podat stížnost a sledovat ji podle čísla požadavku. U každé stížnosti vidí datum podání, stav a odpovědné oddělení. Seznam mohou filtrovat podle stavu nebo oddělení.';
+
+  @override
   String get studyNatIntro =>
-      'Pro E-Health Gate jsem vyvinul mobilní čtečku kartiček pojištěnců. V NatHealth jsem také pracoval na projektech NatRing a IrisGuard a na aplikaci pro dodržování předpisů.';
+      'Pro E-Health Gate jsem vyvinul mobilní čtečku, která zdravotníkům umožňuje ověřovat průkazy pojištěnců na Androidu i iOS. V NatHealth jsem pracoval také na projektech NatRing, IrisGuard a Compliance System.';
 
   @override
   String get studyNatChallenge =>
@@ -929,7 +931,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyNatOutcome4 =>
-      'E-Health Gate, NatRing a aplikace pro dodržování předpisů při vydání sdílely modulární architekturu.';
+      'E-Health Gate, NatRing a Compliance System sdílejí modulární architekturu.';
 
   @override
   String get studyEskIntro =>
@@ -1262,7 +1264,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get natHealthCardProjects =>
-      'E-Health Gate, NatRing, aplikace pro dodržování předpisů a IrisGuard.';
+      'E-Health Gate, NatRing, IrisGuard a systém pro stížnosti pojišťoven.';
 
   @override
   String get projectNameNatHealth => 'Pojistné nároky v E-Health Gate';

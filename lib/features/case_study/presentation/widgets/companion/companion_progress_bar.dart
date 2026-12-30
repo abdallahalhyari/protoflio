@@ -17,7 +17,7 @@ class CompanionTopReadingProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduce = AppMedia.reduceMotion(context);
-    final fill = isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    final fill = context.accentText;
 
     return Positioned(
       key: const Key('case_study_reading_progress_bar'),

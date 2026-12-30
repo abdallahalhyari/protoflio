@@ -5,7 +5,6 @@ import 'helpers/test_data.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
 
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
@@ -383,29 +382,6 @@ void main() {
             (w.properties.label?.contains('Pipeline architecture') ?? false),
       );
       expect(pipelineFinder, findsOneWidget);
-    });
-
-    testWidgets(
-        'OutcomeCard declares container semantics describing key metrics',
-        (tester) async {
-      await tester.pumpWidget(_wrapWithHarness(
-        child: const SizedBox(
-          width: 250,
-          height: 180,
-          child: OutcomeCard(
-              headline: '99.98%', body: 'Production uptime across cluster'),
-        ),
-      ));
-      await tester.pumpAndSettle();
-
-      final outcomeFinder = find.byWidgetPredicate(
-        (w) =>
-            w is Semantics &&
-            w.container &&
-            (w.properties.label?.contains('Key outcome metric: 99.98%') ??
-                false),
-      );
-      expect(outcomeFinder, findsOneWidget);
     });
 
     testWidgets('FolioBar is its own node with a button to the next section',

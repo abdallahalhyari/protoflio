@@ -127,6 +127,26 @@ void main() {
     (Size(360, 740), 2.0),
   ];
   for (final locale in const [Locale('en'), Locale('cs'), Locale('ar')]) {
+    testWidgets('Insurer ticket details expand in ${locale.languageCode}',
+        (tester) async {
+      await _open(
+          tester, const NatHealthCaseStudy(), locale, const Size(390, 844));
+      final l =
+          AppLocalizations.of(tester.element(find.byType(NatHealthCaseStudy)))!;
+      final heading = find.text(l.studyNatTicketsTitle);
+      final body = find.text(l.studyNatTickets);
+      await tester.scrollUntilVisible(heading, 360,
+          scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(heading);
+      await tester.pumpAndSettle();
+      expect(body, findsNothing);
+      await tester.tap(heading);
+      await tester.pumpAndSettle();
+      expect(body, findsOneWidget);
+      expect(Directionality.of(tester.element(body)),
+          locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+    });
+
     testWidgets(
         'Company sources expand in ${locale.languageCode} at 320px and 2x text',
         (tester) async {

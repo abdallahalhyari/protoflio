@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_widgets.dart';
@@ -21,7 +22,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
       appBarTitle: l10n.studyCaseStudy('RaqibJo'),
       shareTitle: 'RaqibJo — Android Graduation Project',
       sliversBuilder: (context, keys, isDesktop) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final isDark = context.isDarkMode;
         return [
           CaseStudyMasthead(
             chapter: '05',

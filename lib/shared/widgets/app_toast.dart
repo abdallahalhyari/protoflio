@@ -46,9 +46,8 @@ class AppToast {
     final theme = Theme.of(context);
     final onInverse = theme.colorScheme.onInverseSurface;
 
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
-    return messenger.showSnackBar(
+    return _showSnack(
+      context,
       SnackBar(
         behavior: SnackBarBehavior.floating,
         hitTestBehavior: HitTestBehavior.deferToChild,
@@ -85,9 +84,8 @@ class AppToast {
     final effectiveIcon = icon ?? _defaultIcon(status);
     final accent = _accent(status) ?? Theme.of(context).colorScheme.primary;
 
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
-    return messenger.showSnackBar(
+    return _showSnack(
+      context,
       SnackBar(
         behavior: SnackBarBehavior.floating,
         hitTestBehavior: HitTestBehavior.deferToChild,
@@ -118,10 +116,8 @@ class AppToast {
     IconData icon = Icons.history_rounded,
     Duration duration = const Duration(seconds: 5),
   }) {
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
-
-    return messenger.showSnackBar(
+    return _showSnack(
+      context,
       SnackBar(
         behavior: SnackBarBehavior.floating,
         hitTestBehavior: HitTestBehavior.deferToChild,
@@ -144,6 +140,15 @@ class AppToast {
         ),
       ),
     );
+  }
+
+  static ScaffoldFeatureController<SnackBar, SnackBarClosedReason> _showSnack(
+    BuildContext context,
+    SnackBar snackBar,
+  ) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    return messenger.showSnackBar(snackBar);
   }
 
   static IconData? _defaultIcon(ToastStatus status) => switch (status) {

@@ -14,7 +14,7 @@ import 'package:profile/shared/widgets/edge_fade_scroller.dart';
 
 import 'package:profile/features/shell/presentation/widgets/nav/nav_item.dart';
 
-const double kDenseNavBelow = 1200;
+const double _kDenseNavBelow = 1200;
 
 class TopNav extends StatefulWidget {
   static List<String> getLabels(BuildContext context) {
@@ -107,7 +107,7 @@ class _TopNavState extends State<TopNav> {
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = AppBreakpoints.isDesktop(context);
     final compactResume = width < AppBreakpoints.desktop;
-    final denseLinks = width < kDenseNavBelow;
+    final denseLinks = width < _kDenseNavBelow;
     final resumeLabel = l10n.navResume;
     void onResume() {
       HapticFeedback.lightImpact();

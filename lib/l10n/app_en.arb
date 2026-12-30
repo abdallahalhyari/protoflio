@@ -137,7 +137,7 @@
       }
     }
   },
-  "projectTaglineNatHealth": "Health insurance claims, smart-ring readings and compliance tools.",
+  "projectTaglineNatHealth": "Insurance card checks, smart-ring readings and complaint tracking.",
   "projectTaglineEskadenia": "Mobile access to patient records and student rosters.",
   "projectTaglineSolutions": "Two apps for redeeming loyalty points and sharing short video stories.",
   "projectTaglineFais": "Mobile checkout and workout playback on unreliable connections.",
@@ -348,17 +348,6 @@
   "studyOrder4Body": "The app confirms the existing order without charging the shopper a second time.",
   "studySeeOutcomes": "All outcomes",
   "studyEnglishNote": "",
-  "studyOutcomeSemantics": "Key outcome metric: {headline}. {body}",
-  "@studyOutcomeSemantics": {
-    "placeholders": {
-      "headline": {
-        "type": "String"
-      },
-      "body": {
-        "type": "String"
-      }
-    }
-  },
   "studyPresent": "Present",
   "studyRoleMobileDev": "Mobile developer",
   "studyRoleFlutterDev": "Flutter developer",
@@ -369,11 +358,13 @@
   "studyRingResult": "Users could see a live 30-second ECG and review sleep stages in the same app.",
   "studyRingChallenge": "Saving every reading separately could interrupt the live waveform.",
   "studyRingBuilt": "I separated the live display from storage and batched encrypted writes every two seconds.",
-  "studyNatRoleBrief": "I designed one card reader for Android and iOS so each clinical team could verify insurance the same way. I worked with security officers to tie each claim to the phone that sent it.",
+  "studyNatRoleBrief": "I designed a single reader interface for multiple smart-card types. I also worked with security officers to tie each claim to the phone that sent it.",
   "studyRingRoleBrief": "I designed how the phone receives and stores readings from NatRing. I kept the live ECG display independent of database writes.",
   "studyNatOtherClaims": "How E-Health Gate reads insurance cards",
   "studyNatOtherRing": "How NatRing records a live ECG",
-  "studyNatIntro": "I built the mobile card reader for E-Health Gate. My other NatHealth projects included NatRing, the compliance app and IrisGuard.",
+  "studyNatTicketsTitle": "Insurer complaint tracking",
+  "studyNatTickets": "In the Compliance System, insurance partners can file a complaint and follow it by ticket ID. The ticket shows when it was opened, its status and the department handling it. Partners can filter the list by status or department.",
+  "studyNatIntro": "I built E-Health Gate’s mobile reader so clinical teams could verify insurance cards on Android and iOS. My other NatHealth projects include NatRing, IrisGuard and the Compliance System.",
   "studyNatChallenge": "Paper claims delayed reimbursements and increased the risk of fraud.",
   "studyNatBuilt": "I connected the same NFC reader to prescriptions, lab orders and pharmacy claims.",
   "studyNatResult": "Clinics could verify a health card instantly with a tap, even on budget phones.",
@@ -387,7 +378,7 @@
   "studyNatOutcome1": "One card tap replaced manual entry for prescriptions, lab tests and pharmacy claims.",
   "studyNatOutcome2": "Automated checks kept NatRing screens consistent as the team added features.",
   "studyNatOutcome3": "Device-bound tokens let the service verify which phone sent a claim.",
-  "studyNatOutcome4": "E-Health Gate, NatRing and the compliance app shipped with a shared modular architecture.",
+  "studyNatOutcome4": "E-Health Gate, NatRing and the Compliance System share a modular architecture.",
   "studyEskIntro": "I rebuilt Flutter screens for clinical teams reviewing lab results and university staff managing class lists.",
   "studyEskChallenge": "Large patient records slowed screens and crashed older ward tablets during long shifts.",
   "studyEskBuilt": "I split features into independent modules and cached frequently used records.",
@@ -481,7 +472,7 @@
   "archTopicPerfObservability": "Profiling & test guardrails",
   "uiReadCaseStudy": "Read case study",
   "natHealthCardTitle": "Healthcare projects",
-  "natHealthCardProjects": "E-Health Gate, NatRing, the compliance app and IrisGuard.",
+  "natHealthCardProjects": "E-Health Gate, NatRing, IrisGuard and insurer complaint tracking.",
   "projectNameNatHealth": "E-Health Gate claims",
   "projectNameEskadenia": "Hospital and university apps",
   "projectNameSolutions": "Loyalty rewards and video stories",

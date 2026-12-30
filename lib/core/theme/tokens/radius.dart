@@ -17,7 +17,5 @@ class AppRadius {
 
   // Intent tokens — decorative geometry pinned by design, not tiered.
   static const double hairline = 2; // thin accent bars, progress rules
-  static const double hairlineWide = 3; // 3-4px accent bars
   static const double tile = 10; // bento skill tiles, medium cards
-  static const double playingCard = 14; // hat / persona playing cards
 }

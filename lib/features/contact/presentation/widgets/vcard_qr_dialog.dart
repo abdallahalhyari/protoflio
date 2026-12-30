@@ -67,14 +67,11 @@ class _VCardQrDialogState extends State<VCardQrDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
     final theme = Theme.of(context);
     final accent = context.accentText;
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final reticleColor = _copied
-        ? context.statusPositive
-        : (isDark ? AppColors.goldSoft : AppColors.goldDeep);
+    final reticleColor = _copied ? context.statusPositive : accent;
 
     return Dialog(
       backgroundColor: Colors.transparent,

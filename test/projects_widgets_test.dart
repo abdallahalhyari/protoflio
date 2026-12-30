@@ -268,7 +268,9 @@ void main() {
       expect(find.text('NatHealth'), findsOneWidget);
       expect(find.byKey(const Key('nathealth_hero_nfc_btn')), findsNothing);
       expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsNothing);
-      expect(find.textContaining('the compliance app and IrisGuard'),
+      expect(
+          find.text(
+              'E-Health Gate, NatRing, IrisGuard and insurer complaint tracking.'),
           findsOneWidget);
       final disclosure = find.text('How I built it').first;
       expect(find.text('My role'), findsNothing);
@@ -312,7 +314,9 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         await tester.pumpWidget(_wrap(const ProjectsPage(), size, false));
         await tester.pumpAndSettle();
-        expect(find.textContaining('the compliance app and IrisGuard'),
+        expect(
+            find.text(
+                'E-Health Gate, NatRing, IrisGuard and insurer complaint tracking.'),
             findsOneWidget);
         final cta = find.byType(ReadCaseStudyCta).first;
         await tester.ensureVisible(cta);

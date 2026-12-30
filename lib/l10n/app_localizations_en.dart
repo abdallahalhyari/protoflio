@@ -337,7 +337,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTaglineNatHealth =>
-      'Health insurance claims, smart-ring readings and compliance tools.';
+      'Insurance card checks, smart-ring readings and complaint tracking.';
 
   @override
   String get projectTaglineEskadenia =>
@@ -813,11 +813,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyEnglishNote => '';
 
   @override
-  String studyOutcomeSemantics(String headline, String body) {
-    return 'Key outcome metric: $headline. $body';
-  }
-
-  @override
   String get studyPresent => 'Present';
 
   @override
@@ -855,7 +850,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatRoleBrief =>
-      'I designed one card reader for Android and iOS so each clinical team could verify insurance the same way. I worked with security officers to tie each claim to the phone that sent it.';
+      'I designed a single reader interface for multiple smart-card types. I also worked with security officers to tie each claim to the phone that sent it.';
 
   @override
   String get studyRingRoleBrief =>
@@ -868,8 +863,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyNatOtherRing => 'How NatRing records a live ECG';
 
   @override
+  String get studyNatTicketsTitle => 'Insurer complaint tracking';
+
+  @override
+  String get studyNatTickets =>
+      'In the Compliance System, insurance partners can file a complaint and follow it by ticket ID. The ticket shows when it was opened, its status and the department handling it. Partners can filter the list by status or department.';
+
+  @override
   String get studyNatIntro =>
-      'I built the mobile card reader for E-Health Gate. My other NatHealth projects included NatRing, the compliance app and IrisGuard.';
+      'I built E-Health Gate’s mobile reader so clinical teams could verify insurance cards on Android and iOS. My other NatHealth projects include NatRing, IrisGuard and the Compliance System.';
 
   @override
   String get studyNatChallenge =>
@@ -925,7 +927,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyNatOutcome4 =>
-      'E-Health Gate, NatRing and the compliance app shipped with a shared modular architecture.';
+      'E-Health Gate, NatRing and the Compliance System share a modular architecture.';
 
   @override
   String get studyEskIntro =>
@@ -1257,7 +1259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get natHealthCardProjects =>
-      'E-Health Gate, NatRing, the compliance app and IrisGuard.';
+      'E-Health Gate, NatRing, IrisGuard and insurer complaint tracking.';
 
   @override
   String get projectNameNatHealth => 'E-Health Gate claims';

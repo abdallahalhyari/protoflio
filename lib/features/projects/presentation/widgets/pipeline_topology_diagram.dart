@@ -45,7 +45,7 @@ class PipelineTopologyDiagram extends StatelessWidget {
       _ => project.stack.take(5).toList(),
     };
 
-    final line = isDark ? AppColors.tealLight : AppColors.tealDeep;
+    final line = context.sequenceLine;
 
     Widget stage(int index, String label) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),

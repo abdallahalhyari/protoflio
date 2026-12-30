@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 /// Subtle pointer-tracked specular light sheen across machined cards, inspired
@@ -42,7 +43,7 @@ class _SpecularSpotlightState extends State<SpecularSpotlight> {
     final reduce = AppMedia.reduceMotion(context);
     if (reduce) return widget.child;
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
     final tint = widget.tint ?? (isDark ? AppColors.goldSoft : AppColors.gold);
     final alpha = widget.intensity ?? (isDark ? 0.085 : 0.11);
     final rimColor = isDark

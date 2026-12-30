@@ -4,6 +4,13 @@ import 'package:profile/core/theme/tokens.dart';
 class AppButtonTheme {
   AppButtonTheme._();
 
+  static final WidgetStatePropertyAll<OutlinedBorder> _shape =
+      WidgetStatePropertyAll(
+    RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+    ),
+  );
+
   static WidgetStateProperty<Color?> _overlay(ColorScheme scheme) {
     return WidgetStateProperty.resolveWith<Color?>((states) {
       if (states.contains(WidgetState.pressed)) {
@@ -17,20 +24,10 @@ class AppButtonTheme {
     });
   }
 
-  static WidgetStateProperty<BorderSide?> _focusBorder(ColorScheme scheme) {
+  static WidgetStateProperty<BorderSide?> _focusBorder(Color color) {
     return WidgetStateProperty.resolveWith<BorderSide?>((states) {
       if (states.contains(WidgetState.focused)) {
-        return BorderSide(color: scheme.primary, width: 2);
-      }
-      return null;
-    });
-  }
-
-  static WidgetStateProperty<BorderSide?> _filledFocusBorder(
-      ColorScheme scheme) {
-    return WidgetStateProperty.resolveWith<BorderSide?>((states) {
-      if (states.contains(WidgetState.focused)) {
-        return BorderSide(color: scheme.onSurface, width: 2);
+        return BorderSide(color: color, width: 2);
       }
       return null;
     });
@@ -38,25 +35,17 @@ class AppButtonTheme {
 
   static ButtonStyle style(ColorScheme scheme) {
     return ButtonStyle(
-      side: _focusBorder(scheme),
+      side: _focusBorder(scheme.primary),
       overlayColor: _overlay(scheme),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.control),
-        ),
-      ),
+      shape: _shape,
     );
   }
 
   static ButtonStyle filledStyle(ColorScheme scheme) {
     return ButtonStyle(
       elevation: const WidgetStatePropertyAll(0),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.control),
-        ),
-      ),
-      side: _filledFocusBorder(scheme),
+      shape: _shape,
+      side: _focusBorder(scheme.onSurface),
     );
   }
 
@@ -64,7 +53,7 @@ class AppButtonTheme {
     return IconButtonThemeData(
       style: ButtonStyle(
         overlayColor: _overlay(scheme),
-        side: _focusBorder(scheme),
+        side: _focusBorder(scheme.primary),
       ),
     );
   }

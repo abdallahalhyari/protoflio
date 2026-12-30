@@ -37,20 +37,17 @@ class EditorialChip extends StatelessWidget {
 
   Color _toneColor(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = context.isDarkMode;
     switch (tone) {
       case ChipTone.primary:
         return scheme.primary;
       case ChipTone.amber:
-        return isDark ? AppColors.goldSoft : AppColors.goldDeep;
+        return context.accentText;
       case ChipTone.green:
-        return isDark ? AppColors.tealLight : AppColors.tealDeep;
       case ChipTone.sky:
-        return isDark ? AppColors.tealLight : AppColors.tealDeep;
       case ChipTone.indigo:
-        return isDark ? AppColors.tealLight : AppColors.tealDeep;
+        return context.sequenceLine;
       case ChipTone.neutral:
-        return isDark
+        return context.isDarkMode
             ? scheme.onSurface.withValues(alpha: 0.7)
             : AppColors.ink700;
     }
@@ -87,7 +84,7 @@ class EditorialChip extends StatelessWidget {
 
     final hPad = dense ? 8.0 : 10.0;
     final vPad = dense ? 3.0 : 5.0;
-    final fontSize = dense ? AppTypography.label : AppTypography.label;
+    const fontSize = AppTypography.label;
 
     final row = Row(
       mainAxisSize: MainAxisSize.min,

@@ -56,11 +56,11 @@ class BottomActions extends StatelessWidget {
             alignment: WrapAlignment.center,
             spacing: AppSpacing.smd,
             children: [
-              SocialButton(
+              _SocialButton(
                 label: 'LinkedIn',
                 url: ProfileLinks.linkedIn,
               ),
-              SocialButton(
+              _SocialButton(
                 label: 'GitHub',
                 url: ProfileLinks.github,
               ),
@@ -198,12 +198,11 @@ class _SheetPreferencesRow extends StatelessWidget {
   }
 }
 
-class SocialButton extends StatelessWidget {
+class _SocialButton extends StatelessWidget {
   final String label;
   final String url;
 
-  const SocialButton({
-    super.key,
+  const _SocialButton({
     required this.label,
     required this.url,
   });

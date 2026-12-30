@@ -36,9 +36,7 @@ Future<void> showShortcutHelpDialog(BuildContext context) {
                     Icon(
                       Icons.keyboard_alt_rounded,
                       size: 20,
-                      color: ctx.isDarkMode
-                          ? AppColors.goldSoft
-                          : AppColors.goldDeep,
+                      color: ctx.accentText,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(

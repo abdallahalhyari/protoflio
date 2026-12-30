@@ -93,13 +93,13 @@ class UrlSyncServiceWeb extends UrlSyncService {
             _window.getProperty('addEventListener'.toJS) as JSFunction;
         final callback = ((JSAny? event) {
           final hash = getInitialHash() ?? 'home';
+          if (hash == _lastReportedHash) return;
           _lastReportedHash = hash;
           onHashChange(hash);
         }).toJS;
-        // `hashchange` only: browsers fire `popstate` *and* `hashchange` for
-        // one fragment navigation, which double-pushed case studies. Every
-        // entry the app creates has a distinct hash, so `hashchange` also
-        // covers back/forward.
+        // History traversal can fire popstate alone for pushState entries.
+        // A native fragment jump can fire both events for the same URL.
+        addEventListener.callAsFunction(_window, 'popstate'.toJS, callback);
         addEventListener.callAsFunction(_window, 'hashchange'.toJS, callback);
         return () {
           try {

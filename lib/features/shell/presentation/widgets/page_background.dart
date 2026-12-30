@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 /// Continuous studio-lit architectural canvas behind the desktop pager and
@@ -11,7 +12,7 @@ class PageBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
     final base = Theme.of(context).scaffoldBackgroundColor;
     final fill = overlay == null ? base : Color.alphaBlend(overlay!, base);
 
@@ -60,12 +61,11 @@ class _StudioAtmospherePainter extends CustomPainter {
 
     // Key light: luminous champagne-gold reflection top-right behind the portrait.
     final keyCenter = Offset(size.width * 0.78, size.height * 0.16);
-    final keyColor = isDark ? AppColors.gold : AppColors.gold;
     final keyPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          keyColor.withValues(alpha: isDark ? 0.105 : 0.095),
-          keyColor.withValues(alpha: 0),
+          AppColors.gold.withValues(alpha: isDark ? 0.105 : 0.095),
+          AppColors.gold.withValues(alpha: 0),
         ],
       ).createShader(
           Rect.fromCircle(center: keyCenter, radius: maxSide * 0.58));
@@ -73,12 +73,11 @@ class _StudioAtmospherePainter extends CustomPainter {
 
     // Subtle counter-fill: jewel emerald-teal depth bottom-left.
     final fillCenter = Offset(size.width * 0.12, size.height * 0.88);
-    final fillColor = isDark ? AppColors.teal : AppColors.teal;
     final fillPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          fillColor.withValues(alpha: isDark ? 0.085 : 0.048),
-          fillColor.withValues(alpha: 0),
+          AppColors.teal.withValues(alpha: isDark ? 0.085 : 0.048),
+          AppColors.teal.withValues(alpha: 0),
         ],
       ).createShader(
           Rect.fromCircle(center: fillCenter, radius: maxSide * 0.50));

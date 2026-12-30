@@ -80,6 +80,56 @@ void main() {
       }
     });
 
+    test('Card text and the copy confirmation retain contrast on tinted fills',
+        () {
+      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+        final palette = theme.extension<AppPalette>()!;
+        final scheme = theme.colorScheme;
+        for (final surface in [palette.cardSurface, palette.cardSurfaceHover]) {
+          for (final ink in [
+            palette.accentText,
+            palette.mutedText,
+            palette.subtleText
+          ]) {
+            expect(AppColors.contrastRatio(ink, surface),
+                greaterThanOrEqualTo(4.5));
+          }
+        }
+        expect(
+            AppColors.contrastRatio(
+                scheme.onSecondaryContainer, scheme.secondaryContainer),
+            greaterThanOrEqualTo(4.5));
+      }
+    });
+
+    test('Input text and state borders contrast with the field fill', () {
+      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+        final input = theme.inputDecorationTheme;
+        final palette = theme.extension<AppPalette>()!;
+        expect(input.focusedBorder!.borderSide.color, palette.accentText);
+        expect(input.focusedErrorBorder!.borderSide.color,
+            theme.colorScheme.error);
+        for (final surface in [
+          theme.scaffoldBackgroundColor,
+          palette.cardSurface,
+          palette.modalSurface,
+          theme.colorScheme.surfaceContainerHigh
+        ]) {
+          final fill = Color.alphaBlend(input.fillColor!, surface);
+          expect(AppColors.contrastRatio(input.hintStyle!.color!, fill),
+              greaterThanOrEqualTo(4.5));
+          for (final border in [
+            input.enabledBorder!,
+            input.focusedBorder!,
+            input.errorBorder!
+          ]) {
+            expect(AppColors.contrastRatio(border.borderSide.color, fill),
+                greaterThanOrEqualTo(3));
+          }
+        }
+      }
+    });
+
     testWidgets('SurfaceTone exposes semantic tokens backed by AppPalette',
         (tester) async {
       await tester.pumpWidget(

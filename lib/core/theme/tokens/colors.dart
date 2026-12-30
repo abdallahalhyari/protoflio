@@ -19,15 +19,17 @@ class AppColors {
 
   // Light canvas: crisp warm gallery ivory stock.
   static const Color paper = Color(0xFFF7F5F0); // warm gallery ivory canvas
-  static const Color cardStock = Color(0xFFFFFFFF); // crisp card face
-  static const Color lightSurface = paper;
+  static const Color cardStock = Color(0xFFFFFCF6); // warm ivory card face
 
   // Dark canvas: velvety midnight sapphire-obsidian with crisp elevation steps.
   static const Color ivory = Color(0xFFF8F6F1);
   static const Color darkSurface = Color(0xFF0D1117);
-  static const Color darkSurfaceElevated = Color(0xFF1E2735);
-  static const Color darkCard = Color(0xFF141B25);
-  static const Color darkCardHover = Color(0xFF1A2330);
+  static const Color darkSurfaceElevated = Color(0xFF213139);
+  static const Color darkCard = Color(0xFF142026);
+  static const Color darkCardHover = Color(0xFF1A2B31);
+
+  static const Color darkSupportingText = Color(0xFFCED5DE);
+  static const Color darkMetaText = Color(0xFFB4BEC9);
 
   // Ambient background stage tokens
   static const Color stageLightStart = Color(0xFFFDFCF9);
@@ -37,16 +39,6 @@ class AppColors {
   static const Color stageDarkStart = Color(0xFF121822);
   static const Color stageDarkMid = Color(0xFF0D1117);
   static const Color stageDarkEnd = Color(0xFF090C11);
-
-  // Hat palette — the six perspective cards. Muted so they read as inks
-  // printed on the same stock; 90% alpha so the card gradient shows.
-  static const double _hatAlpha = 0.90;
-  static Color hatBrown = const Color(0xFF4A3528).withValues(alpha: _hatAlpha);
-  static Color hatOrange = const Color(0xFFA4532A).withValues(alpha: _hatAlpha);
-  static Color hatAmber = const Color(0xFF8F6B22).withValues(alpha: _hatAlpha);
-  static Color hatRed = const Color(0xFF8E3426).withValues(alpha: _hatAlpha);
-  static Color hatGreen = const Color(0xFF2F5D4A).withValues(alpha: _hatAlpha);
-  static Color hatPurple = const Color(0xFF3F3D6B).withValues(alpha: _hatAlpha);
 
   // Contact gold — luminous 18k champagne gold interactive accent.
   static const Color gold = Color(0xFFE7C078);
@@ -69,16 +61,9 @@ class AppColors {
   static const Color signalLight = Color(0xFFEC9282); // on obsidian surfaces
   static const Color signalDeep = Color(0xFF983222); // text on ivory (6.5:1)
 
-  // Dark bg variants — layered midnight sapphire-obsidian tones.
-  static const Color darkCanvas = Color(0xFF0D1117);
-  static const Color darkCanvasElevated = Color(0xFF1E2735);
-  static const Color darkNight = Color(0xFF090C11);
-
-  // The HTML boot screen's background (web/index.html, #boot-loader).
-  // Flutter's own loading screen repeats it so the two never flash
-  // different backgrounds at each other.
-  static const Color bootGlow = ink950;
-  static const Color bootEdge = ink950;
+  // Dark bg variants — aliases to the obsidian ramp.
+  static const Color darkCanvas = darkSurface;
+  static const Color darkNight = ink950;
 
   // Modal surface — opaque fill for full-screen dialogs.
   static const Color darkModal = Color(0xFF121720);
@@ -140,7 +125,7 @@ class AppColors {
   static const Color ink200 = Color(0xFFE2DFD6);
   static const Color ink300 = Color(0xFFC9C5B9);
   static const Color ink400 = Color(0xFF8B95A5);
-  static const Color ink500 = Color(0xFF5A6577);
+  static const Color ink500 = Color(0xFF566377);
   static const Color ink600 = Color(0xFF475569);
   static const Color ink700 = Color(0xFF2C384B);
   static const Color ink800 = Color(0xFF1A2434);

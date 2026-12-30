@@ -706,7 +706,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTaglineNatHealth.
   ///
   /// In en, this message translates to:
-  /// **'Health insurance claims, smart-ring readings and compliance tools.'**
+  /// **'Insurance card checks, smart-ring readings and complaint tracking.'**
   String get projectTaglineNatHealth;
 
   /// No description provided for @projectTaglineEskadenia.
@@ -1543,12 +1543,6 @@ abstract class AppLocalizations {
   /// **''**
   String get studyEnglishNote;
 
-  /// No description provided for @studyOutcomeSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Key outcome metric: {headline}. {body}'**
-  String studyOutcomeSemantics(String headline, String body);
-
   /// No description provided for @studyPresent.
   ///
   /// In en, this message translates to:
@@ -1612,7 +1606,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatRoleBrief.
   ///
   /// In en, this message translates to:
-  /// **'I designed one card reader for Android and iOS so each clinical team could verify insurance the same way. I worked with security officers to tie each claim to the phone that sent it.'**
+  /// **'I designed a single reader interface for multiple smart-card types. I also worked with security officers to tie each claim to the phone that sent it.'**
   String get studyNatRoleBrief;
 
   /// No description provided for @studyRingRoleBrief.
@@ -1633,10 +1627,22 @@ abstract class AppLocalizations {
   /// **'How NatRing records a live ECG'**
   String get studyNatOtherRing;
 
+  /// No description provided for @studyNatTicketsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer complaint tracking'**
+  String get studyNatTicketsTitle;
+
+  /// No description provided for @studyNatTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Compliance System, insurance partners can file a complaint and follow it by ticket ID. The ticket shows when it was opened, its status and the department handling it. Partners can filter the list by status or department.'**
+  String get studyNatTickets;
+
   /// No description provided for @studyNatIntro.
   ///
   /// In en, this message translates to:
-  /// **'I built the mobile card reader for E-Health Gate. My other NatHealth projects included NatRing, the compliance app and IrisGuard.'**
+  /// **'I built E-Health Gate’s mobile reader so clinical teams could verify insurance cards on Android and iOS. My other NatHealth projects include NatRing, IrisGuard and the Compliance System.'**
   String get studyNatIntro;
 
   /// No description provided for @studyNatChallenge.
@@ -1720,7 +1726,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyNatOutcome4.
   ///
   /// In en, this message translates to:
-  /// **'E-Health Gate, NatRing and the compliance app shipped with a shared modular architecture.'**
+  /// **'E-Health Gate, NatRing and the Compliance System share a modular architecture.'**
   String get studyNatOutcome4;
 
   /// No description provided for @studyEskIntro.
@@ -2266,7 +2272,7 @@ abstract class AppLocalizations {
   /// No description provided for @natHealthCardProjects.
   ///
   /// In en, this message translates to:
-  /// **'E-Health Gate, NatRing, the compliance app and IrisGuard.'**
+  /// **'E-Health Gate, NatRing, IrisGuard and insurer complaint tracking.'**
   String get natHealthCardProjects;
 
   /// No description provided for @projectNameNatHealth.

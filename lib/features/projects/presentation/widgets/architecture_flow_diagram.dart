@@ -62,7 +62,7 @@ class ArchitectureDiagramCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = isDark ? AppColors.tealLight : AppColors.tealDeep;
+    final line = context.sequenceLine;
     final body = Column(
       crossAxisAlignment: crossAxisAlignment,
       children: [
@@ -143,7 +143,7 @@ class ArchitectureFlowDiagram extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = isDark ? AppColors.tealLight : AppColors.tealDeep;
+    final line = context.sequenceLine;
     return ArchitectureDiagramCard(
       semanticsLabel: semanticsLabel,
       title: title,

@@ -82,9 +82,7 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
                             builder: (context, copiedValue, __) {
                               return CustomPaint(
                                 painter: _ContactlessGuillochePainter(
-                                  goldInk: isDark
-                                      ? AppColors.goldSoft
-                                      : AppColors.goldDeep,
+                                  goldInk: context.accentText,
                                   tealInk: context.sequenceLine,
                                   positiveInk: context.statusPositive,
                                   isDark: isDark,
@@ -227,7 +225,7 @@ class ContactlessChipEmblem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final reduceMotion = AppMedia.reduceMotion(context);
-    final goldInk = isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    final goldInk = context.accentText;
 
     return ExcludeSemantics(
       child: RepaintBoundary(

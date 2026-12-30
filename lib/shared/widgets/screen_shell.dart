@@ -10,22 +10,22 @@ import 'package:profile/core/theme/tokens.dart';
 /// height (~44px) + shadow slop. Screens that live under the nav must
 /// reserve this much extra top padding on desktop so their headings /
 /// content don't render behind the pill.
-const double kTopNavReserve = 64;
+const double _kTopNavReserve = 64;
 
 /// Space (px) the floating MobileNav pill occupies at the bottom on
 /// narrow viewports: bottom:16 offset + pill (~48) + safe area slop.
 /// Screens reserve this much bottom padding on narrow viewports so
 /// trailing content doesn't render behind the pill.
-const double kBottomNavReserve = 80;
+const double _kBottomNavReserve = 80;
 
 /// Space (px) the floating global icon cluster occupies at the top on
 /// narrow viewports. Screens reserve this much top padding so mastheads
 /// don't collide with the globe/theme toggles.
-const double kMobileTopReserve = 64;
+const double _kMobileTopReserve = 64;
 
 /// Distance from the viewport's right edge kept clear on desktop for the
 /// vertical page-indicator dots (pinned 12px in, ~20px wide).
-const double kSideRailReserve = 48;
+const double _kSideRailReserve = 48;
 
 /// Max content width shared by the left-aligned desktop sections (Work,
 /// Experience, Skills, Engineering, About). Each used to pick its
@@ -33,11 +33,6 @@ const double kSideRailReserve = 48;
 /// 48px and 168px at 1440px as you paged. The centred Intro and Contact
 /// compositions keep their narrower widths.
 const double kSectionMaxWidth = 1280;
-
-/// Canonical left index rail width shared across master-detail desktop
-/// sections (Work, Skills, Engineering) so the rail-to-stage vertical split
-/// stays locked on the same horizontal gridline as you page.
-const double kMasterRailWidth = 318;
 
 /// Shared screen shell: SafeArea + centered content column + capped
 /// max-width + top-nav reserve. (backdrop system removed).
@@ -103,7 +98,7 @@ class AppScreenShell extends StatelessWidget {
     if (!AppBreakpoints.isDesktop(context)) return side;
     final width = MediaQuery.sizeOf(context).width;
     final freeEachSide = math.max(0.0, (width - maxWidth) / 2);
-    return math.max(side, kSideRailReserve - freeEachSide);
+    return math.max(side, _kSideRailReserve - freeEachSide);
   }
 
   /// Canonical shell padding shared by [AppScreenShell] and
@@ -120,8 +115,8 @@ class AppScreenShell extends StatelessWidget {
   }) {
     final wide = AppBreakpoints.isDesktop(context);
     final topExtra = wide
-        ? (reserveTopNav ? kTopNavReserve : 0.0)
-        : (reserveMobileTop ? kMobileTopReserve : 0.0);
+        ? (reserveTopNav ? _kTopNavReserve : 0.0)
+        : (reserveMobileTop ? _kMobileTopReserve : 0.0);
     // Keep the scrolling viewport above the animated Next control, even
     // when its label has been enlarged by the system text scale.
     final bottom = !reserveBottomNav
@@ -129,7 +124,7 @@ class AppScreenShell extends StatelessWidget {
         : wide
             ? math.max(verticalPadding,
                 44.0 + MediaQuery.textScalerOf(context).scale(16))
-            : verticalPadding + kBottomNavReserve;
+            : verticalPadding + _kBottomNavReserve;
 
     final side = sideInset(context, maxWidth, hPad: hPad);
     final hasProgressRail =

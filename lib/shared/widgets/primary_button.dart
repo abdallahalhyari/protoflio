@@ -7,13 +7,10 @@ import 'package:profile/shared/widgets/primary_button_gradient_shell.dart';
 
 enum PrimaryButtonSize { sm, md, lg }
 
-enum PrimaryButtonVariant { primary, destructive }
-
 class PrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final PrimaryButtonSize size;
-  final PrimaryButtonVariant variant;
   final bool loading;
   final IconData? icon;
   final IconData? trailingIcon;
@@ -25,7 +22,6 @@ class PrimaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.size = PrimaryButtonSize.md,
-    this.variant = PrimaryButtonVariant.primary,
     this.loading = false,
     this.icon,
     this.trailingIcon,
@@ -83,31 +79,28 @@ class _PrimaryButtonState extends State<PrimaryButton> {
     }
   }
 
-  Color _baseColor(ColorScheme scheme) {
-    switch (widget.variant) {
-      case PrimaryButtonVariant.primary:
-        return scheme.primary;
-      case PrimaryButtonVariant.destructive:
-        return scheme.error;
-    }
+  void _triggerTap() {
+    if (!_enabled) return;
+    HapticFeedback.lightImpact();
+    widget.onPressed!();
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final base = _baseColor(scheme);
+    final base = scheme.primary;
     final dims = _dims;
     final hover = _isHovered && _enabled;
     final reduceMotion = AppMedia.reduceMotion(context);
+    final foreground =
+        _enabled ? scheme.onPrimary : scheme.onPrimary.withValues(alpha: 0.7);
 
     Widget content = ExcludeSemantics(
       child: Text(
         widget.label,
         style: TextStyle(
           fontSize: dims.fontSize,
-          color: _enabled
-              ? scheme.onPrimary
-              : scheme.onPrimary.withValues(alpha: 0.7),
+          color: foreground,
           fontWeight: FontWeight.bold,
           letterSpacing: widget.letterSpacing,
         ),
@@ -118,11 +111,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
       content = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(widget.icon,
-              size: dims.iconSize,
-              color: _enabled
-                  ? scheme.onPrimary
-                  : scheme.onPrimary.withValues(alpha: 0.7)),
+          Icon(widget.icon, size: dims.iconSize, color: foreground),
           const SizedBox(width: AppSpacing.sm),
           Flexible(child: content),
         ],
@@ -146,10 +135,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                   : (hover ? AppMotion.chipHover : AppMotion.micro),
               curve: AppMotion.easeOutSnappy,
               child: Icon(widget.trailingIcon,
-                  size: dims.iconSize,
-                  color: _enabled
-                      ? scheme.onPrimary
-                      : scheme.onPrimary.withValues(alpha: 0.7))),
+                  size: dims.iconSize, color: foreground)),
         ],
       );
     }
@@ -182,9 +168,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
         actions: <Type, Action<Intent>>{
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (_) {
-              if (!_enabled) return null;
-              HapticFeedback.lightImpact();
-              widget.onPressed!();
+              _triggerTap();
               return null;
             },
           ),
@@ -209,12 +193,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                 _enabled ? (_) => setState(() => _isPressed = false) : null,
             onTapCancel:
                 _enabled ? () => setState(() => _isPressed = false) : null,
-            onTap: _enabled
-                ? () {
-                    HapticFeedback.lightImpact();
-                    widget.onPressed!();
-                  }
-                : null,
+            onTap: _enabled ? _triggerTap : null,
             child: AnimatedScale(
               scale: _isPressed && !reduceMotion ? 0.975 : 1.0,
               duration: reduceMotion

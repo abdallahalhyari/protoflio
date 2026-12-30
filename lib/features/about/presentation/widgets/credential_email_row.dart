@@ -27,10 +27,9 @@ class CredentialEmailRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final tapGold =
-        context.isDarkMode ? AppColors.goldSoft : AppColors.goldDeep;
-    final color =
-        copied ? context.adaptiveAccentText(context.statusPositive) : tapGold;
+    final scheme = Theme.of(context).colorScheme;
+    final color = copied ? scheme.onSecondaryContainer : context.mutedText;
+    final fill = copied ? scheme.secondaryContainer : context.tonalSurface;
     final icon = Icon(
       copied ? Icons.check_rounded : Icons.content_copy_rounded,
       size: 19,
@@ -83,7 +82,7 @@ class CredentialEmailRow extends StatelessWidget {
               minimumSize: const Size.square(48),
               visualDensity: VisualDensity.standard,
               foregroundColor: color,
-              backgroundColor: context.tonalSurface,
+              backgroundColor: fill,
               shape: controlShape,
               side: borderSide,
             ),
@@ -112,7 +111,7 @@ class CredentialEmailRow extends StatelessWidget {
             ),
             style: OutlinedButton.styleFrom(
               foregroundColor: color,
-              backgroundColor: context.tonalSurface,
+              backgroundColor: fill,
               minimumSize: const Size(0, 44),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               visualDensity: VisualDensity.standard,

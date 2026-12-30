@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/desktop_scroll_interceptor.dart';
 
@@ -35,7 +36,7 @@ class MagazinePageTransformer extends StatelessWidget {
 
     final double momentumTease = MomentumTeaseProvider.of(context);
     final surface = Theme.of(context).scaffoldBackgroundColor;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
 
     return AnimatedBuilder(
       animation: controller,

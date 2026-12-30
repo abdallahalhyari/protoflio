@@ -3,6 +3,35 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 
+class _GlassToastPill extends StatelessWidget {
+  const _GlassToastPill({
+    required this.padding,
+    required this.borderColor,
+    required this.child,
+  });
+
+  final EdgeInsetsGeometry padding;
+  final Color borderColor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConditionalBlur(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+      child: Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: context.glassSurface,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          border: Border.all(color: borderColor),
+          boxShadow: AppElevation.floating(context.isDarkMode),
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
 /// Glass floating toast pill content rendered by [AppToast.showGlass].
 class GlassToastContent extends StatelessWidget {
   const GlassToastContent({
@@ -20,46 +49,35 @@ class GlassToastContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
     return Semantics(
       label: semanticsLabel,
       liveRegion: true,
       child: ExcludeSemantics(
         child: Center(
-          child: ConditionalBlur(
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.smd,
-              ),
-              decoration: BoxDecoration(
-                color: context.glassSurface,
-                borderRadius: BorderRadius.circular(AppRadius.control),
-                border: Border.all(
-                  color: accent.withValues(alpha: 0.55),
-                ),
-                boxShadow: AppElevation.floating(isDark),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, color: accent, size: AppTypography.lead),
-                    const SizedBox(width: AppSpacing.smd),
-                  ],
-                  Flexible(
-                    child: Text(
-                      message,
-                      style: TextStyle(
-                        color: context.onSurface,
-                        fontSize: AppTypography.body,
-                        fontWeight: FontWeight.w600,
-                      ),
+          child: _GlassToastPill(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.smd,
+            ),
+            borderColor: accent.withValues(alpha: 0.55),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, color: accent, size: AppTypography.lead),
+                  const SizedBox(width: AppSpacing.smd),
+                ],
+                Flexible(
+                  child: Text(
+                    message,
+                    style: TextStyle(
+                      color: context.onSurface,
+                      fontSize: AppTypography.body,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -89,58 +107,50 @@ class CornerActionToast extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: ConditionalBlur(
-        borderRadius: BorderRadius.circular(AppRadius.control),
-        child: Container(
-          padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
-          decoration: BoxDecoration(
-            color: context.glassSurface,
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            border: Border.all(color: accent.withValues(alpha: 0.45)),
-            boxShadow: AppElevation.floating(context.isDarkMode),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 16, color: accent),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: Text(
-                  message,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.onSurface,
-                    fontSize: AppTypography.label + 1,
-                    fontWeight: FontWeight.w700,
-                  ),
+      child: _GlassToastPill(
+        padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
+        borderColor: accent.withValues(alpha: 0.45),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: accent),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: Text(
+                message,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: context.onSurface,
+                  fontSize: AppTypography.label + 1,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              TextButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                  onAction();
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: accent,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.smd,
-                    vertical: AppSpacing.sm,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                  ),
+            ),
+            TextButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                onAction();
+              },
+              style: TextButton.styleFrom(
+                foregroundColor: accent,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.smd,
+                  vertical: AppSpacing.sm,
                 ),
-                child: Text(
-                  actionLabel,
-                  style: const TextStyle(
-                    fontSize: AppTypography.label,
-                    fontWeight: FontWeight.w900,
-                  ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
               ),
-            ],
-          ),
+              child: Text(
+                actionLabel,
+                style: const TextStyle(
+                  fontSize: AppTypography.label,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

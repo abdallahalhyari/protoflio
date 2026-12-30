@@ -71,7 +71,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static final AppPalette light = AppPalette(
     cardSurface: AppColors.cardStock,
-    cardSurfaceHover: AppColors.stageLightStart,
+    cardSurfaceHover: Color.alphaBlend(
+        AppColors.gold.withValues(alpha: AppAlpha.hover), AppColors.cardStock),
     modalSurface: AppColors.cardStock,
     tonalSurface: AppColors.ink100,
     tonalSurfaceHover: AppColors.ink200,
@@ -80,11 +81,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
     divider: AppColors.ink200.withValues(alpha: 0.72),
     onSurface: AppColors.ink900,
     mutedText: AppColors.ink600,
-    subtleText: AppColors.ink600,
+    subtleText: AppColors.ink500,
     accentText: AppColors.goldDeep,
     sequenceLine: AppColors.tealDeep,
     guillocheRule: AppColors.teal.withValues(alpha: AppAlpha.border),
-    statusPositive: AppColors.teal,
+    statusPositive: AppColors.tealDeep,
   );
 
   static final AppPalette dark = AppPalette(
@@ -97,8 +98,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     borderStrong: Colors.white.withValues(alpha: 0.24),
     divider: Colors.white.withValues(alpha: 0.10),
     onSurface: AppColors.ivory,
-    mutedText: Colors.white.withValues(alpha: 0.84),
-    subtleText: Colors.white.withValues(alpha: 0.72),
+    mutedText: AppColors.darkSupportingText,
+    subtleText: AppColors.darkMetaText,
     accentText: AppColors.goldSoft,
     sequenceLine: AppColors.tealLight,
     guillocheRule: AppColors.tealLight.withValues(alpha: AppAlpha.border),

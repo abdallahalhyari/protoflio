@@ -38,8 +38,6 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 | `BulletList` | primary-dotted | 6×6 rounded square marker, `AppSpacing.smd` gutter |
 | `TechnicalChapter` | ordered step group | Wraps `TechStepCard`s under a `SectionKicker` |
 | `TechStepCard` | 1 variant | 36×36 primary-tinted number tile, layer label + title + body |
-| `OutcomeGrid` | 2/4 cols | Auto-cols on breakpoint, `childAspectRatio 1.3 / 1.15` |
-| `OutcomeCard` | headline + body | Display-font metric, small-body caption |
 | `EditorialChip` | tone-varied | Stack of 5-7 in masthead |
 | `PulsingDot` | color-passed | Adjacent to masthead role kicker |
 | `NfcArchitectureDiagram` (NatHealth only) | — | Reused from projects page |
@@ -60,8 +58,8 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 
 | Breakpoint | Changes |
 |---|---|
-| Desktop | 96 px side gutters; outcome grid 4-across; masthead headline 60 pt display |
-| Mobile | 24 px gutters; outcome grid 2-across; masthead headline 40 pt display |
+| Desktop | 96 px side gutters; masthead headline 60 pt display |
+| Mobile | 24 px gutters; masthead headline 40 pt display |
 
 Prose lines wrap freely — no explicit max-character; body font stays constant across breakpoints so line-length varies with viewport.
 

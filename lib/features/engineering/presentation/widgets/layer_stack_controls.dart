@@ -5,9 +5,8 @@ import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Compact segmented selector toggling between Request flow (`L1 -> LN`) and
 /// Recovery propagation (`LN -> L1`).
-class LayerFlowModeToggle extends StatelessWidget {
-  const LayerFlowModeToggle({
-    super.key,
+class _LayerFlowModeToggle extends StatelessWidget {
+  const _LayerFlowModeToggle({
     required this.reverse,
     required this.line,
     required this.requestLabel,
@@ -123,9 +122,8 @@ class _ModePill extends StatelessWidget {
 }
 
 /// Toggle button expanding or collapsing every tier note in a [LayerStack].
-class LayerExpandAllButton extends StatelessWidget {
-  const LayerExpandAllButton({
-    super.key,
+class _LayerExpandAllButton extends StatelessWidget {
+  const _LayerExpandAllButton({
     required this.allExpanded,
     required this.label,
     required this.onPressed,
@@ -191,9 +189,8 @@ class LayerExpandAllButton extends StatelessWidget {
 /// Interactive single-pass signal trace trigger (`L1 -> L4` or `L4 -> L1`) in
 /// the [LayerStack] header. Keyboard-focusable with tactile press compression
 /// and zero infinite tickers.
-class LayerTraceFlowButton extends StatelessWidget {
-  const LayerTraceFlowButton({
-    super.key,
+class _LayerTraceFlowButton extends StatelessWidget {
+  const _LayerTraceFlowButton({
     required this.stepCount,
     required this.line,
     required this.isTracing,
@@ -372,21 +369,21 @@ class LayerStackHeaderBar extends StatelessWidget {
           runSpacing: AppSpacing.xs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            LayerFlowModeToggle(
+            _LayerFlowModeToggle(
               reverse: reverse,
               line: line,
               requestLabel: requestLabel,
               recoveryLabel: recoveryLabel,
               onChanged: onModeChanged,
             ),
-            LayerTraceFlowButton(
+            _LayerTraceFlowButton(
               stepCount: stepCount,
               line: line,
               isTracing: isTracing,
               reverse: reverse,
               onPressed: onTriggerTrace,
             ),
-            LayerExpandAllButton(
+            _LayerExpandAllButton(
               allExpanded: allExpanded,
               label: expandLabel,
               onPressed: onToggleExpandAll,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 /// A folded A with the two contactless waves from the portrait, finished in
@@ -7,7 +8,7 @@ class SignatureMark extends StatelessWidget {
   const SignatureMark({super.key});
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDarkMode;
     return ExcludeSemantics(
       child: CustomPaint(
         size: const Size(44, 32),
