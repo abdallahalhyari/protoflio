@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
-import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/analytics_service_stub.dart'
     if (dart.library.js_interop) 'package:profile/core/services/analytics_service_web.dart'
     show watchConsentInset;
@@ -14,18 +12,14 @@ import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
+import 'package:profile/features/shell/presentation/controllers/home_resume_prompt.dart';
+import 'package:profile/features/shell/presentation/controllers/home_route_sync.dart';
 import 'package:profile/features/shell/presentation/controllers/mobile_scroll_coordinator.dart';
 import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
 import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
-import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
-import 'package:profile/features/shell/presentation/widgets/desktop_keyboard_nav.dart';
-import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
-import 'package:profile/features/shell/presentation/widgets/page_background.dart';
-import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
+import 'package:profile/features/shell/presentation/widgets/home_shell_scaffold.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
-import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/app_toast.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -50,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _consentInset = ValueNotifier<double>(0);
   late final VoidCallback _stopConsentListener;
   Timer? _idlePrecacheTimer;
+  Timer? _idlePrefetchTimer;
   bool _imagesPrecached = false;
   bool? _lastDesktopLayout;
   Timer? _settleTimer;
@@ -75,42 +70,21 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _stopConsentListener =
         watchConsentInset((height) => _consentInset.value = height);
-    final initialHash = UrlSyncService.instance.getInitialHash();
-    final initialSection = HomeRouteParser.sectionFromHash(initialHash);
-    final initialSlug = HomeRouteParser.caseStudySlugFromHash(initialHash);
-
-    if (initialSection != null) {
-      _pageIndex.value = UrlSyncService.instance
-          .hashToIndex(initialSection)
-          .clamp(0, _mobilePageCount - 1);
-      HomeRouteParser.applyAboutTabFromSection(initialSection);
-      HomeRouteParser.applySectionSubRoute(initialHash, initialSection);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final knownSlug =
-            initialSlug == null || CaseStudyRouter.has(initialSlug);
-        UrlSyncService.instance.updateTitle(
-          UrlSyncService.instance.titleForHash(
-              knownSlug ? (initialHash ?? initialSection) : initialSection),
-        );
-      });
-    } else {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        UrlSyncService.instance.updateTitle(UrlSyncService.baseTitle);
-      });
-    }
-    if (initialSection == null || initialSection == 'home') {
-      unawaited(_offerResume());
-    }
-
-    if (initialSlug != null && !CaseStudyRouter.has(initialSlug)) {
-      UrlSyncService.instance.updateHash('work');
-    }
-    if (initialSlug != null && CaseStudyRouter.has(initialSlug)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        UrlSyncService.instance.updateHash('work');
-        CaseStudyRouter.push(context, initialSlug);
-      });
+    final shouldOfferResume = applyInitialPortfolioRoute(
+      contextOf: () => context,
+      isMounted: () => mounted,
+      pageIndex: _pageIndex,
+      mobilePageCount: _mobilePageCount,
+    );
+    if (shouldOfferResume) {
+      unawaited(offerHomeResume(
+        context: context,
+        pageIndex: _pageIndex,
+        consentInset: _consentInset,
+        readActivePageCount: () => _activePageCount,
+        onGoTo: _goTo,
+        onScrollMobile: _scrollToMobileSection,
+      ));
     }
     _controller = PageController(
       initialPage: _pageIndex.value.clamp(0, _pageCount - 1),
@@ -134,32 +108,13 @@ class _HomeScreenState extends State<HomeScreen> {
     _schedulePrefetch();
     CaseStudyRouter.pendingSectionRequest.addListener(_onCaseStudySectionJump);
 
-    _cancelHashListener = UrlSyncService.instance.listenToHashChanges((hash) {
-      final section = HomeRouteParser.sectionFromHash(hash);
-      final slug = HomeRouteParser.caseStudySlugFromHash(hash);
-      if (!mounted) return;
-      UrlSyncService.instance
-          .updateTitle(UrlSyncService.instance.titleForHash(hash));
-      if (slug != null && CaseStudyRouter.has(slug)) {
-        if (!CaseStudyRouter.isOpen(slug)) {
-          CaseStudyRouter.closeFromUrl();
-          CaseStudyRouter.push(context, slug, fromUrl: true);
-        }
-        return;
-      }
-      CaseStudyRouter.closeFromUrl();
-      if (slug != null) UrlSyncService.instance.updateHash('work');
-      if (section != null) {
-        HomeRouteParser.applyAboutTabFromSection(section);
-        HomeRouteParser.applySectionSubRoute(hash, section);
-        final target = UrlSyncService.instance
-            .hashToIndex(section)
-            .clamp(0, _activePageCount - 1);
-        if (target != _pageIndex.value && mounted) {
-          _goTo(target, syncUrl: false);
-        }
-      }
-    });
+    _cancelHashListener = listenPortfolioHashChanges(
+      contextOf: () => context,
+      isMounted: () => mounted,
+      pageIndex: _pageIndex,
+      readActivePageCount: () => _activePageCount,
+      onGoTo: _goTo,
+    );
 
     if (_pageIndex.value > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -176,10 +131,14 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      unawaited(prefetchPortfolioSections(
-        currentPage: _pageIndex.value,
-        isMounted: () => mounted,
-      ));
+      _idlePrefetchTimer?.cancel();
+      _idlePrefetchTimer = Timer(AppMotion.idleMount, () {
+        if (!mounted) return;
+        unawaited(prefetchPortfolioSections(
+          currentPage: _pageIndex.value,
+          isMounted: () => mounted,
+        ));
+      });
     });
   }
 
@@ -230,42 +189,6 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Future<void> _offerResume() async {
-    final saved = await HomeResumePersistence.loadLastSection(
-      readIsDesktop: () => AppBreakpoints.isDesktop(context),
-      isMounted: () => mounted,
-    );
-    if (!mounted || saved == null || saved <= 0) return;
-    if (_consentInset.value > 0 || MediaQuery.sizeOf(context).height < 660) {
-      return;
-    }
-    await Future<void>.delayed(AppMotion.ambient);
-    if (!mounted || _pageIndex.value != 0 || CaseStudyRouter.hasOpen) return;
-    final labels = TopNav.getLabels(context);
-    final l10n = AppLocalizations.of(context)!;
-    final target = saved.clamp(1, _activePageCount - 1);
-    final prompt = AppToast.showCornerAction(
-      context,
-      message: l10n.welcomeBack(labels[target]),
-      actionLabel: l10n.continueAction,
-      onAction: () {
-        if (!mounted) return;
-        if (AppBreakpoints.isDesktop(context)) {
-          _goTo(target);
-        } else {
-          _scrollToMobileSection(target);
-        }
-      },
-    );
-    void dismissOnLeave() {
-      if (_pageIndex.value != 0) prompt.close();
-    }
-
-    _pageIndex.addListener(dismissOnLeave);
-    unawaited(
-        prompt.closed.then((_) => _pageIndex.removeListener(dismissOnLeave)));
-  }
-
   void _onCaseStudySectionJump() {
     final section = CaseStudyRouter.pendingSectionRequest.value;
     if (section == null || !mounted) return;
@@ -297,42 +220,12 @@ class _HomeScreenState extends State<HomeScreen> {
     _settleTimer?.cancel();
     _settleTimer = Timer(AppMotion.sm, () {
       if (!mounted) return;
-      final mobileLayout = !AppBreakpoints.isDesktop(context);
-      final currentHash = UrlSyncService.instance.getInitialHash();
-      final currentSection = HomeRouteParser.sectionFromHash(currentHash);
-      final hasSectionSubRoute = currentHash != null &&
-          HomeRouteParser.subSlugFromHash(currentHash) != null &&
-          (currentSection == 'engineering' ||
-              currentSection == 'stack' ||
-              currentSection == 'skills');
-      final preserveSubRoute = !CaseStudyRouter.hasOpen &&
-          hasSectionSubRoute &&
-          UrlSyncService.instance.hashToIndex(currentHash) == page;
-      final hash = preserveSubRoute
-          ? currentHash
-          : UrlSyncService.instance.indexToHash(
-              page,
-              mobileLayout: mobileLayout,
-            );
-      if (!CaseStudyRouter.hasOpen) {
-        if (pushHistory) {
-          UrlSyncService.instance.pushHash(hash);
-        } else {
-          UrlSyncService.instance.updateHash(hash);
-        }
-      }
-      unawaited(
-        HomeResumePersistence.rememberSection(page, mobileLayout: mobileLayout),
+      dispatchSectionSettled(
+        context: context,
+        page: page,
+        mobileLayout: !AppBreakpoints.isDesktop(context),
+        pushHistory: pushHistory,
       );
-      final labels = TopNav.getLabels(context);
-      if (page >= 0 && page < labels.length) {
-        Analytics.screen(labels[page], className: 'HomeScreen');
-        unawaited(SemanticsService.sendAnnouncement(
-          View.of(context),
-          labels[page],
-          Directionality.of(context),
-        ));
-      }
     });
   }
 
@@ -350,6 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _settleTimer?.cancel();
+    _idlePrefetchTimer?.cancel();
     _idlePrecacheTimer?.cancel();
     CaseStudyRouter.pendingSectionRequest
         .removeListener(_onCaseStudySectionJump);
@@ -452,54 +346,26 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop = AppBreakpoints.isDesktop(context);
-
-    return HomeControllerScope(
+    return HomeShellScaffold(
       controller: _homeController,
-      child: Scaffold(
-        extendBody: true,
-        backgroundColor: Colors.transparent,
-        bottomNavigationBar: ValueListenableBuilder<double>(
-          valueListenable: _consentInset,
-          builder: (context, height, _) => SizedBox(height: height),
-        ),
-        body: ValueListenableBuilder<bool>(
-          valueListenable: CaseStudyRouter.hasOpenNotifier,
-          builder: (context, studyOpen, child) => ExcludeFocus(
-            excluding: studyOpen,
-            child: child!,
-          ),
-          child: DesktopKeyboardNav(
-            focusNode: _focusNode,
-            pageCount: isDesktop ? _pageCount : _mobilePageCount,
-            onNext: () => _goTo(_pageIndex.value + 1, instant: true),
-            onPrev: () => _goTo(_pageIndex.value - 1, instant: true),
-            onGoTo: (page) => _goTo(page, instant: true),
-            onShowHelp: _showShortcutHelp,
-            onShowCommandPalette: _showCommandPalette,
-            onTryScrollActivePage: _tryScrollActiveDesktopPage,
-            child: PageBackground(
-              child: isDesktop
-                  ? DesktopHomeLayout(
-                      controller: _controller,
-                      pageIndex: _pageIndex,
-                      pageCount: _pageCount,
-                      desktopPageKeys: _desktopPageKeys,
-                      isPageTransitioning: _isPageTransitioning,
-                      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
-                      onNext: _next,
-                      onPrev: _prev,
-                      buildDesktopPage: _buildDesktopPage,
-                      onShowCommandPalette: _showCommandPalette,
-                    )
-                  : MobileHomeLayout(
-                      scrollController: _mobileScroll.controller,
-                      sectionKeys: _sectionKeys,
-                    ),
-            ),
-          ),
-        ),
-      ),
+      consentInset: _consentInset,
+      focusNode: _focusNode,
+      pageCount: _pageCount,
+      mobilePageCount: _mobilePageCount,
+      pageController: _controller,
+      pageIndex: _pageIndex,
+      desktopPageKeys: _desktopPageKeys,
+      sectionKeys: _sectionKeys,
+      isPageTransitioning: _isPageTransitioning,
+      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
+      mobileScrollController: _mobileScroll.controller,
+      onGoTo: _goTo,
+      onNext: _next,
+      onPrev: _prev,
+      onShowHelp: _showShortcutHelp,
+      onShowCommandPalette: _showCommandPalette,
+      onTryScrollActivePage: _tryScrollActiveDesktopPage,
+      buildDesktopPage: _buildDesktopPage,
     );
   }
 

@@ -170,7 +170,7 @@
         "url": "https://alhyari.web.app/",
         "name": "Abdallah Alhyari — Mobile Engineer Portfolio",
         "description": "Portfolio of Abdallah Alhyari, senior Flutter and Android engineer specializing in secure enterprise mobile systems, NFC smart cards, and BLE wearable telemetry.",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "inLanguage": ["en", "ar", "cs"],
         "mainEntity": {"@id": "https://alhyari.web.app/#person"},
         "isPartOf": {"@id": "https://alhyari.web.app/#website"},
@@ -246,7 +246,7 @@
         "applicationCategory": "HealthApplication",
         "operatingSystem": "Android, iOS",
         "author": {"@id": "https://alhyari.web.app/#person"},
-        "description": "At NatHealth, I built NFC card checks for E-Health Gate and kept a 30-second ECG moving while NatRing saved encrypted readings."
+        "description": "At NatHealth, I built ISO-7816 NFC card checks for E-Health Gate, kept a live 30-second ECG responsive on NatRing with batched SQLCipher writes, and shipped insurer complaint-ticket tracking in the Compliance System."
       },
       {
         "@type": "SoftwareApplication",
@@ -285,6 +285,17 @@
         "inLanguage": ["ar", "en"],
         "author": {"@id": "https://alhyari.web.app/#person"},
         "description": "Bilingual Arabic RTL / English LTR Flutter Web ERP prototype for a Jordanian beverage distributor covering sales, purchasing, inventory and vans, cheques, accounting, role switching, and simulated JoFotara e-invoicing."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://alhyari.web.app/work/raqibjo/",
+        "name": "RaqibJo — Android Child-Safety & Parental Control",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Android",
+        "url": "https://alhyari.web.app/#work/raqibjo",
+        "inLanguage": ["ar", "en"],
+        "author": {"@id": "https://alhyari.web.app/#person"},
+        "description": "Native Android (Java) graduation project at Al-Hussein Bin Talal University pairing foreground FusedLocationProvider GPS tracking, safety-radius geofence alerts, one-tap SOS push alerts (FCM), Firestore/Realtime Database sync, and WebRTC family audio and video."
       }
     ]
   }
@@ -724,7 +735,7 @@
       <article id="case-study-nathealth">
         <h3><a href="work/nathealth/">E-Health Gate claims</a></h3>
         <p><strong>Role:</strong> Senior mobile engineer (NatHealth)</p>
-        <p>At NatHealth, I built NFC card checks for E-Health Gate and kept a 30-second ECG moving while NatRing saved encrypted readings.</p>
+        <p>At NatHealth, I built NFC card checks for E-Health Gate, kept a 30-second ECG moving while NatRing saved encrypted readings, and delivered insurer complaint-ticket tracking (ticket ID, status, and department filters) in the Compliance System.</p>
         <p><strong>Technologies:</strong> Flutter, Kotlin, BLE Telemetry &amp; Live ECG, ISO-7816 APDU NFC, SQLCipher, WorkManager, BLoC &amp; GoRouter, JWT Security, Clean Architecture.</p>
       </article>
 
@@ -795,10 +806,38 @@
   </main>
 
   <script>
+    var _swScheduled = false;
+    function scheduleServiceWorker() {
+      if (_swScheduled || !('serviceWorker' in navigator)) return;
+      _swScheduled = true;
+      var register = function() {
+        navigator.serviceWorker.register('./sw.js').then(function(reg) {
+          console.log('PWA Service Worker registered with scope:', reg.scope);
+        }).catch(function(err) {
+          console.warn('ServiceWorker registration failed:', err);
+        });
+      };
+      var afterSettled = function() {
+        setTimeout(function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(register, {timeout: 3000});
+          } else {
+            register();
+          }
+        }, 4500);
+      };
+      if (document.readyState === 'complete') {
+        afterSettled();
+      } else {
+        window.addEventListener('load', afterSettled, {once: true});
+      }
+    }
+
     function dismissBootLoader() {
       var l = document.getElementById('boot-loader');
       // Never composite HTML text over Flutter's independently laid-out copy.
       if (l) l.remove();
+      scheduleServiceWorker();
     }
 
     // Swap only after the real cover has painted.
@@ -1029,16 +1068,6 @@
       };
     })();
   </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js').then(function(reg) {
-          console.log('PWA Service Worker registered with scope:', reg.scope);
-        }).catch(function(err) {
-          console.warn('ServiceWorker registration failed:', err);
-        });
-      });
-    }
-  </script>
+  <!-- Service worker registers after first Flutter paint via scheduleServiceWorker(). -->
 </body>
 </html>

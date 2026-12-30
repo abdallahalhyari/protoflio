@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:profile/features/projects/presentation/widgets/showcase_window_chrome.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
@@ -178,59 +178,6 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
     final isDark = context.isDarkMode;
     final active = _hovered || _focused;
 
-    final hostGroup = Row(
-      mainAxisSize:
-          widget.stackLargeMobileChrome ? MainAxisSize.max : MainAxisSize.min,
-      children: [
-        for (var d = 0; d < 3; d++) ...[
-          if (d > 0) const SizedBox(width: 5),
-          Container(
-            width: 7,
-            height: 7,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: context.mutedText.withValues(alpha: 0.35),
-            ),
-          ),
-        ],
-        const SizedBox(width: AppSpacing.sm),
-        Flexible(
-          child: Text(
-            ltrAlways(context, widget.hostLabel),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: AppTypography.monoFont,
-              fontSize: AppTypography.label,
-              color: context.mutedText,
-            ),
-          ),
-        ),
-      ],
-    );
-
-    final badge = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: widget.badgeTone.withValues(alpha: isDark ? 0.14 : 0.10),
-        borderRadius: BorderRadius.circular(AppRadius.xs),
-        border: Border.all(
-          color: widget.badgeTone.withValues(alpha: 0.35),
-        ),
-      ),
-      child: Text(
-        widget.badgeLabel,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontFamily: AppTypography.monoFont,
-          fontSize: AppTypography.label,
-          fontWeight: FontWeight.w700,
-          color: widget.badgeTone,
-        ),
-      ),
-    );
-
     return Padding(
       padding: EdgeInsets.fromLTRB(
         widget.inset,
@@ -275,84 +222,18 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.smd,
-                        vertical: AppSpacing.xs + 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.tonalSurface,
-                        border: Border(
-                          bottom: BorderSide(color: context.divider),
-                        ),
-                      ),
-                      child: widget.stackLargeMobileChrome
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                hostGroup,
-                                const SizedBox(height: AppSpacing.xs),
-                                badge,
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                Expanded(child: hostGroup),
-                                const SizedBox(width: AppSpacing.sm),
-                                badge,
-                              ],
-                            ),
+                    WindowChromeBar(
+                      hostLabel: widget.hostLabel,
+                      badgeLabel: widget.badgeLabel,
+                      badgeTone: widget.badgeTone,
+                      stackLargeMobileChrome: widget.stackLargeMobileChrome,
                     ),
-                    RepaintBoundary(
-                      child: AspectRatio(
-                        aspectRatio: 1280 / 498,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            const ColoredBox(color: AppColors.darkNight),
-                            AnimatedScale(
-                              scale:
-                                  !reduce && _hovered ? widget.hoverScale : 1.0,
-                              duration:
-                                  reduce ? Duration.zero : AppMotion.chipHover,
-                              curve: AppMotion.easeOutSnappy,
-                              child: widget.artwork,
-                            ),
-                            PositionedDirectional(
-                              end: AppSpacing.smd,
-                              bottom: AppSpacing.smd,
-                              child: IgnorePointer(
-                                child: AnimatedOpacity(
-                                  opacity: active ? 1.0 : 0.0,
-                                  duration:
-                                      reduce ? Duration.zero : AppMotion.snap,
-                                  curve: AppMotion.easeOutSnappy,
-                                  child: Container(
-                                    width: 36,
-                                    height: 36,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.darkNight
-                                          .withValues(alpha: 0.86),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: AppColors.goldSoft
-                                            .withValues(alpha: 0.45),
-                                      ),
-                                      boxShadow: AppElevation.floating(true),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: const Icon(
-                                      Icons.north_east_rounded,
-                                      size: 16,
-                                      color: AppColors.goldSoft,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    WindowPreviewCanvas(
+                      artwork: widget.artwork,
+                      hoverScale: widget.hoverScale,
+                      hovered: _hovered,
+                      active: active,
+                      reduceMotion: reduce,
                     ),
                   ],
                 ),

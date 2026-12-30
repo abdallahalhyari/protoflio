@@ -164,6 +164,25 @@ void main() {
           reason: 'No twitter.com links should exist in index.html');
     });
 
+    test('Contains RaqibJo MobileApplication and Compliance System copy', () {
+      final jsonLdMatch =
+          RegExp(r'<script type="application/ld\+json">([\s\S]*?)</script>')
+              .firstMatch(indexHtml);
+      expect(jsonLdMatch, isNotNull);
+
+      final Map<String, dynamic> schema =
+          jsonDecode(jsonLdMatch!.group(1)!.trim()) as Map<String, dynamic>;
+      final graph =
+          (schema['@graph'] as List<dynamic>).cast<Map<String, dynamic>>();
+
+      final mobileApps =
+          graph.where((node) => node['@type'] == 'MobileApplication').toList();
+      expect(mobileApps.length, 1);
+      expect(mobileApps.first['name'], contains('RaqibJo'));
+      expect(mobileApps.first['@id'], 'https://alhyari.web.app/work/raqibjo/');
+      expect(indexHtml, contains('Compliance System'));
+    });
+
     test('Contains valid JSON-LD structured data graph', () {
       final jsonLdMatch =
           RegExp(r'<script type="application/ld\+json">([\s\S]*?)</script>')

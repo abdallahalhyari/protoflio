@@ -8,6 +8,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 
 part 'study_illustration.dart';
+part 'study_trace_content.dart';
 
 typedef _Step = (IconData, String, String);
 
@@ -21,75 +22,6 @@ enum StudyExample {
 
   const StudyExample(this.study);
   final String study;
-
-  (String, List<_Step>) _content(AppLocalizations l) => switch (this) {
-        nfc => (
-            l.studyNfcDemo,
-            [
-              (Icons.contactless_rounded, l.studyNfc1, l.studyNfc1Body),
-              (Icons.memory_rounded, l.studyNfc2, l.studyNfc2Body),
-              (Icons.vpn_key_rounded, l.studyNfc3, l.studyNfc3Body),
-              (Icons.verified_user_rounded, l.studyNfc4, l.studyNfc4Body),
-            ]
-          ),
-        ring => (
-            l.studyRingDemo,
-            [
-              (Icons.bluetooth_rounded, l.studyRing1, l.studyRing1Body),
-              (Icons.tune_rounded, l.studyRing2, l.studyRing2Body),
-              (Icons.storage_rounded, l.studyRing3, l.studyRing3Body),
-              (Icons.monitor_heart_rounded, l.studyRing4, l.studyRing4Body),
-            ]
-          ),
-        safety => (
-            l.studySafetyDemo,
-            [
-              (Icons.my_location_rounded, l.studySafety1, l.studySafety1Body),
-              (Icons.radar_rounded, l.studySafety2, l.studySafety2Body),
-              (
-                Icons.notifications_active_rounded,
-                l.studySafety3,
-                l.studySafety3Body
-              ),
-              (Icons.video_call_rounded, l.studySafety4, l.studySafety4Body),
-            ]
-          ),
-        record => (
-            l.studyRecordDemo,
-            [
-              (Icons.folder_open_rounded, l.studyRecord1, l.studyRecord1Body),
-              (Icons.storage_rounded, l.studyRecord2, l.studyRecord2Body),
-              (
-                Icons.cloud_download_rounded,
-                l.studyRecord3,
-                l.studyRecord3Body
-              ),
-              (Icons.view_list_rounded, l.studyRecord4, l.studyRecord4Body),
-            ]
-          ),
-        photo => (
-            l.studyPhotoDemo,
-            [
-              (Icons.photo_camera_rounded, l.studyPhoto1, l.studyPhoto1Body),
-              (Icons.crop_rounded, l.studyPhoto2, l.studyPhoto2Body),
-              (Icons.cloud_upload_rounded, l.studyPhoto3, l.studyPhoto3Body),
-              (Icons.cloud_done_rounded, l.studyPhoto4, l.studyPhoto4Body),
-            ]
-          ),
-        order => (
-            l.studyOrderDemo,
-            [
-              (Icons.shopping_bag_rounded, l.studyOrder1, l.studyOrder1Body),
-              (Icons.wifi_off_rounded, l.studyOrder2, l.studyOrder2Body),
-              (Icons.sync_rounded, l.studyOrder3, l.studyOrder3Body),
-              (
-                Icons.check_circle_outline_rounded,
-                l.studyOrder4,
-                l.studyOrder4Body
-              ),
-            ]
-          ),
-      };
 }
 
 /// One short, user-controlled example of the system in this article.
@@ -286,41 +218,18 @@ class _InteractivePipelineTraceState extends State<InteractivePipelineTrace>
         ),
       ],
     );
-    final modePicker = Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
-      children: [
-        for (final mode in [StudyExample.nfc, StudyExample.ring])
-          Semantics(
-            selected: example == mode,
-            child: TextButton(
-              style: TextButton.styleFrom(
-                minimumSize: const Size(44, 44),
-                backgroundColor: example == mode
-                    ? context.accentText.withValues(alpha: .12)
-                    : context.tonalSurface,
-                foregroundColor:
-                    example == mode ? context.accentText : context.onSurface,
-                padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.smd, vertical: AppSpacing.sm),
-                textStyle: const TextStyle(
-                    fontSize: AppTypography.caption,
-                    fontWeight: FontWeight.w600),
-              ),
-              onPressed: () {
-                if (_example == mode) return;
-                SoundService.instance.playSelection();
-                setState(() {
-                  _example = mode;
-                  _index = 0;
-                });
-                updateKeepAlive();
-              },
-              child: Text(
-                  mode == StudyExample.nfc ? l.studyGateMode : l.studyRingMode),
-            ),
-          ),
-      ],
+    final modePicker = _StudyModePicker(
+      selectedExample: example,
+      l10n: l,
+      onSelect: (mode) {
+        if (_example == mode) return;
+        SoundService.instance.playSelection();
+        setState(() {
+          _example = mode;
+          _index = 0;
+        });
+        updateKeepAlive();
+      },
     );
     final split = MediaQuery.sizeOf(context).width >= 850 &&
         MediaQuery.textScalerOf(context).scale(16) <= 21;
