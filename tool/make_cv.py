@@ -48,7 +48,19 @@ HTML_TEMPLATE = f"""<!doctype html>
 
   @page {{
     size: A4 portrait;
-    margin: 12mm 13.5mm 11mm 13.5mm;
+    margin: 11.5mm 13.5mm 13.5mm 13.5mm;
+    @bottom-left {{
+      content: "Abdallah Alhyari · Senior Mobile Engineer · alhyari.web.app";
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #707784;
+    }}
+    @bottom-right {{
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #707784;
+    }}
   }}
 
   * {{
@@ -282,7 +294,11 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .work-item {{
-    margin-top: 5.5pt;
+    margin-top: 6pt;
+    padding: 5pt 8pt;
+    background: var(--tint);
+    border-left: 2pt solid var(--gold);
+    border-radius: 2.5pt;
     break-inside: avoid;
   }}
 
@@ -311,10 +327,25 @@ HTML_TEMPLATE = f"""<!doctype html>
   }}
 
   .work-desc {{
-    margin-top: 1.2pt;
-    font-size: 8.25pt;
-    line-height: 1.36;
+    margin-top: 1.8pt;
+    font-size: 8.2pt;
+    line-height: 1.38;
     color: #222730;
+  }}
+
+  .work-stack {{
+    margin-top: 2pt;
+    font-size: 7.65pt;
+    color: var(--ink-subtle);
+    font-weight: 500;
+  }}
+
+  .p2-role + .role {{
+    margin-top: 8.5pt;
+  }}
+
+  .p2-section {{
+    margin-top: 11pt;
   }}
 
   .two-col {{
@@ -402,7 +433,7 @@ HTML_TEMPLATE = f"""<!doctype html>
   <section>
     <h2>Professional Summary</h2>
     <p class="summary">
-      Senior Mobile Engineer with <strong>5+ years of production Flutter and native Android (Kotlin/Java)</strong> delivery since 2021 across healthcare, contactless smart-card authentication, wearable biometrics, enterprise HIS/LMS, e-commerce, and real-time media. Experienced owning end-to-end client architecture and native hardware bridges — <strong>ISO-7816 APDU NFC smart cards</strong>, continuous <strong>BLE telemetry &amp; live 30s ECG</strong>, device-bound JWT security, single-writer encrypted SQLCipher ingestion, zero-downtime monolith refactors, and CI-enforced UI guardrails. Relocating to Brno in February 2027 for an M.Sc. in Open Informatics at Mendel University and targeting Senior Flutter / Android roles with international teams.
+      Senior Mobile Engineer with <strong>5+ years of production Flutter and native Android (Kotlin/Java)</strong> delivery since 2021 across healthcare insurance systems <strong>serving 400,000+ beneficiaries</strong>, contactless smart-card authentication, wearable biometrics, enterprise HIS/LMS, e-commerce, and real-time media. Experienced owning end-to-end client architecture and native hardware bridges — <strong>ISO-7816 APDU NFC smart cards</strong>, continuous <strong>BLE telemetry &amp; live 30s ECG</strong>, device-bound JWT security, single-writer encrypted SQLCipher ingestion, zero-downtime modular refactors, and CI-enforced UI guardrails. Relocating to Brno in February 2027 for an M.Sc. in Open Informatics at Mendel University; targeting Senior Flutter / Android engineering roles with international teams.
     </p>
   </section>
 
@@ -414,13 +445,13 @@ HTML_TEMPLATE = f"""<!doctype html>
       <span class="core-pill">ISO-7816 APDU NFC</span>
       <span class="core-pill">BLE &amp; Live ECG Telemetry</span>
       <span class="core-pill">Clean Architecture · BLoC · MVVM</span>
-      <span class="core-pill">SQLCipher &amp; Device-Bound JWT</span>
+      <span class="core-pill">SQLCipher · Device-Bound JWT</span>
     </div>
     <div class="skills-list">
-      <div><strong>Hardware &amp; Native Channels:</strong> ISO-7816 APDU NFC (NFCCardReader Kotlin/Swift bridge), BLE wearable streaming, live ECG capture, WorkManager, GPS &amp; Geofencing, WebRTC, FCM, &lt;300ms QR/barcode validation</div>
+      <div><strong>Hardware &amp; Native Channels:</strong> ISO-7816 APDU NFC (NFCCardReader Kotlin/Swift bridge), BLE wearable streaming, live ECG capture, WorkManager, GPS &amp; Geofencing, WebRTC, FCM, &lt;300ms QR/1D–2D barcode validation</div>
       <div><strong>Architecture &amp; Quality:</strong> Clean Architecture, MVVM modular packages, BLoC / Cubit, GoRouter (StatefulShellRoute), ordered DI graphs, CustomPainter &amp; Slivers (60 FPS profiling), ADRs, fake-channel CI tests &amp; AppScreen guardrails</div>
-      <div><strong>Security &amp; Persistence:</strong> Two-step JWT lifecycle, Android Keystore / encrypted secure storage, GUID device binding, PII-safe logging, SQLCipher, two-level memory + SQLite caches, MySQL, SQL Server</div>
-      <div><strong>Cloud, APIs &amp; Tooling:</strong> REST &amp; SOAP integration, Firebase (Auth, Firestore, Realtime DB, FCM), AWS S3 multipart &amp; CloudFront, Git, GitHub, Bitbucket, WCAG AA accessibility, Czech/English/Arabic RTL</div>
+      <div><strong>Security &amp; Persistence:</strong> Two-step JWT lifecycle, Android Keystore &amp; iOS Secure Enclave, RSA / AES / PBKDF2 cryptography, GUID device binding, PII-safe logging, SQLCipher (AES-256), two-level memory + SQLite caches, MySQL, SQL Server</div>
+      <div><strong>Cloud, APIs &amp; Tooling:</strong> REST &amp; SOAP integration, Firebase (Auth, Firestore, Realtime DB, FCM), AWS S3 multipart &amp; CloudFront, Git, GitHub, Bitbucket, WCAG AA accessibility, RTL/LTR localization &amp; automated UI test suites</div>
     </div>
   </section>
 
@@ -433,10 +464,10 @@ HTML_TEMPLATE = f"""<!doctype html>
         <div class="role-meta">Amman, Jordan · Nov 2024 – Present</div>
       </div>
       <ul>
-        <li><strong>E-Health Gate (NFC Smart-Card Claims):</strong> Led native Kotlin ISO-7816 APDU integration and architected the unified <strong>NFCCardReader</strong> interface across diagnosis, prescriptions, lab, radiology, physiotherapy, medical supplies, pharmacy, and claims workflows — replacing paper forms with instant contactless validation.</li>
-        <li><strong>NatRing (BLE Smart-Ring &amp; Live ECG):</strong> Architected continuous BLE wearable pairing, connection-gate recovery, live 30s ECG waveform recording &amp; rhythm classification, HR/SpO2/HRV tracking, sleep hypnograms, 12-mode HR-zone/GPS workouts, and PDF/CSV/FHIR export through a unified <strong>TelemetryBloc</strong> pipeline (ADR-0004).</li>
-        <li><strong>Encrypted Persistence &amp; Background Sync:</strong> Introduced a single-writer, 2s-batched <strong>SQLCipher</strong> ingestion service (ADR-0001) to eliminate concurrent write races under high-frequency BLE streams, paired with WorkManager background sync, status polling, and exponential-backoff retries.</li>
-        <li><strong>Compliance, Security &amp; Governance:</strong> Built a two-step JWT token-lifecycle framework with encrypted storage, GUID device binding, PII-safe logging, and fake-channel CI tests; delivered insurer complaint-ticket tracking (ticket ID, status &amp; department filters) in the Compliance System and unified screens onto CI-enforced <strong>AppScreen</strong> templates (ADR-0003) across the suite.</li>
+        <li><strong>E-Health Gate &amp; IrisGuard (NFC Smart-Card Claims):</strong> Led native Kotlin ISO-7816 APDU integration and architected the unified <strong>NFCCardReader</strong> interface across diagnosis, prescriptions, lab, radiology, physiotherapy, medical supplies, pharmacy, and claims workflows — replacing paper forms across Jordan, Palestine, and Iraq for a platform serving <strong>400,000+ beneficiaries</strong>, alongside IrisGuard engineering work.</li>
+        <li><strong>NatRing (BLE Smart-Ring &amp; Live ECG):</strong> Architected continuous BLE wearable pairing, connection-gate recovery, live 30s ECG waveform recording &amp; rhythm classification (Sinus Rhythm / AFib / Unclassified), HR/SpO2/HRV tracking, sleep hypnograms, 12-mode HR-zone/GPS workouts, and PDF/CSV/FHIR export through a unified <strong>TelemetryBloc</strong> pipeline (ADR-0004).</li>
+        <li><strong>Encrypted Persistence &amp; Background Sync:</strong> Introduced a single-writer, 2s-batched <strong>SQLCipher</strong> ingestion service (ADR-0001) eliminating concurrent write locks under high-frequency BLE streams, paired with WorkManager / BGTaskScheduler background sync, status polling, and exponential-backoff retries.</li>
+        <li><strong>Compliance, Security &amp; Governance:</strong> Built a two-step JWT token-lifecycle framework with Keystore/Secure Enclave storage, GUID device binding, PII-safe logging, and fake-channel CI tests; delivered insurer complaint-ticket tracking (ticket ID, status &amp; department filters) in the <strong>Compliance System</strong> and unified screens onto canonical CI-enforced <strong>AppScreen</strong> templates (ADR-0003).</li>
       </ul>
     </div>
 
@@ -455,7 +486,8 @@ HTML_TEMPLATE = f"""<!doctype html>
 
   <div class="page-break"></div>
 
-  <section style="margin-top: 0;">
+  <section class="p2-role" style="margin-top: 0;">
+    <h2>Earlier Experience</h2>
     <div class="role">
       <div class="role-head">
         <div class="role-title">Mobile Developer · <span class="role-company">Solutions Now IT</span></div>
@@ -481,7 +513,7 @@ HTML_TEMPLATE = f"""<!doctype html>
     </div>
   </section>
 
-  <section>
+  <section class="p2-section">
     <h2>Featured Engineering &amp; Open-Source Work</h2>
 
     <div class="work-item">
@@ -495,6 +527,7 @@ HTML_TEMPLATE = f"""<!doctype html>
       <div class="work-desc">
         Interactive Arabic/English RTL/LTR enterprise workflow demo for a distributor in Jordan, featuring role switching across sales, van &amp; warehouse inventory, cheques, accounting, and simulated JoFotara e-invoicing.
       </div>
+      <div class="work-stack">Stack: Flutter Web · Bilingual Arabic RTL / English LTR · Role-Based Workflows · Simulated JoFotara</div>
     </div>
 
     <div class="work-item">
@@ -508,6 +541,7 @@ HTML_TEMPLATE = f"""<!doctype html>
       <div class="work-desc">
         Production Flutter Web WASM application with trilingual English, Czech, and Arabic (RTL) localization, deep-linked case studies, Command Palette navigation, interactive NFC &amp; BLE telemetry walkthroughs, reduced-motion support, and 600+ automated accessibility, design-token, and performance tests.
       </div>
+      <div class="work-stack">Stack: Flutter Web WASM / Skwasm · BLoC · Deferred Splitting · CustomPainter · WCAG AA &amp; CI Audits</div>
     </div>
 
     <div class="work-item">
@@ -520,10 +554,11 @@ HTML_TEMPLATE = f"""<!doctype html>
       <div class="work-desc">
         Native Android (Java) graduation project at Al-Hussein Bin Talal University pairing foreground FusedLocationProvider GPS tracking, safety-radius geofence alerts, one-tap SOS pushes (FCM), Firestore/Realtime Database sync, and PeerJS/WebRTC family audio &amp; video.
       </div>
+      <div class="work-stack">Stack: Native Android (Java) · Foreground Services · Google Maps Geofencing · Firebase &amp; FCM · WebRTC</div>
     </div>
   </section>
 
-  <section>
+  <section class="p2-section">
     <h2>Domain Experience</h2>
     <div class="two-col">
       <div>
@@ -537,7 +572,7 @@ HTML_TEMPLATE = f"""<!doctype html>
     </div>
   </section>
 
-  <section class="two-col" style="margin-top: 9pt;">
+  <section class="two-col p2-section">
     <div>
       <h2>Education</h2>
       <div class="edu-item">
@@ -563,7 +598,7 @@ HTML_TEMPLATE = f"""<!doctype html>
     </div>
   </section>
 
-  <section>
+  <section class="p2-section">
     <h2>Languages</h2>
     <p class="languages"><strong>English:</strong> Professional working proficiency (international engineering teams) · <strong>Arabic:</strong> Native</p>
   </section>

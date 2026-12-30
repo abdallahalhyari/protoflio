@@ -4,6 +4,7 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/experience/domain/entities/experience.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/bidi.dart';
 
 export 'package:profile/features/intro/presentation/widgets/quick_profile_mode_tabs.dart';
 
@@ -59,17 +60,31 @@ class QuickProfileCvDossier extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                '${ProfileLinks.email} · linkedin.com/in/abdallah-alhyari-95b915201',
+                ltrAlways(
+                  context,
+                  '${ProfileLinks.email} · linkedin.com/in/abdallah-alhyari-95b915201 · alhyari.web.app',
+                ),
                 style: TextStyle(
                   fontFamily: AppTypography.monoFont,
                   fontSize: AppTypography.label,
                   color: accent,
                 ),
               ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                l10n.introSummary,
+                style: TextStyle(
+                  fontSize: AppTypography.caption,
+                  color: context.onSurface.withValues(alpha: 0.85),
+                  height: 1.42,
+                ),
+              ),
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
+        QuickProfileFact(l10n.quickProfileStack, l10n.introTechStack),
+        QuickProfileFact(l10n.heroFactPermitLabel, l10n.cardFactPermitValue),
         QuickProfileFact(
           l10n.quickProfileRecent,
           null,
@@ -93,6 +108,7 @@ class QuickProfileCvDossier extends StatelessWidget {
                             style: TextStyle(color: context.mutedText),
                           ),
                         ]),
+                        textDirection: TextDirection.ltr,
                         style: const TextStyle(
                           fontSize: AppTypography.body,
                           height: 1.4,
@@ -100,11 +116,13 @@ class QuickProfileCvDossier extends StatelessWidget {
                       ),
                       if (e.highlights.isNotEmpty) ...[
                         const SizedBox(height: 3),
-                        for (final h in e.highlights.take(2))
+                        for (final h in e.highlights)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 2),
                             child: Text(
                               '• $h',
+                              textDirection: textDirectionFor(context, h),
+                              textAlign: rtlAlignedStart(context, h),
                               style: TextStyle(
                                 fontSize: AppTypography.caption,
                                 color: context.mutedText,
@@ -176,6 +194,8 @@ class QuickProfileCvDossier extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text(
                     '• $cert',
+                    textDirection: textDirectionFor(context, cert),
+                    textAlign: rtlAlignedStart(context, cert),
                     style: const TextStyle(
                       fontSize: AppTypography.caption,
                       fontWeight: FontWeight.w600,
@@ -185,6 +205,10 @@ class QuickProfileCvDossier extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+        QuickProfileFact(
+          l10n.heroFactLanguagesLabel,
+          l10n.heroFactLanguagesValue,
         ),
       ],
     );

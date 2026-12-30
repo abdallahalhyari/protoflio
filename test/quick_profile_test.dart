@@ -191,6 +191,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('quick_profile_cv_view')), findsOneWidget);
+    expect(find.text(l10n.introSummary), findsOneWidget);
+    expect(find.text(l10n.quickProfileStack), findsOneWidget);
+    expect(find.text(l10n.heroFactPermitLabel), findsOneWidget);
+    expect(find.text(l10n.heroFactLanguagesLabel), findsOneWidget);
     expect(find.text(l10n.quickProfileEducation), findsOneWidget);
     expect(find.text(l10n.quickProfileCertifications), findsOneWidget);
     expect(find.byKey(const Key('quick_profile_cv')), findsOneWidget);
