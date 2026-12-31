@@ -13,6 +13,7 @@ import 'package:profile/features/shell/presentation/widgets/desktop_toolbar.dart
 import 'package:profile/features/shell/presentation/widgets/magazine_page_transformer.dart';
 import 'package:profile/features/projects/presentation/widgets/interactive_project_card.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/portrait_asset.dart';
 
 void main() {
   group('Asset Size Budget & Format Audit', () {
@@ -258,6 +259,58 @@ void main() {
       expect(
           indexHtml.contains("window.addEventListener('flutter-first-frame'"),
           isTrue);
+    });
+
+    test(
+        'Consent banner avoids forced synchronous reflow and ignores unused SW',
+        () {
+      expect(
+        indexHtml,
+        isNot(contains(
+            'document.body.appendChild(bar);\n        reportInset();')),
+      );
+      expect(indexHtml, contains('entry.borderBoxSize'));
+      final firebase =
+          jsonDecode(File('firebase.json').readAsStringSync()) as Map;
+      final hosting = (firebase['hosting'] as List).first as Map;
+      expect(
+        hosting['ignore'] as List,
+        contains('flutter_service_worker.js'),
+      );
+    });
+  });
+
+  group('Cover Portrait Density Selection', () {
+    testWidgets(
+        'uses compact my_image_sm.webp on narrow 1x-1.75x screens and full '
+        'my_image.webp on Retina phones or desktop', (tester) async {
+      String? resolved;
+
+      Future<void> probe(Size size, double dpr) async {
+        await tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(size: size, devicePixelRatio: dpr),
+            child: Builder(
+              builder: (context) {
+                resolved = coverPortraitAsset(context);
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+      }
+
+      await probe(const Size(412, 823), 1.0);
+      expect(resolved, 'assets/my_image_sm.webp');
+
+      await probe(const Size(412, 823), 1.75);
+      expect(resolved, 'assets/my_image_sm.webp');
+
+      await probe(const Size(390, 844), 3.0);
+      expect(resolved, 'assets/my_image.webp');
+
+      await probe(const Size(1280, 800), 1.0);
+      expect(resolved, 'assets/my_image.webp');
     });
   });
 }

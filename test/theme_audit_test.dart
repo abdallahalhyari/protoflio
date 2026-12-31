@@ -272,6 +272,8 @@ void main() {
 
       await tester.tap(themeBtn);
       await tester.pump(const Duration(milliseconds: 300));
+      // Drain deferred-library zero-duration timers triggered by section mount.
+      await tester.pump(const Duration(milliseconds: 50));
 
       final offsetAfter = scrollableWidget.controller!.offset;
       expect((offsetAfter - offsetBefore).abs(), lessThan(5.0));

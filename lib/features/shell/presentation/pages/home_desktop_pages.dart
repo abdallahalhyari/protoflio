@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/contact/presentation/pages/contact_page.dart'
     deferred as contact_lib;
 import 'package:profile/features/engineering/presentation/pages/engineering_page.dart'
@@ -8,6 +9,7 @@ import 'package:profile/features/experience/presentation/pages/experience_page.d
 import 'package:profile/features/intro/presentation/pages/intro_page.dart';
 import 'package:profile/features/projects/presentation/pages/projects_page.dart'
     deferred as projects_lib;
+import 'package:profile/features/shell/presentation/widgets/deferred_mount.dart';
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
 import 'package:profile/features/skills/presentation/pages/skills_page.dart'
     deferred as skills_lib;
@@ -34,8 +36,21 @@ Future<void> prefetchPortfolioSections({
   }
 }
 
-/// Builds the desktop `PageView` child for section [index], wrapping secondary
-/// sections in [DeferredPage] for split chunk loading.
+/// Pre-resolves desktop deferred library prefixes once in the root Zone before
+/// widget tests create per-test `FakeAsync` zones (avoids Dart VM `_issueLoad`
+/// binding to an already-exited test zone).
+@visibleForTesting
+Future<void> warmDeferredDesktopLibraries() => Future.wait([
+      projects_lib.loadLibrary(),
+      experience_lib.loadLibrary(),
+      skills_lib.loadLibrary(),
+      engineering_lib.loadLibrary(),
+      contact_lib.loadLibrary(),
+    ]);
+
+/// Builds the desktop `PageView` child for section [index], gating secondary
+/// sections behind [DeferredMount] + [DeferredPage] so cold `#home` startup
+/// avoids mounting off-screen heavy trees and downloading Work artwork eagerly.
 Widget buildDesktopPortfolioPage({
   required int index,
   required int activePage,
@@ -43,6 +58,22 @@ Widget buildDesktopPortfolioPage({
   required VoidCallback onNext,
   required void Function(int page) onGoTo,
 }) {
+  Widget deferredSection(
+    Future<void> Function() loader,
+    Widget Function() builder,
+  ) =>
+      DeferredMount(
+        sectionIndex: index,
+        placeholderHeight: 720,
+        distance: 0,
+        mountWhenIdleAfter: AppMotion.idleMount,
+        child: DeferredPage(
+          mountPriority: (index - activePage).abs(),
+          loader: loader,
+          builder: builder,
+        ),
+      );
+
   switch (index) {
     case 0:
       return IntroPage(
@@ -51,37 +82,32 @@ Widget buildDesktopPortfolioPage({
         onContact: () => onGoTo(5),
       );
     case 1:
-      return DeferredPage(
-        mountPriority: (index - activePage).abs(),
-        loader: projects_lib.loadLibrary,
-        builder: () => projects_lib.ProjectsPage(),
+      return deferredSection(
+        projects_lib.loadLibrary,
+        () => projects_lib.ProjectsPage(),
       );
     case 2:
-      return DeferredPage(
-        mountPriority: (index - activePage).abs(),
-        loader: experience_lib.loadLibrary,
-        builder: () => experience_lib.ExperiencePage(
+      return deferredSection(
+        experience_lib.loadLibrary,
+        () => experience_lib.ExperiencePage(
           controller: controller,
           pageIndex: 2,
         ),
       );
     case 3:
-      return DeferredPage(
-        mountPriority: (index - activePage).abs(),
-        loader: skills_lib.loadLibrary,
-        builder: () => skills_lib.SkillsPage(),
+      return deferredSection(
+        skills_lib.loadLibrary,
+        () => skills_lib.SkillsPage(),
       );
     case 4:
-      return DeferredPage(
-        mountPriority: (index - activePage).abs(),
-        loader: engineering_lib.loadLibrary,
-        builder: () => engineering_lib.EngineeringPage(),
+      return deferredSection(
+        engineering_lib.loadLibrary,
+        () => engineering_lib.EngineeringPage(),
       );
     case 5:
-      return DeferredPage(
-        mountPriority: (index - activePage).abs(),
-        loader: contact_lib.loadLibrary,
-        builder: () => contact_lib.ContactPage(),
+      return deferredSection(
+        contact_lib.loadLibrary,
+        () => contact_lib.ContactPage(),
       );
     default:
       return const SizedBox.shrink();

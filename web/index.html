@@ -164,7 +164,7 @@
         "url": "https://alhyari.web.app/",
         "name": "Abdallah Alhyari — Mobile Engineer Portfolio",
         "description": "Portfolio of Abdallah Alhyari, senior Flutter and Android engineer specializing in secure enterprise mobile systems, NFC smart cards, and BLE wearable telemetry.",
-        "dateModified": "2026-12-30",
+        "dateModified": "2027-01-01",
         "inLanguage": ["en", "ar", "cs"],
         "mainEntity": {"@id": "https://alhyari.web.app/#person"},
         "isPartOf": {"@id": "https://alhyari.web.app/#website"},
@@ -1031,7 +1031,7 @@
           save(v);
           observer.disconnect();
           bar.remove();
-          reportInset();
+          applyInset(0);
           if (v === 'granted') loadGtag();
           // The clicked button took focus; removing it drops focus to
           // <body>, where the app's arrow/number-key navigation can't
@@ -1039,13 +1039,19 @@
           var view = document.querySelector('flutter-view');
           if (view) { try { view.focus({ preventScroll: true }); } catch(_) {} }
         });
-        function reportInset() {
-          document.documentElement.style.setProperty('--consent-height', bar.offsetHeight + 'px');
+        function applyInset(px) {
+          document.documentElement.style.setProperty('--consent-height', px + 'px');
           window.dispatchEvent(new Event('portfolio-consent-resize'));
         }
-        var observer = new ResizeObserver(reportInset);
+        var observer = new ResizeObserver(function(entries) {
+          var entry = entries && entries[0];
+          if (!entry) return;
+          var h = (entry.borderBoxSize && entry.borderBoxSize[0])
+            ? Math.round(entry.borderBoxSize[0].blockSize)
+            : bar.offsetHeight;
+          applyInset(h);
+        });
         document.body.appendChild(bar);
-        reportInset();
         observer.observe(bar, { box: 'border-box' });
       }
       var choice = read();

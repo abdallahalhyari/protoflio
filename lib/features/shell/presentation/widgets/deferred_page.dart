@@ -153,11 +153,12 @@ class StaggeredMount {
   StaggeredMount._();
 
   static final List<(int, VoidCallback)> _pending = [];
-  static bool _draining = false;
+  static bool _scheduled = false;
+  static int _stepToken = 0;
   static Completer<void>? _idle;
 
   /// True when nothing is queued or mounting.
-  static bool get isIdle => !_draining && _pending.isEmpty;
+  static bool get isIdle => !_scheduled && _pending.isEmpty;
 
   /// Completes once every queued page has mounted. Layout that measures
   /// positions (mobile section jumps) waits on this before its final pass,
@@ -171,26 +172,42 @@ class StaggeredMount {
     // Stable insert: equal priorities keep request order.
     final at = _pending.indexWhere((e) => e.$1 > priority);
     _pending.insert(at < 0 ? _pending.length : at, (priority, mount));
-    _drain();
+    _scheduleStep();
   }
 
-  static void cancel(VoidCallback mount) =>
-      _pending.removeWhere((e) => e.$2 == mount);
-
-  static Future<void> _drain() async {
-    if (_draining) return;
-    _draining = true;
-    try {
-      await SchedulerBinding.instance.endOfFrame;
-      while (_pending.isNotEmpty) {
-        _pending.removeAt(0).$2();
-        await SchedulerBinding.instance.endOfFrame;
-      }
-    } finally {
-      _draining = false;
-      final idle = _idle;
-      _idle = null;
-      idle?.complete();
+  static void cancel(VoidCallback mount) {
+    _pending.removeWhere((e) => e.$2 == mount);
+    if (_pending.isEmpty) {
+      _scheduled = false;
+      _stepToken++;
+      _finishIdle();
     }
+  }
+
+  static void _scheduleStep() {
+    if (_scheduled || _pending.isEmpty) return;
+    _scheduled = true;
+    final token = ++_stepToken;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (token != _stepToken) return;
+      _scheduled = false;
+      if (_pending.isEmpty) {
+        _finishIdle();
+        return;
+      }
+      _pending.removeAt(0).$2();
+      if (_pending.isNotEmpty) {
+        _scheduleStep();
+      } else {
+        _finishIdle();
+      }
+    });
+    SchedulerBinding.instance.ensureVisualUpdate();
+  }
+
+  static void _finishIdle() {
+    final idle = _idle;
+    _idle = null;
+    if (idle != null && !idle.isCompleted) idle.complete();
   }
 }

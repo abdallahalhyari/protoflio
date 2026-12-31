@@ -12,6 +12,7 @@ import 'package:profile/features/shell/presentation/controllers/home_resume_prom
 import 'package:profile/features/shell/presentation/controllers/home_route_sync.dart';
 import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
 import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
+import 'package:profile/shared/utils/portrait_asset.dart';
 
 /// Coordinates shell-level route sync, URL hash jumping, consent banner
 /// insets, resume toast prompt, idle chunk prefetch, and image warm-up so
@@ -39,9 +40,10 @@ class HomeShellCoordinator {
   late final VoidCallback _stopConsentListener;
   VoidCallback? _cancelHashListener;
   Timer? _idlePrefetchTimer;
-  Timer? _idlePrecacheTimer;
   Timer? _settleTimer;
   bool _imagesPrecached = false;
+  bool _workArtworkPrecached = false;
+  bool _watchingWorkPrecache = false;
 
   void start() {
     _stopConsentListener =
@@ -103,14 +105,38 @@ class HomeShellCoordinator {
   void scheduleArtworkPrecache(BuildContext context) {
     if (_imagesPrecached) return;
     _imagesPrecached = true;
+    if (!_workArtworkPrecached && pageIndex.value == 0) {
+      _watchingWorkPrecache = true;
+      pageIndex.addListener(_onPageChangedForArtwork);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!isMounted()) return;
-      precacheImage(const AssetImage('assets/my_image.webp'), context);
-      _idlePrecacheTimer?.cancel();
-      _idlePrecacheTimer = Timer(AppMotion.idleMount, () {
-        if (isMounted()) precacheDeferredProjectArtwork(context);
-      });
+      final ctx = contextOf();
+      precacheImage(AssetImage(coverPortraitAsset(ctx)), ctx);
+      if (pageIndex.value >= 1) {
+        _precacheWorkArtworkOnce();
+      }
     });
+  }
+
+  void _onPageChangedForArtwork() {
+    if (_workArtworkPrecached || pageIndex.value < 1) return;
+    _stopWatchingWorkPrecache();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => _precacheWorkArtworkOnce());
+  }
+
+  void _precacheWorkArtworkOnce() {
+    if (_workArtworkPrecached || !isMounted()) return;
+    _workArtworkPrecached = true;
+    _stopWatchingWorkPrecache();
+    precacheDeferredProjectArtwork(contextOf());
+  }
+
+  void _stopWatchingWorkPrecache() {
+    if (!_watchingWorkPrecache) return;
+    _watchingWorkPrecache = false;
+    pageIndex.removeListener(_onPageChangedForArtwork);
   }
 
   void _onCaseStudySectionJump() {
@@ -146,7 +172,7 @@ class HomeShellCoordinator {
   void dispose() {
     _settleTimer?.cancel();
     _idlePrefetchTimer?.cancel();
-    _idlePrecacheTimer?.cancel();
+    _stopWatchingWorkPrecache();
     CaseStudyRouter.pendingSectionRequest
         .removeListener(_onCaseStudySectionJump);
     _cancelHashListener?.call();

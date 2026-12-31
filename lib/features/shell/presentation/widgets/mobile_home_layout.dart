@@ -245,3 +245,15 @@ class _MobileDeferredSection extends StatelessWidget {
     );
   }
 }
+
+/// Pre-resolves mobile deferred library prefixes once before widget tests spin
+/// up isolated `FakeAsync` zones.
+@visibleForTesting
+Future<void> warmDeferredMobileLibraries() => Future.wait([
+      projects_lib.loadLibrary(),
+      experience_lib.loadLibrary(),
+      skills_lib.loadLibrary(),
+      engineering_lib.loadLibrary(),
+      about_lib.loadLibrary(),
+      contact_lib.loadLibrary(),
+    ]);

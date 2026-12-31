@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introAvailableContracts => 'Available for contracts';
 
   @override
-  String get footerRightsReserved => '© 2026 Abdallah Alhyari';
+  String get footerRightsReserved => '© 2027 Abdallah Alhyari';
 
   @override
   String get contactCall => 'Call';

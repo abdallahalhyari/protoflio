@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/utils/portrait_asset.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 /// Editorial portrait frame on flat warm stock with fine concentric contactless
@@ -64,7 +65,7 @@ class _ContactPortraitPlateState extends State<ContactPortraitPlate> {
       child: CustomPaint(
         painter: const _FlatPortraitTracePainter(),
         child: RetryingAssetImage(
-          'assets/my_image.webp',
+          coverPortraitAsset(context),
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
           cacheWidth: 200,

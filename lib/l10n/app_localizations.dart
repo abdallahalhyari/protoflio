@@ -508,7 +508,7 @@ abstract class AppLocalizations {
   /// No description provided for @footerRightsReserved.
   ///
   /// In en, this message translates to:
-  /// **'© 2026 Abdallah Alhyari'**
+  /// **'© 2027 Abdallah Alhyari'**
   String get footerRightsReserved;
 
   /// No description provided for @contactCall.

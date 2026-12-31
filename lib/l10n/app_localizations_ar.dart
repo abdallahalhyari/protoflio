@@ -227,7 +227,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get introAvailableContracts => 'متاح للعقود';
 
   @override
-  String get footerRightsReserved => '© 2026 عبدالله الحياري';
+  String get footerRightsReserved => '© 2027 عبدالله الحياري';
 
   @override
   String get contactCall => 'اتصال';

@@ -231,7 +231,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get introAvailableContracts => 'K dispozici pro kontrakty';
 
   @override
-  String get footerRightsReserved => '© 2026 Abdallah Alhyari';
+  String get footerRightsReserved => '© 2027 Abdallah Alhyari';
 
   @override
   String get contactCall => 'Volat';

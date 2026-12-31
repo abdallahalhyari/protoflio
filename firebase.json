@@ -14,6 +14,7 @@
         "**/.*",
         "**/node_modules/**",
         "**/flutter.js.map",
+        "flutter_service_worker.js",
         "assets/NOTICES",
         "canvaskit/**/*.symbols",
         "canvaskit/wimp.*"

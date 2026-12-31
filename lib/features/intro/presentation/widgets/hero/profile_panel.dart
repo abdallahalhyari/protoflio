@@ -5,6 +5,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/career_facts.dart';
+import 'package:profile/shared/utils/portrait_asset.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
 
 /// The portrait shares its soft studio backdrop with the web loading screen.
@@ -37,7 +38,7 @@ class ProfilePanel extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radiusValue),
         child: RetryingAssetImage(
-          'assets/my_image.webp',
+          coverPortraitAsset(context),
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
           filterQuality: FilterQuality.high,

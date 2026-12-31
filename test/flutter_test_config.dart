@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
+import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
+import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 
 import 'helpers/real_data.dart';
@@ -14,6 +16,10 @@ import 'helpers/real_data.dart';
 /// wraps its own RepositoryProvider overrides these (nearest provider wins).
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   _RepositoryTestBinding();
+  await Future.wait([
+    warmDeferredDesktopLibraries(),
+    warmDeferredMobileLibraries(),
+  ]);
   await testMain();
 }
 
