@@ -11,8 +11,6 @@ import 'package:profile/l10n/app_localizations.dart';
 class SolutionsCaseStudy extends StatelessWidget {
   const SolutionsCaseStudy({super.key});
 
-  static const String routePath = '/work/solutions';
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

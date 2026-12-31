@@ -173,7 +173,6 @@ void main() {
       sound.playClick();
       sound.playPageTurn();
       sound.playSelection();
-      sound.playSnap();
     });
   });
 

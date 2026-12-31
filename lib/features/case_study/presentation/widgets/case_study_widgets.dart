@@ -13,3 +13,4 @@ export 'case_study_reading_companion.dart';
 export 'case_study_scaffold.dart';
 export 'case_study_technical_chapter.dart';
 export 'case_study_template_parts.dart';
+export 'header/case_study_share_util.dart';

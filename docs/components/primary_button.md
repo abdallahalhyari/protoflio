@@ -26,7 +26,6 @@ import 'package:profile/shared/widgets/primary_button.dart';
 | `loading` | `bool` | `false` | Renders spinner, blocks input |
 | `icon` | `IconData?` | `null` | Leading icon |
 | `trailingIcon` | `IconData?` | `null` | Trailing animated icon |
-| `isPill` | `bool` | `false` | Uses full capsule radius when set |
 
 ## States
 
@@ -41,7 +40,7 @@ import 'package:profile/shared/widgets/primary_button.dart';
 ## Tokens Used
 
 - **Motion**: `AppMotion.xs` (hover scale)
-- **Radius**: `AppRadius.control` (or `pill` when `isPill: true`)
+- **Radius**: `AppRadius.control`
 - **Colors**: `Theme.of(context).colorScheme.primary` (and `onPrimary`)
 
 ## Accessibility

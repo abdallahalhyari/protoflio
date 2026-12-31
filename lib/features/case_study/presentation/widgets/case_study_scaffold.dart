@@ -18,7 +18,7 @@ import 'package:profile/features/shell/presentation/widgets/command_palette_dial
 import 'package:profile/features/shell/presentation/widgets/desktop_keyboard_nav.dart';
 import 'package:profile/features/shell/presentation/widgets/page_background.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
-import 'package:profile/features/case_study/presentation/widgets/case_study_corporate_header.dart';
+import 'package:profile/features/case_study/presentation/widgets/header/case_study_share_util.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reading_companion.dart';

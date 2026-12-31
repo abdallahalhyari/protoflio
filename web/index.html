@@ -137,21 +137,15 @@
       }, 30000);
     })();
   </script>
-  <script>
-    // No Intl.v8BreakIterator polyfill: Flutter web takes its line-break
-    // opportunities from it, and Intl.Segmenter has no 'line' granularity.
-    // A Segmenter-based stand-in handed Flutter *word* boundaries, which
-    // broke lines before commas and after '(' site-wide — and, by defining
-    // the name, pushed Firefox/Safari off Flutter's own correct fallback.
-    // The native API only costs a console deprecation note (Lighthouse
-    // best-practices is a warning, not a gate).
-    // Warm desktop portrait cache without triggering duplicate mobile downloads
-    try {
-      if (window.matchMedia('(min-width: 601px)').matches) {
-        new Image().src = "assets/assets/my_image.webp";
-      }
-    } catch(_) {}
-  </script>
+  <!--
+    No Intl.v8BreakIterator polyfill: Flutter web takes its line-break
+    opportunities from it, and Intl.Segmenter has no 'line' granularity.
+    A Segmenter-based stand-in handed Flutter *word* boundaries, which
+    broke lines before commas and after '(' site-wide — and, by defining
+    the name, pushed Firefox/Safari off Flutter's own correct fallback.
+    The native API only costs a console deprecation note (Lighthouse
+    best-practices is a warning, not a gate).
+  -->
 
   <!-- Favicon & Manifest -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -389,7 +383,7 @@
       position: relative; margin-bottom: 44px;
     }
     #boot-loader.light .boot-photo {
-      border-color: rgba(17, 24, 39, 0.08);
+      border-color: rgba(20, 19, 17, 0.08);
     }
     .boot-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     @keyframes portrait-settle {

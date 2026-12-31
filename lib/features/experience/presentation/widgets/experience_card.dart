@@ -219,7 +219,6 @@ class _ExperienceCardState extends State<ExperienceCard> {
                               ),
                               child: CardContent(
                                 exp: exp,
-                                scheme: widget.scheme,
                                 isDesktop: isDesktop,
                                 period: isDesktop ? null : period,
                                 isCurrent: isCurrent,

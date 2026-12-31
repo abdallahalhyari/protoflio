@@ -89,7 +89,6 @@ class PipelineTopologyDiagram extends StatelessWidget {
           'Pipeline architecture for ${project.name}: stages: ${pipeline.join(" to ")}',
       title: 'Production pipeline topology',
       isDesktop: isDesktop,
-      isDark: isDark,
       showTitle: showTitle,
       excludeInnerSemantics: false,
       crossAxisAlignment: CrossAxisAlignment.start,

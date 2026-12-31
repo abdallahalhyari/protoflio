@@ -2,11 +2,9 @@ part of 'desktop_toolbar.dart';
 
 class _Puck extends StatefulWidget {
   const _Puck({
-    required this.dark,
     required this.child,
   });
 
-  final bool dark;
   final Widget child;
 
   @override
@@ -50,7 +48,6 @@ class _LanguagePickerPuck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Puck(
-      dark: dark,
       child: BlocBuilder<LocaleBloc, LocaleState>(
         builder: (context, localeState) {
           final locale = localeState.locale;
@@ -138,7 +135,6 @@ class _ThemeTogglePuck extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return _Puck(
-      dark: dark,
       child: ThemeIconToggleButton(
         dark: dark,
         label: dark ? l10n.switchToLightMode : l10n.switchToDarkMode,

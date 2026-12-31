@@ -11,8 +11,6 @@ import 'package:profile/l10n/app_localizations.dart';
 class EskadeniaCaseStudy extends StatelessWidget {
   const EskadeniaCaseStudy({super.key});
 
-  static const String routePath = '/work/eskadenia';
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

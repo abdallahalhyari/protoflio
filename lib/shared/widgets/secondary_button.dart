@@ -19,10 +19,7 @@ class SecondaryButton extends StatefulWidget {
       horizontal: 18,
       vertical: 12,
     ),
-    this.borderRadius = AppRadius.control,
     this.tintBackgroundOnRest = true,
-    this.accentBorder = false,
-    this.accentForeground = false,
     this.accentForegroundOnHover = false,
   });
 
@@ -33,10 +30,7 @@ class SecondaryButton extends StatefulWidget {
   final double iconSize;
   final double minHeight;
   final EdgeInsetsGeometry padding;
-  final double borderRadius;
   final bool tintBackgroundOnRest;
-  final bool accentBorder;
-  final bool accentForeground;
   final bool accentForegroundOnHover;
 
   @override
@@ -55,13 +49,7 @@ class _SecondaryButtonState extends State<SecondaryButton> {
     final reduce = AppMedia.reduceMotion(context);
     final accent = context.accentText;
     final highlight = widget.accentForegroundOnHover && (_hovered || _focused);
-
-    final Color foreground;
-    if (widget.accentForeground || highlight) {
-      foreground = accent;
-    } else {
-      foreground = context.onSurface;
-    }
+    final foreground = highlight ? accent : context.onSurface;
 
     final Color background;
     if (_hovered) {
@@ -79,8 +67,6 @@ class _SecondaryButtonState extends State<SecondaryButton> {
       borderColor = accent;
     } else if (_hovered) {
       borderColor = accent.withValues(alpha: 0.55);
-    } else if (widget.accentBorder) {
-      borderColor = accent.withValues(alpha: 0.42);
     } else {
       borderColor = widget.tintBackgroundOnRest
           ? context.glassBorderStrong
@@ -94,7 +80,7 @@ class _SecondaryButtonState extends State<SecondaryButton> {
       foregroundColor: foreground,
       side: BorderSide(color: borderColor),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(widget.borderRadius),
+        borderRadius: BorderRadius.circular(AppRadius.control),
       ),
       textStyle: const TextStyle(
         fontSize: AppTypography.body,
@@ -104,7 +90,7 @@ class _SecondaryButtonState extends State<SecondaryButton> {
     );
 
     final resolvedIconColor = widget.iconColor ??
-        (widget.accentForeground || highlight
+        (highlight
             ? accent
             : (_hovered ? context.onSurface : context.mutedText));
 

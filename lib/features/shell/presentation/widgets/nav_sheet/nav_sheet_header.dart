@@ -5,9 +5,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
 
 class SheetHeader extends StatelessWidget {
-  const SheetHeader({super.key, required this.isDark});
-
-  final bool isDark;
+  const SheetHeader({super.key});
 
   @override
   Widget build(BuildContext context) {

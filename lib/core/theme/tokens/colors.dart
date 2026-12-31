@@ -34,7 +34,6 @@ class AppColors {
   // Contact gold — luminous 18k champagne gold interactive accent.
   static const Color gold = Color(0xFFE7C078);
   static const Color portraitStock = Color(0xFF5D4F44);
-  static const Color portraitStockLight = Color(0xFF857566);
   static const Color portraitStockDeep = Color(0xFF1E1B18);
   static const Color portraitTrace = Color(0xFFF9DFA8);
   static const Color goldSoft = Color(0xFFF2D291); // on warm obsidian
@@ -50,8 +49,7 @@ class AppColors {
   static const Color signalLight = Color(0xFFEC9282); // on obsidian surfaces
   static const Color signalDeep = Color(0xFF983222); // text on ivory (6.5:1)
 
-  // Dark bg variants — aliases to the obsidian ramp.
-  static const Color darkCanvas = darkSurface;
+  // Dark bg variant — alias to the obsidian ramp.
   static const Color darkNight = ink950;
 
   // Modal surface — opaque fill for full-screen dialogs.

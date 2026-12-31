@@ -101,7 +101,6 @@ void main() {
       await tester.pumpWidget(_host(
         CardContent(
           exp: exp,
-          scheme: AppTheme.dark().colorScheme,
           isDesktop: true,
           isCurrent: true,
           isDark: true,

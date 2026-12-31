@@ -17,7 +17,6 @@ class CardContent extends StatelessWidget {
   const CardContent({
     super.key,
     required this.exp,
-    required this.scheme,
     required this.isDesktop,
     required this.isCurrent,
     required this.isDark,
@@ -25,7 +24,6 @@ class CardContent extends StatelessWidget {
   });
 
   final Experience exp;
-  final ColorScheme scheme;
   final bool isDesktop;
   final bool isCurrent;
   final bool isDark;

@@ -22,12 +22,6 @@ JSAny? _toJs(Object v) {
 @JS('gtag')
 external void _gtag(JSString command, JSString name, [JSObject? params]);
 
-/// Reopens the analytics consent banner defined in `web/index.html`.
-void reopenAnalyticsConsent() => _resetAnalyticsConsent();
-
-@JS('resetAnalyticsConsent')
-external void _resetAnalyticsConsent();
-
 /// Syncs Light/Dark styling on the external HTML shell and consent pill.
 void syncWebTheme(bool isLight) => _syncPortfolioTheme(isLight.toJS);
 

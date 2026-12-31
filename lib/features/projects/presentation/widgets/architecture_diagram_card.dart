@@ -42,7 +42,6 @@ class ArchitectureDiagramCard extends StatelessWidget {
     required this.semanticsLabel,
     required this.title,
     required this.isDesktop,
-    required this.isDark,
     required this.child,
     this.showTitle = true,
     this.excludeInnerSemantics = true,
@@ -52,7 +51,6 @@ class ArchitectureDiagramCard extends StatelessWidget {
   final String semanticsLabel;
   final String title;
   final bool isDesktop;
-  final bool isDark;
   final bool showTitle;
   final bool excludeInnerSemantics;
   final CrossAxisAlignment crossAxisAlignment;

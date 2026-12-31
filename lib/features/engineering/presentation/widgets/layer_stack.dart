@@ -21,7 +21,6 @@ class LayerStack extends StatefulWidget {
     super.key,
     required this.topic,
     this.embedded = false,
-    this.animateEntrance = false,
   });
 
   final ArchitectureTopic topic;
@@ -29,26 +28,15 @@ class LayerStack extends StatefulWidget {
   /// When true, omits the outer card shell (kept for flexible reuse).
   final bool embedded;
 
-  /// When true (pointer-driven topic switch with motion enabled), layers
-  /// cascade in with a short non-uniform stagger. Skipped for keyboard
-  /// switches and reduced-motion preferences.
-  final bool animateEntrance;
-
   @override
   State<LayerStack> createState() => _LayerStackState();
 }
 
-class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
+class _LayerStackState extends State<LayerStack>
+    with SingleTickerProviderStateMixin {
   final Set<int> _expandedIndices = <int>{};
   int? _hoveredIndex;
-  bool _hasStartedEntrance = false;
   bool _reverseTrace = false;
-
-  late final AnimationController _entranceController = AnimationController(
-    vsync: this,
-    duration: AppMotion.md,
-  );
-  List<CurvedAnimation> _layerCurves = const [];
 
   late final AnimationController _traceController = AnimationController(
     vsync: this,
@@ -60,62 +48,19 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
       }
     });
 
-  void _rebuildLayerCurves(int count) {
-    if (_layerCurves.length == count) return;
-    for (final c in _layerCurves) {
-      c.dispose();
-    }
-    _layerCurves = List<CurvedAnimation>.generate(
-      count,
-      (i) => CurvedAnimation(
-        parent: _entranceController,
-        curve: _entranceInterval(i, count),
-      ),
-    );
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _rebuildLayerCurves(widget.topic.diagramSteps.length);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final reduce = AppMedia.reduceMotion(context);
-    if (reduce || !widget.animateEntrance) {
-      _entranceController.value = 1.0;
-      _hasStartedEntrance = true;
-    } else if (!_hasStartedEntrance) {
-      _hasStartedEntrance = true;
-      _entranceController.forward(from: 0.0);
-    }
-  }
-
   @override
   void didUpdateWidget(LayerStack oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _rebuildLayerCurves(widget.topic.diagramSteps.length);
     if (oldWidget.topic.id != widget.topic.id) {
       _expandedIndices.clear();
       _hoveredIndex = null;
       _reverseTrace = false;
       _traceController.reset();
-      if (widget.animateEntrance && !AppMedia.reduceMotion(context)) {
-        _entranceController.forward(from: 0.0);
-      } else {
-        _entranceController.value = 1.0;
-      }
     }
   }
 
   @override
   void dispose() {
-    for (final c in _layerCurves) {
-      c.dispose();
-    }
-    _entranceController.dispose();
     _traceController.dispose();
     super.dispose();
   }
@@ -160,22 +105,11 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     }
   }
 
-  Interval _entranceInterval(int index, int count) {
-    if (count <= 1) {
-      return const Interval(0.0, 1.0, curve: AppMotion.easeOutSnappy);
-    }
-    final t = index / (count - 1);
-    final start = (0.30 * (1 - (1 - t) * (1 - t))).clamp(0.0, 0.35);
-    final end = (start + 0.62).clamp(start + 0.1, 1.0);
-    return Interval(start, end, curve: AppMotion.easeOutSnappy);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final line = context.sequenceLine;
     final steps = widget.topic.diagramSteps;
-    final reduce = AppMedia.reduceMotion(context);
 
     final body = _LayerStackContent(
       traceAnimation: _traceController,
@@ -184,9 +118,6 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
       expandedIndices: _expandedIndices,
       hoveredIndex: _hoveredIndex,
       reverseTrace: _reverseTrace,
-      reduceMotion: reduce,
-      animateEntrance: widget.animateEntrance,
-      layerCurves: _layerCurves,
       onModeChanged: _setReverseTrace,
       onTriggerTrace: _triggerTrace,
       onToggleExpandAll: _toggleExpandAll,

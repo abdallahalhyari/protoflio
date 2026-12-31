@@ -8,9 +8,6 @@ class _LayerStackContent extends StatelessWidget {
     required this.expandedIndices,
     required this.hoveredIndex,
     required this.reverseTrace,
-    required this.reduceMotion,
-    required this.animateEntrance,
-    required this.layerCurves,
     required this.onModeChanged,
     required this.onTriggerTrace,
     required this.onToggleExpandAll,
@@ -24,9 +21,6 @@ class _LayerStackContent extends StatelessWidget {
   final Set<int> expandedIndices;
   final int? hoveredIndex;
   final bool reverseTrace;
-  final bool reduceMotion;
-  final bool animateEntrance;
-  final List<CurvedAnimation> layerCurves;
   final ValueChanged<bool> onModeChanged;
   final VoidCallback onTriggerTrace;
   final VoidCallback onToggleExpandAll;
@@ -105,18 +99,14 @@ class _LayerStackContent extends StatelessWidget {
                       ? (scaled - stepSlot).clamp(0.0, 1.0)
                       : null,
                 ),
-              _StaggeredLayerItem(
-                animation: layerCurves[i],
-                skipAnimation: reduceMotion || !animateEntrance,
-                child: LayerNodeCard(
-                  index: i + 1,
-                  step: steps[i],
-                  line: line,
-                  isExpanded: expandedIndices.contains(i),
-                  isTraced: activeTraceIndex == i,
-                  onHoverChanged: (hovered) => onHoverChanged(i, hovered),
-                  onExpandedChanged: (open) => onExpandedChanged(i, open),
-                ),
+              LayerNodeCard(
+                index: i + 1,
+                step: steps[i],
+                line: line,
+                isExpanded: expandedIndices.contains(i),
+                isTraced: activeTraceIndex == i,
+                onHoverChanged: (hovered) => onHoverChanged(i, hovered),
+                onExpandedChanged: (open) => onExpandedChanged(i, open),
               ),
             ],
           ],
@@ -155,45 +145,6 @@ class _LayerBlueprintFrame extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: child,
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// GPU-composited entrance wrapper for each layer card (opacity + subtle lift +
-/// 0.985 -> 1.0 scale). Never blocks pointer interaction while playing.
-class _StaggeredLayerItem extends StatelessWidget {
-  const _StaggeredLayerItem({
-    required this.animation,
-    required this.skipAnimation,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final bool skipAnimation;
-  final Widget child;
-
-  static final Animatable<Offset> _slideTween = Tween<Offset>(
-    begin: const Offset(0, 0.045),
-    end: Offset.zero,
-  );
-  static final Animatable<double> _scaleTween = Tween<double>(
-    begin: 0.985,
-    end: 1.0,
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    if (skipAnimation) return child;
-
-    return FadeTransition(
-      opacity: animation,
-      child: SlideTransition(
-        position: _slideTween.animate(animation),
-        child: ScaleTransition(
-          scale: _scaleTween.animate(animation),
-          child: child,
         ),
       ),
     );

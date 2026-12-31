@@ -6,22 +6,16 @@ import 'package:profile/core/theme/tokens.dart';
 
 import 'package:profile/shared/widgets/company_link_pill.dart';
 
-export 'package:profile/features/case_study/presentation/widgets/header/case_study_share_util.dart';
-
 class CaseStudyCorporateHeader extends StatelessWidget {
   final String company;
   final String? websiteUrl;
   final String? linkedinUrl;
-  final String slug;
-  final String title;
 
   const CaseStudyCorporateHeader({
     super.key,
     required this.company,
     this.websiteUrl,
     this.linkedinUrl,
-    required this.slug,
-    required this.title,
   });
 
   @override

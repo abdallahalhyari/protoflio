@@ -10,7 +10,6 @@ class ProjectDossierCard extends StatelessWidget {
   final String value;
   final Color accentColor;
   final bool isDesktop;
-  final bool isDark;
 
   const ProjectDossierCard({
     super.key,
@@ -18,7 +17,6 @@ class ProjectDossierCard extends StatelessWidget {
     required this.value,
     required this.accentColor,
     required this.isDesktop,
-    required this.isDark,
   });
 
   @override
@@ -78,14 +76,10 @@ class ProjectDossierCard extends StatelessWidget {
 /// A bullet highlight row formatted with an editorial gold dash and prefix.
 class ProjectHighlightRow extends StatelessWidget {
   final String highlight;
-  final bool isDesktop;
-  final bool isDark;
 
   const ProjectHighlightRow({
     super.key,
     required this.highlight,
-    required this.isDesktop,
-    required this.isDark,
   });
 
   @override

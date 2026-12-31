@@ -157,8 +157,6 @@ class CaseStudyMasthead extends StatelessWidget {
       company: company,
       websiteUrl: websiteUrl,
       linkedinUrl: linkedinUrl,
-      slug: slug,
-      title: title,
     );
 
     return Column(

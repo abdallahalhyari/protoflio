@@ -10,7 +10,6 @@ class PrimaryButtonSurface extends StatelessWidget {
     required this.hover,
     required this.enabled,
     required this.isFocused,
-    required this.isPill,
     required this.reduceMotion,
     required this.child,
   });
@@ -20,7 +19,6 @@ class PrimaryButtonSurface extends StatelessWidget {
   final bool hover;
   final bool enabled;
   final bool isFocused;
-  final bool isPill;
   final bool reduceMotion;
   final Widget child;
 
@@ -38,8 +36,7 @@ class PrimaryButtonSurface extends StatelessWidget {
       curve: AppMotion.easeOutSnappy,
       decoration: BoxDecoration(
         color: fill,
-        borderRadius:
-            BorderRadius.circular(isPill ? AppRadius.pill : AppRadius.control),
+        borderRadius: BorderRadius.circular(AppRadius.control),
         border: Border.all(
           color: isFocused
               ? scheme.onSurface

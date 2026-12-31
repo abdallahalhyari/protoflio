@@ -27,7 +27,7 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 | `AppRadius.card`, `sm`, `xxs` | Step cards, chip radii, bullet dots |
 | `AppMotion.emphasizedDecel` | Page-push transition |
 | `AppMotion.md`, `sm` | Transition durations |
-| `scheme.primary` | Accent — auto-lerps via `_AccentTheme` when user navigates back |
+| `scheme.primary` | Accent color — smoothly interpolated by `AnimatedTheme` across theme switches |
 
 ## Components
 
@@ -52,7 +52,7 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 | CTA button | tap | Pop route + `Analytics.event('case_study_cta')` |
 | Page | enter | Fade transition, `AppMotion.md` (350 ms), curve `emphasizedDecel` |
 | Page | exit | Fade, `AppMotion.sm` (250 ms) |
-| Accent color | on back-to-home | Section accent lerps back to home's indigo via `_AccentTheme` |
+| Theme change | toggle | Palette and `scheme.primary` smoothly lerp via Material `AnimatedTheme` |
 
 ## Responsive Behavior
 
@@ -66,7 +66,7 @@ Prose lines wrap freely — no explicit max-character; body font stays constant 
 ## Edge Cases
 
 - **Long project name in masthead**: Flutter Text wraps automatically; no truncation. Verified on the FAIS 5-word title.
-- **Missing hero image**: masthead has no image slot in current pattern; if added, fall back to `PageBackground` orbs.
+- **Missing hero image**: masthead omits the hero frame cleanly when empty.
 - **Deep-linking**: Implemented via `CaseStudyRouter` (`#work/<slug>` for `nathealth`, `eskadenia`, `solutions`, `fais`, `raqibjo`) and `HomeRouteParser`; page reloads preserve the active case study route.
 - **Reduced motion**: page-push fade still fires (chose visual continuity over pure snap); step-card animations don't exist. Verified with `MediaQuery.disableAnimationsOf`.
 

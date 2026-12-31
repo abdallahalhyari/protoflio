@@ -213,13 +213,11 @@ class HoverNudgeIcon extends StatefulWidget {
     super.key,
     required this.builder,
     this.hoverOffset = const Offset(0.12, -0.08),
-    this.pressedScale = 0.97,
   });
 
   final Widget Function(BuildContext context, Widget Function(Widget icon) wrap)
       builder;
   final Offset hoverOffset;
-  final double pressedScale;
 
   @override
   State<HoverNudgeIcon> createState() => _HoverNudgeIconState();
@@ -238,7 +236,6 @@ class _HoverNudgeIconState extends State<HoverNudgeIcon> {
     );
 
     return TactilePressWrapper(
-      pressedScale: widget.pressedScale,
       onHoverChanged: (value) {
         if (mounted) setState(() => _hovered = value);
       },

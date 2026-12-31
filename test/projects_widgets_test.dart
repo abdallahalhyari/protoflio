@@ -146,7 +146,6 @@ void main() {
           value: 'Offline medical sync failure under low network bandwidth.',
           accentColor: Colors.red,
           isDesktop: true,
-          isDark: true,
         ),
       ));
       await tester.pumpAndSettle();
@@ -162,8 +161,6 @@ void main() {
       await tester.pumpWidget(_wrap(
         const ProjectHighlightRow(
           highlight: 'SECURITY: Keystore backed JWT encryption',
-          isDesktop: true,
-          isDark: true,
         ),
       ));
       await tester.pumpAndSettle();

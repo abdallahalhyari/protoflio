@@ -48,7 +48,6 @@ class CredentialSheet extends StatelessWidget {
       final reach = CredentialReachCard(
         isDesktop: isDesktop,
         availableWidth: reachWidth,
-        stretchToColumn: wideDesktop && part == CredentialSheetPart.full,
         onSendEmail: onSendEmail,
         onCopyEmail: onCopyEmail,
         copied: copied,

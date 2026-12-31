@@ -37,17 +37,13 @@ const double _kSideRailReserve = 48;
 const double kSectionMaxWidth = 1280;
 
 /// Shared screen shell: SafeArea + centered content column + capped
-/// max-width + top-nav reserve. (backdrop system removed).
+/// max-width + top-nav reserve.
 class AppScreenShell extends StatelessWidget {
   const AppScreenShell({
     super.key,
     required this.child,
     this.maxWidth = 1200,
-    this.padding,
     this.verticalPadding = AppSpacing.lg,
-    this.hPad,
-    this.safeArea = true,
-    this.reserveTopNav = true,
     this.reserveBottomNav = true,
     this.reserveMobileTop = true,
     this.scrollable = false,
@@ -56,17 +52,7 @@ class AppScreenShell extends StatelessWidget {
 
   final Widget child;
   final double maxWidth;
-  final EdgeInsets? padding;
   final double verticalPadding;
-  final double? hPad;
-  final bool safeArea;
-
-  /// Add `kTopNavReserve` to the top padding on viewports wide enough
-  /// for the floating TopNav pill to render (>= `AppBreakpoints.tablet`,
-  /// which matches the width at which `HomeScreen` mounts the pill).
-  /// Turn off for pages that fully own the viewport (e.g. splash / hero
-  /// wordmarks that intentionally sit under the nav).
-  final bool reserveTopNav;
   final bool reserveBottomNav;
   final bool reserveMobileTop;
 
@@ -92,33 +78,27 @@ class AppScreenShell extends StatelessWidget {
   /// Horizontal padding inside a centred box of [maxWidth]. On desktop
   /// the content must not run under the page-indicator dots: whatever of
   /// [kSideRailReserve] the box doesn't already leave free becomes
-  /// padding (on both sides, to stay centred). Public so screens that
-  /// build their own box line up with the shell.
-  static double sideInset(BuildContext context, double maxWidth,
-      {double? hPad}) {
-    final side = hPad ?? horizontalPadding(context);
+  /// padding (on both sides, to stay centred).
+  static double _sideInset(BuildContext context, double maxWidth) {
+    final side = horizontalPadding(context);
     if (!AppBreakpoints.isDesktop(context)) return side;
     final width = MediaQuery.sizeOf(context).width;
     final freeEachSide = math.max(0.0, (width - maxWidth) / 2);
     return math.max(side, _kSideRailReserve - freeEachSide);
   }
 
-  /// Canonical shell padding shared by [AppScreenShell] and
-  /// [ScrollableAppScreenShell] so masthead baselines and side gutters stay
-  /// pixel-identical across paged and scrollable screens.
-  static EdgeInsetsGeometry resolvePadding(
+  /// Canonical shell padding shared across screens so masthead baselines and
+  /// side gutters stay pixel-identical across paged and scrollable views.
+  static EdgeInsetsGeometry _resolvePadding(
     BuildContext context, {
     required double maxWidth,
     required double verticalPadding,
-    double? hPad,
-    bool reserveTopNav = true,
     bool reserveBottomNav = true,
     bool reserveMobileTop = true,
   }) {
     final wide = AppBreakpoints.isDesktop(context);
-    final topExtra = wide
-        ? (reserveTopNav ? _kTopNavReserve : 0.0)
-        : (reserveMobileTop ? _kMobileTopReserve : 0.0);
+    final topExtra =
+        wide ? _kTopNavReserve : (reserveMobileTop ? _kMobileTopReserve : 0.0);
     // Keep the scrolling viewport above the animated Next control, even
     // when its label has been enlarged by the system text scale.
     final bottom = !reserveBottomNav
@@ -128,7 +108,7 @@ class AppScreenShell extends StatelessWidget {
                 44.0 + MediaQuery.textScalerOf(context).scale(16))
             : verticalPadding + _kBottomNavReserve;
 
-    final side = sideInset(context, maxWidth, hPad: hPad);
+    final side = _sideInset(context, maxWidth);
     final hasProgressRail =
         !wide && MediaQuery.sizeOf(context).width >= AppBreakpoints.mobile;
     // On portrait tablets the page-progress rail floats at the trailing edge;
@@ -143,16 +123,13 @@ class AppScreenShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shellPadding = padding ??
-        resolvePadding(
-          context,
-          maxWidth: maxWidth,
-          verticalPadding: verticalPadding,
-          hPad: hPad,
-          reserveTopNav: reserveTopNav,
-          reserveBottomNav: reserveBottomNav,
-          reserveMobileTop: reserveMobileTop,
-        );
+    final shellPadding = _resolvePadding(
+      context,
+      maxWidth: maxWidth,
+      verticalPadding: verticalPadding,
+      reserveBottomNav: reserveBottomNav,
+      reserveMobileTop: reserveMobileTop,
+    );
 
     final constrained = ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth),
@@ -162,17 +139,16 @@ class AppScreenShell extends StatelessWidget {
       ),
     );
 
-    Widget content = scrollable
+    final Widget content = scrollable
         ? _ScrollableViewportChrome(
             centerVertically: centerVertically,
             child: constrained,
           )
         : Center(child: constrained);
 
-    if (safeArea) content = SafeArea(child: content);
     return Semantics(
       container: true,
-      child: content,
+      child: SafeArea(child: content),
     );
   }
 }

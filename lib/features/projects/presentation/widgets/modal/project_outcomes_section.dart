@@ -8,12 +8,10 @@ class ProjectOutcomesSection extends StatelessWidget {
   const ProjectOutcomesSection({
     super.key,
     required this.project,
-    required this.isDesktop,
     required this.isDark,
   });
 
   final Project project;
-  final bool isDesktop;
   final bool isDark;
 
   @override
@@ -26,8 +24,6 @@ class ProjectOutcomesSection extends StatelessWidget {
         for (int i = 0; i < project.highlights.length; i++)
           ProjectHighlightRow(
             highlight: project.highlights[i],
-            isDesktop: isDesktop,
-            isDark: isDark,
           ),
         if (project.results != null && project.results!.isNotEmpty) ...[
           const SizedBox(height: 6),

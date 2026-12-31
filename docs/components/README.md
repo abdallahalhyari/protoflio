@@ -16,7 +16,7 @@ Living documentation for high-frequency portfolio widgets and the design system.
 
 See `lib/core/theme/tokens.dart` for:
 
-- `AppSpacing` — 4pt scale (`xs`-`xxl`) + `sectionControls` / `sectionContent` rhythm
+- `AppSpacing` — 4pt scale (`xs`-`xxl`) + `sectionContent` rhythm
 - `AppRadius` — tier + intent radius scale (`pill`, `card`, `container`, `chip`)
 - `AppMotion` — durations + M3 easing
 - `AppColors` — issuer-ink ramp, contact-plate gold, guilloche platinum & graphite, signal red, WCAG helpers

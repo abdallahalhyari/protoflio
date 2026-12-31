@@ -80,128 +80,66 @@ class MobileHomeLayout extends StatelessWidget {
               ),
               MobileSectionDivider(
                   number: '02', title: _dividerLabel(labels, 1)),
-              KeyedSubtree(
-                key: sectionKeys[1],
-                child: DeferredMount(
-                  sectionIndex: 1,
-                  placeholderHeight: 720,
-                  // Below the fold on phones, so it stays out of the startup
-                  // frames (one of the largest tasks right after the first frame)
-                  // and builds on the reader's first scroll or once idle.
-                  distance: 0,
-                  mountWhenScrolled: true,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 1,
-                      loader: projects_lib.loadLibrary,
-                      builder: () =>
-                          projects_lib.ProjectsPage(isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[1],
+                sectionIndex: 1,
+                // Below the fold on phones, so it stays out of the startup
+                // frames and builds on the reader's first scroll or once idle.
+                distance: 0,
+                mountWhenScrolled: true,
+                loader: projects_lib.loadLibrary,
+                builder: () =>
+                    projects_lib.ProjectsPage(isContinuousMobile: true),
               ),
               MobileSectionDivider(
                   number: '03', title: _dividerLabel(labels, 2)),
-              KeyedSubtree(
-                key: sectionKeys[2],
-                child: DeferredMount(
-                  sectionIndex: 2,
-                  placeholderHeight: 720,
-                  distance: 1,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 2,
-                      loader: experience_lib.loadLibrary,
-                      builder: () => experience_lib.ExperiencePage(
-                          isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[2],
+                sectionIndex: 2,
+                loader: experience_lib.loadLibrary,
+                builder: () =>
+                    experience_lib.ExperiencePage(isContinuousMobile: true),
               ),
               MobileSectionDivider(
                   number: '04', title: _dividerLabel(labels, 3)),
-              KeyedSubtree(
-                key: sectionKeys[3],
-                child: DeferredMount(
-                  sectionIndex: 3,
-                  placeholderHeight: 720,
-                  distance: 1,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 3,
-                      loader: skills_lib.loadLibrary,
-                      builder: () =>
-                          skills_lib.SkillsPage(isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[3],
+                sectionIndex: 3,
+                loader: skills_lib.loadLibrary,
+                builder: () => skills_lib.SkillsPage(isContinuousMobile: true),
               ),
               MobileSectionDivider(
                   number: '05', title: _dividerLabel(labels, 4)),
-              KeyedSubtree(
-                key: sectionKeys[4],
-                child: DeferredMount(
-                  sectionIndex: 4,
-                  placeholderHeight: 720,
-                  distance: 1,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 4,
-                      loader: engineering_lib.loadLibrary,
-                      builder: () => engineering_lib.EngineeringPage(
-                          isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[4],
+                sectionIndex: 4,
+                loader: engineering_lib.loadLibrary,
+                builder: () =>
+                    engineering_lib.EngineeringPage(isContinuousMobile: true),
               ),
               MobileSectionDivider(
                   number: '06', title: _dividerLabel(labels, 5)),
-              KeyedSubtree(
-                key: sectionKeys[5],
-                child: DeferredMount(
-                  sectionIndex: 5,
-                  placeholderHeight: 720,
-                  distance: 1,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 5,
-                      loader: about_lib.loadLibrary,
-                      builder: () =>
-                          about_lib.AboutPage(isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[5],
+                sectionIndex: 5,
+                loader: about_lib.loadLibrary,
+                builder: () => about_lib.AboutPage(isContinuousMobile: true),
               ),
               MobileSectionDivider(
                   number: '07', title: _dividerLabel(labels, 6)),
-              KeyedSubtree(
-                key: sectionKeys[6],
-                child: DeferredMount(
-                  sectionIndex: 6,
-                  placeholderHeight: 720,
-                  distance: 1,
-                  mountWhenIdleAfter: AppMotion.idleMount,
-                  child: RepaintBoundary(
-                    child: DeferredPage(
-                      mountPriority: 6,
-                      loader: contact_lib.loadLibrary,
-                      builder: () =>
-                          contact_lib.ContactPage(isContinuousMobile: true),
-                    ),
-                  ),
-                ),
+              _MobileDeferredSection(
+                sectionKey: sectionKeys[6],
+                sectionIndex: 6,
+                loader: contact_lib.loadLibrary,
+                builder: () =>
+                    contact_lib.ContactPage(isContinuousMobile: true),
               ),
               const SizedBox(height: 16),
               const MobileFooter(),
             ],
           ),
 
-          // Layer 2: Sticky frosted-glass MobileAppBar
+          // Layer 2: Sticky MobileAppBar
           Positioned(
             top: 0,
             left: 0,
@@ -266,5 +204,44 @@ class MobileHomeLayout extends StatelessWidget {
           ),
         ),
     ]);
+  }
+}
+
+class _MobileDeferredSection extends StatelessWidget {
+  const _MobileDeferredSection({
+    required this.sectionKey,
+    required this.sectionIndex,
+    required this.loader,
+    required this.builder,
+    this.distance = 1,
+    this.mountWhenScrolled = false,
+  });
+
+  final GlobalKey sectionKey;
+  final int sectionIndex;
+  final Future<void> Function() loader;
+  final Widget Function() builder;
+  final int distance;
+  final bool mountWhenScrolled;
+
+  @override
+  Widget build(BuildContext context) {
+    return KeyedSubtree(
+      key: sectionKey,
+      child: DeferredMount(
+        sectionIndex: sectionIndex,
+        placeholderHeight: 720,
+        distance: distance,
+        mountWhenScrolled: mountWhenScrolled,
+        mountWhenIdleAfter: AppMotion.idleMount,
+        child: RepaintBoundary(
+          child: DeferredPage(
+            mountPriority: sectionIndex,
+            loader: loader,
+            builder: builder,
+          ),
+        ),
+      ),
+    );
   }
 }

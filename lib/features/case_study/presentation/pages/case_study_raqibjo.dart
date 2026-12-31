@@ -12,8 +12,6 @@ import 'package:profile/l10n/app_localizations.dart';
 class RaqibJoCaseStudy extends StatelessWidget {
   const RaqibJoCaseStudy({super.key});
 
-  static const String routePath = '/work/raqibjo';
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

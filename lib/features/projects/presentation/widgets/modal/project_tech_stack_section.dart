@@ -5,15 +5,9 @@ class ProjectTechStackSection extends StatelessWidget {
   const ProjectTechStackSection({
     super.key,
     required this.stack,
-    required this.isDesktop,
-    required this.isDark,
-    required this.scheme,
   });
 
   final List<String> stack;
-  final bool isDesktop;
-  final bool isDark;
-  final ColorScheme scheme;
 
   @override
   Widget build(BuildContext context) {

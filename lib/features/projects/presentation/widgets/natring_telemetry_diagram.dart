@@ -10,12 +10,10 @@ class NatRingTelemetryDiagram extends StatelessWidget {
     super.key,
     required this.isDesktop,
     required this.isDark,
-    this.showTitle = true,
   });
 
   final bool isDesktop;
   final bool isDark;
-  final bool showTitle;
 
   static const _stages = [
     FlowDiagramStage.single(
@@ -49,7 +47,6 @@ class NatRingTelemetryDiagram extends StatelessWidget {
       stages: _stages,
       isDesktop: isDesktop,
       isDark: isDark,
-      showTitle: showTitle,
     );
   }
 }

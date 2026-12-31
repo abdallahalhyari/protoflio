@@ -138,7 +138,6 @@ class _ProjectCaseStudyModal extends StatelessWidget {
                             ProjectTitleSection(
                               project: project,
                               isDesktop: isDesktop,
-                              isDark: isDark,
                             ),
                             const SizedBox(height: AppSpacing.smd),
                             if (project.context != null) ...[
@@ -162,15 +161,11 @@ class _ProjectCaseStudyModal extends StatelessWidget {
                             const SizedBox(height: AppSpacing.md),
                             ProjectOutcomesSection(
                               project: project,
-                              isDesktop: isDesktop,
                               isDark: isDark,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             ProjectTechStackSection(
                               stack: project.stack,
-                              isDesktop: isDesktop,
-                              isDark: isDark,
-                              scheme: scheme,
                             ),
                           ],
                         ),

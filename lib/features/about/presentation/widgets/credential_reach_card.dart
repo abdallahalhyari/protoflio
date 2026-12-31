@@ -29,7 +29,6 @@ class CredentialReachCard extends StatelessWidget {
     required this.animateCheck,
     required this.isDesktop,
     required this.availableWidth,
-    this.stretchToColumn = false,
     required this.onSendEmail,
     required this.onCopyEmail,
     required this.onOpenUrl,
@@ -39,7 +38,6 @@ class CredentialReachCard extends StatelessWidget {
 
   final bool isDesktop;
   final double availableWidth;
-  final bool stretchToColumn;
   final VoidCallback onSendEmail;
   final VoidCallback onCopyEmail;
   final bool copied;

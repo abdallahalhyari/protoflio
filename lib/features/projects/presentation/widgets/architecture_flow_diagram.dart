@@ -19,7 +19,6 @@ class ArchitectureFlowDiagram extends StatelessWidget {
     required this.isDesktop,
     required this.isDark,
     this.showTitle = true,
-    this.rowMinWidth = 640,
   });
 
   final String semanticsLabel;
@@ -28,7 +27,8 @@ class ArchitectureFlowDiagram extends StatelessWidget {
   final bool isDesktop;
   final bool isDark;
   final bool showTitle;
-  final double rowMinWidth;
+
+  static const double _rowMinWidth = 640;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +37,9 @@ class ArchitectureFlowDiagram extends StatelessWidget {
       semanticsLabel: semanticsLabel,
       title: title,
       isDesktop: isDesktop,
-      isDark: isDark,
       showTitle: showTitle,
       child: LayoutBuilder(
-        builder: (context, c) => c.maxWidth >= rowMinWidth
+        builder: (context, c) => c.maxWidth >= _rowMinWidth
             ? _buildRow(context, line)
             : _buildColumn(context, line),
       ),

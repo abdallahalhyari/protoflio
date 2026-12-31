@@ -37,21 +37,8 @@ class SoundService {
     }
   }
 
-  void playClick({bool haptic = true}) {
-    if (haptic) {
-      try {
-        HapticFeedback.lightImpact();
-      } catch (_) {}
-    }
-    if (!isEnabled.value) return;
-    try {
-      if (kIsWeb) {
-        playWebClick();
-      } else {
-        SystemSound.play(SystemSoundType.click);
-      }
-    } catch (_) {}
-  }
+  void playClick({bool haptic = true}) =>
+      _play(haptic: haptic, lightHaptic: true, webSound: playWebClick);
 
   // Debounce identical page-turn sounds when the user rapid-flicks the
   // wheel or presses arrow keys — overlapping page-turn plays sound
@@ -64,48 +51,30 @@ class SoundService {
     final now = DateTime.now();
     if (now.difference(_lastPageTurnAt) < _pageTurnMinGap) return;
     _lastPageTurnAt = now;
-
-    if (haptic) {
-      try {
-        HapticFeedback.selectionClick();
-      } catch (_) {}
-    }
-    if (!isEnabled.value) return;
-    try {
-      if (kIsWeb) {
-        playWebPageTurn();
-      } else {
-        SystemSound.play(SystemSoundType.click);
-      }
-    } catch (_) {}
+    _play(haptic: haptic, lightHaptic: false, webSound: playWebPageTurn);
   }
 
-  void playSelection({bool haptic = true}) {
-    if (haptic) {
-      try {
-        HapticFeedback.selectionClick();
-      } catch (_) {}
-    }
-    if (!isEnabled.value) return;
-    try {
-      if (kIsWeb) {
-        playWebClick();
-      } else {
-        SystemSound.play(SystemSoundType.click);
-      }
-    } catch (_) {}
-  }
+  void playSelection({bool haptic = true}) =>
+      _play(haptic: haptic, lightHaptic: false, webSound: playWebClick);
 
-  void playSnap({bool haptic = true}) {
+  void _play({
+    required bool haptic,
+    required bool lightHaptic,
+    required VoidCallback webSound,
+  }) {
     if (haptic) {
       try {
-        HapticFeedback.selectionClick();
+        if (lightHaptic) {
+          HapticFeedback.lightImpact();
+        } else {
+          HapticFeedback.selectionClick();
+        }
       } catch (_) {}
     }
     if (!isEnabled.value) return;
     try {
       if (kIsWeb) {
-        playWebClick();
+        webSound();
       } else {
         SystemSound.play(SystemSoundType.click);
       }

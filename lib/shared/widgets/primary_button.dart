@@ -14,8 +14,6 @@ class PrimaryButton extends StatefulWidget {
   final bool loading;
   final IconData? icon;
   final IconData? trailingIcon;
-  final bool isPill;
-  final double? letterSpacing;
 
   const PrimaryButton({
     super.key,
@@ -25,8 +23,6 @@ class PrimaryButton extends StatefulWidget {
     this.loading = false,
     this.icon,
     this.trailingIcon,
-    this.isPill = false,
-    this.letterSpacing,
   });
 
   @override
@@ -102,7 +98,6 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           fontSize: dims.fontSize,
           color: foreground,
           fontWeight: FontWeight.bold,
-          letterSpacing: widget.letterSpacing,
         ),
       ),
     );
@@ -206,7 +201,6 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                 hover: hover,
                 enabled: _enabled,
                 isFocused: _isFocused,
-                isPill: widget.isPill,
                 reduceMotion: reduceMotion,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(

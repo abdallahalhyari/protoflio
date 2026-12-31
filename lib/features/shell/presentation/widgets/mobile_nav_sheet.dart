@@ -119,7 +119,7 @@ class MobileNavSheet extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                SheetHeader(isDark: isDark),
+                const SheetHeader(),
                 const SizedBox(height: 14),
                 Container(height: 1, color: context.divider),
                 Flexible(

@@ -39,16 +39,6 @@ class Analytics {
     }
   }
 
-  /// Shows the consent banner again so visitors can change their choice
-  /// (GDPR: withdrawing must be as easy as giving). No-op off the web.
-  static void reopenConsent() {
-    try {
-      reopenAnalyticsConsent();
-    } catch (e) {
-      _logIfDebug('Analytics.reopenConsent failed: $e');
-    }
-  }
-
   static void screen(String name, {String? className}) {
     if (!_enabled) return;
     try {
@@ -72,22 +62,10 @@ class Analytics {
 
   static void ctaStartConversation() => event('cta_start_conversation');
   static void ctaEmail() => event('cta_email');
-  static void ctaCvDownload() => event('cta_cv_download');
   static void ctaResume() => event('cta_resume');
-  static void ctaPhoneCall() => event('cta_phone_call');
-  static void ctaWhatsapp() => event('cta_whatsapp');
   static void ctaLinkedIn() => event('cta_linkedin');
-  static void ctaGithub() => event('cta_github');
   static void ctaProject(String company) =>
       event('cta_project_visit', params: {'company': company});
-  static void ctaChapterJump(String caseStudyId, String chapterId) =>
-      event('cta_chapter_jump', params: {
-        'case_study_id': caseStudyId,
-        'chapter_id': chapterId,
-      });
-  static void ctaAmmanClock() => event('cta_amman_clock');
   static void ctaContactPreset(String trackName) =>
       event('cta_contact_preset', params: {'track_name': trackName});
-  static void ctaRoleHatSelect(String hatTitle) =>
-      event('cta_role_hat_select', params: {'hat_title': hatTitle});
 }

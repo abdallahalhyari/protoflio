@@ -50,7 +50,7 @@ void main() {
       // Total portfolio image asset payload must be under 650 KB
       expect(totalBytes, lessThanOrEqualTo(650 * 1024),
           reason:
-              'Total image payload must be less than 350 KB for instant load');
+              'Total image payload must be less than 650 KB for instant load');
     });
 
     test('Bundled fonts stay within budget', () {

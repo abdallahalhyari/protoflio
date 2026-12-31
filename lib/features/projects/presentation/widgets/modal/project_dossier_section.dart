@@ -36,7 +36,6 @@ class ProjectDossierSection extends StatelessWidget {
             value: project.problem!,
             accentColor: AppColors.signalLight,
             isDesktop: isDesktop,
-            isDark: isDark,
           ),
         if (project.architecture != null)
           ProjectDossierCard(
@@ -44,7 +43,6 @@ class ProjectDossierSection extends StatelessWidget {
             value: project.architecture!,
             accentColor: AppColors.platinumLight,
             isDesktop: isDesktop,
-            isDark: isDark,
           ),
         if (project.hasArchitectureDiagram)
           NfcArchitectureDiagram(
@@ -57,7 +55,6 @@ class ProjectDossierSection extends StatelessWidget {
             value: project.solution!,
             accentColor: AppColors.platinumLight,
             isDesktop: isDesktop,
-            isDark: isDark,
           ),
         if (project.technicalDecisions != null &&
             project.technicalDecisions!.isNotEmpty)
@@ -66,7 +63,6 @@ class ProjectDossierSection extends StatelessWidget {
             value: project.technicalDecisions!.first,
             accentColor: AppColors.goldSoft,
             isDesktop: isDesktop,
-            isDark: isDark,
           ),
         if (project.lessonsLearned != null)
           ProjectDossierCard(
@@ -74,7 +70,6 @@ class ProjectDossierSection extends StatelessWidget {
             value: project.lessonsLearned!,
             accentColor: AppColors.gold,
             isDesktop: isDesktop,
-            isDark: isDark,
           ),
       ],
     );

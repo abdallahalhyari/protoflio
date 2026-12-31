@@ -45,14 +45,13 @@ void main() {
     test('event does not throw without Firebase initialized', () {
       expect(() => Analytics.event('test_event'), returnsNormally);
       expect(() => Analytics.screen('TestScreen'), returnsNormally);
+      expect(Analytics.ctaStartConversation, returnsNormally);
       expect(Analytics.ctaEmail, returnsNormally);
-      expect(Analytics.ctaCvDownload, returnsNormally);
+      expect(Analytics.ctaResume, returnsNormally);
+      expect(Analytics.ctaLinkedIn, returnsNormally);
       expect(() => Analytics.ctaProject('TestCo'), returnsNormally);
-      expect(() => Analytics.ctaChapterJump('nathealth', 'architecture'),
-          returnsNormally);
-      expect(Analytics.ctaAmmanClock, returnsNormally);
       expect(() => Analytics.ctaContactPreset('Fulltime'), returnsNormally);
-      expect(() => Analytics.ctaRoleHatSelect('Architect'), returnsNormally);
+      expect(() => Analytics.syncTheme(isLight: true), returnsNormally);
     });
 
     test('setEnabled(false) turns calls into no-ops', () {

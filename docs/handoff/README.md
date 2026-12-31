@@ -6,15 +6,14 @@ Deep engineering handoffs — deeper than the user-facing `docs/components/` doc
 
 | Spec | Covers |
 |---|---|
-| [case_study_pattern.md](case_study_pattern.md) | Full-screen case-study page pattern (NatHealth + 3 siblings) |
-| [accent_theme.md](accent_theme.md) | `_AccentTheme` — how per-section color changes without full app rebuild |
+| [case_study_pattern.md](case_study_pattern.md) | Full-screen case-study page pattern (NatHealth + 4 siblings) |
 | [boot_loader.md](boot_loader.md) | HTML hero skeleton + early LCP strategy |
 | [atomic_components.md](atomic_components.md) | `PrimaryButton` + `EditorialChip` + `PulsingDot` edge cases |
 
 ## When to add one
 
 A new spec pays for itself when:
-- The pattern is non-obvious enough that reading the code lies to you (e.g. `_AccentTheme` looks simple, but the reason it exists is subtle)
+- The pattern is non-obvious enough that reading the code lies to you (e.g. `CaseStudyReadingCompanion` viewport spy sync)
 - The pattern is reused 3+ places
 - Getting it wrong ships a visible regression (LCP, rebuild storms, semantic drift)
 

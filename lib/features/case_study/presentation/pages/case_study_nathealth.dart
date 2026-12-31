@@ -21,8 +21,6 @@ class NatHealthCaseStudy extends StatelessWidget {
 
   final bool showNatRing;
 
-  static const String routePath = '/work/nathealth';
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

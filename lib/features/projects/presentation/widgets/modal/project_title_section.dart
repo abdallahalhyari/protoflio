@@ -10,12 +10,10 @@ class ProjectTitleSection extends StatelessWidget {
     super.key,
     required this.project,
     required this.isDesktop,
-    required this.isDark,
   });
 
   final Project project;
   final bool isDesktop;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context) {

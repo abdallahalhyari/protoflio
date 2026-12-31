@@ -6,7 +6,7 @@ import 'package:profile/core/theme/tokens.dart';
 enum ChipTone { primary, amber, platinum, neutral }
 
 /// Fill treatment.
-enum ChipVariant { filled, outline, glass }
+enum ChipVariant { filled, outline }
 
 /// Shared pill-shaped chip used across the portfolio (status pills,
 /// meta labels, tag chips, kicker badges). Replaces the ~40+ hand-rolled
@@ -74,10 +74,6 @@ class EditorialChip extends StatelessWidget {
           border = tint.withValues(alpha: isDark ? 0.6 : 0.5);
           fg = tint;
         }
-      case ChipVariant.glass:
-        bg = context.cardGlass;
-        border = context.divider;
-        fg = context.onSurface;
     }
 
     final hPad = dense ? 8.0 : 10.0;

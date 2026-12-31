@@ -10,8 +10,6 @@ import 'package:profile/l10n/app_localizations.dart';
 class FaisCaseStudy extends StatelessWidget {
   const FaisCaseStudy({super.key});
 
-  static const String routePath = '/work/fais';
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

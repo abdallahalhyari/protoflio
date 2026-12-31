@@ -10,13 +10,11 @@ class LabeledLine extends StatelessWidget {
     super.key,
     required this.label,
     required this.text,
-    this.maxLines,
     this.inline = false,
   });
 
   final String label;
   final String text;
-  final int? maxLines;
   final bool inline;
 
   @override
@@ -34,8 +32,6 @@ class LabeledLine extends StatelessWidget {
 
     final bodyWidget = Text(
       ltrContent(context, text),
-      maxLines: maxLines,
-      overflow: maxLines == null ? null : TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: inline ? AppTypography.body : AppTypography.label + 1,
         height: 1.55,

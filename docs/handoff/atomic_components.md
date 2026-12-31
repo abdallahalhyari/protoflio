@@ -16,7 +16,7 @@ Hero CTA — solid accent fill, hover parallax, press haptics, optional inline s
 | `md` (default) | `AppTypography.lead` (16) | 28 | `AppSpacing.sm` (8) | `AppSpacing.md` (16) |
 | `lg` | `AppTypography.lead+2` (18) | 36 | `AppSpacing.smd` (12) | 20 |
 
-Corner radius: `AppRadius.control` (10), or pill when `isPill: true`. Icon gap: `AppSpacing.sm` (8).
+Corner radius: `AppRadius.control` (10). Icon gap: `AppSpacing.sm` (8).
 
 ### Props
 
@@ -47,7 +47,7 @@ Corner radius: `AppRadius.control` (10), or pill when `isPill: true`. Icon gap: 
 ### Accessibility
 
 - `Semantics(button: true, enabled: _enabled, label: label)` wraps the whole thing — SR reads "button, [label]"; disabled state announced.
-- Focus: implicit via `GestureDetector` — not full Focus support. Follow-up: swap for `InkWell` inside `Material` if keyboard-first users report friction.
+- Focus: `FocusableActionDetector` provides keyboard tab focus and Enter/Space activation (`ActivateIntent`).
 - Haptic on tap fires only on real platforms; web fallback is silent (Flutter engine).
 
 ---
@@ -81,8 +81,7 @@ Auto-adapts light/dark:
 | Variant | Fill | Border | Foreground |
 |---|---|---|---|
 | `filled` (default) | tone × 0.18 (dark) / 0.14 (light) | tone × 0.5 / 0.4 | tone |
-| `outline` | transparent | tone × 0.6 / 0.5 | tone |
-| `glass` | `context.cardGlass` | `context.divider` | `context.onSurface` |
+| `outline` | transparent (or `tonalSurface` for static neutral) | tone × 0.6 / 0.5 | tone (or `mutedText` for static neutral) |
 
 ### States
 
@@ -166,4 +165,4 @@ All three respect `MediaQuery.disableAnimationsOf`:
 
 Existing tests: `test/primary_button_test.dart` (loading, size variants, icon rendering), `test/skills_widgets_test.dart` (chip filter interaction, empty state).
 
-Add tests when you extend variants — Chip's tone × variant matrix is 4 × 3 = 12 combinations. Focus new tests on newly added ones only.
+Add tests when you extend variants — Chip's tone × variant matrix is 4 × 2 = 8 combinations. Focus new tests on newly added ones only.

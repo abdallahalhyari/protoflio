@@ -26,7 +26,6 @@ import 'package:profile/shared/widgets/editorial_chip.dart';
 | `filled` (default) | tint × 0.18/0.14 | tint × 0.5/0.4 | tint |
 | `outline` (neutral, static) | `context.tonalSurface` | none | `context.mutedText` |
 | `outline` (interactive / toned) | transparent | tint × 0.6/0.5 | tint |
-| `glass` | `context.cardGlass` | `context.divider` | `context.onSurface` |
 
 ## Props
 
@@ -76,7 +75,7 @@ EditorialChip(
   label: 'ONLINE',
   icon: Icons.circle_rounded,
   tone: ChipTone.platinum,
-  variant: ChipVariant.glass,
+  variant: ChipVariant.filled,
   dense: true,
 )
 ```
