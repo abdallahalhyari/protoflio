@@ -37,6 +37,8 @@ void main() {
     )));
     expect(find.text('Dina Ibrahim, PMP®'), findsOneWidget);
     expect(find.textContaining('welcomes any feedback'), findsOneWidget);
+    await tester
+        .ensureVisible(find.byKey(const Key('linkedin_recommendation')));
     await tester.tap(find.byKey(const Key('linkedin_recommendation')));
     expect(opened, [ProfileLinks.linkedIn]);
   });
@@ -148,6 +150,32 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Start a conversation'), findsOneWidget);
       expect(find.text('Abdallah Alhyari'), findsNothing);
+    });
+
+    testWidgets(
+        'holder card surfaces role, Czech study permit and languages via RoleFitReadinessGrid',
+        (tester) async {
+      await tester.pumpWidget(_wrap(
+        CredentialSheet(
+          isDesktop: true,
+          part: CredentialSheetPart.holder,
+          onOpenUrl: (_) {},
+          onCopyEmail: () {},
+          onOpenCv: () {},
+          onSendEmail: () {},
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      final l10n = lookupAppLocalizations(const Locale('en'));
+      expect(find.text(l10n.quickProfileRole), findsOneWidget);
+      expect(find.textContaining(l10n.introRoleLine), findsOneWidget);
+      expect(find.text(l10n.heroFactPermitLabel), findsOneWidget);
+      expect(find.text(l10n.cardFactPermitValue), findsOneWidget);
+      expect(find.text(l10n.heroFactStudyLabel), findsOneWidget);
+      expect(find.text(l10n.cardFactStudyValue), findsOneWidget);
+      expect(find.text(l10n.heroFactLanguagesLabel), findsOneWidget);
+      expect(find.text(l10n.heroFactLanguagesValue), findsOneWidget);
     });
   });
 }

@@ -5,6 +5,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
 import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
+import 'package:profile/features/engineering/presentation/widgets/architecture_decision_digest.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack.dart';
 import 'package:profile/shared/utils/external_url.dart';
@@ -89,6 +90,8 @@ class ArchitectureDetails extends StatelessWidget {
             useCaseStudyTitle: true,
           ),
         ],
+        const SizedBox(height: AppSpacing.md),
+        ArchitectureDecisionDigest(topic: topic),
         const SizedBox(height: AppSpacing.lg),
         Divider(height: 1, color: context.divider),
         DetailDisclosure(

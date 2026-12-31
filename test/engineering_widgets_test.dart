@@ -142,6 +142,17 @@ void main() {
 
       // The heading is the topic's display name.
       expect(find.text('Offline-first sync'), findsOneWidget);
+      expect(find.text(topic.category), findsOneWidget);
+      expect(
+        find.text(
+          '${topic.diagramSteps.length} layers: ${topic.diagramSteps.first.layer} / ${topic.diagramSteps.last.layer}',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Safeguards · ${topic.technicalHighlights.length}'),
+        findsOneWidget,
+      );
       expect(
           find.text(
               lookupAppLocalizations(const Locale('en')).archBriefOffline),

@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/shared/widgets/keyboard_focus_ring.dart';
 
-Widget _app() => MaterialApp(
-      builder: (context, child) => KeyboardFocusRing(child: child!),
-      home: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextButton(onPressed: () {}, child: const Text('First')),
-              TextButton(onPressed: () {}, child: const Text('Second')),
-            ],
-          ),
-        ),
+Widget _app({FocusNode? pageFocus}) {
+  Widget page = Scaffold(
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextButton(onPressed: () {}, child: const Text('First')),
+          TextButton(onPressed: () {}, child: const Text('Second')),
+        ],
       ),
-    );
+    ),
+  );
+  if (pageFocus != null) {
+    page = Focus(focusNode: pageFocus, autofocus: true, child: page);
+  }
+  return MaterialApp(
+    builder: (context, child) => KeyboardFocusRing(child: child!),
+    home: page,
+  );
+}
 
 Rect? _ringRect(WidgetTester tester) {
   final paint = tester.widget<CustomPaint>(find.byWidgetPredicate(
@@ -52,5 +59,31 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(_ringRect(tester), isNull);
+  });
+
+  testWidgets(
+      'keeps ticker idle when autofocused page scope holds focus and stops again on return',
+      (tester) async {
+    final pageFocus = FocusNode();
+    addTearDown(pageFocus.dispose);
+
+    await tester.pumpWidget(_app(pageFocus: pageFocus));
+    await tester.pump();
+
+    expect(_ringRect(tester), isNull);
+    expect(SchedulerBinding.instance.transientCallbackCount, 0);
+
+    // Tabbing onto an actual button draws the ring and activates tracking.
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.pump();
+    expect(_ringRect(tester), isNotNull);
+    expect(SchedulerBinding.instance.transientCallbackCount, greaterThan(0));
+
+    // Returning focus to the page-level scope hides the ring and halts ticks.
+    pageFocus.requestFocus();
+    await tester.pump();
+    expect(_ringRect(tester), isNull);
+    expect(SchedulerBinding.instance.transientCallbackCount, 0);
   });
 }

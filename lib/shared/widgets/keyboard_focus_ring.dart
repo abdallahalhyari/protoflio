@@ -27,6 +27,7 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
   final GlobalKey _hostKey = GlobalKey();
   final ValueNotifier<Rect?> _rect = ValueNotifier<Rect?>(null);
   late final Ticker _ticker = createTicker((_) => _measure());
+  bool _postFrameScheduled = false;
 
   @override
   void initState() {
@@ -49,26 +50,35 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
   bool get _keyboardMode =>
       FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
-  /// Follow the focused control every frame while the ring is showing, so
-  /// it tracks page turns, scrolling and hover lifts; idle otherwise.
-  void _sync() {
-    final active =
-        _keyboardMode && FocusManager.instance.primaryFocus?.context != null;
-    if (active && !_ticker.isActive) {
-      _ticker.start();
-    } else if (!active && _ticker.isActive) {
-      _ticker.stop();
-    }
-    if (!active) _rect.value = null;
-    _measure();
+  void _schedulePostFrameMeasure() {
+    if (_postFrameScheduled || !mounted) return;
+    _postFrameScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _postFrameScheduled = false;
+      _measure();
+    });
   }
 
-  void _measure() {
+  /// Sync ring visibility with focus changes and only tick every frame while a
+  /// non-page control actually holds keyboard focus, so page-level focus
+  /// scopes (`DesktopKeyboardNav`) stay completely idle at startup and rest.
+  void _sync() {
+    if (!_keyboardMode || FocusManager.instance.primaryFocus?.context == null) {
+      if (_ticker.isActive) _ticker.stop();
+      _rect.value = null;
+      return;
+    }
+    _measure(scheduleIfUnlaidOut: true);
+  }
+
+  void _measure({bool scheduleIfUnlaidOut = false}) {
     if (!mounted) return;
     final host = _hostKey.currentContext?.findRenderObject();
     final focused =
         FocusManager.instance.primaryFocus?.context?.findRenderObject();
     Rect? next;
+    var trackFocusedControl = false;
+
     if (_keyboardMode &&
         host is RenderBox &&
         host.hasSize &&
@@ -82,7 +92,20 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
       // cover most of the viewport; outlining them just frames the page.
       final coversPage =
           r.width * r.height > screen.width * screen.height * 0.5;
-      if (!coversPage && r.overlaps(screen) && !r.isEmpty) next = r;
+      if (!coversPage && !r.isEmpty) {
+        trackFocusedControl = true;
+        if (r.overlaps(screen)) next = r;
+      }
+    } else if (scheduleIfUnlaidOut &&
+        _keyboardMode &&
+        FocusManager.instance.primaryFocus?.context != null) {
+      _schedulePostFrameMeasure();
+    }
+
+    if (trackFocusedControl && !_ticker.isActive) {
+      _ticker.start();
+    } else if (!trackFocusedControl && _ticker.isActive) {
+      _ticker.stop();
     }
     if (next != _rect.value) _rect.value = next;
   }

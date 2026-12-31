@@ -1,20 +1,15 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:profile/core/services/analytics_service_stub.dart'
-    if (dart.library.js_interop) 'package:profile/core/services/analytics_service_web.dart'
-    show watchConsentInset;
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
 import 'package:profile/features/shell/presentation/controllers/home_resume_prompt.dart';
 import 'package:profile/features/shell/presentation/controllers/home_route_sync.dart';
+import 'package:profile/features/shell/presentation/controllers/home_shell_coordinator.dart';
 import 'package:profile/features/shell/presentation/controllers/mobile_scroll_coordinator.dart';
 import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
-import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
 import 'package:profile/features/shell/presentation/widgets/home_shell_scaffold.dart';
 import 'package:profile/features/shell/presentation/widgets/shortcut_help_dialog.dart';
@@ -32,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   late final PageController _controller;
   late final MobileSectionScrollCoordinator _mobileScroll;
+  late final HomeShellCoordinator _coordinator;
   final List<GlobalKey> _desktopPageKeys =
       List.generate(_pageCount, (_) => GlobalKey());
   final List<GlobalKey> _sectionKeys =
@@ -39,18 +35,11 @@ class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<bool> _showScrollToTop = ValueNotifier<bool>(false);
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<int> _pageIndex = ValueNotifier<int>(0);
-  final _consentInset = ValueNotifier<double>(0);
-  late final VoidCallback _stopConsentListener;
-  Timer? _idlePrecacheTimer;
-  Timer? _idlePrefetchTimer;
-  bool _imagesPrecached = false;
   bool? _lastDesktopLayout;
-  Timer? _settleTimer;
   final ValueNotifier<bool> _isPageTransitioning = ValueNotifier<bool>(false);
   final ValueNotifier<DateTime> _lastPageTurnCompletedAt =
       ValueNotifier<DateTime>(DateTime.fromMillisecondsSinceEpoch(0));
   int _turnId = 0;
-  void Function()? _cancelHashListener;
 
   HomeController get _homeController => HomeController(
         pageIndex: _pageIndex,
@@ -66,24 +55,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _stopConsentListener =
-        watchConsentInset((height) => _consentInset.value = height);
-    final shouldOfferResume = applyInitialPortfolioRoute(
+    _coordinator = HomeShellCoordinator(
       contextOf: () => context,
       isMounted: () => mounted,
       pageIndex: _pageIndex,
       mobilePageCount: _mobilePageCount,
-    );
-    if (shouldOfferResume) {
-      unawaited(offerHomeResume(
-        context: context,
-        pageIndex: _pageIndex,
-        consentInset: _consentInset,
-        readActivePageCount: () => _activePageCount,
-        onGoTo: _goTo,
-        onScrollMobile: _scrollToMobileSection,
-      ));
-    }
+      readActivePageCount: () => _activePageCount,
+      onGoTo: _goTo,
+      onScrollMobile: _scrollToMobileSection,
+    )..start();
+
     _controller = PageController(
       initialPage: _pageIndex.value.clamp(0, _pageCount - 1),
     );
@@ -97,47 +78,11 @@ class _HomeScreenState extends State<HomeScreen> {
       contextOf: () => context,
       isMounted: () => mounted,
       focusKeyboardNav: _requestKeyboardFocusIfActive,
-      onScheduleSettle: _scheduleSettle,
-      onCancelSettle: () => _settleTimer?.cancel(),
+      onScheduleSettle: _coordinator.scheduleSettle,
+      onCancelSettle: _coordinator.cancelSettle,
       onRememberSection: (page) =>
           HomeResumePersistence.rememberSection(page, mobileLayout: true),
     );
-
-    _schedulePrefetch();
-    CaseStudyRouter.pendingSectionRequest.addListener(_onCaseStudySectionJump);
-
-    _cancelHashListener = listenPortfolioHashChanges(
-      contextOf: () => context,
-      isMounted: () => mounted,
-      pageIndex: _pageIndex,
-      readActivePageCount: () => _activePageCount,
-      onGoTo: _goTo,
-    );
-
-    if (_pageIndex.value > 0) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !AppBreakpoints.isDesktop(context)) {
-          _scrollToMobileSection(_pageIndex.value, syncUrl: false);
-        }
-      });
-    }
-  }
-
-  void _schedulePrefetch() {
-    if (WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _idlePrefetchTimer?.cancel();
-      _idlePrefetchTimer = Timer(AppMotion.idleMount, () {
-        if (!mounted) return;
-        unawaited(prefetchPortfolioSections(
-          currentPage: _pageIndex.value,
-          isMounted: () => mounted,
-        ));
-      });
-    });
   }
 
   @override
@@ -152,35 +97,11 @@ class _HomeScreenState extends State<HomeScreen> {
       mobilePageCount: _mobilePageCount,
       pageController: _controller,
       isMounted: () => mounted,
-      onScheduleSettle: _scheduleSettle,
+      onScheduleSettle: _coordinator.scheduleSettle,
       onScrollMobile: _scrollToMobileSection,
     );
 
-    if (_imagesPrecached) return;
-    _imagesPrecached = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      precacheImage(const AssetImage('assets/my_image.webp'), context);
-      _idlePrecacheTimer?.cancel();
-      _idlePrecacheTimer = Timer(AppMotion.idleMount, () {
-        if (mounted) precacheDeferredProjectArtwork(context);
-      });
-    });
-  }
-
-  void _onCaseStudySectionJump() {
-    final section = CaseStudyRouter.pendingSectionRequest.value;
-    if (section == null || !mounted) return;
-    CaseStudyRouter.pendingSectionRequest.value = null;
-    HomeRouteParser.applyAboutTabFromSection(section);
-    HomeRouteParser.applySectionSubRoute(
-      section,
-      HomeRouteParser.sectionFromHash(section),
-    );
-    final target = UrlSyncService.instance
-        .hashToIndex(section)
-        .clamp(0, _activePageCount - 1);
-    _goTo(target, syncUrl: false);
+    _coordinator.scheduleArtworkPrecache(context);
   }
 
   bool _tryScrollActiveDesktopPage(bool forward, double pageFraction) {
@@ -195,19 +116,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _scheduleSettle(int page, {bool pushHistory = false}) {
-    _settleTimer?.cancel();
-    _settleTimer = Timer(AppMotion.sm, () {
-      if (!mounted) return;
-      dispatchSectionSettled(
-        context: context,
-        page: page,
-        mobileLayout: !AppBreakpoints.isDesktop(context),
-        pushHistory: pushHistory,
-      );
-    });
-  }
-
   void _onScroll() {
     if (!_controller.hasClients || _controller.positions.length != 1) return;
     if (_isPageTransitioning.value) return;
@@ -215,23 +123,16 @@ class _HomeScreenState extends State<HomeScreen> {
     if (page != _pageIndex.value) {
       _pageIndex.value = page;
       SoundService.instance.playPageTurn();
-      _scheduleSettle(page);
+      _coordinator.scheduleSettle(page);
     }
   }
 
   @override
   void dispose() {
-    _settleTimer?.cancel();
-    _idlePrefetchTimer?.cancel();
-    _idlePrecacheTimer?.cancel();
-    CaseStudyRouter.pendingSectionRequest
-        .removeListener(_onCaseStudySectionJump);
-    _cancelHashListener?.call();
+    _coordinator.dispose();
     _controller.removeListener(_onScroll);
     _controller.dispose();
     _mobileScroll.dispose();
-    _stopConsentListener();
-    _consentInset.dispose();
     _showScrollToTop.dispose();
     _focusNode.dispose();
     _pageIndex.dispose();
@@ -260,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     _pageIndex.value = target;
     _requestKeyboardFocusIfActive();
-    _scheduleSettle(target, pushHistory: syncUrl);
+    _coordinator.scheduleSettle(target, pushHistory: syncUrl);
 
     runDesktopPageTurn(
       context: context,
@@ -305,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return HomeShellScaffold(
       controller: _homeController,
-      consentInset: _consentInset,
+      consentInset: _coordinator.consentInset,
       focusNode: _focusNode,
       pageCount: _pageCount,
       mobilePageCount: _mobilePageCount,

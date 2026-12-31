@@ -4,6 +4,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 part 'layer_stack_buttons.dart';
+part 'layer_stack_trace_button.dart';
 
 /// Top bar above the architecture tiers displaying the tier count indicator
 /// alongside direction mode, trace signal trigger, and expand/collapse control.
