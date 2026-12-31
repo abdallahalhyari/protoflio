@@ -263,8 +263,8 @@ void main() {
       expect(secondRect.height, closeTo(firstRect.height, 1.0));
 
       // Section bands, all four case studies, and the NatHealth project list are present.
-      expect(find.text('01 · CLIENT SYSTEMS'), findsOneWidget);
-      expect(find.text('02 · LIVE PROTOTYPE & CAPSTONE'), findsOneWidget);
+      expect(find.text('CLIENT SYSTEMS'), findsOneWidget);
+      expect(find.text('LIVE PROTOTYPE & CAPSTONE'), findsOneWidget);
       expect(find.text('NatHealth'), findsOneWidget);
       expect(find.byKey(const Key('nathealth_hero_nfc_btn')), findsNothing);
       expect(find.byKey(const Key('nathealth_hero_ring_btn')), findsNothing);

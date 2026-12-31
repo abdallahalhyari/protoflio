@@ -219,9 +219,9 @@ void main() {
     }
     expect(find.byIcon(Icons.link_rounded), findsNothing);
     expect(find.text('Directory'), findsNothing);
-    // The section on screen is marked in sapphire.
+    // The section on screen is marked in platinum.
     final work = tester.widget<Text>(find.text('Work'));
-    expect(work.style!.color, AppColors.sapphireLight);
+    expect(work.style!.color, AppColors.platinumLight);
 
     await tester.tap(find.text('Skills'));
     expect(selected, 3);

@@ -84,7 +84,7 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
                               return CustomPaint(
                                 painter: _ContactlessGuillochePainter(
                                   goldInk: context.accentText,
-                                  sapphireInk: context.sequenceLine,
+                                  secondaryInk: context.sequenceLine,
                                   positiveInk: context.statusPositive,
                                   isDark: isDark,
                                   isRtl: rtl,
@@ -115,7 +115,7 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
 class _ContactlessGuillochePainter extends CustomPainter {
   const _ContactlessGuillochePainter({
     required this.goldInk,
-    required this.sapphireInk,
+    required this.secondaryInk,
     required this.positiveInk,
     required this.isDark,
     required this.isRtl,
@@ -124,7 +124,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
   });
 
   final Color goldInk;
-  final Color sapphireInk;
+  final Color secondaryInk;
   final Color positiveInk;
   final bool isDark;
   final bool isRtl;
@@ -156,7 +156,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
     for (var i = 0; i < radiiFactors.length; i++) {
       final r = unit * radiiFactors[i];
       final isOuterPair = i >= 3;
-      final baseColor = isOuterPair ? sapphireInk : goldInk;
+      final baseColor = isOuterPair ? secondaryInk : goldInk;
       final blended = Color.lerp(baseColor, positiveInk, copiedProgress)!;
       final falloff = 1.0 - (i * 0.13);
       arcPaint
@@ -201,7 +201,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
   @override
   bool shouldRepaint(_ContactlessGuillochePainter oldDelegate) =>
       oldDelegate.goldInk != goldInk ||
-      oldDelegate.sapphireInk != sapphireInk ||
+      oldDelegate.secondaryInk != secondaryInk ||
       oldDelegate.positiveInk != positiveInk ||
       oldDelegate.isDark != isDark ||
       oldDelegate.isRtl != isRtl ||

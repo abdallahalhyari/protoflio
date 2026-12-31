@@ -19,7 +19,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'At NatHealth, feature screens standardize on AppScreen templates (ADR-0003) with GoRouter StatefulShellRoute guards; at ESKADENIA, views bind reactively to decoupled MVVM ViewModels without direct model imports.',
         icon: Icons.layers_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Domain layer (core)',
@@ -27,7 +27,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'Clinical claims, wearable readiness rules, and hospital/university entities live in pure Dart behind narrow repository interfaces.',
         icon: Icons.account_tree_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Data & DI layer',
@@ -35,7 +35,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'NatHealth orders startup initialization (Core -> Auth -> Connection -> Telemetry -> Vitals) after first frame; ESKADENIA isolates pharmacy, radiology, lab, and campus modules into standalone packages behind a service locator.',
         icon: Icons.storage_rounded,
-        color: AppColors.sapphireLight,
+        color: AppColors.platinumLight,
       ),
       DiagramStep(
         layer: 'Data sources / hardware',
@@ -71,7 +71,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'FuAIS checkout generates a client UUID idempotency key per payment attempt; ESKADENIA clinical lists and Solutions Now vouchers serve memory cache while staging updates.',
         icon: Icons.touch_app_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Step 2: local atomic commit',
@@ -79,7 +79,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'ESKADENIA pairs a memory cache with indexed SQLite lookup tables; Solutions Now encrypts earned loyalty balances locally; FuAIS stages active carts and order state locally before hitting payment gateways.',
         icon: Icons.save_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Step 3: job scheduler',
@@ -95,7 +95,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'Replaying the same UUID idempotency key lets the backend confirm the existing paid order without double-charging while marking local records synchronized.',
         icon: Icons.cloud_done_rounded,
-        color: AppColors.sapphireLight,
+        color: AppColors.platinumLight,
       ),
     ],
     technicalHighlights: [
@@ -122,7 +122,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'While provider screens are open, active NFC dispatch claims card taps immediately and negotiates an IsoDep / ISO-7816 link.',
         icon: Icons.nfc_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Native channel',
@@ -130,7 +130,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'Platform channels forward read requests into native Kotlin (Android) and Swift (iOS) card drivers implementing one shared NFCCardReader interface for multiple smart-card technologies.',
         icon: Icons.cable_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
       DiagramStep(
         layer: 'Command chain',
@@ -146,7 +146,7 @@ const List<ArchitectureTopic> _coreArchitectureTopics = [
         details:
             'Parsed insurance records feed diagnosis, pharmacy, lab, radiology, and claims inquiry screens signed with a device-bound Keystore JWT.',
         icon: Icons.verified_user_rounded,
-        color: AppColors.sapphire,
+        color: AppColors.platinum,
       ),
     ],
     technicalHighlights: [

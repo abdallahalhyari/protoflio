@@ -53,14 +53,18 @@ class ProfilePanel extends StatelessWidget {
       ),
     );
     if (!isWide) return photo;
+    final viewportHeight = MediaQuery.sizeOf(context).height;
+    final portraitFactor = viewportHeight < 800 ? 0.48 : 0.54;
     return SizedBox(
-      width: (MediaQuery.sizeOf(context).height * 0.58).clamp(340.0, 544.0),
+      width: (viewportHeight * portraitFactor).clamp(300.0, 500.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           photo,
-          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            height: viewportHeight < 800 ? AppSpacing.smd : AppSpacing.md,
+          ),
           ProfileFacts(reveal: reveal),
         ],
       ),
@@ -143,7 +147,11 @@ class ProfileFacts extends StatelessWidget {
       end: 0.94,
       rise: 0.12,
       child: Container(
-        padding: const EdgeInsets.only(top: AppSpacing.md),
+        padding: EdgeInsets.only(
+          top: MediaQuery.sizeOf(context).height < 800
+              ? AppSpacing.sm
+              : AppSpacing.md,
+        ),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: context.divider)),
         ),

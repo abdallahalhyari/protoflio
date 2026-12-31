@@ -54,10 +54,10 @@ extension SurfaceTone on BuildContext {
   /// Legible contact-plate gold for interactive text and icons (>5:1).
   Color get accentText => palette.accentText;
 
-  /// Guilloche sapphire for structural timelines, diagrams, and active indicators.
+  /// Guilloche platinum & graphite for structural timelines, diagrams, and active indicators.
   Color get sequenceLine => palette.sequenceLine;
 
-  /// Softened guilloche sapphire for credential dividers and section breaks.
+  /// Softened guilloche rule for credential dividers and section breaks.
   Color get guillocheRule => palette.guillocheRule;
 
   /// Positive / live availability dot color.

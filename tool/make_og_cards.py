@@ -33,14 +33,14 @@ DISPLAY = 'fonts/InstrumentSerif-Regular.ttf'  # cover display serif
 SANS = 'fonts/ReadexPro.ttf'     # everything else (variable weight)
 
 # The site's dark theme (lib/core/theme/tokens/colors.dart).
-INK_TOP = (23, 29, 41)       # darkCard (#171D29)
-INK = (13, 17, 23)           # darkSurface (#0D1117)
-INK_BOTTOM = (9, 12, 17)     # darkNight / ink950 (#090C11)
+INK_TOP = (24, 22, 20)       # darkCard (#181614)
+INK = (14, 13, 12)           # darkSurface (#0E0D0C)
+INK_BOTTOM = (9, 8, 7)       # darkNight / ink950 (#090807)
 GOLD = (231, 192, 120)       # contact gold (#E7C078)
-GOLD_SOFT = (242, 210, 145)  # goldSoft (#F2D291), figures on slate
+GOLD_SOFT = (242, 210, 145)  # goldSoft (#F2D291), figures on obsidian
 TEXT = (248, 246, 241)       # ivory (#F8F6F1)
-MUTED = (206, 213, 222)      # darkSupportingText (#CED5DE)
-RULE = (41, 53, 72)          # darkSurfaceElevated (#293548)
+MUTED = (214, 209, 201)      # darkSupportingText (#D6D1C9)
+RULE = (46, 42, 38)          # darkSurfaceElevated (#2E2A26)
 
 
 def sans(size, weight='Regular'):
@@ -122,7 +122,7 @@ def home_card():
     img = ink_background()
     d = ImageDraw.Draw(img)
 
-    # Portrait: transparent cutout on a subtle studio-lit slate backdrop,
+    # Portrait: transparent cutout on a subtle studio-lit obsidian backdrop,
     # matching the cover's ProfilePanel pedestal.
     cut = Image.open('assets/my_image.webp').convert('RGBA')
     cw, ch = cut.size
@@ -130,7 +130,7 @@ def home_card():
     px = photo.load()
     cx, cy = cw * 0.5, ch * 0.32
     max_r = max(cw, ch) * 0.78
-    c0, c1 = (26, 36, 52), (23, 29, 41)  # AppColors.ink800 -> AppColors.darkCard
+    c0, c1 = (33, 31, 28), (24, 22, 20)  # AppColors.ink800 -> AppColors.darkCard
     for y in range(ch):
         dy = y - cy
         for x in range(cw):
@@ -216,9 +216,9 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:image:alt" content="{alt}">
   <script type="application/ld+json">{breadcrumb}</script>
   <script type="application/ld+json">{schema}</script>
-  <meta name="theme-color" content="#0D1117">
+  <meta name="theme-color" content="#0E0D0C">
   <style>
-    html, body {{ margin: 0; height: 100%; background: #0D1117; color: #F8F6F1;
+    html, body {{ margin: 0; height: 100%; background: #0E0D0C; color: #F8F6F1;
       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
     main {{ min-height: 100%; display: grid; place-items: center; padding: 24px;
       box-sizing: border-box; text-align: center; }}

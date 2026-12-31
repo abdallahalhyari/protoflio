@@ -11,11 +11,11 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_content.dart';
 
 /// One role on the career timeline: the period in a date gutter (desktop),
-/// a node on the guilloche sapphire spine, and the role itself on an unboxed
+/// a node on the guilloche spine, and the role itself on an unboxed
 /// band. The spine is the same one the Engineering diagram uses, so a
 /// sequence reads the same way everywhere on the site.
 ///
-/// The current role's node is a filled sapphire plate; past roles are open
+/// The current role's node is a filled platinum/graphite plate; past roles are open
 /// rings. The selected role (tap, or arrow keys) gets a flat ink band.
 class ExperienceCard extends StatefulWidget {
   final Experience exp;

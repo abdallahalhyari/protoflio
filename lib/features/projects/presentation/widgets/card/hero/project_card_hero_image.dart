@@ -62,6 +62,9 @@ class CardHeroImage extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.darkNight,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
+                    border: Border.all(
+                      color: AppColors.goldSoft.withValues(alpha: 0.22),
+                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

@@ -11,7 +11,7 @@
   <meta name="description" content="Abdallah Alhyari builds Flutter and Android mobile systems: ISO-7816 NFC smart-card claims, NatRing BLE telemetry, and modular hospital apps.">
   <meta name="author" content="Abdallah Alhyari">
   <meta name="keywords" content="Abdallah Alhyari, Senior Flutter Engineer, Senior Android Developer, Kotlin, BLE Wearable Telemetry, Live ECG, NFC ISO-7816 APDU, SQLCipher, Offline-First Architecture, WorkManager, BLoC, JWT Security, Mobile Solutions Architect, Amman Jordan, Brno Czech Republic">
-  <meta name="theme-color" content="#0D1117">
+  <meta name="theme-color" content="#0E0D0C">
   <meta name="color-scheme" content="dark light">
 
   <!-- Search Engine Directives -->
@@ -317,11 +317,11 @@
     /* The boot screen's and the page's midnight (AppColors.darkNight): the
        canvas can present a frame or two after the boot screen starts to
        fade, and the body showing through must not flash a different dark. */
-    html, body { margin: 0; padding: 0; height: 100%; background: #090C11; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #090807; }
     html.light, html.light body { background: #F7F5F0; }
     .skip-link {
       position: fixed; left: -9999px; top: 8px;
-      background: #E7C078; color: #0D1117; padding: 10px 14px;
+      background: #E7C078; color: #0E0D0C; padding: 10px 14px;
       border-radius: 4px; font-family: system-ui, sans-serif;
       font-size: 14px; text-decoration: none; z-index: 10000;
     }
@@ -332,13 +332,13 @@
        follows IntroPage / HeroStatement / AppScreenShell; colours follow
        the theme the app will open in (dark unless light was chosen). */
     #boot-loader {
-      --boot-bg: #0D1117;
+      --boot-bg: #0E0D0C;
       --boot-ink: #F8F6F1;
       --boot-muted: rgba(255, 255, 255, 0.80);
       --boot-accent: #E7C078;
       --boot-role: #F2D291;
       --boot-on-accent: #000000;
-      --boot-line: #99BEFF;
+      --boot-line: #D6D3CB;
       --boot-ghost: rgba(255, 255, 255, 0.24);
       position: fixed; inset: 0;
       display: flex; flex-direction: column; justify-content: flex-start;
@@ -353,13 +353,13 @@
     }
     #boot-loader.light {
       --boot-bg: #F7F5F0;
-      --boot-ink: #111827;
-      --boot-muted: #475569;
+      --boot-ink: #141311;
+      --boot-muted: #4B4842;
       --boot-accent: #825517;
       --boot-role: #825517;
       --boot-on-accent: #FFFFFF;
-      --boot-line: #31568E;
-      --boot-ghost: #8B95A5;
+      --boot-line: #45433E;
+      --boot-ghost: #8C877E;
     }
     .boot-cover {
       width: 100%; max-width: 1280px; margin: auto;
@@ -382,11 +382,11 @@
     .boot-info { grid-column: 1; align-self: start; }
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
-      width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
+      width: min(100%, clamp(300px, 54vh, 500px)); aspect-ratio: 1.05;
       background: #5D4F44;
       overflow: hidden; border-radius: 16px;
       border: 1px solid rgba(242, 210, 145, 0.20);
-      position: relative; margin-bottom: 52px;
+      position: relative; margin-bottom: 44px;
     }
     #boot-loader.light .boot-photo {
       border-color: rgba(17, 24, 39, 0.08);
@@ -427,6 +427,7 @@
     .boot-actions a:hover { text-decoration: underline; }
     @media (max-height: 799px) {
       .boot-cover { row-gap: 24px; }
+      .boot-photo { width: min(100%, clamp(300px, 48vh, 440px)); margin-bottom: 36px; }
       .boot-info .boot-summary { margin-top: 12px; }
       .boot-name { --name-size: clamp(80px,8.4vw,100px); }
       .boot-availability { margin-top: 12px; }
@@ -497,10 +498,10 @@
       flex-wrap: wrap; justify-content: center;
       max-width: calc(100vw - 32px);
       box-sizing: border-box; padding: 6px 8px 6px 16px;
-      background: #171D29; color: rgba(255, 255, 255, 0.88);
+      background: #181614; color: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(12, 13, 14, 0.24);
+      box-shadow: 0 6px 20px rgba(9, 8, 7, 0.24);
       font: 500 13px/1.4 'ReadexPro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     #consent-banner span { padding-inline-end: 4px; }
@@ -508,10 +509,10 @@
       font: inherit; font-weight: 600; cursor: pointer;
       padding: 6px 14px; min-height: 44px; border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #202A3A; color: rgba(255, 255, 255, 0.90);
+      background: #23201D; color: rgba(255, 255, 255, 0.90);
       transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
-    #consent-banner button:hover { background: #293548; }
+    #consent-banner button:hover { background: #2E2A26; }
     @media (prefers-reduced-motion: no-preference) {
       #consent-banner button:active { transform: scale(0.97); }
     }
@@ -524,13 +525,13 @@
     #consent-banner button.primary:hover { background: #F6DDA9; border-color: #F6DDA9; }
     #consent-banner button:focus-visible { outline: 2px solid #F2D291; outline-offset: 2px; }
     #consent-banner.light #consent-options {
-      background: #FFFCF6; color: #111827;
-      border-color: rgba(17, 24, 39, 0.12);
-      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.10);
+      background: #FFFCF6; color: #141311;
+      border-color: rgba(20, 19, 17, 0.12);
+      box-shadow: 0 6px 20px rgba(20, 19, 17, 0.10);
     }
     #consent-banner.light button {
-      border-color: rgba(17, 24, 39, 0.14);
-      background: #F0EDE5; color: #111827;
+      border-color: rgba(20, 19, 17, 0.14);
+      background: #F0EDE5; color: #141311;
     }
     #consent-banner.light button:hover { background: #E2DFD6; }
     #consent-banner.light button.primary {
@@ -570,7 +571,7 @@
     @media print {
       html, body {
         background: #ffffff !important;
-        color: #111827 !important;
+        color: #141311 !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 11pt;
         line-height: 1.5;
@@ -600,7 +601,7 @@
       main.sr-only h3 { font-size: 12pt; margin: 12pt 0 4pt; }
       main.sr-only nav { display: none; }
       main.sr-only article { page-break-inside: avoid; margin-bottom: 12pt; }
-      main.sr-only a { color: #111827; text-decoration: none; }
+      main.sr-only a { color: #141311; text-decoration: none; }
     }
   </style>
   <noscript>

@@ -1,6 +1,6 @@
 """Builds the SVG favicon, PNG favicon, Apple touch icon, and PWA icons from
 the portfolio's SignatureMark: the folded A with two contactless NFC waves
-finished in brushed champagne gold over midnight obsidian (#0D1117).
+finished in brushed champagne gold over warm obsidian (#0E0D0C).
 
     python3 tool/make_icons.py
 """
@@ -10,9 +10,9 @@ from PIL import Image, ImageDraw
 SS = 4  # 4x supersampling for crisp anti-aliased edges
 
 # Palette matching lib/core/theme/tokens/colors.dart
-OBSIDIAN_CENTER = (0x1A, 0x23, 0x30)  # AppColors.darkCardHover
-OBSIDIAN_MID = (0x0D, 0x11, 0x17)     # AppColors.darkSurface
-OBSIDIAN_EDGE = (0x09, 0x0C, 0x11)    # AppColors.darkNight
+OBSIDIAN_CENTER = (0x23, 0x20, 0x1D)  # AppColors.darkCardHover
+OBSIDIAN_MID = (0x0E, 0x0D, 0x0C)     # AppColors.darkSurface
+OBSIDIAN_EDGE = (0x09, 0x08, 0x07)    # AppColors.darkNight
 
 GOLD_STOPS = [
     (0.00, (0xF8, 0xF6, 0xF1)),  # AppColors.ivory
@@ -168,23 +168,11 @@ def tile(size, *, rounded, width_frac, border_alpha=72):
 def write_svg_favicon(path='web/favicon.svg'):
     """Writes a crisp vector SVG favicon matching SignatureMark."""
     svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <radialGradient id="obsidian" cx="28%" cy="22%" r="90%">
-      <stop offset="0%" stop-color="#1A2330"/>
-      <stop offset="55%" stop-color="#0D1117"/>
-      <stop offset="100%" stop-color="#090C11"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F8F6F1"/>
-      <stop offset="45%" stop-color="#F2D291"/>
-      <stop offset="100%" stop-color="#E7C078"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#obsidian)" stroke="#F2D291" stroke-opacity="0.28" stroke-width="1.2"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#0E0D0C" stroke="#F2D291" stroke-opacity="0.28" stroke-width="1.2"/>
   <g transform="translate(10.875, 15.2) scale(1.05)">
-    <path d="M0 29 L11 3 L18 3 L29 29 L22 29 L14.5 10 L7 29 Z M11.5 26 L14.5 19 L17.5 26 Z" fill="url(#gold)"/>
-    <path d="M31.1 8.53 A12 12 0 0 1 31.1 21.47" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M36.15 5.29 A18 18 0 0 1 36.15 24.71" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M0 29 L11 3 L18 3 L29 29 L22 29 L14.5 10 L7 29 Z M11.5 26 L14.5 19 L17.5 26 Z" fill="#F2D291"/>
+    <path d="M31.1 8.53 A12 12 0 0 1 31.1 21.47" fill="none" stroke="#F2D291" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M36.15 5.29 A18 18 0 0 1 36.15 24.71" fill="none" stroke="#F2D291" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 </svg>
 """

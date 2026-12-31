@@ -73,9 +73,7 @@ Auto-adapts light/dark:
 |---|---|---|
 | `primary` | `scheme.primary` | `scheme.primary` |
 | `amber` | `AppColors.goldSoft` | `AppColors.goldDeep` |
-| `sapphire` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
-| `sky` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
-| `indigo` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
+| `platinum` | `AppColors.platinumLight` | `AppColors.graphiteDeep` |
 | `neutral` | `onSurface × 0.7` | `AppColors.ink700` |
 
 ### Variants
@@ -154,7 +152,7 @@ Fixed 14×14 outer, 6×6 inner static dot, halo scales `8 + 6·t` (px) where `t 
 | Component | Tokens |
 |---|---|
 | `PrimaryButton` | `AppTypography.body/lead`, `AppSpacing.xs/sm/smd/md`, `AppRadius.control`, `AppMotion.xs`, `scheme.primary` |
-| `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/sapphire*/ink700` |
+| `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/platinum*/ink700` |
 | `PulsingDot` | `AppMotion.pulse` |
 
 ### Reduce-motion posture
@@ -168,4 +166,4 @@ All three respect `MediaQuery.disableAnimationsOf`:
 
 Existing tests: `test/primary_button_test.dart` (loading, size variants, icon rendering), `test/skills_widgets_test.dart` (chip filter interaction, empty state).
 
-Add tests when you extend variants — Chip's tone × variant matrix is 6 × 3 = 18 combinations. Focus new tests on newly added ones only.
+Add tests when you extend variants — Chip's tone × variant matrix is 4 × 3 = 12 combinations. Focus new tests on newly added ones only.

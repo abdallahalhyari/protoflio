@@ -47,7 +47,7 @@ class CompanyLinkPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduceMotion = AppMedia.reduceMotion(context);
-    final primary = isLinkedIn ? AppColors.linkedIn : context.accentText;
+    final primary = context.accentText;
 
     return Semantics(
       link: true,
@@ -85,20 +85,26 @@ class CompanyLinkPill extends StatelessWidget {
                   children: [
                     if (isLinkedIn) ...[
                       Container(
-                        width: 14,
-                        height: 14,
+                        width: 15,
+                        height: 15,
                         decoration: BoxDecoration(
-                          color: AppColors.linkedIn,
+                          color: active
+                              ? primary
+                              : (isDark
+                                  ? AppColors.darkSurfaceElevated
+                                  : AppColors.ink200),
                           borderRadius:
                               BorderRadius.circular(AppRadius.hairline),
                         ),
                         alignment: Alignment.center,
-                        child: const Text(
+                        child: Text(
                           'in',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: active
+                                ? AppColors.onAccent(primary)
+                                : context.onSurface,
                             fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             fontFamily: 'sans-serif',
                             height: 1.0,
                           ),

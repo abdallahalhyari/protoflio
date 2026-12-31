@@ -6,7 +6,7 @@ class _StudyIllustration extends CustomPainter {
   final StudyExample example;
   final double stage;
 
-  static const _sapphire = AppColors.sapphireLight;
+  static const _platinum = AppColors.platinumLight;
   static const _gold = AppColors.goldSoft;
   static const _ink = AppColors.darkCardHover;
   static const _muted = AppColors.ink500;
@@ -48,7 +48,7 @@ class _StudyIllustration extends CustomPainter {
     if (size.isEmpty) return;
     final bounds = Offset.zero & size;
     canvas.drawRect(bounds, Paint()..color = AppColors.darkNight);
-    final grid = _line(_sapphire.withValues(alpha: .075), .8);
+    final grid = _line(_platinum.withValues(alpha: .075), .8);
     for (double x = 0; x < size.width; x += 20) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
     }

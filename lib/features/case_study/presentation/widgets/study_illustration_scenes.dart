@@ -13,10 +13,10 @@ extension _StudyIllustrationScenes on _StudyIllustration {
       Icons.vpn_key_rounded,
       Icons.verified_user_rounded
     ][stage.round()];
-    _glyph(c, center, icon, _StudyIllustration._sapphire, 42);
+    _glyph(c, center, icon, _StudyIllustration._platinum, 42);
     for (int i = 0; i < 4; i++) {
       final color = i <= stage.round()
-          ? _StudyIllustration._sapphire
+          ? _StudyIllustration._platinum
           : _StudyIllustration._muted;
       c.drawCircle(Offset(222.0 + 16 * i, 127), 4, _fill(color));
     }
@@ -53,8 +53,8 @@ extension _StudyIllustrationScenes on _StudyIllustration {
     c.save();
     c.clipRect(Rect.fromLTRB(0, 0, end, 150));
     c.drawPath(
-        trace, _line(_StudyIllustration._sapphire.withValues(alpha: .12), 9));
-    c.drawPath(trace, _line(_StudyIllustration._sapphire, 2.8));
+        trace, _line(_StudyIllustration._platinum.withValues(alpha: .12), 9));
+    c.drawPath(trace, _line(_StudyIllustration._platinum, 2.8));
     c.restore();
     c.drawLine(
         Offset(end, 20), Offset(end, 136), _line(_StudyIllustration._gold));
@@ -63,9 +63,9 @@ extension _StudyIllustrationScenes on _StudyIllustration {
       _tile(
         c,
         Rect.fromLTWH(x, 147, 13, 7),
-        x < end ? _StudyIllustration._sapphire : _StudyIllustration._muted,
+        x < end ? _StudyIllustration._platinum : _StudyIllustration._muted,
         fill: x < end
-            ? _StudyIllustration._sapphire.withValues(alpha: .45)
+            ? _StudyIllustration._platinum.withValues(alpha: .45)
             : _StudyIllustration._ink,
         radius: 2,
       );
@@ -88,11 +88,11 @@ extension _StudyIllustrationScenes on _StudyIllustration {
     }
     c.restore();
     c.drawCircle(
-        home, 75, _fill(_StudyIllustration._sapphire.withValues(alpha: .12)));
-    c.drawCircle(home, 75, _line(_StudyIllustration._sapphire, 2));
+        home, 75, _fill(_StudyIllustration._platinum.withValues(alpha: .12)));
+    c.drawCircle(home, 75, _line(_StudyIllustration._platinum, 2));
     c.drawLine(home, marker, _line(_StudyIllustration._gold, 2.5));
     c.drawCircle(home, 20, _fill(_StudyIllustration._ink));
-    _glyph(c, home, Icons.home_rounded, _StudyIllustration._sapphire);
+    _glyph(c, home, Icons.home_rounded, _StudyIllustration._platinum);
     c.drawCircle(
         marker, 12, _fill(_StudyIllustration._gold.withValues(alpha: .28)));
     c.drawCircle(marker, 5, _fill(_StudyIllustration._gold));
@@ -122,14 +122,14 @@ extension _StudyIllustrationScenes on _StudyIllustration {
     for (int i = 0; i < 4; i++) {
       final y = 66.0 + i * 25;
       final color = Color.lerp(
-          _StudyIllustration._muted, _StudyIllustration._sapphire, ready)!;
+          _StudyIllustration._muted, _StudyIllustration._platinum, ready)!;
       c.drawCircle(Offset(79, y), 5, _fill(color));
       c.drawLine(Offset(96, y), Offset(148 + ready * (58 - i * 10), y),
           _line(color, 4));
     }
     final center = Offset(270 + 16 * _at(2), 113 - 52 * _at(2));
     c.drawCircle(center, 32, _fill(AppColors.darkNight));
-    c.drawCircle(center, 32, _line(_StudyIllustration._sapphire, 2));
+    c.drawCircle(center, 32, _line(_StudyIllustration._platinum, 2));
     _glyph(
       c,
       center,
@@ -139,7 +139,7 @@ extension _StudyIllustrationScenes on _StudyIllustration {
         Icons.cloud_download_rounded,
         Icons.check_rounded
       ][stage.round()],
-      _StudyIllustration._sapphire,
+      _StudyIllustration._platinum,
       31,
     );
   }
@@ -148,7 +148,7 @@ extension _StudyIllustrationScenes on _StudyIllustration {
     final shrink = 15 * _at(1);
     final rect =
         Rect.fromLTRB(34 + shrink, 24 + shrink, 217 - shrink, 151 - shrink);
-    _tile(c, rect, _StudyIllustration._sapphire);
+    _tile(c, rect, _StudyIllustration._platinum);
     c.drawCircle(const Offset(157, 64), 14, _fill(_StudyIllustration._gold));
     final peaks = Path()
       ..moveTo(rect.left + 7, rect.bottom - 7)
@@ -158,13 +158,13 @@ extension _StudyIllustrationScenes on _StudyIllustration {
       ..lineTo(rect.right - 7, rect.bottom - 7)
       ..close();
     c.drawPath(
-        peaks, _fill(_StudyIllustration._sapphire.withValues(alpha: .48)));
-    c.drawPath(peaks, _line(_StudyIllustration._sapphire, 2));
+        peaks, _fill(_StudyIllustration._platinum.withValues(alpha: .48)));
+    c.drawPath(peaks, _line(_StudyIllustration._platinum, 2));
     _glyph(
       c,
       const Offset(278, 72),
       stage > 2.7 ? Icons.cloud_done_rounded : Icons.cloud_upload_rounded,
-      stage > 2.7 ? _StudyIllustration._sapphire : _StudyIllustration._gold,
+      stage > 2.7 ? _StudyIllustration._platinum : _StudyIllustration._gold,
       56,
     );
     for (int i = 0; i < 6; i++) {
@@ -173,8 +173,8 @@ extension _StudyIllustrationScenes on _StudyIllustration {
       _tile(
         c,
         Rect.fromLTWH(x, 114, 10, 16),
-        uploaded ? _StudyIllustration._sapphire : _StudyIllustration._muted,
-        fill: uploaded ? _StudyIllustration._sapphire : _StudyIllustration._ink,
+        uploaded ? _StudyIllustration._platinum : _StudyIllustration._muted,
+        fill: uploaded ? _StudyIllustration._platinum : _StudyIllustration._ink,
         radius: 2,
       );
     }
@@ -195,7 +195,7 @@ extension _StudyIllustrationScenes on _StudyIllustration {
       stage > 2.6
           ? Icons.check_circle_outline_rounded
           : Icons.account_balance_rounded,
-      _StudyIllustration._sapphire,
+      _StudyIllustration._platinum,
       42,
     );
     final lost = stage.round() == 1;
@@ -204,7 +204,7 @@ extension _StudyIllustrationScenes on _StudyIllustration {
         Offset(x, 90),
         Offset(x + 6, 90),
         _line(
-            lost ? _StudyIllustration._muted : _StudyIllustration._sapphire, 2),
+            lost ? _StudyIllustration._muted : _StudyIllustration._platinum, 2),
       );
     }
     final center = Offset(146 + 76 * _at(3), 90);
@@ -216,7 +216,7 @@ extension _StudyIllustrationScenes on _StudyIllustration {
     }
     if (stage.round() == 2) {
       _glyph(c, const Offset(188, 56), Icons.sync_rounded,
-          _StudyIllustration._sapphire, 28);
+          _StudyIllustration._platinum, 28);
     }
   }
 }

@@ -1508,10 +1508,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Děti mohly jedním klepnutím odeslat SOS. Rodina se pak mohla spojit přes chat, hlasový hovor nebo video.';
 
   @override
-  String get workBandClientEyebrow => '01 · Klientské systémy';
+  String get workBandClientEyebrow => 'Klientské systémy';
 
   @override
-  String get workBandIndependentEyebrow => '02 · Živý prototyp a bakalářka';
+  String get workBandIndependentEyebrow => 'Živý prototyp a bakalářka';
 
   @override
   String get projectNameNatRing =>

@@ -19,7 +19,7 @@ See `lib/core/theme/tokens.dart` for:
 - `AppSpacing` — 4pt scale (`xs`-`xxl`) + `sectionControls` / `sectionContent` rhythm
 - `AppRadius` — tier + intent radius scale (`pill`, `card`, `container`, `chip`)
 - `AppMotion` — durations + M3 easing
-- `AppColors` — issuer-ink ramp, contact-plate gold, guilloche sapphire, signal red, WCAG helpers
+- `AppColors` — issuer-ink ramp, contact-plate gold, guilloche platinum & graphite, signal red, WCAG helpers
 - `AppElevation` — ink-tinted shadow scale (`none`, `subtle`, `floating`, `lifted`, `modal`, `sheet`)
 - `AppTypography` — Readex Pro 7-step scale + Instrument Serif cover wordmark + Share Tech Mono MRZ
 

@@ -92,11 +92,18 @@ class CardBodyContent extends StatelessWidget {
     );
 
     final preview = !isDesktop || isGallery;
+    final alignGalleryHead = isDesktop && isGallery;
     final Widget content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        titleBlock,
+        if (alignGalleryHead)
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 168),
+            child: titleBlock,
+          )
+        else
+          titleBlock,
         const SizedBox(height: AppSpacing.md),
         Wrap(
           alignment: WrapAlignment.spaceBetween,

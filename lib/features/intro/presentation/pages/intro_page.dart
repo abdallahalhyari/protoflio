@@ -141,6 +141,7 @@ class _IntroPageState extends State<IntroPage>
 
     return ScrollableAppScreenShell(
       maxWidth: kSectionMaxWidth,
+      verticalPadding: isWide && size.height < 800 ? AppSpacing.md : null,
       centerVertically: isWide,
       isContinuousMobile: widget.isContinuousMobile,
       child: body,

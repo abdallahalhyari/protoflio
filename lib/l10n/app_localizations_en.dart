@@ -1504,10 +1504,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Children could send an SOS with one tap. Families could follow up by chat, voice or video.';
 
   @override
-  String get workBandClientEyebrow => '01 · Client systems';
+  String get workBandClientEyebrow => 'Client systems';
 
   @override
-  String get workBandIndependentEyebrow => '02 · Live prototype & capstone';
+  String get workBandIndependentEyebrow => 'Live prototype & capstone';
 
   @override
   String get projectNameNatRing => 'NatRing smart-ring companion';

@@ -568,7 +568,7 @@ void main() {
       await tester.pumpWidget(
         _wrapWithMedia(
           disableAnimations: true,
-          child: const PulsingDot(color: AppColors.sapphire),
+          child: const PulsingDot(color: AppColors.platinum),
         ),
       );
       expect(

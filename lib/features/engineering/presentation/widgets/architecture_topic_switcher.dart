@@ -31,11 +31,7 @@ class ArchitectureTopicSwitcher extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.container),
           child: Container(
             padding: EdgeInsets.all(split ? AppSpacing.xl : AppSpacing.md),
-            decoration: BoxDecoration(
-              color: context.cardGlass,
-              borderRadius: BorderRadius.circular(AppRadius.container),
-              border: Border.all(color: context.glassBorder),
-            ),
+            decoration: context.elevatedStockDecoration(),
             child: ArchitectureDetails(topic: topic),
           ),
         );

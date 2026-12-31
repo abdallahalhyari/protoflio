@@ -14,6 +14,7 @@ import 'package:profile/features/engineering/presentation/widgets/architecture_t
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
 import 'package:profile/features/engineering/presentation/widgets/engineering_header.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
+import 'package:profile/shared/widgets/screen_shell.dart' show kSectionMaxWidth;
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
 
 class EngineeringPage extends StatelessWidget {
@@ -195,7 +196,7 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
     );
 
     return ScrollableAppScreenShell(
-      maxWidth: 1080,
+      maxWidth: kSectionMaxWidth,
       verticalPadding: AppSpacing.md,
       isContinuousMobile: widget.isContinuousMobile,
       child: content,

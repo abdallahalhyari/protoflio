@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 /// issuer ink, and the gold of a smart-card contact plate.
 ///
 /// Three hues only. Gold marks what can be tapped (the single accent),
-/// guilloche sapphire draws secondary lines and diagrams, and signal red is
-/// for errors. Everything else is the ink ramp.
+/// guilloche platinum & graphite draw secondary lines and diagrams, and signal
+/// red is for errors. Everything else is the ink ramp.
 class AppColors {
   AppColors._();
 
@@ -21,29 +21,29 @@ class AppColors {
   static const Color paper = Color(0xFFF7F5F0); // warm gallery ivory canvas
   static const Color cardStock = Color(0xFFFFFCF6); // warm ivory card face
 
-  // Dark canvas: velvety midnight sapphire-obsidian with crisp elevation steps.
+  // Dark canvas: velvety warm obsidian with crisp elevation steps.
   static const Color ivory = Color(0xFFF8F6F1);
-  static const Color darkSurface = Color(0xFF0D1117);
-  static const Color darkSurfaceElevated = Color(0xFF293548);
-  static const Color darkCard = Color(0xFF171D29);
-  static const Color darkCardHover = Color(0xFF202A3A);
+  static const Color darkSurface = Color(0xFF0E0D0C);
+  static const Color darkSurfaceElevated = Color(0xFF2E2A26);
+  static const Color darkCard = Color(0xFF181614);
+  static const Color darkCardHover = Color(0xFF23201D);
 
-  static const Color darkSupportingText = Color(0xFFCED5DE);
-  static const Color darkMetaText = Color(0xFFB4BEC9);
+  static const Color darkSupportingText = Color(0xFFD6D1C9);
+  static const Color darkMetaText = Color(0xFFB7B1A7);
 
   // Contact gold — luminous 18k champagne gold interactive accent.
   static const Color gold = Color(0xFFE7C078);
   static const Color portraitStock = Color(0xFF5D4F44);
   static const Color portraitStockLight = Color(0xFF857566);
-  static const Color portraitStockDeep = Color(0xFF1B222C);
+  static const Color portraitStockDeep = Color(0xFF1E1B18);
   static const Color portraitTrace = Color(0xFFF9DFA8);
-  static const Color goldSoft = Color(0xFFF2D291); // on midnight obsidian
+  static const Color goldSoft = Color(0xFFF2D291); // on warm obsidian
   static const Color goldDeep = Color(0xFF825517); // burnished cognac on ivory
 
-  // Sapphire marks sequence, diagrams, and positive status.
-  static const Color sapphire = Color(0xFF507CC3);
-  static const Color sapphireLight = Color(0xFF99BEFF);
-  static const Color sapphireDeep = Color(0xFF31568E);
+  // Guilloche platinum & graphite mark sequence, diagrams, and positive status.
+  static const Color platinum = Color(0xFF7A756C);
+  static const Color platinumLight = Color(0xFFD6D3CB);
+  static const Color graphiteDeep = Color(0xFF45433E);
 
   // Signal red — errors and destructive states only.
   static const Color signal = Color(0xFFC24432);
@@ -55,20 +55,20 @@ class AppColors {
   static const Color darkNight = ink950;
 
   // Modal surface — opaque fill for full-screen dialogs.
-  static const Color darkModal = Color(0xFF121720);
+  static const Color darkModal = Color(0xFF141210);
 
-  // Semantic status tokens. Aliases to the three hues so a rebrand
+  // Semantic status tokens. Aliases to the palette roles so a rebrand
   // cascades. Use these for indicators instead of raw accents.
   static const Color statusCritical = signal;
   static const Color statusWarn = gold;
-  static const Color statusOk = sapphire;
-  static const Color statusInfo = sapphireLight;
+  static const Color statusOk = platinum;
+  static const Color statusInfo = platinumLight;
 
   /// Maps an accent into its accessible deep tone (>5:1 on paper) for
   /// text and icons in light mode.
   static Color toAccessibleLightText(Color color) {
     if (color == gold || color == goldSoft) return goldDeep;
-    if (color == sapphire || color == sapphireLight) return sapphireDeep;
+    if (color == platinum || color == platinumLight) return graphiteDeep;
     if (color == signal || color == signalLight) return signalDeep;
     // Anything else is deepened just enough rather than passed through.
     return legibleOn(color, ink100, target: 5.0);
@@ -107,19 +107,19 @@ class AppColors {
     return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
   }
 
-  // Ink ramp: crisp warm ivory at the light end, deep midnight sapphire ink
+  // Ink ramp: crisp warm ivory at the light end, deep warm obsidian ink
   // at the dark end.
   static const Color ink50 = Color(0xFFF9F8F4);
   static const Color ink100 = Color(0xFFF0EDE5);
   static const Color ink200 = Color(0xFFE2DFD6);
   static const Color ink300 = Color(0xFFC9C5B9);
-  static const Color ink400 = Color(0xFF8B95A5);
-  static const Color ink500 = Color(0xFF566377);
-  static const Color ink600 = Color(0xFF475569);
-  static const Color ink700 = Color(0xFF2C384B);
-  static const Color ink800 = Color(0xFF1A2434);
-  static const Color ink900 = Color(0xFF111827); // deep midnight ink
-  static const Color ink950 = Color(0xFF090C11);
+  static const Color ink400 = Color(0xFF8C877E);
+  static const Color ink500 = Color(0xFF5F5B54);
+  static const Color ink600 = Color(0xFF4B4842);
+  static const Color ink700 = Color(0xFF33302C);
+  static const Color ink800 = Color(0xFF211F1C);
+  static const Color ink900 = Color(0xFF141311); // deep warm obsidian ink
+  static const Color ink950 = Color(0xFF090807);
 
   // Neutral shadow tokens — `shadowSoft` for resting cards,
   // `shadowMedium` under lifted surfaces. Ink-tinted, never coloured.

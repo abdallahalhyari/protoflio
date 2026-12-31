@@ -139,7 +139,8 @@ class StartupErrorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.dark();
-    final accent = AppColors.sapphire;
+    final actionAccent = AppColors.gold;
+    final errorAccent = AppColors.signalLight;
     final surface = AppColors.darkSurface;
 
     return Theme(
@@ -176,15 +177,15 @@ class StartupErrorScreen extends StatelessWidget {
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.12),
+                          color: errorAccent.withValues(alpha: 0.12),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: accent.withValues(alpha: 0.35),
+                            color: errorAccent.withValues(alpha: 0.35),
                           ),
                         ),
                         child: Icon(
                           Icons.error_outline_rounded,
-                          color: accent,
+                          color: errorAccent,
                           size: 26,
                         ),
                       ),
@@ -212,8 +213,8 @@ class StartupErrorScreen extends StatelessWidget {
                           await onRetry();
                         },
                         style: FilledButton.styleFrom(
-                          backgroundColor: accent,
-                          foregroundColor: AppColors.onAccent(accent),
+                          backgroundColor: actionAccent,
+                          foregroundColor: AppColors.onAccent(actionAccent),
                         ),
                         icon: const Icon(Icons.refresh_rounded),
                         label: const Text('Retry'),

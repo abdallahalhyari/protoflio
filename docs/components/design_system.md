@@ -1,6 +1,6 @@
 # Design System — Issued Credential Tokens & ThemeExtension
 
-Living specification for `lib/core/theme/`. The visual identity draws from a physical polycarbonate smart card: **polycarbonate card stock**, **issuer ink**, **contact-plate gold** (interactive accent), **guilloche sapphire** (structure, sequence, live status), and **signal red** (errors only).
+Living specification for `lib/core/theme/`. The visual identity draws from a physical polycarbonate smart card: **polycarbonate card stock**, **issuer ink**, **contact-plate gold** (interactive accent), **guilloche platinum & graphite** (structure, sequence, live status), and **signal red** (errors only).
 
 ## Architecture
 
@@ -37,9 +37,9 @@ Registered directly on `AppTheme.light()` and `AppTheme.dark()` so theme transit
 | `tonalSurface` | `context.tonalSurface` | `AppColors.darkCardHover` | `AppColors.ink100` | Borderless static tags, inactive pills, icon wells |
 | `tonalSurfaceHover` | `context.tonalSurfaceHover` | `AppColors.darkSurfaceElevated` | `AppColors.ink200` | Interactive hover wells |
 | `accentText` | `context.accentText` | `AppColors.goldSoft` | `AppColors.goldDeep` | Legible contact-gold text/icons (>5:1) |
-| `sequenceLine` | `context.sequenceLine` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` | Timelines, architecture layers, masthead accent |
-| `guillocheRule` | `context.guillocheRule` | `sapphireLight @ 35%` | `sapphire @ 35%` | Credential dividers & section rules |
-| `statusPositive` | `context.statusPositive` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` | Live availability & positive status pips |
+| `sequenceLine` | `context.sequenceLine` | `AppColors.platinumLight` | `AppColors.graphiteDeep` | Timelines, architecture layers, masthead accent |
+| `guillocheRule` | `context.guillocheRule` | `platinumLight @ 35%` | `platinum @ 35%` | Credential dividers & section rules |
+| `statusPositive` | `context.statusPositive` | `AppColors.platinumLight` | `AppColors.graphiteDeep` | Live availability & positive status pips |
 
 ## `AppElevation`
 

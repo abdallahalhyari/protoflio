@@ -60,10 +60,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Legible contact-plate gold for interactive text & icons (>5:1).
   final Color accentText;
 
-  /// Guilloche sapphire for structural timelines, diagrams, and section order.
+  /// Guilloche platinum & graphite for structural timelines, diagrams, and section order.
   final Color sequenceLine;
 
-  /// Softened guilloche sapphire for credential dividers and column rules.
+  /// Softened guilloche rule for credential dividers and column rules.
   final Color guillocheRule;
 
   /// Live status / positive indicator dot (availability, ok state).
@@ -83,9 +83,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mutedText: AppColors.ink600,
     subtleText: AppColors.ink500,
     accentText: AppColors.goldDeep,
-    sequenceLine: AppColors.sapphireDeep,
-    guillocheRule: AppColors.sapphire.withValues(alpha: AppAlpha.border),
-    statusPositive: AppColors.sapphireDeep,
+    sequenceLine: AppColors.graphiteDeep,
+    guillocheRule: AppColors.platinum.withValues(alpha: AppAlpha.border),
+    statusPositive: AppColors.graphiteDeep,
   );
 
   static final AppPalette dark = AppPalette(
@@ -101,9 +101,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mutedText: AppColors.darkSupportingText,
     subtleText: AppColors.darkMetaText,
     accentText: AppColors.goldSoft,
-    sequenceLine: AppColors.sapphireLight,
-    guillocheRule: AppColors.sapphireLight.withValues(alpha: AppAlpha.border),
-    statusPositive: AppColors.sapphireLight,
+    sequenceLine: AppColors.platinumLight,
+    guillocheRule: AppColors.platinumLight.withValues(alpha: AppAlpha.border),
+    statusPositive: AppColors.platinumLight,
   );
 
   /// Resolve from [Theme.of], falling back to the matching brightness preset

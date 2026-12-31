@@ -1499,10 +1499,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'استطاع الأطفال إرسال استغاثة بلمسة واحدة، والتواصل مع العائلة عبر الدردشة أو المكالمات الصوتية والمرئية.';
 
   @override
-  String get workBandClientEyebrow => '01 · أنظمة إنتاجية للشركات';
+  String get workBandClientEyebrow => 'أنظمة إنتاجية للشركات';
 
   @override
-  String get workBandIndependentEyebrow => '02 · نموذج تفاعلي ومشروع تخرّج';
+  String get workBandIndependentEyebrow => 'نموذج تفاعلي ومشروع تخرّج';
 
   @override
   String get projectNameNatRing => 'تطبيق الخاتم الذكي NatRing';

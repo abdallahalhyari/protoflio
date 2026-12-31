@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
+import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -61,14 +62,29 @@ class SkillsEvidenceDossier extends StatelessWidget {
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(counter,
-                    style: TextStyle(
-                      color: context.sequenceLine,
-                      fontFamily: AppTypography.monoFont,
-                      fontSize: AppTypography.caption,
-                      fontWeight: FontWeight.w600,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    )),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      skillCategoryLabel(l10n, skill.category),
+                      style: TextStyle(
+                        color: context.accentText,
+                        fontSize: AppTypography.label,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(counter,
+                        style: TextStyle(
+                          color: context.sequenceLine,
+                          fontFamily: AppTypography.monoFont,
+                          fontSize: AppTypography.caption,
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        )),
+                  ],
+                ),
                 if (onPrevious != null && onNext != null)
                   Wrap(spacing: AppSpacing.sm, children: [
                     TactileStepButton(
@@ -124,6 +140,10 @@ class SkillsEvidenceDossier extends StatelessWidget {
                           color: context.onSurface,
                           fontSize: AppTypography.lead,
                           height: 1.55)),
+                  if (skill.tags.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.smd),
+                    WorkTechSpecStrip(tags: skill.tags, maxItems: 5),
+                  ],
                   if (resolveCaseStudyProofs(skill.provenIn).isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.md),
                     CaseStudyProofLinks(

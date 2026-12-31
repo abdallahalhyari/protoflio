@@ -78,9 +78,6 @@ class CredentialReachCard extends StatelessWidget {
       padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: stretchToColumn
-            ? MainAxisAlignment.spaceBetween
-            : MainAxisAlignment.start,
         children: [
           StaggeredEntrance(
             isVisible: entranceVisible,
@@ -245,6 +242,8 @@ class CredentialReachCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
+                Divider(height: 1, color: context.divider),
+                const SizedBox(height: AppSpacing.md),
                 _ReachUtilityButtons(
                   l10n: l10n,
                   btnStyle: utilityBtnStyle,

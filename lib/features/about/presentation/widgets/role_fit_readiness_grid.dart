@@ -27,20 +27,46 @@ class RoleFitReadinessGrid extends StatelessWidget {
       (l10n.heroFactStudyLabel, l10n.cardFactStudyValue),
     ];
 
-    final twoColumns = availableWidth >= 340 &&
+    final twoColumns = availableWidth >= 320 &&
         MediaQuery.textScalerOf(context).scale(16) <= 22;
-    final halfWidth =
-        twoColumns ? (availableWidth - AppSpacing.xs) / 2 : availableWidth;
 
-    return Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
+    if (!twoColumns) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < facts.length; i++) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.xs),
+            _RoleFitTile(label: facts[i].$1, value: facts[i].$2),
+          ],
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (label, value) in facts)
-          SizedBox(
-            width: halfWidth > 0 ? halfWidth : availableWidth,
-            child: _RoleFitTile(label: label, value: value),
+        for (var i = 0; i < facts.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.xs),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _RoleFitTile(label: facts[i].$1, value: facts[i].$2),
+                ),
+                if (i + 1 < facts.length) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: _RoleFitTile(
+                      label: facts[i + 1].$1,
+                      value: facts[i + 1].$2,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
+        ],
       ],
     );
   }

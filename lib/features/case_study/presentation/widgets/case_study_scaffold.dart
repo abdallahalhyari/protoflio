@@ -193,7 +193,7 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
                     hPad,
                     AppSpacing.xl,
                     hPad,
-                    AppSpacing.xl + 72 + MediaQuery.paddingOf(context).bottom,
+                    AppSpacing.xl + 88 + MediaQuery.paddingOf(context).bottom,
                   ),
                   sliver: SliverList.list(
                     children: widget.sliversBuilder(context, _keys, isDesktop),

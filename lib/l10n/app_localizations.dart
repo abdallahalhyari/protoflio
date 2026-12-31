@@ -2704,13 +2704,13 @@ abstract class AppLocalizations {
   /// No description provided for @workBandClientEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'01 · Client systems'**
+  /// **'Client systems'**
   String get workBandClientEyebrow;
 
   /// No description provided for @workBandIndependentEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'02 · Live prototype & capstone'**
+  /// **'Live prototype & capstone'**
   String get workBandIndependentEyebrow;
 
   /// No description provided for @projectNameNatRing.

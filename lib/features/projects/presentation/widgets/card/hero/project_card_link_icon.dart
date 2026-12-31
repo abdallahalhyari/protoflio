@@ -49,7 +49,7 @@ class ProjectCardLinkIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final reduce = AppMedia.reduceMotion(context);
-    final activeColor = isLinkedIn ? AppColors.linkedIn : scheme.primary;
+    final activeColor = scheme.primary;
 
     return Semantics(
       link: url != null,
@@ -91,20 +91,25 @@ class ProjectCardLinkIcon extends StatelessWidget {
                 alignment: Alignment.center,
                 child: isLinkedIn
                     ? Container(
-                        width: 15,
-                        height: 15,
+                        width: 16,
+                        height: 16,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: active ? Colors.white : AppColors.linkedIn,
+                          color: active
+                              ? scheme.onPrimary
+                              : context.tonalSurfaceHover,
                           borderRadius:
                               BorderRadius.circular(AppRadius.hairline),
+                          border: Border.all(
+                            color: active ? activeColor : context.glassBorder,
+                          ),
                         ),
                         child: Text(
                           'in',
                           style: TextStyle(
-                            color: active ? AppColors.linkedIn : Colors.white,
+                            color: active ? activeColor : context.onSurface,
                             fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             fontFamily: 'sans-serif',
                             height: 1.0,
                           ),

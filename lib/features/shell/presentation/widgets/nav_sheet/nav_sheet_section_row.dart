@@ -6,7 +6,7 @@ import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// One section in the menu: its number, title and what's in it. The
-/// section on screen is marked in sapphire, the site's colour for position.
+/// section on screen is marked in platinum/graphite, the site's colour for position.
 class NavSectionRow extends StatelessWidget {
   const NavSectionRow({
     super.key,

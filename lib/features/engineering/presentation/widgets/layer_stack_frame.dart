@@ -148,7 +148,7 @@ class _LayerBlueprintFrame extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: CustomPaint(
           painter: BlueprintDotGridPainter(
-            dotColor: (isDark ? AppColors.sapphireLight : AppColors.ink400)
+            dotColor: (isDark ? AppColors.platinumLight : AppColors.ink400)
                 .withValues(alpha: isDark ? 0.09 : 0.14),
           ),
           child: Padding(

@@ -70,15 +70,15 @@ class AppBarBrandSignature extends StatelessWidget {
 
   Widget _buildSubBadge(BuildContext context, bool isDark) {
     final controller = HomeController.maybeOf(context);
-    if (controller == null) return _availableBadge(isDark);
+    if (controller == null) return _availableBadge(context, isDark);
 
     return ValueListenableBuilder<int>(
       valueListenable: controller.pageIndex,
       builder: (context, page, _) {
         final pageCount = controller.pageCount;
-        if (page < 0) return _availableBadge(isDark);
+        if (page < 0) return _availableBadge(context, isDark);
         final labels = TopNav.getLabels(context);
-        if (page >= labels.length) return _availableBadge(isDark);
+        if (page >= labels.length) return _availableBadge(context, isDark);
 
         final ordinal = (page + 1).toString().padLeft(2, '0');
         final denom = ' / ${pageCount.toString().padLeft(2, '0')}';
@@ -128,14 +128,14 @@ class AppBarBrandSignature extends StatelessWidget {
     );
   }
 
-  Widget _availableBadge(bool isDark) => Row(
+  Widget _availableBadge(BuildContext context, bool isDark) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             width: 6,
             height: 6,
-            decoration: const BoxDecoration(
-              color: AppColors.sapphire,
+            decoration: BoxDecoration(
+              color: context.statusPositive,
               shape: BoxShape.circle,
             ),
           ),
