@@ -3,7 +3,7 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 /// Semantic tone → color slot mapping for EditorialChip.
-enum ChipTone { primary, amber, green, sky, indigo, neutral }
+enum ChipTone { primary, amber, sapphire, sky, indigo, neutral }
 
 /// Fill treatment.
 enum ChipVariant { filled, outline, glass }
@@ -42,7 +42,7 @@ class EditorialChip extends StatelessWidget {
         return scheme.primary;
       case ChipTone.amber:
         return context.accentText;
-      case ChipTone.green:
+      case ChipTone.sapphire:
       case ChipTone.sky:
       case ChipTone.indigo:
         return context.sequenceLine;

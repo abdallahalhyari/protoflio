@@ -56,16 +56,7 @@ class _StartupLoadingScreenState extends State<StartupLoadingScreen>
           color: AppColors.darkSurface,
           child: DecoratedBox(
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  AppColors.stageDarkStart,
-                  AppColors.stageDarkMid,
-                  AppColors.stageDarkEnd,
-                ],
-                stops: [0.0, 0.48, 1.0],
-              ),
+              color: AppColors.darkSurface,
             ),
             child: Center(
               child: FadeTransition(
@@ -148,7 +139,7 @@ class StartupErrorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.dark();
-    final accent = AppColors.teal;
+    final accent = AppColors.sapphire;
     final surface = AppColors.darkSurface;
 
     return Theme(
@@ -159,17 +150,7 @@ class StartupErrorScreen extends StatelessWidget {
           color: surface,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  surface,
-                  Color.alphaBlend(
-                    accent.withValues(alpha: 0.08),
-                    AppColors.darkSurfaceElevated,
-                  ),
-                ],
-              ),
+              color: surface,
             ),
             child: Center(
               child: Padding(

@@ -338,7 +338,7 @@
       --boot-accent: #E7C078;
       --boot-role: #F2D291;
       --boot-on-accent: #000000;
-      --boot-line: #5CD6C0;
+      --boot-line: #99BEFF;
       --boot-ghost: rgba(255, 255, 255, 0.24);
       position: fixed; inset: 0;
       display: flex; flex-direction: column; justify-content: flex-start;
@@ -358,7 +358,7 @@
       --boot-accent: #825517;
       --boot-role: #825517;
       --boot-on-accent: #FFFFFF;
-      --boot-line: #0D6459;
+      --boot-line: #31568E;
       --boot-ghost: #8B95A5;
     }
     .boot-cover {
@@ -383,7 +383,7 @@
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
       width: min(100%, clamp(340px, 58vh, 544px)); aspect-ratio: 1.05;
-      background: radial-gradient(ellipse 90% 94% at 36% 34%, #857566, #5D4F44 48%, #1B222C);
+      background: #5D4F44;
       overflow: hidden; border-radius: 16px;
       border: 1px solid rgba(242, 210, 145, 0.20);
       position: relative; margin-bottom: 52px;
@@ -497,11 +497,10 @@
       flex-wrap: wrap; justify-content: center;
       max-width: calc(100vw - 32px);
       box-sizing: border-box; padding: 6px 8px 6px 16px;
-      background: rgba(25, 26, 27, 0.96); color: rgba(255, 255, 255, 0.88);
+      background: #171D29; color: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
       box-shadow: 0 6px 20px rgba(12, 13, 14, 0.24);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       font: 500 13px/1.4 'ReadexPro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     #consent-banner span { padding-inline-end: 4px; }
@@ -509,10 +508,10 @@
       font: inherit; font-weight: 600; cursor: pointer;
       padding: 6px 14px; min-height: 44px; border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.90);
+      background: #202A3A; color: rgba(255, 255, 255, 0.90);
       transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
-    #consent-banner button:hover { background: rgba(255, 255, 255, 0.12); }
+    #consent-banner button:hover { background: #293548; }
     @media (prefers-reduced-motion: no-preference) {
       #consent-banner button:active { transform: scale(0.97); }
     }
@@ -520,20 +519,20 @@
       #consent-banner button { transition: none; }
     }
     #consent-banner button.primary {
-      background: #DEBF8A; border-color: #DEBF8A; color: #0C0D0E;
+      background: #F2D291; border-color: #F2D291; color: #0C0D0E;
     }
-    #consent-banner button.primary:hover { background: #E6CC9E; border-color: #E6CC9E; }
-    #consent-banner button:focus-visible { outline: 2px solid #DEBF8A; outline-offset: 2px; }
+    #consent-banner button.primary:hover { background: #F6DDA9; border-color: #F6DDA9; }
+    #consent-banner button:focus-visible { outline: 2px solid #F2D291; outline-offset: 2px; }
     #consent-banner.light #consent-options {
-      background: rgba(255, 255, 255, 0.94); color: #111827;
+      background: #FFFCF6; color: #111827;
       border-color: rgba(17, 24, 39, 0.12);
       box-shadow: 0 6px 20px rgba(17, 24, 39, 0.10);
     }
     #consent-banner.light button {
       border-color: rgba(17, 24, 39, 0.14);
-      background: rgba(17, 24, 39, 0.05); color: #111827;
+      background: #F0EDE5; color: #111827;
     }
-    #consent-banner.light button:hover { background: rgba(17, 24, 39, 0.10); }
+    #consent-banner.light button:hover { background: #E2DFD6; }
     #consent-banner.light button.primary {
       background: #825517; border-color: #825517; color: #FFFFFF;
     }
@@ -571,7 +570,7 @@
     @media print {
       html, body {
         background: #ffffff !important;
-        color: #0F172A !important;
+        color: #111827 !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 11pt;
         line-height: 1.5;
@@ -596,12 +595,12 @@
       main.sr-only h1 { font-size: 22pt; margin: 0 0 8pt; }
       main.sr-only h2 {
         font-size: 14pt; margin: 18pt 0 6pt;
-        border-bottom: 1px solid #cbd5e1; padding-bottom: 4pt;
+        border-bottom: 1px solid #E2DFD6; padding-bottom: 4pt;
       }
       main.sr-only h3 { font-size: 12pt; margin: 12pt 0 4pt; }
       main.sr-only nav { display: none; }
       main.sr-only article { page-break-inside: avoid; margin-bottom: 12pt; }
-      main.sr-only a { color: #0F172A; text-decoration: none; }
+      main.sr-only a { color: #111827; text-decoration: none; }
     }
   </style>
   <noscript>
@@ -610,9 +609,9 @@
       main.sr-only {
         position: static; width: auto; height: auto; clip: auto; overflow: visible;
         margin: auto; max-width: 70ch; padding: 24px; white-space: normal;
-        font: 1rem/1.6 system-ui, sans-serif; color: white; overflow-wrap: anywhere;
+        font: 1rem/1.6 system-ui, sans-serif; color: #F8F6F1; overflow-wrap: anywhere;
       }
-      main a { color: #E8CE88; }
+      main a { color: #F2D291; }
       main nav .app-only { display: none; }
     </style>
   </noscript>

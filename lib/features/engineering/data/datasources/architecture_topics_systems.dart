@@ -19,7 +19,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'DeviceDiscoveryBloc and ConnectionBloc orchestrate BLE scanning, smart-ring pairing, battery/signal telemetry, and automatic reconnect gating.',
         icon: Icons.bluetooth_connected_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Stream pipeline',
@@ -35,7 +35,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Collects samples across a 2-second window and flushes one atomic AES-256 SQLCipher batch off the critical UI path, eliminating dual-write locks.',
         icon: Icons.storage_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
       DiagramStep(
         layer: 'Live UI & export',
@@ -43,7 +43,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Draws live 30s EcgRingPainter waveforms with Sinus Rhythm / AFib / Unclassified detection, TripleHealthRing readiness, stepped sleep hypnograms, and medical PDF/CSV/FHIR export honoring Reduce Motion.',
         icon: Icons.monitor_heart_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
     ],
     technicalHighlights: [
@@ -70,7 +70,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'NatHealth guards hardware keys behind biometrics; ESKADENIA isolates doctor, lab, pharmacy, and registrar permissions; RaqibJo splits email-verified Firebase Auth accounts into parent and child roles linked by parentid.',
         icon: Icons.fingerprint_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Hardware storage',
@@ -86,7 +86,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Short-lived access tokens pair with GUID-device-bound refresh tokens issued in a two-step handshake, paired with PII-safe SHA-256 AppLogger redaction.',
         icon: Icons.vpn_key_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Rotation & encryption',
@@ -94,7 +94,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Network interceptors rotate expired tokens atomically under WorkManager / REST guards; revocation wipes local SQLCipher and secure stores cleanly.',
         icon: Icons.sync_lock_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
     ],
     technicalHighlights: [
@@ -121,7 +121,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'BlocSelector isolates BLE heart-rate ticks to only the affected ring metric tile; ESKADENIA views subscribe to typed ViewModel streams and ValueNotifiers.',
         icon: Icons.view_quilt_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Ownership rules',
@@ -137,7 +137,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Handlers invoke pure domain use cases and explicitly configure restartable, sequential, or droppable concurrency for overlapping taps and tag scans.',
         icon: Icons.memory_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Value equality',
@@ -145,7 +145,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Immutable Equatable states and generated JSON API models filter duplicate emissions and catch malformed payloads before build runs.',
         icon: Icons.stream_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
     ],
     technicalHighlights: [
@@ -172,7 +172,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'NatRing seals primitive swatches behind ThemeExtension semantic tokens; Solutions Now configures merchant palettes, typography, and radii dynamically per tenant without app rebuilds.',
         icon: Icons.design_services_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Screen shells',
@@ -188,7 +188,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Enforces >=4.5:1 text contrast, directional mirror safety across Arabic RTL and Czech diacritics, 2.0x text scaling without clipping, and DisableAnimations guards.',
         icon: Icons.accessibility_new_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
       DiagramStep(
         layer: 'CI enforcement',
@@ -196,7 +196,7 @@ const List<ArchitectureTopic> _systemsArchitectureTopics = [
         details:
             'Automated suites (screen_guardrails_test, token_lint_test) reject commits containing raw hex colors, hard-coded durations, non-rounded icons, or unapproved Scaffolds.',
         icon: Icons.verified_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
     ],
     technicalHighlights: [

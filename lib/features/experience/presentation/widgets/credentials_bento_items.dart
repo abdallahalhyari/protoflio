@@ -19,14 +19,7 @@ class _BentoSectionSubhead extends StatelessWidget {
               width: 2.5,
               height: 20,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    context.accentText,
-                    context.accentText.withValues(alpha: 0.25),
-                  ],
-                ),
+                color: context.accentText,
                 borderRadius: BorderRadius.circular(AppRadius.xxs),
               ),
             ),

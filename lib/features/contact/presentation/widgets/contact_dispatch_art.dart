@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 export 'package:profile/features/contact/presentation/widgets/contact_portrait_plate.dart';
 export 'package:profile/features/contact/presentation/widgets/contactless_chip_emblem.dart';
@@ -52,7 +51,8 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
       onExit: (_) {
         if (_hovered) setState(() => _hovered = false);
       },
-      child: SpecularSpotlight(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.container),
         child: AnimatedContainer(
           duration: reduceMotion ? Duration.zero : AppMotion.chipHover,
           curve: AppMotion.easeOutSnappy,
@@ -84,7 +84,7 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
                               return CustomPaint(
                                 painter: _ContactlessGuillochePainter(
                                   goldInk: context.accentText,
-                                  tealInk: context.sequenceLine,
+                                  sapphireInk: context.sequenceLine,
                                   positiveInk: context.statusPositive,
                                   isDark: isDark,
                                   isRtl: rtl,
@@ -115,7 +115,7 @@ class _ContactDispatchCardState extends State<ContactDispatchCard> {
 class _ContactlessGuillochePainter extends CustomPainter {
   const _ContactlessGuillochePainter({
     required this.goldInk,
-    required this.tealInk,
+    required this.sapphireInk,
     required this.positiveInk,
     required this.isDark,
     required this.isRtl,
@@ -124,7 +124,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
   });
 
   final Color goldInk;
-  final Color tealInk;
+  final Color sapphireInk;
   final Color positiveInk;
   final bool isDark;
   final bool isRtl;
@@ -156,7 +156,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
     for (var i = 0; i < radiiFactors.length; i++) {
       final r = unit * radiiFactors[i];
       final isOuterPair = i >= 3;
-      final baseColor = isOuterPair ? tealInk : goldInk;
+      final baseColor = isOuterPair ? sapphireInk : goldInk;
       final blended = Color.lerp(baseColor, positiveInk, copiedProgress)!;
       final falloff = 1.0 - (i * 0.13);
       arcPaint
@@ -201,7 +201,7 @@ class _ContactlessGuillochePainter extends CustomPainter {
   @override
   bool shouldRepaint(_ContactlessGuillochePainter oldDelegate) =>
       oldDelegate.goldInk != goldInk ||
-      oldDelegate.tealInk != tealInk ||
+      oldDelegate.sapphireInk != sapphireInk ||
       oldDelegate.positiveInk != positiveInk ||
       oldDelegate.isDark != isDark ||
       oldDelegate.isRtl != isRtl ||

@@ -105,7 +105,7 @@ void main() {
 
   group('RepaintBoundary Isolation & Rendering Efficiency Audit', () {
     testWidgets(
-        'InteractiveProjectCard is wrapped in RepaintBoundary to isolate spotlight updates',
+        'InteractiveProjectCard is wrapped in RepaintBoundary to isolate card repaints',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(1200, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));

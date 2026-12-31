@@ -20,6 +20,34 @@ void main() {
       );
     });
 
+    testWidgets('Card, toolbar and dock surfaces are solid in both themes',
+        (tester) async {
+      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+        await tester.pumpWidget(MaterialApp(
+            theme: theme,
+            home: Builder(
+              builder: (context) {
+                for (final active in [false, true]) {
+                  final card = context.elevatedStockDecoration(active: active);
+                  expect(card.gradient, isNull);
+                  expect(card.color!.a, 1);
+                }
+                for (final fill in [
+                  context.glassSurface,
+                  context.glassRaised,
+                  context.tonalSurface,
+                  context.tonalSurfaceHover,
+                  context.dockSurface
+                ]) {
+                  expect(fill.a, 1);
+                }
+                return const SizedBox();
+              },
+            )));
+        await tester.pumpAndSettle();
+      }
+    });
+
     test('AppPalette.lerp smoothly interpolates between light and dark', () {
       final mid = AppPalette.light.lerp(AppPalette.dark, 0.5);
       expect(

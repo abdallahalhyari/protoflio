@@ -1,6 +1,6 @@
 # PrimaryButton
 
-Hero CTA: gradient fill, hover parallax, press haptics, optional loading spinner.
+Hero CTA: solid accent fill, hover parallax, press haptics, optional loading spinner.
 
 ## Import
 
@@ -32,10 +32,10 @@ import 'package:profile/shared/widgets/primary_button.dart';
 
 | State | Visual | Behavior |
 |---|---|---|
-| Default | Solid gradient (accent → shaded accent), soft glow shadow | — |
-| Hover | Lighter gradient, brighter border, +5% scale, parallax on pointer, +18px shadow blur | Micro-scale animates over `AppMotion.xs` (150ms) |
+| Default | Solid accent fill | — |
+| Hover | Solid hover fill, brighter border, +5% scale, parallax on pointer, +18px shadow blur | Micro-scale animates over `AppMotion.xs` (150ms) |
 | Pressed | Haptic light-impact fires | Tap forwards `onPressed` |
-| Disabled | 35% base + 25% base gradient, cursor `forbidden` | Ignores hover/tap |
+| Disabled | Muted solid fill, cursor `forbidden` | Ignores hover/tap |
 | Loading | Inline `CircularProgressIndicator`, `_enabled=false` | Ignores hover/tap |
 
 ## Tokens Used

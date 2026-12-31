@@ -8,7 +8,6 @@ import 'package:profile/features/engineering/presentation/widgets/layer_stack_co
 import 'package:profile/features/engineering/presentation/widgets/layer_stack_node_card.dart';
 import 'package:profile/features/engineering/presentation/widgets/layer_stack_painters.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 part 'layer_stack_frame.dart';
 
@@ -217,9 +216,7 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
           '${l10n.engTiers(steps.length)}',
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: widget.embedded
-            ? body
-            : _LayerBlueprintFrame(line: line, child: body),
+        child: widget.embedded ? body : _LayerBlueprintFrame(child: body),
       ),
     );
   }

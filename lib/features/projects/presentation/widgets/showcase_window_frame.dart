@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:profile/features/projects/presentation/widgets/showcase_window_chrome.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
 /// Shared hover-lift, focus ring, and polycarbonate card-stock shell for the
@@ -58,14 +57,13 @@ class _ShowcaseFeatureShellState extends State<ShowcaseFeatureShell> {
                 ? Duration.zero
                 : (_hovered ? AppMotion.snap : AppMotion.xs),
             curve: AppMotion.easeOutSnappy,
-            child: SpecularSpotlight(
-              tint: context.sequenceLine,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.container),
               child: AnimatedContainer(
                 key: widget.cardKey,
                 duration: reduce ? Duration.zero : AppMotion.snap,
                 curve: AppMotion.easeOutSnappy,
                 decoration: context.elevatedStockDecoration(
-                  gradientStop: 0.45,
                   active: active,
                   showBorder: false,
                 ),

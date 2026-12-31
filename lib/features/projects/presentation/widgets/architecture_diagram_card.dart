@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Descriptor for a single node inside [ArchitectureFlowDiagram].
 @immutable
@@ -61,7 +60,6 @@ class ArchitectureDiagramCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = context.sequenceLine;
     final body = Column(
       crossAxisAlignment: crossAxisAlignment,
       children: [
@@ -103,9 +101,8 @@ class ArchitectureDiagramCard extends StatelessWidget {
       label: semanticsLabel,
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: SpecularSpotlight(
-          borderRadius: AppRadius.card,
-          tint: line,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.card),
           child: Container(
             padding:
                 EdgeInsets.all(isDesktop ? AppSpacing.md + 2 : AppSpacing.smd),

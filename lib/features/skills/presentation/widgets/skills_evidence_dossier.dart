@@ -8,7 +8,6 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/editorial_chip.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/tactile_step_button.dart';
 
 /// Evidence dossier plate displaying the currently selected skill's proof
@@ -46,7 +45,8 @@ class SkillsEvidenceDossier extends StatelessWidget {
       '${total.toString().padLeft(2, '0')}',
     );
 
-    return SpecularSpotlight(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.container),
       child: Container(
         key: const Key('skill_evidence_dossier'),
         padding: EdgeInsets.all(isDesktop ? AppSpacing.lg : AppSpacing.md),

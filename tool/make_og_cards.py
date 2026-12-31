@@ -33,14 +33,14 @@ DISPLAY = 'fonts/InstrumentSerif-Regular.ttf'  # cover display serif
 SANS = 'fonts/ReadexPro.ttf'     # everything else (variable weight)
 
 # The site's dark theme (lib/core/theme/tokens/colors.dart).
-INK_TOP = (12, 17, 27)       # stageDarkStart
-INK = (9, 13, 20)            # darkCanvas
-INK_BOTTOM = (7, 10, 16)     # stageDarkEnd
-GOLD = (201, 162, 67)        # brushed champagne gold, as on the cover's surname
-GOLD_SOFT = (232, 206, 136)  # goldSoft, figures on obsidian
-TEXT = (255, 255, 255)
-MUTED = (186, 188, 191)      # white at 72% on obsidian (mutedText)
-RULE = (42, 52, 66)          # glassBorderStrong on obsidian
+INK_TOP = (23, 29, 41)       # darkCard (#171D29)
+INK = (13, 17, 23)           # darkSurface (#0D1117)
+INK_BOTTOM = (9, 12, 17)     # darkNight / ink950 (#090C11)
+GOLD = (231, 192, 120)       # contact gold (#E7C078)
+GOLD_SOFT = (242, 210, 145)  # goldSoft (#F2D291), figures on slate
+TEXT = (248, 246, 241)       # ivory (#F8F6F1)
+MUTED = (206, 213, 222)      # darkSupportingText (#CED5DE)
+RULE = (41, 53, 72)          # darkSurfaceElevated (#293548)
 
 
 def sans(size, weight='Regular'):
@@ -130,7 +130,7 @@ def home_card():
     px = photo.load()
     cx, cy = cw * 0.5, ch * 0.32
     max_r = max(cw, ch) * 0.78
-    c0, c1 = (36, 50, 74), (17, 25, 35)  # AppColors.ink800 -> AppColors.darkCard
+    c0, c1 = (26, 36, 52), (23, 29, 41)  # AppColors.ink800 -> AppColors.darkCard
     for y in range(ch):
         dy = y - cy
         for x in range(cw):
@@ -216,14 +216,14 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:image:alt" content="{alt}">
   <script type="application/ld+json">{breadcrumb}</script>
   <script type="application/ld+json">{schema}</script>
-  <meta name="theme-color" content="#090D14">
+  <meta name="theme-color" content="#0D1117">
   <style>
-    html, body {{ margin: 0; height: 100%; background: #090D14; color: #E2E8F0;
+    html, body {{ margin: 0; height: 100%; background: #0D1117; color: #F8F6F1;
       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
     main {{ min-height: 100%; display: grid; place-items: center; padding: 24px;
       box-sizing: border-box; text-align: center; }}
     article {{ max-width: 60ch; }}
-    a {{ color: #E8CE88; }}
+    a {{ color: #F2D291; }}
   </style>
   <script>
     // People go straight to the case study; crawlers read the tags above.

@@ -27,21 +27,11 @@ class MobileFooter extends StatelessWidget {
         ),
       ),
     );
-    Widget colophonRule({required bool flip}) => Container(
+    Widget colophonRule() => Container(
           width: 44,
           height: 1,
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: flip
-                  ? [
-                      context.accentText.withValues(alpha: 0.45),
-                      Colors.transparent,
-                    ]
-                  : [
-                      Colors.transparent,
-                      context.accentText.withValues(alpha: 0.45),
-                    ],
-            ),
+            color: context.divider,
           ),
         );
 
@@ -54,11 +44,11 @@ class MobileFooter extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              colophonRule(flip: false),
+              colophonRule(),
               const SizedBox(width: AppSpacing.md),
               const SignatureMark(),
               const SizedBox(width: AppSpacing.md),
-              colophonRule(flip: true),
+              colophonRule(),
             ],
           ),
           const SizedBox(height: AppSpacing.md),

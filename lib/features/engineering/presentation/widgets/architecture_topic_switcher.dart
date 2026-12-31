@@ -6,7 +6,6 @@ import 'package:profile/features/engineering/domain/entities/architecture_topic.
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_bloc.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_state.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// Spatial, asymmetric topic swap view for `EngineeringPage`: keyboard switches
 /// cut immediately, reduced-motion crossfades opacity only, and pointer switches
@@ -28,7 +27,8 @@ class ArchitectureTopicSwitcher extends StatelessWidget {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final reduceMotion = AppMedia.reduceMotion(context);
 
-    Widget buildBriefCard(ArchitectureTopic topic) => SpecularSpotlight(
+    Widget buildBriefCard(ArchitectureTopic topic) => ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.container),
           child: Container(
             padding: EdgeInsets.all(split ? AppSpacing.xl : AppSpacing.md),
             decoration: BoxDecoration(

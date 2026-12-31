@@ -19,7 +19,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Native preview channel exposes tap-to-focus, exposure lock, and flash toggles for stories, plus <300 ms camera barcode/QR checksum validation for retail vouchers.',
         icon: Icons.photo_camera_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Background compute',
@@ -35,7 +35,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Encoded story payloads stream in parts directly to AWS S3 using presigned URLs, resuming only missing chunks if cellular connectivity drops.',
         icon: Icons.cloud_upload_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
       DiagramStep(
         layer: 'Foreground playback',
@@ -43,7 +43,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'At FuAIS, native Android foreground services, playback notifications, AudioFocus handling, and throughput-adaptive buffers keep guided workout streams continuous with the screen locked.',
         icon: Icons.play_circle_filled_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
     ],
     technicalHighlights: [
@@ -70,7 +70,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Runs on a dedicated Android NotificationChannel so high-accuracy GPS coordinates stream reliably to Firebase Realtime Database under the linked family parentid even when locked.',
         icon: Icons.my_location_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Geofence perimeter',
@@ -94,7 +94,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Real-time Firebase group chat + FileProvider Firebase Storage photo sharing sit beside a WebView JavascriptInterface running PeerJS WebRTC calls with native mic/camera hardware mutes.',
         icon: Icons.video_call_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
     ],
     technicalHighlights: [
@@ -122,7 +122,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Replaced nested clinical lists with CustomScrollView + SliverList + RepaintBoundary at ESKADENIA to hold 60 FPS on ward tablets, and capped social story image caches at Solutions Now IT.',
         icon: Icons.speed_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
       DiagramStep(
         layer: 'Network diagnostics',
@@ -138,7 +138,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'NatHealth mocks NFCCardReader and BLE packet feeds to verify APDU parsing and TelemetryBloc transitions in deterministic fast tests alongside ADR CI guardrails.',
         icon: Icons.bug_report_rounded,
-        color: AppColors.tealLight,
+        color: AppColors.sapphireLight,
       ),
       DiagramStep(
         layer: 'Field & log triage',
@@ -146,7 +146,7 @@ const List<ArchitectureTopic> _platformArchitectureTopics = [
         details:
             'Correlated production crash breadcrumbs with backend logs at FuAIS & ESKADENIA, enforced SHA-256 hashed AppLogger output at NatHealth, and field-tested RaqibJo geofences across Android handsets.',
         icon: Icons.verified_user_rounded,
-        color: AppColors.teal,
+        color: AppColors.sapphire,
       ),
     ],
     technicalHighlights: [

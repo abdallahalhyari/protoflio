@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 /// issuer ink, and the gold of a smart-card contact plate.
 ///
 /// Three hues only. Gold marks what can be tapped (the single accent),
-/// guilloche teal draws secondary lines and diagrams, and signal red is
+/// guilloche sapphire draws secondary lines and diagrams, and signal red is
 /// for errors. Everything else is the ink ramp.
 class AppColors {
   AppColors._();
@@ -24,21 +24,12 @@ class AppColors {
   // Dark canvas: velvety midnight sapphire-obsidian with crisp elevation steps.
   static const Color ivory = Color(0xFFF8F6F1);
   static const Color darkSurface = Color(0xFF0D1117);
-  static const Color darkSurfaceElevated = Color(0xFF213139);
-  static const Color darkCard = Color(0xFF142026);
-  static const Color darkCardHover = Color(0xFF1A2B31);
+  static const Color darkSurfaceElevated = Color(0xFF293548);
+  static const Color darkCard = Color(0xFF171D29);
+  static const Color darkCardHover = Color(0xFF202A3A);
 
   static const Color darkSupportingText = Color(0xFFCED5DE);
   static const Color darkMetaText = Color(0xFFB4BEC9);
-
-  // Ambient background stage tokens
-  static const Color stageLightStart = Color(0xFFFDFCF9);
-  static const Color stageLightMid = Color(0xFFF7F5F0);
-  static const Color stageLightEnd = Color(0xFFEFECE4);
-
-  static const Color stageDarkStart = Color(0xFF121822);
-  static const Color stageDarkMid = Color(0xFF0D1117);
-  static const Color stageDarkEnd = Color(0xFF090C11);
 
   // Contact gold — luminous 18k champagne gold interactive accent.
   static const Color gold = Color(0xFFE7C078);
@@ -49,12 +40,10 @@ class AppColors {
   static const Color goldSoft = Color(0xFFF2D291); // on midnight obsidian
   static const Color goldDeep = Color(0xFF825517); // burnished cognac on ivory
 
-  // Guilloche teal — jewel mineral emerald-teal for timelines, diagrams, and live status.
-  static const Color teal = Color(0xFF1A8A7B);
-  static const Color tealLight =
-      Color(0xFF5CD6C0); // luminous emerald on obsidian
-  static const Color tealDeep =
-      Color(0xFF0D6459); // deep emerald on ivory (6.9:1)
+  // Sapphire marks sequence, diagrams, and positive status.
+  static const Color sapphire = Color(0xFF507CC3);
+  static const Color sapphireLight = Color(0xFF99BEFF);
+  static const Color sapphireDeep = Color(0xFF31568E);
 
   // Signal red — errors and destructive states only.
   static const Color signal = Color(0xFFC24432);
@@ -72,14 +61,14 @@ class AppColors {
   // cascades. Use these for indicators instead of raw accents.
   static const Color statusCritical = signal;
   static const Color statusWarn = gold;
-  static const Color statusOk = teal;
-  static const Color statusInfo = tealLight;
+  static const Color statusOk = sapphire;
+  static const Color statusInfo = sapphireLight;
 
   /// Maps an accent into its accessible deep tone (>5:1 on paper) for
   /// text and icons in light mode.
   static Color toAccessibleLightText(Color color) {
     if (color == gold || color == goldSoft) return goldDeep;
-    if (color == teal || color == tealLight) return tealDeep;
+    if (color == sapphire || color == sapphireLight) return sapphireDeep;
     if (color == signal || color == signalLight) return signalDeep;
     // Anything else is deepened just enough rather than passed through.
     return legibleOn(color, ink100, target: 5.0);

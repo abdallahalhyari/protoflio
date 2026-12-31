@@ -52,7 +52,7 @@ class ArchitectureDecisionDigest extends StatelessWidget {
             label:
                 '${l10n.uiKeySafeguards} · ${topic.technicalHighlights.length}',
             icon: Icons.verified_user_rounded,
-            tone: ChipTone.green,
+            tone: ChipTone.sapphire,
             variant: ChipVariant.outline,
             dense: true,
           ),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-import 'package:profile/shared/widgets/primary_button_gradient_shell.dart';
+import 'package:profile/shared/widgets/primary_button_surface.dart';
 
 enum PrimaryButtonSize { sm, md, lg }
 
@@ -200,7 +200,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                   ? Duration.zero
                   : (_isPressed ? AppMotion.micro : AppMotion.xs),
               curve: AppMotion.easeOutSnappy,
-              child: PrimaryButtonGradientShell(
+              child: PrimaryButtonSurface(
                 base: base,
                 scheme: scheme,
                 hover: hover,

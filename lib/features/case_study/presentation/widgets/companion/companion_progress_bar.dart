@@ -8,11 +8,9 @@ class CompanionTopReadingProgressBar extends StatelessWidget {
   const CompanionTopReadingProgressBar({
     super.key,
     required this.progress,
-    required this.isDark,
   });
 
   final double progress;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +39,6 @@ class CompanionTopReadingProgressBar extends StatelessWidget {
                   height: double.infinity,
                   decoration: BoxDecoration(
                     color: fill,
-                    gradient: isDark
-                        ? const LinearGradient(
-                            colors: [AppColors.gold, AppColors.goldSoft],
-                          )
-                        : null,
                   ),
                 ),
               );

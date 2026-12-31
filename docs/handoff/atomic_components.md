@@ -6,7 +6,7 @@ Full engineering handoff for the three most-reused leaf components. Complements 
 
 ## `PrimaryButton`
 
-Hero CTA — gradient fill, hover parallax, press haptics, optional inline spinner.
+Hero CTA — solid accent fill, hover parallax, press haptics, optional inline spinner.
 
 ### Layout
 
@@ -32,8 +32,8 @@ Corner radius: `AppRadius.control` (10), or pill when `isPill: true`. Icon gap: 
 
 | State | Visual | Motion |
 |---|---|---|
-| Default | Solid gradient (accent → shaded accent), soft glow shadow | — |
-| Hover (enabled only) | Lighter gradient, brighter 1.5 px border, +5% scale, cursor parallax up to `(delta.dx × 0.15, delta.dy × 0.25)` | `AppMotion.xs` (150 ms) `easeOut` for scale; parallax updates as pointer moves |
+| Default | Solid accent fill | — |
+| Hover (enabled only) | Solid hover fill, brighter 1.5 px border, +5% scale, cursor parallax up to `(delta.dx × 0.15, delta.dy × 0.25)` | `AppMotion.xs` (150 ms) `easeOut` for scale; parallax updates as pointer moves |
 | Pressed | Fires `HapticFeedback.lightImpact()` synchronously with `onPressed` | — |
 | Disabled | Base color at 35% / 25% alpha stops, cursor `forbidden`, all hover skipped | — |
 | Loading | 2 px `CircularProgressIndicator` (white) prepended, `_enabled=false` guard | — |
@@ -73,9 +73,9 @@ Auto-adapts light/dark:
 |---|---|---|
 | `primary` | `scheme.primary` | `scheme.primary` |
 | `amber` | `AppColors.goldSoft` | `AppColors.goldDeep` |
-| `green` | `AppColors.tealLight` | `AppColors.tealDeep` |
-| `sky` | `AppColors.tealLight` | `AppColors.tealDeep` |
-| `indigo` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `sapphire` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
+| `sky` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
+| `indigo` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
 | `neutral` | `onSurface × 0.7` | `AppColors.ink700` |
 
 ### Variants
@@ -154,7 +154,7 @@ Fixed 14×14 outer, 6×6 inner static dot, halo scales `8 + 6·t` (px) where `t 
 | Component | Tokens |
 |---|---|
 | `PrimaryButton` | `AppTypography.body/lead`, `AppSpacing.xs/sm/smd/md`, `AppRadius.control`, `AppMotion.xs`, `scheme.primary` |
-| `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/teal*/ink700` |
+| `EditorialChip` | `AppTypography.label`, `AppRadius.pill`, `AppColors.gold*/sapphire*/ink700` |
 | `PulsingDot` | `AppMotion.pulse` |
 
 ### Reduce-motion posture

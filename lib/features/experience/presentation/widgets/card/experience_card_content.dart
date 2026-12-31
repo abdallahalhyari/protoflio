@@ -143,14 +143,7 @@ class CardContent extends StatelessWidget {
                     width: 2.5,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(AppRadius.xxs),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          context.sequenceLine,
-                          context.sequenceLine.withValues(alpha: 0.25),
-                        ],
-                      ),
+                      color: context.sequenceLine,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),

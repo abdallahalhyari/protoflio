@@ -24,12 +24,7 @@ class WorkSectionBand extends StatelessWidget {
           Container(
             height: 1,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  context.divider,
-                  context.divider.withValues(alpha: 0.0),
-                ],
-              ),
+              color: context.divider,
             ),
           ),
         ],

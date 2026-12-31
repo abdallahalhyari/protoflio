@@ -147,7 +147,7 @@ class DesktopHomeLayout extends StatelessWidget {
                               !isPageTransitioning.value;
                           final start = AlignmentDirectional.centerStart
                               .resolve(Directionality.of(context));
-                          final isDark = context.isDarkMode;
+
                           return SizedBox(
                             height: 2.5,
                             child: RepaintBoundary(
@@ -167,14 +167,6 @@ class DesktopHomeLayout extends StatelessWidget {
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
                                     color: context.accentText,
-                                    gradient: isDark
-                                        ? const LinearGradient(
-                                            colors: [
-                                              AppColors.gold,
-                                              AppColors.goldSoft,
-                                            ],
-                                          )
-                                        : null,
                                   ),
                                 ),
                               ),

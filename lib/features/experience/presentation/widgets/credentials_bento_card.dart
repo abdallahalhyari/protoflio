@@ -11,7 +11,6 @@ import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/shared/utils/bidi.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 part 'credentials_bento_items.dart';
 
@@ -53,23 +52,12 @@ class CredentialsBentoCard extends StatelessWidget {
                 final education = repo.getEducation();
                 final certifications = repo.getCertifications();
                 final isDark = context.isDarkMode;
-                return SpecularSpotlight(
-                  tint: accentMark,
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.container),
                   child: Container(
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       color: context.cardGlass,
-                      gradient: isDark
-                          ? const LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                AppColors.darkCardHover,
-                                AppColors.darkCard,
-                              ],
-                              stops: [0.0, 0.45],
-                            )
-                          : null,
                       borderRadius: BorderRadius.circular(AppRadius.container),
                       border: Border.all(color: context.glassBorder),
                       boxShadow: isDark

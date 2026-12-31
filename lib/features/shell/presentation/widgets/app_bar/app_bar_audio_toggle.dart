@@ -50,7 +50,7 @@ class AppBarAudioToggle extends StatelessWidget {
                           width: 5,
                           height: 5,
                           decoration: const BoxDecoration(
-                            color: AppColors.teal,
+                            color: AppColors.sapphire,
                             shape: BoxShape.circle,
                           ),
                         ),

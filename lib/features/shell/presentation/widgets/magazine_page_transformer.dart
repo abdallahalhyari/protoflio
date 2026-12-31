@@ -167,7 +167,6 @@ class _TurnPainter extends CustomPainter {
   final bool isDark;
 
   static final Paint _paint = Paint();
-  static const double _shadowDepth = 36;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -187,44 +186,8 @@ class _TurnPainter extends CustomPainter {
     // Brightest mid-scan, fading in and out at either end of the turn.
     final strength = math.sin(s * math.pi).clamp(0.0, 1.0);
 
-    // The arriving sheet sits on top of the stack: its edge throws a soft
-    // shadow onto the page it is covering.
-    final shadowRect =
-        Rect.fromLTRB(0, math.max(0.0, y - _shadowDepth), size.width, y);
-    final shadowAlpha = isDark ? 0.35 : 0.18;
-    _paint
-      ..maskFilter = null
-      ..color = Colors.black
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          AppColors.ink950.withValues(alpha: 0),
-          AppColors.ink950.withValues(alpha: shadowAlpha * strength),
-        ],
-      ).createShader(shadowRect);
-    canvas.drawRect(shadowRect, _paint);
-
-    // Crisp contact-gold reader line with directional edge sheen (no blur smudge)
-    final goldSheen = isDark ? AppColors.gold : AppColors.goldDeep;
-    final goldLine = isDark ? AppColors.goldSoft : AppColors.gold;
-
-    final sheenRect = Rect.fromLTWH(0, y, size.width, 16);
-    _paint
-      ..maskFilter = null
-      ..color = goldSheen
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          goldSheen.withValues(alpha: 0.22 * strength),
-          goldSheen.withValues(alpha: 0),
-        ],
-      ).createShader(sheenRect);
-    canvas.drawRect(sheenRect, _paint);
-    _paint
-      ..shader = null
-      ..color = goldLine.withValues(alpha: 0.92 * strength);
+    final goldLine = isDark ? AppColors.goldSoft : AppColors.goldDeep;
+    _paint.color = goldLine.withValues(alpha: 0.92 * strength);
     canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1.5), _paint);
   }
 

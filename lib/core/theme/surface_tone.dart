@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'package:profile/core/theme/app_palette.dart';
@@ -15,33 +14,9 @@ extension SurfaceTone on BuildContext {
   /// Semantic palette registered on the active [ThemeData].
   AppPalette get palette => AppPalette.of(this);
 
-  Color _chromeSurface({
-    required Color darkBase,
-    required double darkAlpha,
-    required Color lightBase,
-    required double lightAlpha,
-  }) {
-    final unblurred = kIsWeb || AppMedia.reduceBlur(this);
-    return isDarkMode
-        ? darkBase.withValues(alpha: unblurred ? 1.0 : darkAlpha)
-        : lightBase.withValues(alpha: unblurred ? 1.0 : lightAlpha);
-  }
-
-  /// Translucent glass surface for floating toolbars — top nav pill,
-  /// mobile app bar, folio bar, pager pill. Slightly opaque so text
-  /// stays legible over any canvas.
-  Color get glassSurface => _chromeSurface(
-        darkBase: AppColors.darkSurface,
-        darkAlpha: 0.92,
-        lightBase: Theme.of(this).scaffoldBackgroundColor,
-        lightAlpha: 0.96,
-      );
-
-  /// Slightly denser glass — used for raised toggles (theme puck,
-  /// audio puck) that sit on top of `glassSurface` panels.
-  Color get glassRaised => isDarkMode
-      ? AppColors.darkSurfaceElevated.withValues(alpha: 0.92)
-      : Theme.of(this).scaffoldBackgroundColor.withValues(alpha: 0.98);
+  Color get glassSurface => Theme.of(this).scaffoldBackgroundColor;
+  Color get glassRaised =>
+      isDarkMode ? AppColors.darkSurfaceElevated : palette.cardSurface;
 
   /// Rest-state hairline border on any surface.
   Color get glassBorder => palette.border;
@@ -79,10 +54,10 @@ extension SurfaceTone on BuildContext {
   /// Legible contact-plate gold for interactive text and icons (>5:1).
   Color get accentText => palette.accentText;
 
-  /// Guilloche teal for structural timelines, diagrams, and active indicators.
+  /// Guilloche sapphire for structural timelines, diagrams, and active indicators.
   Color get sequenceLine => palette.sequenceLine;
 
-  /// Softened guilloche teal for credential dividers and section breaks.
+  /// Softened guilloche sapphire for credential dividers and section breaks.
   Color get guillocheRule => palette.guillocheRule;
 
   /// Positive / live availability dot color.
@@ -102,12 +77,7 @@ extension SurfaceTone on BuildContext {
       ? Colors.white.withValues(alpha: AppAlpha.whisper)
       : Colors.black.withValues(alpha: 0.05);
 
-  Color get dockSurface => _chromeSurface(
-        darkBase: AppColors.darkCanvas,
-        darkAlpha: 0.98,
-        lightBase: Colors.white,
-        lightAlpha: 0.98,
-      );
+  Color get dockSurface => palette.modalSurface;
 
   Color get dockBorder => glassBorder;
 
@@ -120,26 +90,16 @@ extension SurfaceTone on BuildContext {
   // Card & Container Decoration Helpers
   // ---------------------------------------------------------------------------
 
-  /// Editorial polycarbonate stock card surface with subtle top sheen in dark
-  /// mode and floating/subtle ink elevation.
+  /// Opaque card surface with an elevated hover state.
   BoxDecoration elevatedStockDecoration({
     double radius = AppRadius.container,
-    double gradientStop = 0.5,
     bool active = false,
     bool showBorder = true,
     Color? borderColor,
     double borderWidth = 1.0,
   }) {
     return BoxDecoration(
-      color: cardGlass,
-      gradient: isDarkMode
-          ? LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: const [AppColors.darkCardHover, AppColors.darkCard],
-              stops: [0.0, gradientStop],
-            )
-          : null,
+      color: active ? cardGlassHover : cardGlass,
       borderRadius: BorderRadius.circular(radius),
       border: showBorder
           ? Border.all(color: borderColor ?? glassBorder, width: borderWidth)

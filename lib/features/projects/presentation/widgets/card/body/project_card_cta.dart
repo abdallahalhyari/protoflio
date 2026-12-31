@@ -49,27 +49,12 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
     final filled = widget.solid || hovered;
     final fg = filled ? widget.scheme.onPrimary : goldText;
     final base = widget.scheme.primary;
-    final activeBg =
-        filled ? base : base.withValues(alpha: widget.isDark ? 0.14 : 0.10);
-
-    final gradient = filled
-        ? LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: widget.isDark
-                ? [
-                    Color.lerp(base, Colors.white, hovered ? 0.24 : 0.14)!,
-                    base,
-                    Color.lerp(base, Colors.black, 0.08)!,
-                  ]
-                : [
-                    Color.lerp(base, Colors.white, hovered ? 0.16 : 0.08)!,
-                    base,
-                    Color.lerp(base, Colors.black, 0.12)!,
-                  ],
-            stops: const [0.0, 0.52, 1.0],
-          )
-        : null;
+    final activeBg = filled
+        ? (hovered
+            ? Color.lerp(
+                base, widget.isDark ? Colors.white : Colors.black, 0.10)!
+            : base)
+        : context.tonalSurface;
 
     return Semantics(
       button: true,
@@ -113,7 +98,6 @@ class _ReadCaseStudyCtaState extends State<ReadCaseStudyCta> {
                 ),
                 decoration: BoxDecoration(
                   color: activeBg,
-                  gradient: gradient,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(
                     width: 2,

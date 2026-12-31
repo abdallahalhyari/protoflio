@@ -6,7 +6,6 @@ import 'package:profile/features/intro/presentation/widgets/hero_motion.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// The portrait shares its soft studio backdrop with the web loading screen.
 class ProfilePanel extends StatelessWidget {
@@ -23,16 +22,7 @@ class ProfilePanel extends StatelessWidget {
     final cardFace = Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: const RadialGradient(
-          center: Alignment(-0.28, -0.32),
-          radius: 0.94,
-          colors: [
-            AppColors.portraitStockLight,
-            AppColors.portraitStock,
-            AppColors.portraitStockDeep,
-          ],
-          stops: [0, 0.48, 1],
-        ),
+        color: AppColors.portraitStock,
         boxShadow: AppElevation.floating(isDark),
       ),
       foregroundDecoration: BoxDecoration(
@@ -44,12 +34,8 @@ class ProfilePanel extends StatelessWidget {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: SpecularSpotlight(
-        borderRadius: radiusValue,
-        tint: Colors.white,
-        radius: 300,
-        intensity: isDark ? 0.045 : 0.06,
-        showTopRim: false,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radiusValue),
         child: RetryingAssetImage(
           'assets/my_image.webp',
           fit: BoxFit.cover,

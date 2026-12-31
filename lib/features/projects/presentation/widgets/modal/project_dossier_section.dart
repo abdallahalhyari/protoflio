@@ -42,7 +42,7 @@ class ProjectDossierSection extends StatelessWidget {
           ProjectDossierCard(
             label: loc.studyArchitecture,
             value: project.architecture!,
-            accentColor: AppColors.teal,
+            accentColor: AppColors.sapphire,
             isDesktop: isDesktop,
             isDark: isDark,
           ),
@@ -55,7 +55,7 @@ class ProjectDossierSection extends StatelessWidget {
           ProjectDossierCard(
             label: loc.studyBuilt,
             value: project.solution!,
-            accentColor: AppColors.teal,
+            accentColor: AppColors.sapphire,
             isDesktop: isDesktop,
             isDark: isDark,
           ),

@@ -10,7 +10,6 @@ import 'package:profile/features/projects/presentation/pages/project_modal.dart'
 import 'package:profile/features/projects/presentation/widgets/card/body/project_card_body_content.dart';
 import 'package:profile/features/projects/presentation/widgets/card/hero/project_card_fallback.dart';
 import 'package:profile/features/projects/presentation/widgets/card/hero/project_card_hero_image.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 class InteractiveProjectCard extends StatefulWidget {
   final Project project;
@@ -68,7 +67,6 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
         ? CardHeroImage(
             project: widget.project,
             isDesktop: widget.isDesktop,
-            isDark: isDark,
             caseStudySlug: caseStudySlug,
             active: isActive,
             index: widget.fillHeight ? widget.index : null,
@@ -110,7 +108,8 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
               scale: !reduce && _pressed ? .99 : 1,
               duration: reduce ? Duration.zero : AppMotion.micro,
               curve: AppMotion.easeOutSnappy,
-              child: SpecularSpotlight(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.container),
                 child: AnimatedContainer(
                   duration: reduce ? Duration.zero : AppMotion.snap,
                   curve: AppMotion.easeOutSnappy,
@@ -123,7 +122,6 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                     ),
                   ),
                   decoration: context.elevatedStockDecoration(
-                    gradientStop: 0.45,
                     active: isActive,
                     showBorder: false,
                   ),

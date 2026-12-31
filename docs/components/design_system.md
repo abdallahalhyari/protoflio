@@ -1,6 +1,6 @@
 # Design System — Issued Credential Tokens & ThemeExtension
 
-Living specification for `lib/core/theme/`. The visual identity draws from a physical polycarbonate smart card: **polycarbonate card stock**, **issuer ink**, **contact-plate gold** (interactive accent), **guilloche teal** (structure, sequence, live status), and **signal red** (errors only).
+Living specification for `lib/core/theme/`. The visual identity draws from a physical polycarbonate smart card: **polycarbonate card stock**, **issuer ink**, **contact-plate gold** (interactive accent), **guilloche sapphire** (structure, sequence, live status), and **signal red** (errors only).
 
 ## Architecture
 
@@ -32,14 +32,14 @@ Registered directly on `AppTheme.light()` and `AppTheme.dark()` so theme transit
 | Role | `SurfaceTone` getter | Dark | Light | Purpose |
 |---|---|---|---|---|
 | `cardSurface` | `context.cardGlass` | `AppColors.darkCard` | `AppColors.cardStock` | Opaque polycarbonate card stock |
-| `cardSurfaceHover` | `context.cardGlassHover` | `AppColors.darkSurfaceElevated` | `AppColors.stageLightStart` | Hover / active card surface |
+| `cardSurfaceHover` | `context.cardGlassHover` | `AppColors.darkCardHover` | Gold blended over card stock at 12% | Hover / active card surface |
 | `modalSurface` | `context.modalSurface` | `AppColors.darkModal` | `AppColors.cardStock` | Dialogs, sheets, menus |
-| `tonalSurface` | `context.tonalSurface` | `white @ 6%` | `AppColors.ink100` | Borderless static tags, inactive pills, icon wells |
-| `tonalSurfaceHover` | `context.tonalSurfaceHover` | `white @ 12%` | `AppColors.ink200` | Interactive hover wells |
+| `tonalSurface` | `context.tonalSurface` | `AppColors.darkCardHover` | `AppColors.ink100` | Borderless static tags, inactive pills, icon wells |
+| `tonalSurfaceHover` | `context.tonalSurfaceHover` | `AppColors.darkSurfaceElevated` | `AppColors.ink200` | Interactive hover wells |
 | `accentText` | `context.accentText` | `AppColors.goldSoft` | `AppColors.goldDeep` | Legible contact-gold text/icons (>5:1) |
-| `sequenceLine` | `context.sequenceLine` | `AppColors.tealLight` | `AppColors.tealDeep` | Timelines, architecture layers, masthead accent |
-| `guillocheRule` | `context.guillocheRule` | `tealLight @ 35%` | `teal @ 35%` | Credential dividers & section rules |
-| `statusPositive` | `context.statusPositive` | `AppColors.tealLight` | `AppColors.teal` | Live availability & positive status pips |
+| `sequenceLine` | `context.sequenceLine` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` | Timelines, architecture layers, masthead accent |
+| `guillocheRule` | `context.guillocheRule` | `sapphireLight @ 35%` | `sapphire @ 35%` | Credential dividers & section rules |
+| `statusPositive` | `context.statusPositive` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` | Live availability & positive status pips |
 
 ## `AppElevation`
 

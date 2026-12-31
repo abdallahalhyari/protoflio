@@ -60,10 +60,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Legible contact-plate gold for interactive text & icons (>5:1).
   final Color accentText;
 
-  /// Guilloche teal for structural timelines, diagrams, and section order.
+  /// Guilloche sapphire for structural timelines, diagrams, and section order.
   final Color sequenceLine;
 
-  /// Softened guilloche teal for credential dividers and column rules.
+  /// Softened guilloche sapphire for credential dividers and column rules.
   final Color guillocheRule;
 
   /// Live status / positive indicator dot (availability, ok state).
@@ -83,17 +83,17 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mutedText: AppColors.ink600,
     subtleText: AppColors.ink500,
     accentText: AppColors.goldDeep,
-    sequenceLine: AppColors.tealDeep,
-    guillocheRule: AppColors.teal.withValues(alpha: AppAlpha.border),
-    statusPositive: AppColors.tealDeep,
+    sequenceLine: AppColors.sapphireDeep,
+    guillocheRule: AppColors.sapphire.withValues(alpha: AppAlpha.border),
+    statusPositive: AppColors.sapphireDeep,
   );
 
   static final AppPalette dark = AppPalette(
     cardSurface: AppColors.darkCard,
     cardSurfaceHover: AppColors.darkCardHover,
     modalSurface: AppColors.darkModal,
-    tonalSurface: Colors.white.withValues(alpha: AppAlpha.whisper),
-    tonalSurfaceHover: Colors.white.withValues(alpha: AppAlpha.hover),
+    tonalSurface: AppColors.darkCardHover,
+    tonalSurfaceHover: AppColors.darkSurfaceElevated,
     border: AppColors.ivory.withValues(alpha: 0.13),
     borderStrong: Colors.white.withValues(alpha: 0.24),
     divider: Colors.white.withValues(alpha: 0.10),
@@ -101,9 +101,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mutedText: AppColors.darkSupportingText,
     subtleText: AppColors.darkMetaText,
     accentText: AppColors.goldSoft,
-    sequenceLine: AppColors.tealLight,
-    guillocheRule: AppColors.tealLight.withValues(alpha: AppAlpha.border),
-    statusPositive: AppColors.tealLight,
+    sequenceLine: AppColors.sapphireLight,
+    guillocheRule: AppColors.sapphireLight.withValues(alpha: AppAlpha.border),
+    statusPositive: AppColors.sapphireLight,
   );
 
   /// Resolve from [Theme.of], falling back to the matching brightness preset

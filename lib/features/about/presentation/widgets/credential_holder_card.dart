@@ -7,7 +7,6 @@ import 'package:profile/features/about/presentation/widgets/role_fit_readiness_g
 import 'package:profile/features/contact/presentation/widgets/contact_portrait_plate.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 
@@ -33,7 +32,8 @@ class CredentialHolderCard extends StatelessWidget {
     final gridWidth =
         (availableWidth - cardPadding * 2).clamp(0.0, double.infinity);
 
-    return SpecularSpotlight(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.container),
       child: Container(
         padding: EdgeInsets.all(cardPadding),
         decoration: BoxDecoration(

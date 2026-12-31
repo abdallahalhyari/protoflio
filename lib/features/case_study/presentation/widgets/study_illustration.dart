@@ -6,7 +6,7 @@ class _StudyIllustration extends CustomPainter {
   final StudyExample example;
   final double stage;
 
-  static const _teal = AppColors.tealLight;
+  static const _sapphire = AppColors.sapphireLight;
   static const _gold = AppColors.goldSoft;
   static const _ink = AppColors.darkCardHover;
   static const _muted = AppColors.ink500;
@@ -47,17 +47,8 @@ class _StudyIllustration extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final bounds = Offset.zero & size;
-    canvas.drawRect(
-        bounds,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              Color.lerp(AppColors.darkNight, AppColors.teal, 0.18)!,
-              AppColors.darkNight,
-            ],
-            radius: .73,
-          ).createShader(bounds));
-    final grid = _line(_teal.withValues(alpha: .075), .8);
+    canvas.drawRect(bounds, Paint()..color = AppColors.darkNight);
+    final grid = _line(_sapphire.withValues(alpha: .075), .8);
     for (double x = 0; x < size.width; x += 20) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
     }

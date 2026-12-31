@@ -48,7 +48,7 @@ Root is `Scaffold(body: PageBackground(child: CustomScrollView))`. Sticky `Slive
 |---|---|---|
 | Back button | idle → hover | Standard `IconButton` inkwell |
 | Back button | tap | `Navigator.maybePop()` + `Analytics.event('case_study_back')` |
-| CTA button | idle → hover | `PrimaryButton` gradient lightens, +5% scale, parallax on cursor |
+| CTA button | idle → hover | `PrimaryButton` solid fill changes tone, +5% scale, parallax on cursor |
 | CTA button | tap | Pop route + `Analytics.event('case_study_cta')` |
 | Page | enter | Fade transition, `AppMotion.md` (350 ms), curve `emphasizedDecel` |
 | Page | exit | Fade, `AppMotion.sm` (250 ms) |

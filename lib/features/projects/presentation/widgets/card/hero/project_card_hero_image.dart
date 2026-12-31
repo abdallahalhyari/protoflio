@@ -9,7 +9,6 @@ class CardHeroImage extends StatelessWidget {
     super.key,
     required this.project,
     required this.isDesktop,
-    required this.isDark,
     required this.caseStudySlug,
     this.index,
     this.active = false,
@@ -17,7 +16,6 @@ class CardHeroImage extends StatelessWidget {
 
   final Project project;
   final bool isDesktop;
-  final bool isDark;
   final String? caseStudySlug;
   final int? index;
   final bool active;
@@ -62,7 +60,7 @@ class CardHeroImage extends StatelessWidget {
               child: ExcludeSemantics(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.darkNight.withValues(alpha: .78),
+                    color: AppColors.darkNight,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Padding(
@@ -78,37 +76,13 @@ class CardHeroImage extends StatelessWidget {
                 ),
               ),
             ),
-          if (isDark)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 32,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        context.cardGlass.withValues(alpha: 0.72),
-                        context.cardGlass,
-                      ],
-                      stops: const [0.0, 0.65, 1.0],
-                    ),
-                  ),
-                ),
-              ),
-            )
-          else
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 1,
-              child: ColoredBox(color: context.divider),
-            ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 1,
+            child: ColoredBox(color: context.divider),
+          ),
         ],
       ),
     );

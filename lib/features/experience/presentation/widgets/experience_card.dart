@@ -9,14 +9,13 @@ import 'package:profile/features/experience/presentation/utils/experience_period
 import 'package:profile/l10n/app_localizations.dart';
 
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_content.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 /// One role on the career timeline: the period in a date gutter (desktop),
-/// a node on the guilloche teal spine, and the role itself on an unboxed
+/// a node on the guilloche sapphire spine, and the role itself on an unboxed
 /// band. The spine is the same one the Engineering diagram uses, so a
 /// sequence reads the same way everywhere on the site.
 ///
-/// The current role's node is a filled teal plate; past roles are open
+/// The current role's node is a filled sapphire plate; past roles are open
 /// rings. The selected role (tap, or arrow keys) gets a flat ink band.
 class ExperienceCard extends StatefulWidget {
   final Experience exp;
@@ -187,8 +186,9 @@ class _ExperienceCardState extends State<ExperienceCard> {
                               ? Duration.zero
                               : (_pressed ? AppMotion.micro : AppMotion.xs),
                           curve: AppMotion.easeOutSnappy,
-                          child: SpecularSpotlight(
-                            showTopRim: isCurrent || widget.isSelected,
+                          child: ClipRRect(
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.container),
                             child: AnimatedContainer(
                               duration:
                                   reduceMotion ? Duration.zero : AppMotion.snap,
@@ -201,16 +201,6 @@ class _ExperienceCardState extends State<ExperienceCard> {
                               ),
                               decoration: BoxDecoration(
                                 color: cardFill,
-                                gradient: isDark && isCurrent
-                                    ? const LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        colors: [
-                                          AppColors.darkCardHover,
-                                          AppColors.darkCard,
-                                        ],
-                                      )
-                                    : null,
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.container),
                                 border: Border.all(

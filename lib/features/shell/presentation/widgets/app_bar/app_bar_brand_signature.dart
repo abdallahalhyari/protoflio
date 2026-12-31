@@ -135,7 +135,7 @@ class AppBarBrandSignature extends StatelessWidget {
             width: 6,
             height: 6,
             decoration: const BoxDecoration(
-              color: AppColors.teal,
+              color: AppColors.sapphire,
               shape: BoxShape.circle,
             ),
           ),

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/bloc/case_study_reader_bloc.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reveal.dart';
@@ -154,8 +153,6 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-
     // Only the progress bar needs to rebuild on each scroll frame.
     return BlocProvider.value(
       value: _bloc,
@@ -172,45 +169,10 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
         child: Stack(
           children: [
             widget.child,
-            BlocSelector<CaseStudyReaderBloc, CaseStudyReaderState, bool>(
-              selector: (state) => state.showDock,
-              builder: (context, showDock) => Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 96 + MediaQuery.paddingOf(context).bottom,
-                child: IgnorePointer(
-                  child: AnimatedOpacity(
-                    opacity: showDock ? 1 : 0,
-                    duration: AppMedia.reduceMotion(context)
-                        ? Duration.zero
-                        : AppMotion.sm,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Theme.of(context)
-                                .scaffoldBackgroundColor
-                                .withValues(alpha: 0.0),
-                            Theme.of(context)
-                                .scaffoldBackgroundColor
-                                .withValues(alpha: 0.92),
-                          ],
-                          stops: const [0.0, 0.6],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
             BlocSelector<CaseStudyReaderBloc, CaseStudyReaderState, double>(
               selector: (state) => state.progress,
               builder: (context, progress) => CompanionTopReadingProgressBar(
                 progress: progress,
-                isDark: isDark,
               ),
             ),
             BlocBuilder<CaseStudyReaderBloc, CaseStudyReaderState>(

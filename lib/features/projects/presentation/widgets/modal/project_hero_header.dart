@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/projects/domain/entities/project.dart';
 import 'package:profile/l10n/app_localizations.dart';
@@ -18,7 +17,6 @@ class ProjectHeroHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = context.isDarkMode;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -27,9 +25,7 @@ class ProjectHeroHeader extends StatelessWidget {
         Container(
           height: 3,
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [scheme.primary, AppColors.tealLight],
-            ),
+            color: scheme.primary,
           ),
         ),
         if (project.heroImagePath != null)
@@ -51,22 +47,6 @@ class ProjectHeroHeader extends StatelessWidget {
                     gaplessPlayback: true,
                     excludeFromSemantics: true,
                   ),
-                  IgnorePointer(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            isDark
-                                ? Colors.black.withValues(alpha: 0.5)
-                                : Colors.white.withValues(alpha: 0.5),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                   PositionedDirectional(
                     top: AppSpacing.smd,
                     end: AppSpacing.smd,
@@ -75,8 +55,7 @@ class ProjectHeroHeader extends StatelessWidget {
                       tooltip: AppLocalizations.of(context)?.closeTooltip,
                       onPressed: () => Navigator.of(context).pop(),
                       style: IconButton.styleFrom(
-                        backgroundColor:
-                            AppColors.darkNight.withValues(alpha: 0.68),
+                        backgroundColor: AppColors.darkNight,
                         foregroundColor: Colors.white,
                         side: BorderSide(
                           color: Colors.white.withValues(alpha: 0.18),

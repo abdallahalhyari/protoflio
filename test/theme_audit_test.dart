@@ -297,18 +297,18 @@ void main() {
               AppColors.toAccessibleLightText(const Color(0xFFFBBF24)),
               AppColors.ink100),
           greaterThanOrEqualTo(5.0));
-      expect(
-          AppColors.toAccessibleLightText(AppColors.teal), AppColors.tealDeep);
-      expect(
-          AppColors.toAccessibleLightText(AppColors.teal), AppColors.tealDeep);
-      expect(
-          AppColors.toAccessibleLightText(AppColors.teal), AppColors.tealDeep);
+      expect(AppColors.toAccessibleLightText(AppColors.sapphire),
+          AppColors.sapphireDeep);
+      expect(AppColors.toAccessibleLightText(AppColors.sapphire),
+          AppColors.sapphireDeep);
+      expect(AppColors.toAccessibleLightText(AppColors.sapphire),
+          AppColors.sapphireDeep);
       expect(AppColors.toAccessibleLightText(AppColors.signal),
           AppColors.signalDeep);
-      expect(
-          AppColors.toAccessibleLightText(AppColors.teal), AppColors.tealDeep);
-      expect(
-          AppColors.toAccessibleLightText(AppColors.teal), AppColors.tealDeep);
+      expect(AppColors.toAccessibleLightText(AppColors.sapphire),
+          AppColors.sapphireDeep);
+      expect(AppColors.toAccessibleLightText(AppColors.sapphire),
+          AppColors.sapphireDeep);
     });
 
     testWidgets(

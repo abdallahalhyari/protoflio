@@ -16,9 +16,9 @@ import 'package:profile/shared/widgets/editorial_chip.dart';
 |---|---|---|
 | `primary` | `scheme.primary` | `scheme.primary` |
 | `amber` | `AppColors.goldSoft` | `AppColors.goldDeep` |
-| `green` | `AppColors.tealLight` | `AppColors.tealDeep` |
-| `sky` | `AppColors.tealLight` | `AppColors.tealDeep` |
-| `indigo` | `AppColors.tealLight` | `AppColors.tealDeep` |
+| `sapphire` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
+| `sky` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
+| `indigo` | `AppColors.sapphireLight` | `AppColors.sapphireDeep` |
 | `neutral` | `onSurface × 0.7` | `AppColors.ink700` |
 
 ## Variants
@@ -55,7 +55,7 @@ No hover/disabled states — chip is decorative unless `onTap` is set.
 
 - **Typography**: `AppTypography.editorial` / `editorialSm`
 - **Radius**: `AppRadius.pill`
-- **Colors**: `Theme.of(context).colorScheme.primary`, `AppColors.gold*`, `AppColors.teal*`, `AppColors.ink700`
+- **Colors**: `Theme.of(context).colorScheme.primary`, `AppColors.gold*`, `AppColors.sapphire*`, `AppColors.ink700`
 
 ## Accessibility
 
@@ -77,7 +77,7 @@ No hover/disabled states — chip is decorative unless `onTap` is set.
 EditorialChip(
   label: 'ONLINE',
   icon: Icons.circle_rounded,
-  tone: ChipTone.green,
+  tone: ChipTone.sapphire,
   variant: ChipVariant.glass,
   dense: true,
 )

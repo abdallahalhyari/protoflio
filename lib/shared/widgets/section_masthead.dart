@@ -111,12 +111,7 @@ class _SectionMastheadState extends State<SectionMasthead>
                     width: 52,
                     height: 1,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          context.accentText.withValues(alpha: 0.65),
-                          context.accentText.withValues(alpha: 0.0),
-                        ],
-                      ),
+                      color: context.accentText,
                     ),
                   ),
                 ],

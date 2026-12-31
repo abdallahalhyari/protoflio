@@ -129,18 +129,16 @@ class _LayerStackContent extends StatelessWidget {
 /// Framing card with dot-matrix blueprint canvas for non-embedded [LayerStack].
 class _LayerBlueprintFrame extends StatelessWidget {
   const _LayerBlueprintFrame({
-    required this.line,
     required this.child,
   });
 
-  final Color line;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
-    return SpecularSpotlight(
-      tint: line,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.container),
       child: Container(
         decoration: BoxDecoration(
           color: context.cardGlass,
@@ -150,7 +148,7 @@ class _LayerBlueprintFrame extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: CustomPaint(
           painter: BlueprintDotGridPainter(
-            dotColor: (isDark ? AppColors.tealLight : AppColors.ink400)
+            dotColor: (isDark ? AppColors.sapphireLight : AppColors.ink400)
                 .withValues(alpha: isDark ? 0.09 : 0.14),
           ),
           child: Padding(
