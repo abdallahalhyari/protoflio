@@ -161,33 +161,11 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     }
   }
 
-  /// Highest layer index currently highlighted by expansion or hover,
-  /// used to illuminate the upstream request path leading to it.
-  int? get _focusedDepth {
-    int? maxDepth = _hoveredIndex;
-    for (final idx in _expandedIndices) {
-      if (maxDepth == null || idx > maxDepth) maxDepth = idx;
-    }
-    return maxDepth;
-  }
-
-  /// Lowest layer index currently highlighted by expansion or hover,
-  /// used to illuminate the recovery / error-propagation path back to L1.
-  int? get _reverseFocusedDepth {
-    int? minDepth = _hoveredIndex;
-    for (final idx in _expandedIndices) {
-      if (minDepth == null || idx < minDepth) minDepth = idx;
-    }
-    return minDepth;
-  }
-
-  /// Non-uniform cascading intervals (0ms, ~39ms, ~74ms, ~105ms for 4 tiers).
   Interval _entranceInterval(int index, int count) {
     if (count <= 1) {
       return const Interval(0.0, 1.0, curve: AppMotion.easeOutSnappy);
     }
     final t = index / (count - 1);
-    // Ease-out spacing between delays: gaps narrow slightly down the stack.
     final start = (0.30 * (1 - (1 - t) * (1 - t))).clamp(0.0, 0.35);
     final end = (start + 0.62).clamp(start + 0.1, 1.0);
     return Interval(start, end, curve: AppMotion.easeOutSnappy);
@@ -199,92 +177,35 @@ class _LayerStackState extends State<LayerStack> with TickerProviderStateMixin {
     final line = context.sequenceLine;
     final steps = widget.topic.diagramSteps;
     final reduce = AppMedia.reduceMotion(context);
-    final allExpanded =
-        steps.isNotEmpty && _expandedIndices.length == steps.length;
 
-    final body = AnimatedBuilder(
-      animation: _traceController,
-      builder: (context, _) {
-        final isTracing = _traceController.isAnimating;
-        final traceProgress = _traceController.value;
-        final stepCount = steps.length;
-        // Map 0..1 cleanly across stepCount nodes + connectors.
-        final scaled = traceProgress * stepCount;
-        final stepSlot = scaled.floor().clamp(0, stepCount - 1);
-        final activeTraceIndex = isTracing
-            ? (_reverseTrace ? (stepCount - 1) - stepSlot : stepSlot)
-            : null;
-        final forwardDepth = _focusedDepth;
-        final reverseDepth = _reverseFocusedDepth;
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            LayerStackHeaderBar(
-              tiersLabel: l10n.engTiers(steps.length),
-              stepCount: steps.length,
-              line: line,
-              isTracing: isTracing,
-              reverse: _reverseTrace,
-              allExpanded: allExpanded,
-              requestLabel: l10n.engTraceRequest,
-              recoveryLabel: l10n.engTraceRecovery,
-              expandLabel:
-                  allExpanded ? l10n.engCollapseAll : l10n.engExpandAll,
-              onModeChanged: _setReverseTrace,
-              onTriggerTrace: _triggerTrace,
-              onToggleExpandAll: _toggleExpandAll,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            for (var i = 0; i < steps.length; i++) ...[
-              if (i > 0)
-                LayerFlowConnector(
-                  color: line,
-                  reverse: _reverseTrace,
-                  lit: _reverseTrace
-                      ? ((reverseDepth != null && i > reverseDepth) ||
-                          (activeTraceIndex != null && i >= activeTraceIndex))
-                      : ((forwardDepth != null && i <= forwardDepth) ||
-                          (activeTraceIndex != null && i <= activeTraceIndex)),
-                  pulseProgress: isTracing &&
-                          (_reverseTrace
-                              ? activeTraceIndex == i
-                              : activeTraceIndex == i - 1)
-                      ? (scaled - stepSlot).clamp(0.0, 1.0)
-                      : null,
-                ),
-              _StaggeredLayerItem(
-                animation: _layerCurves[i],
-                skipAnimation: reduce || !widget.animateEntrance,
-                child: LayerNodeCard(
-                  index: i + 1,
-                  step: steps[i],
-                  line: line,
-                  isExpanded: _expandedIndices.contains(i),
-                  isTraced: activeTraceIndex == i,
-                  onHoverChanged: (hovered) {
-                    final next = hovered
-                        ? i
-                        : (_hoveredIndex == i ? null : _hoveredIndex);
-                    if (next != _hoveredIndex) {
-                      setState(() => _hoveredIndex = next);
-                    }
-                  },
-                  onExpandedChanged: (open) {
-                    _cancelTrace();
-                    setState(() {
-                      if (open) {
-                        _expandedIndices.add(i);
-                      } else {
-                        _expandedIndices.remove(i);
-                      }
-                    });
-                  },
-                ),
-              ),
-            ],
-          ],
-        );
+    final body = _LayerStackContent(
+      traceAnimation: _traceController,
+      steps: steps,
+      line: line,
+      expandedIndices: _expandedIndices,
+      hoveredIndex: _hoveredIndex,
+      reverseTrace: _reverseTrace,
+      reduceMotion: reduce,
+      animateEntrance: widget.animateEntrance,
+      layerCurves: _layerCurves,
+      onModeChanged: _setReverseTrace,
+      onTriggerTrace: _triggerTrace,
+      onToggleExpandAll: _toggleExpandAll,
+      onHoverChanged: (i, hovered) {
+        final next = hovered ? i : (_hoveredIndex == i ? null : _hoveredIndex);
+        if (next != _hoveredIndex) {
+          setState(() => _hoveredIndex = next);
+        }
+      },
+      onExpandedChanged: (i, open) {
+        _cancelTrace();
+        setState(() {
+          if (open) {
+            _expandedIndices.add(i);
+          } else {
+            _expandedIndices.remove(i);
+          }
+        });
       },
     );
 

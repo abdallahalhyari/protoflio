@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1200, 630
 STUDIES = {
     'nathealth': ('NatHealth Mobile Suite', None,
-                  'ISO-7816 NFC smart-card claims and NatRing BLE telemetry'),
+                  'ISO-7816 NFC claims, NatRing BLE ECG & Compliance System'),
     'eskadenia': ('E-Learning & Healthcare Enterprise Suite', None,
                   'Modular MVVM Flutter refactor for hospital and university platforms'),
     'solutions': ('Loyalty Rewards & Ephemeral Social Media Apps', None,
@@ -178,8 +178,9 @@ def home_card():
 
 
 SUMMARIES = {
-    'nathealth': 'At NatHealth, I built NFC card checks for E-Health Gate and kept a '
-                 '30-second ECG moving while NatRing saved encrypted readings.',
+    'nathealth': 'At NatHealth, I built ISO-7816 NFC checks for E-Health Gate, '
+                 'live 30s ECG waveforms for NatRing, and insurer complaint '
+                 'tracking in the Compliance System.',
     'eskadenia': 'I rebuilt Flutter screens at ESKADENIA so hospital staff could scroll '
                  'through dense tables at 60 FPS and look up cached records offline.',
     'solutions': 'At Solutions Now, I built voucher scanning and resumable photo uploads. '

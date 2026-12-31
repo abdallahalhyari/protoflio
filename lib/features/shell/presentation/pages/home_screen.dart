@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/core/services/analytics_service_stub.dart'
     if (dart.library.js_interop) 'package:profile/core/services/analytics_service_web.dart'
     show watchConsentInset;
@@ -8,7 +7,6 @@ import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
@@ -146,36 +144,17 @@ class _HomeScreenState extends State<HomeScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final isDesktop = AppBreakpoints.isDesktop(context);
-    if (_lastDesktopLayout != isDesktop) {
-      final previousLayout = _lastDesktopLayout;
-      _lastDesktopLayout = isDesktop;
-      if (isDesktop) {
-        if (_pageIndex.value >= _pageCount) {
-          _pageIndex.value = _pageCount - 1;
-        }
-        if (previousLayout != null) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted && _controller.hasClients) {
-              _controller.jumpToPage(_pageIndex.value);
-              _scheduleSettle(_pageIndex.value);
-            }
-          });
-        }
-      } else {
-        if (_pageIndex.value == _pageCount - 1 &&
-            aboutTabRequest.value != AboutTabs.profile) {
-          _pageIndex.value = _mobilePageCount - 1;
-        }
-        if (previousLayout != null) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
-              _scrollToMobileSection(_pageIndex.value);
-            }
-          });
-        }
-      }
-    }
+    _lastDesktopLayout = reconcileResponsivePortfolioLayout(
+      context: context,
+      previousDesktopLayout: _lastDesktopLayout,
+      pageIndex: _pageIndex,
+      desktopPageCount: _pageCount,
+      mobilePageCount: _mobilePageCount,
+      pageController: _controller,
+      isMounted: () => mounted,
+      onScheduleSettle: _scheduleSettle,
+      onScrollMobile: _scrollToMobileSection,
+    );
 
     if (_imagesPrecached) return;
     _imagesPrecached = true;
@@ -283,38 +262,16 @@ class _HomeScreenState extends State<HomeScreen> {
     _requestKeyboardFocusIfActive();
     _scheduleSettle(target, pushHistory: syncUrl);
 
-    if (_controller.hasClients && _controller.positions.length == 1) {
-      final wasTransitioning = _isPageTransitioning.value;
-      _isPageTransitioning.value = true;
-      final current = _controller.page?.round() ?? target;
-      if (!wasTransitioning && (target - current).abs() > 1) {
-        final preStep = target > current ? target - 1 : target + 1;
-        _controller.jumpToPage(preStep);
-      }
-      SoundService.instance.playPageTurn();
-      final turnId = ++_turnId;
-      void settle() {
-        if (!mounted || turnId != _turnId) return;
-        _isPageTransitioning.value = false;
-        _lastPageTurnCompletedAt.value = DateTime.now();
-      }
-
-      if (instant ||
-          HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty ||
-          AppMedia.reduceMotion(context)) {
-        _controller.jumpToPage(target);
-        settle();
-        return;
-      }
-      _controller
-          .animateToPage(
-            target,
-            duration: AppMotion.pageTurn,
-            curve: AppMotion.easeOutSnappy,
-          )
-          .then((_) => settle())
-          .catchError((_) => settle());
-    }
+    runDesktopPageTurn(
+      context: context,
+      controller: _controller,
+      target: target,
+      instant: instant,
+      isPageTransitioning: _isPageTransitioning,
+      nextTurnId: () => ++_turnId,
+      isCurrentTurn: (turnId) => mounted && turnId == _turnId,
+      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
+    );
   }
 
   void _next() => _goTo(_pageIndex.value + 1);

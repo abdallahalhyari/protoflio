@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/url_sync_service.dart';
+import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/features/about/presentation/about_navigation.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/utils/home_route_parser.dart';
 
@@ -86,4 +88,47 @@ VoidCallback listenPortfolioHashChanges({
       }
     }
   });
+}
+
+/// Clamps [pageIndex] and synchronizes the scroll viewport when crossing the
+/// desktop/mobile breakpoint boundary.
+bool? reconcileResponsivePortfolioLayout({
+  required BuildContext context,
+  required bool? previousDesktopLayout,
+  required ValueNotifier<int> pageIndex,
+  required int desktopPageCount,
+  required int mobilePageCount,
+  required PageController pageController,
+  required bool Function() isMounted,
+  required void Function(int page) onScheduleSettle,
+  required void Function(int page) onScrollMobile,
+}) {
+  final isDesktop = AppBreakpoints.isDesktop(context);
+  if (previousDesktopLayout == isDesktop) return previousDesktopLayout;
+  if (isDesktop) {
+    if (pageIndex.value >= desktopPageCount) {
+      pageIndex.value = desktopPageCount - 1;
+    }
+    if (previousDesktopLayout != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (isMounted() && pageController.hasClients) {
+          pageController.jumpToPage(pageIndex.value);
+          onScheduleSettle(pageIndex.value);
+        }
+      });
+    }
+  } else {
+    if (pageIndex.value == desktopPageCount - 1 &&
+        aboutTabRequest.value != AboutTabs.profile) {
+      pageIndex.value = mobilePageCount - 1;
+    }
+    if (previousDesktopLayout != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (isMounted()) {
+          onScrollMobile(pageIndex.value);
+        }
+      });
+    }
+  }
+  return isDesktop;
 }

@@ -10,6 +10,8 @@ import 'package:profile/features/shell/presentation/widgets/command_palette_row.
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/portfolio_dialog.dart';
 
+part 'command_palette_sections.dart';
+
 /// Shows the keyboard-first Quick Jump & Command Palette (`Cmd+K` / `Ctrl+K`)
 /// allowing visitors to search and activate sections, case studies, theme/sound
 /// switches, resume download, and language selection cleanly.
@@ -50,11 +52,16 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
   final TextEditingController _queryController = TextEditingController();
   late final FocusNode _inputFocus = FocusNode(
     debugLabel: 'CommandPaletteInput',
-    onKeyEvent: (_, event) => _handleKey(event, _currentFiltered),
+    onKeyEvent: (_, event) => _handleKey(event),
   );
   final ScrollController _listScroll = ScrollController();
-  int _selectedIndex = 0;
-  List<PaletteEntry> _currentFiltered = const [];
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
+  final GlobalKey _activeRowKey = GlobalKey();
+  Locale? _cachedLocale;
+  Brightness? _cachedBrightness;
+  List<PaletteEntry>? _cachedAll;
+  String? _cachedQuery;
+  List<PaletteEntry> _filtered = const [];
 
   @override
   void initState() {
@@ -69,7 +76,41 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
     _queryController.dispose();
     _inputFocus.dispose();
     _listScroll.dispose();
+    _selectedIndex.dispose();
     super.dispose();
+  }
+
+  void _syncCatalog(BuildContext context) {
+    final locale = Localizations.localeOf(context);
+    final brightness = Theme.of(context).brightness;
+    final query = _queryController.text.trim().toLowerCase();
+    final catalogChanged = _cachedAll == null ||
+        _cachedLocale != locale ||
+        _cachedBrightness != brightness;
+    if (catalogChanged) {
+      _cachedLocale = locale;
+      _cachedBrightness = brightness;
+      _cachedAll = buildCommandPaletteEntries(
+        context,
+        hostContext: widget.hostContext,
+        controller: widget.controller,
+        onShowHelp: widget.onShowHelp,
+      );
+    }
+    if (catalogChanged || _cachedQuery != query) {
+      _cachedQuery = query;
+      final all = _cachedAll!;
+      _filtered = query.isEmpty
+          ? all
+          : [
+              for (final item in all)
+                if (item.title.toLowerCase().contains(query) ||
+                    item.subtitle.toLowerCase().contains(query) ||
+                    item.category.toLowerCase().contains(query) ||
+                    item.keywords.toLowerCase().contains(query))
+                  item,
+            ];
+    }
   }
 
   void _runEntry(PaletteEntry entry) {
@@ -78,27 +119,54 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
     WidgetsBinding.instance.addPostFrameCallback((_) => entry.onRun());
   }
 
-  KeyEventResult _handleKey(KeyEvent event, List<PaletteEntry> filtered) {
+  void _moveSelection(int delta) {
+    if (_filtered.isEmpty) return;
+    final next =
+        (_selectedIndex.value + delta + _filtered.length) % _filtered.length;
+    _selectedIndex.value = next;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_listScroll.hasClients) return;
+      final ctx = _activeRowKey.currentContext;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration:
+              AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.xs,
+          curve: AppMotion.easeOutSnappy,
+          alignmentPolicy: delta >= 0
+              ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
+              : ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+        );
+        return;
+      }
+      final max = _listScroll.position.maxScrollExtent;
+      final target = next == 0
+          ? 0.0
+          : (next >= _filtered.length - 1
+              ? max
+              : (max * (next / _filtered.length)).clamp(0.0, max));
+      _listScroll.jumpTo(target);
+    });
+  }
+
+  KeyEventResult _handleKey(KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.escape) {
       Navigator.of(context).pop();
       return KeyEventResult.handled;
     }
-    if (filtered.isEmpty) return KeyEventResult.ignored;
+    if (_filtered.isEmpty) return KeyEventResult.ignored;
     if (k == LogicalKeyboardKey.arrowDown) {
-      setState(() => _selectedIndex = (_selectedIndex + 1) % filtered.length);
+      _moveSelection(1);
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.arrowUp) {
-      setState(
-        () => _selectedIndex =
-            (_selectedIndex - 1 + filtered.length) % filtered.length,
-      );
+      _moveSelection(-1);
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.numpadEnter) {
-      _runEntry(filtered[_selectedIndex.clamp(0, filtered.length - 1)]);
+      _runEntry(_filtered[_selectedIndex.value.clamp(0, _filtered.length - 1)]);
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -107,26 +175,7 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final query = _queryController.text.trim().toLowerCase();
-    final all = buildCommandPaletteEntries(
-      context,
-      hostContext: widget.hostContext,
-      controller: widget.controller,
-      onShowHelp: widget.onShowHelp,
-    );
-    final filtered = query.isEmpty
-        ? all
-        : [
-            for (final item in all)
-              if (item.title.toLowerCase().contains(query) ||
-                  item.subtitle.toLowerCase().contains(query) ||
-                  item.category.toLowerCase().contains(query) ||
-                  item.keywords.toLowerCase().contains(query))
-                item,
-          ];
-    _currentFiltered = filtered;
-    final activeIndex =
-        filtered.isEmpty ? 0 : _selectedIndex.clamp(0, filtered.length - 1);
+    _syncCatalog(context);
     final isDesktop = AppBreakpoints.isDesktop(context);
     final maxH = (MediaQuery.sizeOf(context).height * 0.72).clamp(260.0, 520.0);
 
@@ -141,149 +190,43 @@ class _CommandPaletteDialogState extends State<_CommandPaletteDialog> {
         side: BorderSide(color: context.glassBorderStrong),
       ),
       child: Focus(
-        onKeyEvent: (_, event) => _handleKey(event, filtered),
+        onKeyEvent: (_, event) => _handleKey(event),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 520, maxHeight: maxH),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.md,
-                  AppSpacing.sm,
-                  AppSpacing.sm,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.search_rounded,
-                      size: 20,
-                      color: context.accentText,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: TextField(
-                        key: const Key('command_palette_search_field'),
-                        controller: _queryController,
-                        focusNode: _inputFocus,
-                        style: TextStyle(
-                          color: context.onSurface,
-                          fontSize: isDesktop
-                              ? AppTypography.lead
-                              : AppTypography.body,
-                        ),
-                        decoration: InputDecoration(
-                          isDense: true,
-                          hintText: l10n.commandPaletteHint,
-                          hintStyle: TextStyle(
-                            color: context.mutedText,
-                            fontSize: isDesktop
-                                ? AppTypography.lead
-                                : AppTypography.caption,
-                          ),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          contentPadding:
-                              const EdgeInsets.symmetric(vertical: 10),
-                        ),
-                        onChanged: (_) => setState(() => _selectedIndex = 0),
-                        onSubmitted: (_) {
-                          if (filtered.isNotEmpty) {
-                            _runEntry(filtered[activeIndex]);
-                          }
-                        },
-                      ),
-                    ),
-                    if (isDesktop &&
-                        (defaultTargetPlatform == TargetPlatform.macOS ||
-                            kIsWeb))
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.tonalSurface,
-                          borderRadius: BorderRadius.circular(AppRadius.xs),
-                          border: Border.all(color: context.glassBorder),
-                        ),
-                        child: Text(
-                          'ESC',
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            color: context.mutedText,
-                          ),
-                        ),
-                      ),
-                    const SizedBox(width: AppSpacing.xs),
-                    const PortfolioCloseButton(tonalFill: false),
-                  ],
-                ),
+              _CommandPaletteSearchHeader(
+                queryController: _queryController,
+                inputFocus: _inputFocus,
+                hintText: l10n.commandPaletteHint,
+                isDesktop: isDesktop,
+                onQueryChanged: () {
+                  _selectedIndex.value = 0;
+                  setState(() {});
+                  if (_listScroll.hasClients) _listScroll.jumpTo(0);
+                },
+                onSubmitted: () {
+                  if (_filtered.isNotEmpty) {
+                    _runEntry(_filtered[
+                        _selectedIndex.value.clamp(0, _filtered.length - 1)]);
+                  }
+                },
               ),
               Divider(height: 1, color: context.divider),
               Flexible(
-                child: filtered.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.all(AppSpacing.xl),
-                        child: Text(
-                          l10n.commandPaletteEmpty,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: context.mutedText,
-                            fontSize: AppTypography.body,
-                          ),
-                        ),
-                      )
-                    : ListView.builder(
-                        controller: _listScroll,
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.all(AppSpacing.sm),
-                        itemCount: filtered.length,
-                        itemBuilder: (context, i) {
-                          final item = filtered[i];
-                          final prevCat =
-                              i > 0 ? filtered[i - 1].category : null;
-                          final showCat = item.category != prevCat;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (showCat)
-                                Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    AppSpacing.sm,
-                                    i == 0 ? AppSpacing.xs : AppSpacing.sm + 2,
-                                    AppSpacing.sm,
-                                    AppSpacing.xs,
-                                  ),
-                                  child: Text(
-                                    item.category,
-                                    style: TextStyle(
-                                      fontFamily: AppTypography.monoFont,
-                                      fontSize: AppTypography.label,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0.6,
-                                      color: context.mutedText,
-                                    ),
-                                  ),
-                                ),
-                              PaletteRow(
-                                entry: item,
-                                selected: i == activeIndex,
-                                onHover: () {
-                                  if (_selectedIndex != i) {
-                                    setState(() => _selectedIndex = i);
-                                  }
-                                },
-                                onTap: () => _runEntry(item),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+                child: _CommandPaletteResultsList(
+                  scrollController: _listScroll,
+                  filtered: _filtered,
+                  selectedIndex: _selectedIndex,
+                  activeRowKey: _activeRowKey,
+                  emptyLabel: l10n.commandPaletteEmpty,
+                  onHoverIndex: (i) {
+                    if (_selectedIndex.value != i) _selectedIndex.value = i;
+                  },
+                  onSelectEntry: _runEntry,
+                ),
               ),
             ],
           ),

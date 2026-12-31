@@ -253,14 +253,16 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
               opacity: arabic ? 1 : 0,
               duration: instant ? Duration.zero : AppMotion.chipHover,
               curve: AppMotion.easeOutSnappy,
-              child: const RetryingAssetImage(
-                'assets/images/projects/mizan_ar.webp',
-                fit: BoxFit.contain,
-                cacheWidth: 960,
-                gaplessPlayback: true,
-                filterQuality: FilterQuality.high,
-                excludeFromSemantics: true,
-              ),
+              child: arabic || _arabic != null
+                  ? const RetryingAssetImage(
+                      'assets/images/projects/mizan_ar.webp',
+                      fit: BoxFit.contain,
+                      cacheWidth: 960,
+                      gaplessPlayback: true,
+                      filterQuality: FilterQuality.high,
+                      excludeFromSemantics: true,
+                    )
+                  : const SizedBox.shrink(),
             ),
           ],
         ),

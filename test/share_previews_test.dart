@@ -91,4 +91,9 @@ void main() {
       expect(html.toLowerCase(), isNot(contains('twitter')));
     });
   }
+
+  test('nathealth share page includes Compliance System copy', () {
+    final html = File('web/work/nathealth/index.html').readAsStringSync();
+    expect(html, contains('Compliance System'));
+  });
 }

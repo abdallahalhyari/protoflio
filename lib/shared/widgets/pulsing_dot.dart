@@ -11,10 +11,28 @@ class PulsingDot extends StatefulWidget {
 
 class _PulsingDotState extends State<PulsingDot>
     with SingleTickerProviderStateMixin {
+  static const int _maxPulseCycles = 3;
+  int _completedCycles = 0;
+  bool _settled = false;
+
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: AppMotion.pulse,
-  );
+  )..addStatusListener((status) {
+      if (!mounted || _settled) return;
+      if (status == AnimationStatus.completed) {
+        _completedCycles++;
+        if (_completedCycles >= _maxPulseCycles) {
+          _settled = true;
+          _c.animateTo(0.28, duration: AppMotion.snap);
+        } else {
+          _c.reverse();
+        }
+      } else if (status == AnimationStatus.dismissed &&
+          _completedCycles < _maxPulseCycles) {
+        _c.forward();
+      }
+    });
   late final Animation<double> _pulseCurve = CurvedAnimation(
     parent: _c,
     curve: Curves.easeInOutCubic,
@@ -29,11 +47,12 @@ class _PulsingDotState extends State<PulsingDot>
       _c.value = 0;
       return;
     }
-    if (!_c.isAnimating) {
+    if (!_settled && !_c.isAnimating) {
       if (WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
-        _c.forward();
+        _settled = true;
+        _c.value = 0.28;
       } else {
-        _c.repeat(reverse: true);
+        _c.forward(from: 0.0);
       }
     }
   }

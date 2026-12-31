@@ -262,4 +262,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Receive readings'), findsWidgets);
   });
+
+  testWidgets(
+      'ArrowDown scrolls off-screen items into the Command Palette view',
+      (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(900, 440);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(_wrapHost(
+      child: Builder(
+        builder: (context) => Scaffold(
+          body: Center(
+            child: ElevatedButton(
+              onPressed: () => showCommandPaletteDialog(context),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ));
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    final listFinder = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
+    expect(listFinder, findsOneWidget);
+    expect(tester.state<ScrollableState>(listFinder).position.pixels, 0);
+
+    for (var i = 0; i < 10; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+    }
+
+    expect(
+      tester.state<ScrollableState>(listFinder).position.pixels,
+      greaterThan(0),
+    );
+  });
 }

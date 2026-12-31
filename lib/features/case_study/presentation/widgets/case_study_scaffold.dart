@@ -24,48 +24,7 @@ import 'package:profile/features/case_study/presentation/pages/related_case_stud
 import 'package:profile/features/case_study/presentation/widgets/case_study_reading_companion.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 
-/// Encapsulates the GlobalKeys for standard case study chapters.
-class CaseStudyChapterKeys {
-  final GlobalKey problemKey = GlobalKey();
-  final GlobalKey roleKey = GlobalKey();
-  final GlobalKey archKey = GlobalKey();
-  final GlobalKey demoKey = GlobalKey();
-  final GlobalKey outcomesKey = GlobalKey();
-  final GlobalKey lessonsKey = GlobalKey();
-
-  List<CaseStudyChapter> buildStandardChapters(AppLocalizations l10n) => [
-        CaseStudyChapter(
-          id: 'problem',
-          label: l10n.studyDockProblem,
-          shortLabel: l10n.studyDockProblemShort,
-          key: problemKey,
-        ),
-        CaseStudyChapter(
-          id: 'role',
-          label: l10n.studyDockRole,
-          shortLabel: l10n.studyDockRole,
-          key: roleKey,
-        ),
-        CaseStudyChapter(
-          id: 'architecture',
-          label: l10n.studyDockArch,
-          shortLabel: l10n.studyDockArch,
-          key: archKey,
-        ),
-        CaseStudyChapter(
-          id: 'outcomes',
-          label: l10n.studyDockOutcomes,
-          shortLabel: l10n.studyDockOutcomesShort,
-          key: outcomesKey,
-        ),
-        CaseStudyChapter(
-          id: 'lessons',
-          label: l10n.studyDockLessons,
-          shortLabel: l10n.studyDockLessons,
-          key: lessonsKey,
-        ),
-      ];
-}
+part 'case_study_app_bar.dart';
 
 /// Unified layout scaffold for enterprise case studies.
 /// Encapsulates the scroll controller, reading companion dock, pinned sliver
@@ -197,7 +156,6 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final isDesktop = AppBreakpoints.isDesktop(context);
     final hPad = CaseStudyLayout.horizontalPadding(context);
 
@@ -221,57 +179,13 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
             child: CustomScrollView(
               controller: _scrollController,
               slivers: [
-                SliverAppBar(
-                  pinned: true,
-                  backgroundColor: context.glassSurface,
-                  surfaceTintColor: Colors.transparent,
-                  elevation: 0,
-                  flexibleSpace: const ConditionalBlur(
-                    sigma: 16,
-                    child: SizedBox.expand(),
-                  ),
-                  bottom: PreferredSize(
-                    preferredSize: const Size.fromHeight(1),
-                    child: Divider(
-                        height: 1, thickness: 1, color: context.divider),
-                  ),
-                  leadingWidth: isDesktop ? 72 : 56,
-                  leading: Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: isDesktop ? 16 : 4,
-                    ),
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      tooltip:
-                          AppLocalizations.of(context)!.studyBackToPortfolio,
-                      onPressed: _handleBack,
-                    ),
-                  ),
-                  title: Text(
-                    widget.appBarTitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.onSurface.withValues(alpha: 0.85),
-                    ),
-                  ),
-                  actions: [
-                    CaseStudySwitcher(currentSlug: widget.slug),
-                    IconButton(
-                      key: const Key('case_study_palette_btn'),
-                      icon: const Icon(Icons.search_rounded),
-                      tooltip:
-                          AppLocalizations.of(context)!.commandPaletteTitle,
-                      onPressed: _openCommandPalette,
-                    ),
-                    CaseStudyToolbarShareButton(
-                      slug: widget.slug,
-                      title: widget.shareTitle,
-                    ),
-                    SizedBox(width: isDesktop ? 24 : AppSpacing.sm),
-                  ],
+                _CaseStudySliverAppBar(
+                  slug: widget.slug,
+                  appBarTitle: widget.appBarTitle,
+                  shareTitle: widget.shareTitle,
+                  isDesktop: isDesktop,
+                  onBack: _handleBack,
+                  onOpenPalette: _openCommandPalette,
                 ),
                 SliverPadding(
                   // Leave the final project links clear of the reading dock.
