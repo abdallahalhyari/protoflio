@@ -955,10 +955,16 @@ abstract class AppLocalizations {
   /// **'Lessons'**
   String get studyLessons;
 
+  /// No description provided for @studyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Read next'**
+  String get studyNext;
+
   /// No description provided for @studyMore.
   ///
   /// In en, this message translates to:
-  /// **'More case studies'**
+  /// **'Other case studies'**
   String get studyMore;
 
   /// No description provided for @studyDockProblem.
@@ -1020,6 +1026,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to top'**
   String get studyBackToTop;
+
+  /// No description provided for @studyChooseChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a chapter'**
+  String get studyChooseChapter;
 
   /// No description provided for @studyJumpTo.
   ///

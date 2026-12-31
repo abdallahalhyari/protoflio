@@ -3,21 +3,18 @@ import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
-import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/engineering/data/datasources/architecture_data.dart';
-import 'package:profile/features/engineering/domain/entities/architecture_topic.dart';
 import 'package:profile/features/engineering/domain/repositories/architecture_repository.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_bloc.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_event.dart';
 import 'package:profile/features/engineering/presentation/bloc/architecture_simulator_state.dart';
 import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
-import 'package:profile/features/engineering/presentation/widgets/architecture_details.dart';
+import 'package:profile/features/engineering/presentation/widgets/architecture_topic_switcher.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_tabs.dart';
 import 'package:profile/features/engineering/presentation/widgets/engineering_header.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
-import 'package:profile/shared/widgets/specular_spotlight.dart';
 
 class EngineeringPage extends StatelessWidget {
   final bool isContinuousMobile;
@@ -148,8 +145,6 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
   Widget build(BuildContext context) {
     super.build(context);
     final isDesktop = AppBreakpoints.isDesktop(context);
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final reduceMotion = AppMedia.reduceMotion(context);
     final split = isDesktop &&
         !widget.isContinuousMobile &&
         MediaQuery.textScalerOf(context).scale(16) <= 21;
@@ -170,88 +165,10 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
           },
         );
 
-    Widget buildBriefCard(ArchitectureTopic topic) => SpecularSpotlight(
-          child: Container(
-            padding: EdgeInsets.all(
-              split ? AppSpacing.xl : AppSpacing.md,
-            ),
-            decoration: BoxDecoration(
-              color: context.cardGlass,
-              borderRadius: BorderRadius.circular(AppRadius.container),
-              border: Border.all(color: context.glassBorder),
-            ),
-            child: ArchitectureDetails(topic: topic),
-          ),
-        );
-
-    // Spatial, asymmetric topic swap: keyboard switches cut immediately,
-    // reduced-motion crossfades opacity only, and pointer switches glide in
-    // the reading direction of navigation with faster exit than enter.
-    final view = BlocSelector<ArchitectureSimulatorBloc,
-        ArchitectureSimulatorState, ArchitectureTopic>(
-      selector: (state) => state.currentTopic,
-      builder: (context, topic) {
-        final activeKey = ValueKey('arch_topic_${topic.id}');
-        final enterDuration = _instantSwitch
-            ? Duration.zero
-            : (reduceMotion ? AppMotion.reducedFade : AppMotion.snap);
-        final exitDuration = _instantSwitch
-            ? Duration.zero
-            : (reduceMotion ? AppMotion.reducedFade : AppMotion.xs);
-        final dirSign = _switchDirection * (isRtl ? -1.0 : 1.0);
-
-        return RepaintBoundary(
-          child: AnimatedSwitcher(
-            duration: enterDuration,
-            reverseDuration: exitDuration,
-            switchInCurve: AppMotion.easeOutSnappy,
-            switchOutCurve: AppMotion.easeOutSnappy,
-            transitionBuilder: (child, animation) {
-              final isIncoming = child.key == activeKey;
-              final guarded = isIncoming
-                  ? child
-                  : ExcludeSemantics(
-                      child: ExcludeFocus(
-                        child: IgnorePointer(child: child),
-                      ),
-                    );
-
-              if (_instantSwitch) return guarded;
-              if (reduceMotion) {
-                return FadeTransition(opacity: animation, child: guarded);
-              }
-
-              if (!isIncoming) {
-                return FadeTransition(opacity: animation, child: guarded);
-              }
-
-              final slide = Tween<Offset>(
-                begin: Offset(dirSign * 0.018, 0),
-                end: Offset.zero,
-              ).animate(animation);
-              final scale = Tween<double>(
-                begin: 0.988,
-                end: 1.0,
-              ).animate(animation);
-              return FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: slide,
-                  child: ScaleTransition(scale: scale, child: guarded),
-                ),
-              );
-            },
-            layoutBuilder: (current, previous) => Stack(
-              alignment: Alignment.topCenter,
-              children: [...previous, if (current != null) current],
-            ),
-            child: KeyedSubtree(
-              key: activeKey,
-              child: buildBriefCard(topic),
-            ),
-          ),
-        );
-      },
+    final view = ArchitectureTopicSwitcher(
+      split: split,
+      instantSwitch: _instantSwitch,
+      switchDirection: _switchDirection,
     );
 
     final content = Column(

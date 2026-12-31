@@ -11,7 +11,7 @@ class PulsingDot extends StatefulWidget {
 
 class _PulsingDotState extends State<PulsingDot>
     with SingleTickerProviderStateMixin {
-  static const int _maxPulseCycles = 3;
+  static const int _maxPulseCycles = 1;
   int _completedCycles = 0;
   bool _settled = false;
 

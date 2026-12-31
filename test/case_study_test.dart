@@ -309,13 +309,23 @@ void main() {
     });
 
     testWidgets(
-        'Contact precedes all four related studies and excludes the current study',
+        'One related study follows contact and the other studies expand on request',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(1200, 5000));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(_wrap(const EskadeniaCaseStudy()));
       await tester.pumpAndSettle();
       final contact = tester.getTopLeft(find.text('Discuss a similar project'));
+      expect(find.byKey(const ValueKey('related_eskadenia')), findsNothing);
+      final next = find.byKey(const ValueKey('related_nathealth'));
+      final loc = AppLocalizations.of(tester.element(next))!;
+      expect(find.descendant(of: next, matching: find.text(loc.studyNatResult)),
+          findsOneWidget);
+      expect(find.byKey(const ValueKey('related_fais')), findsNothing);
+      final more = find.text(loc.studyMore);
+      await tester.ensureVisible(more);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('related_eskadenia')), findsNothing);
       for (final slug in ['nathealth', 'fais', 'solutions', 'raqibjo']) {
         expect(tester.getTopLeft(find.byKey(ValueKey('related_$slug'))).dy,
@@ -434,12 +444,20 @@ void main() {
       await tester.drag(scrollable, const Offset(0, -600));
       await tester.pumpAndSettle();
 
-      final ch3Button =
-          find.byKey(const Key('case_study_chapter_architecture'));
-      expect(ch3Button, findsOneWidget);
-      await tester.tap(ch3Button, warnIfMissed: false);
+      final menu = find.byKey(const Key('case_study_chapter_menu'));
+      expect(tester.getSize(menu).height, greaterThanOrEqualTo(48));
+      await tester.tap(menu);
       await tester.pumpAndSettle();
-
+      final outcomes = find.byKey(const Key('case_study_chapter_outcomes'));
+      expect(outcomes.hitTestable(), findsOneWidget);
+      await tester.tap(outcomes);
+      await tester.pumpAndSettle();
+      expect(outcomes, findsNothing);
+      expect(find.descendant(of: menu, matching: find.text('Results')),
+          findsOneWidget);
+      expect(
+          tester.getTopLeft(find.widgetWithText(ChapterHeading, 'Outcomes')).dy,
+          inInclusiveRange(40, 230));
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(null);
     });
@@ -477,6 +495,33 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('ESKADENIA case study'), findsNothing);
       expect(find.text('Open'), findsOneWidget);
+    });
+
+    testWidgets('Case study footer opens the portfolio PDF on mobile',
+        (tester) async {
+      const size = Size(320, 700);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      final opened = <String>[];
+      messenger.setMockMethodCallHandler(launcher, (call) async {
+        final arguments = call.arguments as Map<Object?, Object?>;
+        opened.add(arguments['url'] as String);
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
+      await tester.pumpWidget(_wrap(
+          const Scaffold(body: CaseStudyFooterCta(slug: 'nathealth')), size));
+      final cv = find.widgetWithText(OutlinedButton, 'Download CV (PDF)');
+      expect(
+          tester.getTopLeft(cv).dy,
+          greaterThan(
+              tester.getTopLeft(find.text('Discuss a similar project')).dy));
+      await tester.tap(cv);
+      await tester.pump();
+      expect(opened, ['https://alhyari.web.app/cv.pdf']);
+      expect(find.text('Back to portfolio'), findsOneWidget);
     });
 
     testWidgets(

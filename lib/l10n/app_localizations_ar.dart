@@ -475,6 +475,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studyLessons => 'الدروس';
 
   @override
+  String get studyNext => 'اقرأ أيضًا';
+
+  @override
   String get studyMore => 'دراسات حالة أخرى';
 
   @override
@@ -506,6 +509,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyBackToTop => 'العودة إلى الأعلى';
+
+  @override
+  String get studyChooseChapter => 'اختر قسمًا';
 
   @override
   String studyJumpTo(String chapter) {

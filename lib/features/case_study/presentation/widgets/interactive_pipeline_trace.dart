@@ -8,6 +8,8 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 
 part 'study_illustration.dart';
+part 'study_illustration_scenes.dart';
+part 'study_trace_controls.dart';
 part 'study_trace_content.dart';
 
 typedef _Step = (IconData, String, String);
@@ -63,7 +65,6 @@ class _InteractivePipelineTraceState extends State<InteractivePipelineTrace>
     final l = AppLocalizations.of(context)!;
     final (title, steps) = _example._content(l);
     final total = steps.length;
-    final replay = _index == total - 1;
     final duration = AppMedia.reduceMotion(context) || _keyboard
         ? Duration.zero
         : AppMotion.sm;
@@ -103,120 +104,13 @@ class _InteractivePipelineTraceState extends State<InteractivePipelineTrace>
         ),
       ),
     );
-    final controls = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          children: [
-            Expanded(
-                child: Text(title,
-                    style: TextStyle(
-                      fontSize: AppTypography.body,
-                      color: context.sequenceLine,
-                      fontWeight: FontWeight.w600,
-                    ))),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-                '${(_index + 1).toString().padLeft(2, '0')} / ${total.toString().padLeft(2, '0')}',
-                textDirection: TextDirection.ltr,
-                style: TextStyle(
-                    fontFamily: AppTypography.monoFont,
-                    fontSize: AppTypography.body,
-                    color: context.mutedText)),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.smd),
-        Row(
-          children: [
-            for (final (i, step) in steps.indexed) ...[
-              if (i > 0) const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                  child: Semantics(
-                selected: i == _index,
-                child: IconButton(
-                  key: ValueKey('${id}_stage_$i'),
-                  tooltip: step.$2,
-                  onPressed: () => _select(i, total),
-                  icon: Icon(step.$1, size: 21),
-                  style: IconButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.control)),
-                    minimumSize: const Size(44, 46),
-                    foregroundColor:
-                        i == _index ? context.accentText : context.mutedText,
-                    backgroundColor: i == _index
-                        ? context.accentText.withValues(alpha: .11)
-                        : context.tonalSurface,
-                    side: BorderSide(
-                        color: i == _index
-                            ? context.accentText
-                            : context.glassBorder),
-                  ),
-                ),
-              )),
-            ],
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        // Lay out all four short captions to keep the controls stationary.
-        Semantics(
-          liveRegion: true,
-          child: IndexedStack(
-            index: _index,
-            children: [
-              for (final step in steps)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(step.$2,
-                        style: TextStyle(
-                            fontSize: AppTypography.title,
-                            fontWeight: FontWeight.w600,
-                            height: 1.25,
-                            color: context.onSurface)),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(step.$3,
-                        style: TextStyle(
-                            fontSize: AppTypography.listTitle,
-                            height: 1.5,
-                            color: context.mutedText)),
-                  ],
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            IconButton.outlined(
-              key: ValueKey('${id}_previous'),
-              tooltip: l.studyPreviousStep,
-              onPressed: _index == 0 ? null : () => _select(_index - 1, total),
-              style: IconButton.styleFrom(minimumSize: const Size(46, 46)),
-              icon: const DirIcon(Icons.arrow_back_rounded, size: 19),
-            ),
-            const SizedBox(width: AppSpacing.smd),
-            Flexible(
-              child: FilledButton.icon(
-                key: Key('${id}_demo_step_btn'),
-                label: Text(replay ? l.studyReplay : l.studyNextStep),
-                icon: replay
-                    ? const Icon(Icons.replay_rounded, size: 19)
-                    : const DirIcon(Icons.arrow_forward_rounded, size: 19),
-                iconAlignment: IconAlignment.end,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 46),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-                ),
-                onPressed: () => _select((_index + 1) % total, total),
-              ),
-            ),
-          ],
-        ),
-      ],
+    final controls = _PipelineTraceControls(
+      id: id,
+      title: title,
+      steps: steps,
+      index: _index,
+      l10n: l,
+      onSelect: (next) => _select(next, total),
     );
     final modePicker = _StudyModePicker(
       selectedExample: example,

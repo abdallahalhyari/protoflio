@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_prose.dart';
 import 'package:profile/features/case_study/presentation/widgets/company_background.dart';
@@ -127,6 +128,35 @@ void main() {
     (Size(360, 740), 2.0),
   ];
   for (final locale in const [Locale('en'), Locale('cs'), Locale('ar')]) {
+    testWidgets(
+        'Chapter menu works at 320px and 2x text in ${locale.languageCode}',
+        (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final errors = await _open(
+          tester, const NatHealthCaseStudy(), locale, const Size(320, 700));
+      expect(errors, isEmpty);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
+      await tester.pumpAndSettle();
+      final button = find.byKey(const Key('case_study_chapter_menu'));
+      final l = AppLocalizations.of(tester.element(button))!;
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final outcome = find.byKey(const Key('case_study_chapter_outcomes'));
+      expect(
+          find.descendant(
+              of: outcome, matching: find.text(l.studyDockOutcomes)),
+          findsOneWidget);
+      expect(outcome.hitTestable(), findsOneWidget);
+      expect(Directionality.of(tester.element(outcome)),
+          locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(outcome, findsNothing);
+      expect(button.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('Insurer ticket details expand in ${locale.languageCode}',
         (tester) async {
       await _open(

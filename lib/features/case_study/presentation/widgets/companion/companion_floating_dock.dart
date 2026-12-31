@@ -46,7 +46,10 @@ class _CompanionFloatingChapterDockState
 
   void _scrollActiveIntoView() {
     final activeId = widget.activeChapterId;
-    if (activeId == null) return;
+    if (activeId == null ||
+        MediaQuery.sizeOf(context).width < AppBreakpoints.tablet) {
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final ctx = _chapterKeys[activeId]?.currentContext;
@@ -116,11 +119,10 @@ class _CompanionFloatingChapterDockState
                           children: [
                             if (isCompact)
                               Expanded(
-                                child: EdgeFadeScroller(
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: _buildChapters(isCompact: true),
-                                  ),
+                                child: CompanionChapterMenu(
+                                  chapters: widget.chapters,
+                                  activeChapterId: widget.activeChapterId,
+                                  onChapterTap: widget.onChapterTap,
                                 ),
                               )
                             else
@@ -128,7 +130,7 @@ class _CompanionFloatingChapterDockState
                                 child: EdgeFadeScroller(
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
-                                    children: _buildChapters(isCompact: false),
+                                    children: _buildChapters(),
                                   ),
                                 ),
                               ),
@@ -153,17 +155,16 @@ class _CompanionFloatingChapterDockState
     );
   }
 
-  List<Widget> _buildChapters({required bool isCompact}) {
+  List<Widget> _buildChapters() {
     final list = <Widget>[];
     for (int i = 0; i < widget.chapters.length; i++) {
       final ch = widget.chapters[i];
-      if (i > 0) list.add(SizedBox(width: isCompact ? 2 : 4));
+      if (i > 0) list.add(const SizedBox(width: 4));
       list.add(KeyedSubtree(
         key: _keyFor(ch.id),
         child: CompanionChapterPill(
           chapter: ch,
           isActive: ch.id == widget.activeChapterId,
-          isCompact: isCompact,
           onTap: () => widget.onChapterTap(ch),
         ),
       ));

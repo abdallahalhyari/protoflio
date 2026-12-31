@@ -215,7 +215,8 @@
   "studyArchitecture": "System architecture",
   "studyOutcomes": "Outcomes",
   "studyLessons": "Lessons",
-  "studyMore": "More case studies",
+  "studyNext": "Read next",
+  "studyMore": "Other case studies",
   "studyDockProblem": "Problem",
   "studyDockProblemShort": "Problem",
   "studyDockRole": "Role",
@@ -226,6 +227,7 @@
   "studyBackToPortfolio": "Back to portfolio",
   "studyTop": "Top",
   "studyBackToTop": "Back to top",
+  "studyChooseChapter": "Choose a chapter",
   "studyJumpTo": "Jump to {chapter}",
   "@studyJumpTo": {
     "placeholders": {

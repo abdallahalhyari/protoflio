@@ -480,7 +480,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyLessons => 'Ponaučení';
 
   @override
-  String get studyMore => 'Další případové studie';
+  String get studyNext => 'Další čtení';
+
+  @override
+  String get studyMore => 'Ostatní případové studie';
 
   @override
   String get studyDockProblem => 'Problém';
@@ -511,6 +514,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studyBackToTop => 'Zpět nahoru';
+
+  @override
+  String get studyChooseChapter => 'Vybrat kapitolu';
 
   @override
   String studyJumpTo(String chapter) {

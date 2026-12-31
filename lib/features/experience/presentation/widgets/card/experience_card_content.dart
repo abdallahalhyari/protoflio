@@ -11,6 +11,7 @@ import 'package:profile/shared/widgets/company_link_pill.dart';
 import 'package:profile/features/experience/presentation/widgets/card/experience_card_highlight_bullet.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
+import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 
 class CardContent extends StatelessWidget {
   const CardContent({
@@ -102,7 +103,9 @@ class CardContent extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      PulsingDot(color: context.statusPositive),
+                      ViewportTickerGate(
+                        child: PulsingDot(color: context.statusPositive),
+                      ),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(

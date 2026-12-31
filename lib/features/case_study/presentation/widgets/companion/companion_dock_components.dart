@@ -17,14 +17,13 @@ class CompanionDockDivider extends StatelessWidget {
   }
 }
 
-ButtonStyle _dockStyle(BuildContext context,
-    {bool selected = false, bool compact = false}) {
+ButtonStyle _dockStyle(BuildContext context, {bool selected = false}) {
   final accent = context.accentText;
   return TextButton.styleFrom(
     animationDuration:
         AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
     minimumSize: const Size(44, 44),
-    padding: EdgeInsets.symmetric(horizontal: compact ? 5 : 10, vertical: 6),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.control - 2),
@@ -45,18 +44,92 @@ ButtonStyle _dockStyle(BuildContext context,
   );
 }
 
+class CompanionChapterMenu extends StatelessWidget {
+  const CompanionChapterMenu({
+    super.key,
+    required this.chapters,
+    required this.activeChapterId,
+    required this.onChapterTap,
+  });
+
+  final List<CaseStudyChapter> chapters;
+  final String? activeChapterId;
+  final ValueChanged<CaseStudyChapter> onChapterTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (chapters.isEmpty) return const SizedBox.shrink();
+    final current = chapters.firstWhere(
+        (chapter) => chapter.id == activeChapterId,
+        orElse: () => chapters.first);
+    final loc = AppLocalizations.of(context)!;
+    return LayoutBuilder(builder: (context, bounds) {
+      return PopupMenuButton<CaseStudyChapter>(
+        constraints: BoxConstraints.tightFor(width: bounds.maxWidth),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          side: BorderSide(color: context.glassBorderStrong),
+        ),
+        key: const Key('case_study_chapter_menu'),
+        tooltip: loc.studyChooseChapter,
+        initialValue: current,
+        requestFocus: true,
+        popUpAnimationStyle:
+            AppMedia.reduceMotion(context) ? AnimationStyle.noAnimation : null,
+        color: context.modalSurface,
+        onSelected: onChapterTap,
+        itemBuilder: (context) => [
+          for (final chapter in chapters)
+            PopupMenuItem(
+              key: Key('case_study_chapter_${chapter.id}'),
+              value: chapter,
+              child: Semantics(
+                selected: chapter.id == current.id,
+                child: Row(children: [
+                  Expanded(child: Text(chapter.label)),
+                  if (chapter.id == current.id) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    Icon(Icons.check_rounded,
+                        color: context.accentText, size: 18),
+                  ],
+                ]),
+              ),
+            ),
+        ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: Row(children: [
+              Icon(Icons.format_list_bulleted_rounded,
+                  color: context.accentText, size: 20),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                  child: Text(current.shortLabel,
+                      semanticsLabel: loc.studyChapter(current.label),
+                      style: TextStyle(
+                          color: context.onSurface,
+                          fontWeight: FontWeight.w600))),
+              Icon(Icons.expand_less_rounded,
+                  color: context.mutedText, size: 20),
+            ]),
+          ),
+        ),
+      );
+    });
+  }
+}
+
 class CompanionChapterPill extends StatelessWidget {
   const CompanionChapterPill({
     super.key,
     required this.chapter,
     required this.isActive,
-    required this.isCompact,
     required this.onTap,
   });
 
   final CaseStudyChapter chapter;
   final bool isActive;
-  final bool isCompact;
   final VoidCallback onTap;
 
   @override
@@ -70,9 +143,9 @@ class CompanionChapterPill extends StatelessWidget {
         waitDuration: AppMotion.tooltipWait,
         child: TextButton(
           key: Key('case_study_chapter_${chapter.id}'),
-          style: _dockStyle(context, selected: isActive, compact: isCompact),
+          style: _dockStyle(context, selected: isActive),
           onPressed: onTap,
-          child: Text(isCompact ? chapter.shortLabel : chapter.label,
+          child: Text(chapter.label,
               semanticsLabel: loc.studyChapter(chapter.label)),
         ),
       ),

@@ -9,6 +9,7 @@ import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/specular_spotlight.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
+import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 
 /// Candidate identity, location, availability, relocation readiness grid, and
 /// peer recommendation card rendered on the holder side of `CredentialSheet`.
@@ -96,7 +97,9 @@ class CredentialHolderCard extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsetsDirectional.only(top: 3, end: 8),
-                    child: PulsingDot(color: context.statusPositive),
+                    child: ViewportTickerGate(
+                      child: PulsingDot(color: context.statusPositive),
+                    ),
                   ),
                   Expanded(
                     child: Text(

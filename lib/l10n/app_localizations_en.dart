@@ -478,7 +478,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyLessons => 'Lessons';
 
   @override
-  String get studyMore => 'More case studies';
+  String get studyNext => 'Read next';
+
+  @override
+  String get studyMore => 'Other case studies';
 
   @override
   String get studyDockProblem => 'Problem';
@@ -509,6 +512,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyBackToTop => 'Back to top';
+
+  @override
+  String get studyChooseChapter => 'Choose a chapter';
 
   @override
   String studyJumpTo(String chapter) {

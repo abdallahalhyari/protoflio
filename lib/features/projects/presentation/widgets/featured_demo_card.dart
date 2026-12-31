@@ -10,6 +10,7 @@ import 'package:profile/shared/utils/external_url.dart';
 import 'package:profile/shared/widgets/primary_button.dart';
 import 'package:profile/shared/widgets/pulsing_dot.dart';
 import 'package:profile/shared/widgets/retrying_asset_image.dart';
+import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 import 'package:profile/shared/widgets/secondary_button.dart';
 
 /// A product preview, separate from the client case studies.
@@ -59,7 +60,9 @@ class FeaturedDemoCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    PulsingDot(color: context.statusPositive),
+                    ViewportTickerGate(
+                      child: PulsingDot(color: context.statusPositive),
+                    ),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
@@ -213,7 +214,7 @@ class CaseStudyMasthead extends StatelessWidget {
   }
 }
 
-/// Contact and return actions after the closing takeaway.
+/// Recruiter actions and return navigation after the closing takeaway.
 class CaseStudyFooterCta extends StatelessWidget {
   const CaseStudyFooterCta({super.key, required this.slug});
 
@@ -239,42 +240,32 @@ class CaseStudyFooterCta extends StatelessWidget {
       OutlinedButton.icon(
         onPressed: () {
           Analytics.event('case_study_cta',
+              params: {'study': slug, 'cta': 'cv'});
+          CvService.open(context);
+        },
+        icon: const Icon(Icons.download_rounded, size: 18),
+        label: Text(l10n.downloadResumePdf),
+        style: context.tonalButtonStyle(),
+      ),
+      TextButton.icon(
+        onPressed: () {
+          Analytics.event('case_study_cta',
               params: {'study': slug, 'cta': 'back'});
           Navigator.of(context).maybePop();
         },
-        icon: Icon(
-          Icons.arrow_back_rounded,
-          size: 18,
-          color: context.accentText,
-        ),
+        icon: const Icon(Icons.arrow_back_rounded, size: 18),
         label: Text(l10n.studyBackToPortfolio),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: context.onSurface,
-          backgroundColor: context.tonalSurface,
+        style: TextButton.styleFrom(
+          foregroundColor: context.mutedText,
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm + 4,
-          ),
-          side: BorderSide(color: context.glassBorderStrong),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.control),
-          ),
-          textStyle: const TextStyle(
-            fontSize: AppTypography.body,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
     ];
     if (!split) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          actions.first,
-          const SizedBox(height: AppSpacing.smd),
-          actions.last,
-        ],
+        spacing: AppSpacing.sm,
+        children: actions,
       );
     }
     return Row(
