@@ -148,9 +148,6 @@ class AppAlpha {
   /// 0.35 — border tint / focus ring / mid overlay.
   static const double border = 0.35;
 
-  /// 0.65 — prominent text/icon opacity on a matched surface.
-  static const double prominent = 0.65;
-
   /// 0.88 — near-solid overlay for hero fills / opaque glass.
   static const double solid = 0.88;
 }

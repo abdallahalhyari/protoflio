@@ -8,7 +8,7 @@ Live: [alhyari.web.app](https://alhyari.web.app)
 
 ## Sections
 
-Desktop displays **6 horizontal/keyboard-navigated chapters** (combining About & Contact cleanly on one tabbed screen); compact mobile viewports expand into **7 continuous vertical sections**:
+Desktop displays **6 horizontal/keyboard-navigated chapters** (combining About & Contact together on one sheet); compact mobile viewports expand into **7 continuous vertical sections**:
 
 | Desktop | Mobile | Section | Content |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Desktop displays **6 horizontal/keyboard-navigated chapters** (combining About &
 | 03 | 03 | Experience | Career timeline + academic annex + certifications |
 | 04 | 04 | Skills | 20 skills across 6 categories with evidence dossier & filter bar |
 | 05 | 05 | Engineering | 10 interactive 4-tier architecture topics + live pipeline trace simulator |
-| 06 | 06 / 07 | About & Contact | Profile summary + CV preview tabs; verified contact channels & vCard QR |
+| 06 | 06 / 07 | About & Contact | Profile summary, role-fit highlights, & CV preview sheet (`Quick Profile`); verified contact channels & vCard QR |
 
 Supports `Cmd+K` / `Ctrl+K` Command Palette (`Quick jump`), `?` Keyboard Shortcuts modal, and `#<section>` / `#work/<slug>` URL deep linking.
 
@@ -94,7 +94,7 @@ make hooks            # enable the pre-push checks (once per clone; see CONTRIBU
 
 ```bash
 flutter analyze     # 0 static analysis issues
-flutter test        # 87 *_test.dart suites in test/
+flutter test        # 86 *_test.dart suites in test/
 ```
 
 Test suites cover: widget rendering across light/dark theme (`theme_audit_test.dart`), design-token linting (`token_lint_test.dart`), WCAG contrast ratios (`color_contrast_audit_test.dart`), responsive breakpoints (`responsive_audit_test.dart`), zero-width/text-scale layouts (`zero_width_layout_test.dart`, `text_scale_layout_test.dart`), i18n & RTL layout (`i18n_rtl_audit_test.dart`, `rtl_smoke_test.dart`), keyboard navigation & Command Palette (`desktop_keyboard_nav_test.dart`, `home_screen_keyboard_test.dart`, `command_palette_dialog_test.dart`), motion/reduced-motion (`motion_audit_test.dart`, `reduced_motion_test.dart`), accessibility semantics (`accessibility_audit_test.dart`, `semantics_audit_test.dart`), SEO/boot copy (`seo_audit_test.dart`, `boot_copy_test.dart`), scroll/repaint budgets (`scroll_performance_test.dart`, `performance_audit_test.dart`), each BLoC (`test/bloc/*_test.dart`), and per-feature widget suites. See `test/` for the full list.
