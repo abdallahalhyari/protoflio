@@ -25,7 +25,8 @@ class KeyboardFocusRing extends StatefulWidget {
 class _KeyboardFocusRingState extends State<KeyboardFocusRing>
     with SingleTickerProviderStateMixin {
   final GlobalKey _hostKey = GlobalKey();
-  final ValueNotifier<Rect?> _rect = ValueNotifier<Rect?>(null);
+  final ValueNotifier<({Rect rect, Rect? clip})?> _target =
+      ValueNotifier<({Rect rect, Rect? clip})?>(null);
   late final Ticker _ticker = createTicker((_) => _measure());
   bool _postFrameScheduled = false;
 
@@ -41,7 +42,7 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
     FocusManager.instance.removeListener(_sync);
     FocusManager.instance.removeHighlightModeListener(_onModeChanged);
     _ticker.dispose();
-    _rect.dispose();
+    _target.dispose();
     super.dispose();
   }
 
@@ -65,23 +66,40 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
   void _sync() {
     if (!_keyboardMode || FocusManager.instance.primaryFocus?.context == null) {
       if (_ticker.isActive) _ticker.stop();
-      _rect.value = null;
+      _target.value = null;
       return;
     }
     _measure(scheduleIfUnlaidOut: true);
   }
 
+  Rect? _enclosingScrollClip(BuildContext focusedContext, RenderBox host) {
+    Rect? clip;
+    var current = Scrollable.maybeOf(focusedContext);
+    while (current != null) {
+      final box = current.context.findRenderObject();
+      if (box is RenderBox && box.attached && box.hasSize) {
+        final bounds =
+            box.localToGlobal(Offset.zero, ancestor: host) & box.size;
+        clip = clip == null ? bounds : clip.intersect(bounds);
+      }
+      current =
+          current.context.mounted ? Scrollable.maybeOf(current.context) : null;
+    }
+    return clip;
+  }
+
   void _measure({bool scheduleIfUnlaidOut = false}) {
     if (!mounted) return;
     final host = _hostKey.currentContext?.findRenderObject();
-    final focused =
-        FocusManager.instance.primaryFocus?.context?.findRenderObject();
-    Rect? next;
+    final focusedContext = FocusManager.instance.primaryFocus?.context;
+    final focused = focusedContext?.findRenderObject();
+    ({Rect rect, Rect? clip})? next;
     var trackFocusedControl = false;
 
     if (_keyboardMode &&
         host is RenderBox &&
         host.hasSize &&
+        focusedContext != null &&
         focused is RenderBox &&
         focused.attached &&
         focused.hasSize) {
@@ -94,11 +112,14 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
           r.width * r.height > screen.width * screen.height * 0.5;
       if (!coversPage && !r.isEmpty) {
         trackFocusedControl = true;
-        if (r.overlaps(screen)) next = r;
+        final scrollClip = _enclosingScrollClip(focusedContext, host);
+        final clip = scrollClip == null ? screen : screen.intersect(scrollClip);
+        final visible = r.intersect(clip);
+        if (!visible.isEmpty && visible.width >= 4 && visible.height >= 4) {
+          next = (rect: r, clip: clip);
+        }
       }
-    } else if (scheduleIfUnlaidOut &&
-        _keyboardMode &&
-        FocusManager.instance.primaryFocus?.context != null) {
+    } else if (scheduleIfUnlaidOut && _keyboardMode && focusedContext != null) {
       _schedulePostFrameMeasure();
     }
 
@@ -107,7 +128,7 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
     } else if (!trackFocusedControl && _ticker.isActive) {
       _ticker.stop();
     }
-    if (next != _rect.value) _rect.value = next;
+    if (next != _target.value) _target.value = next;
   }
 
   @override
@@ -120,11 +141,15 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
         widget.child,
         Positioned.fill(
           child: IgnorePointer(
-            child: ValueListenableBuilder<Rect?>(
-              valueListenable: _rect,
-              builder: (context, rect, _) => RepaintBoundary(
+            child: ValueListenableBuilder<({Rect rect, Rect? clip})?>(
+              valueListenable: _target,
+              builder: (context, target, _) => RepaintBoundary(
                 child: CustomPaint(
-                  painter: FocusRingPainter(rect: rect, color: accent),
+                  painter: FocusRingPainter(
+                    rect: target?.rect,
+                    clip: target?.clip,
+                    color: accent,
+                  ),
                 ),
               ),
             ),
@@ -138,15 +163,24 @@ class _KeyboardFocusRingState extends State<KeyboardFocusRing>
 /// Paints the ring: a dark halo under a bright accent stroke with a soft glow,
 /// so it reads on both the dark canvas and light cards.
 class FocusRingPainter extends CustomPainter {
-  const FocusRingPainter({required this.rect, required this.color});
+  const FocusRingPainter({
+    required this.rect,
+    this.clip,
+    required this.color,
+  });
 
   final Rect? rect;
+  final Rect? clip;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final r = rect;
     if (r == null) return;
+    if (clip != null) {
+      canvas.save();
+      canvas.clipRect(clip!);
+    }
     final ring =
         RRect.fromRectAndRadius(r.inflate(4), const Radius.circular(10));
     canvas.drawRRect(
@@ -171,9 +205,12 @@ class FocusRingPainter extends CustomPainter {
         ..strokeWidth = 2.5
         ..color = Color.lerp(color, Colors.white, 0.35)!,
     );
+    if (clip != null) {
+      canvas.restore();
+    }
   }
 
   @override
   bool shouldRepaint(FocusRingPainter old) =>
-      old.rect != rect || old.color != color;
+      old.rect != rect || old.clip != clip || old.color != color;
 }

@@ -239,6 +239,7 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
         badgeLabel: loc.workLiveDemoBadge,
         badgeTone: context.adaptiveAccentText(context.statusPositive),
         hoverScale: 1.015,
+        previewAspectRatio: 1280 / 498,
         onTap: widget.onOpenDemo,
         artwork: Stack(
           fit: StackFit.expand,

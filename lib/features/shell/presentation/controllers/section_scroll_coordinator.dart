@@ -144,7 +144,7 @@ class SectionScrollCoordinator {
     final topInViewport = box.localToGlobal(Offset.zero).dy;
     // Align the jumped desktop section immediately below the floating TopNav
     // pill (~56px clearance, matching desktop section alignment contracts).
-    final barClearance = (isDesktop ? 56.0 : MobileAppBar.kBarHeight) +
+    final barClearance = (isDesktop ? 68.0 : MobileAppBar.kBarHeight) +
         MediaQuery.paddingOf(context).top;
     final targetOffset = (currentOffset + (topInViewport - barClearance)).clamp(
       controller.position.minScrollExtent,

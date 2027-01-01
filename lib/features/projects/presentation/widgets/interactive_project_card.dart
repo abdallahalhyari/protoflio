@@ -122,7 +122,7 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                     ),
                   ),
                   decoration: context.elevatedStockDecoration(
-                    active: isActive,
+                    active: isActive && context.isDarkMode,
                     showBorder: false,
                   ),
                   child: ClipRRect(
@@ -132,9 +132,11 @@ class _InteractiveProjectCardState extends State<InteractiveProjectCard> {
                       child: InkWell(
                         canRequestFocus: false,
                         excludeFromSemantics: true,
-                        // The gold border and title mark hover; no tint over
-                        // the whole card on top of them.
+                        // The gold border and title mark hover/focus; keep Light
+                        // ivory stock un-tinted when child actions take focus.
                         hoverColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
                         onHighlightChanged: (pressed) {
                           if (mounted) {
                             setState(() => _pressed = pressed);

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart'
+    show ContinuousDesktopScope;
 
 part 'scrollable_viewport_chrome.dart';
 
@@ -97,8 +99,10 @@ class AppScreenShell extends StatelessWidget {
     bool reserveMobileTop = true,
   }) {
     final wide = AppBreakpoints.isDesktop(context);
-    final topExtra =
-        wide ? _kTopNavReserve : (reserveMobileTop ? _kMobileTopReserve : 0.0);
+    final continuousDesktop = ContinuousDesktopScope.of(context);
+    final topExtra = (wide && !continuousDesktop)
+        ? _kTopNavReserve
+        : (!wide && reserveMobileTop ? _kMobileTopReserve : 0.0);
     // Keep the scrolling viewport above the animated Next control, even
     // when its label has been enlarged by the system text scale.
     final bottom = !reserveBottomNav

@@ -64,7 +64,7 @@ class _ShowcaseFeatureShellState extends State<ShowcaseFeatureShell> {
                 duration: reduce ? Duration.zero : AppMotion.snap,
                 curve: AppMotion.easeOutSnappy,
                 decoration: context.elevatedStockDecoration(
-                  active: active,
+                  active: active && isDark,
                   showBorder: false,
                 ),
                 foregroundDecoration: BoxDecoration(
@@ -149,6 +149,7 @@ class ShowcaseWindowFrame extends StatefulWidget {
     required this.onTap,
     required this.artwork,
     this.hoverScale = 1.02,
+    this.previewAspectRatio = 16 / 9,
     this.stackLargeMobileChrome = false,
   });
 
@@ -160,6 +161,7 @@ class ShowcaseWindowFrame extends StatefulWidget {
   final VoidCallback onTap;
   final Widget artwork;
   final double hoverScale;
+  final double previewAspectRatio;
   final bool stackLargeMobileChrome;
 
   @override
@@ -229,6 +231,7 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
                     WindowPreviewCanvas(
                       artwork: widget.artwork,
                       hoverScale: widget.hoverScale,
+                      aspectRatio: widget.previewAspectRatio,
                       hovered: _hovered,
                       active: active,
                       reduceMotion: reduce,

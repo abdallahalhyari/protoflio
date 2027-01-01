@@ -32,38 +32,41 @@ class DesktopHomeLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ContinuousDesktopScope(
-          child: NotificationListener<UserScrollNotification>(
-            onNotification: (notification) {
-              if (notification.depth == 0 &&
-                  notification.metrics.axis == Axis.vertical &&
-                  notification.direction != ScrollDirection.idle) {
-                onUserScroll();
-              }
-              return false;
-            },
-            child: ListView.builder(
-              key: const PageStorageKey<String>('desktop_continuous_scroll'),
-              controller: scrollController,
-              itemCount: pageCount,
-              scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-              itemBuilder: (context, index) => DecoratedBox(
-                decoration: BoxDecoration(
-                  border: index == 0
-                      ? null
-                      : Border(top: BorderSide(color: context.divider)),
-                ),
-                child: ValueListenableBuilder<int>(
-                  valueListenable: pageIndex,
-                  builder: (context, active, child) => PageActivity(
-                    isActive: active == index,
-                    child: child!,
+        Positioned.fill(
+          top: 68 + MediaQuery.paddingOf(context).top,
+          child: ContinuousDesktopScope(
+            child: NotificationListener<UserScrollNotification>(
+              onNotification: (notification) {
+                if (notification.depth == 0 &&
+                    notification.metrics.axis == Axis.vertical &&
+                    notification.direction != ScrollDirection.idle) {
+                  onUserScroll();
+                }
+                return false;
+              },
+              child: ListView.builder(
+                key: const PageStorageKey<String>('desktop_continuous_scroll'),
+                controller: scrollController,
+                itemCount: pageCount,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
+                itemBuilder: (context, index) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: index == 0
+                        ? null
+                        : Border(top: BorderSide(color: context.divider)),
                   ),
-                  child: RepaintBoundary(
-                    key: ValueKey('desktop_page_repaint_$index'),
-                    child: KeyedSubtree(
-                      key: desktopPageKeys[index],
-                      child: buildDesktopPage(index),
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: pageIndex,
+                    builder: (context, active, child) => PageActivity(
+                      isActive: active == index,
+                      child: child!,
+                    ),
+                    child: RepaintBoundary(
+                      key: ValueKey('desktop_page_repaint_$index'),
+                      child: KeyedSubtree(
+                        key: desktopPageKeys[index],
+                        child: buildDesktopPage(index),
+                      ),
                     ),
                   ),
                 ),

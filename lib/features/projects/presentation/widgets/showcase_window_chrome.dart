@@ -113,6 +113,7 @@ class WindowPreviewCanvas extends StatelessWidget {
     super.key,
     required this.artwork,
     required this.hoverScale,
+    this.aspectRatio = 16 / 9,
     required this.hovered,
     required this.active,
     required this.reduceMotion,
@@ -120,6 +121,7 @@ class WindowPreviewCanvas extends StatelessWidget {
 
   final Widget artwork;
   final double hoverScale;
+  final double aspectRatio;
   final bool hovered;
   final bool active;
   final bool reduceMotion;
@@ -128,11 +130,11 @@ class WindowPreviewCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: AspectRatio(
-        aspectRatio: 1280 / 498,
+        aspectRatio: aspectRatio,
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: AppColors.darkNight),
+            ColoredBox(color: context.tonalSurface),
             AnimatedScale(
               scale: !reduceMotion && hovered ? hoverScale : 1.0,
               duration: reduceMotion ? Duration.zero : AppMotion.chipHover,
