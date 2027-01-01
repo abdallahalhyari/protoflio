@@ -22,7 +22,7 @@ Widget _wrap(Widget child,
 
 void main() {
   group('Project Card Body Extractions Test Suite', () {
-    testWidgets('CardTechTagChip renders its tag as a plain label',
+    testWidgets('CardTechTagChip renders its tag without an action',
         (tester) async {
       await tester.pumpWidget(_wrap(const CardTechTagChip(tag: 'Flutter')));
       await tester.pumpAndSettle();

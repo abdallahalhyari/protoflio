@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/features/contact/presentation/pages/contact_page.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
 import 'package:profile/features/projects/presentation/pages/projects_page.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/pages/home_screen.dart';
-import 'package:profile/features/shell/presentation/widgets/folio_bar.dart';
+import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/magazine_page_transformer.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
@@ -41,7 +45,7 @@ Widget _wrapHome() {
 
 /// The current 1-based page, as the folio counter used to show it.
 int? _folioIndex(WidgetTester tester) {
-  final bar = find.byType(FolioBar);
+  final bar = find.byType(DesktopHomeLayout);
   if (bar.evaluate().isEmpty) return null;
   return HomeController.of(tester.element(bar)).pageIndex.value + 1;
 }
@@ -122,7 +126,8 @@ void main() {
     expect(_folioIndex(tester), 1);
 
     final pageIndex =
-        HomeController.of(tester.element(find.byType(FolioBar))).pageIndex;
+        HomeController.of(tester.element(find.byType(DesktopHomeLayout)))
+            .pageIndex;
     final published = <int>[];
     void record() => published.add(pageIndex.value);
     pageIndex.addListener(record);
@@ -136,16 +141,107 @@ void main() {
     expect(published, [4]);
   });
 
-  testWidgets('rapid arrow presses each advance one section', (tester) async {
+  testWidgets('desktop section jump aligns the section under the fixed bar',
+      (tester) async {
+    await _pumpDesktopHome(tester);
+    final layout = find.byType(DesktopHomeLayout);
+    final controller = HomeController.of(tester.element(layout));
+    controller.goTo(4);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final section = find.byKey(const ValueKey('desktop_page_repaint_4'));
+    expect(tester.getTopLeft(section).dy, inInclusiveRange(40, 90));
+    expect(controller.pageIndex.value, 4);
+  });
+
+  testWidgets('jumping home does not select sections passed on the way',
+      (tester) async {
+    await _pumpDesktopHome(tester);
+    final controller =
+        HomeController.of(tester.element(find.byType(DesktopHomeLayout)));
+    controller.goTo(4);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final selected = <int>[];
+    void record() => selected.add(controller.pageIndex.value);
+    controller.pageIndex.addListener(record);
+    addTearDown(() => controller.pageIndex.removeListener(record));
+
+    controller.goTo(0);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(selected, [0]);
+  });
+
+  testWidgets('a manual scroll interrupts a section jump', (tester) async {
+    await _pumpDesktopHome(tester);
+    final layout = find.byType(DesktopHomeLayout);
+    final controller = HomeController.of(tester.element(layout));
+    controller.goTo(4);
+    await tester.pump(const Duration(milliseconds: 80));
+
+    final list = find.byKey(
+      const PageStorageKey<String>('desktop_continuous_scroll'),
+    );
+    await tester.drag(list, const Offset(0, 180));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    final position = tester.widget<ListView>(list).controller!.position;
+    expect(position.pixels, lessThan(position.maxScrollExtent));
+    expect(controller.pageIndex.value, isNot(4));
+  });
+
+  testWidgets('closing a case study returns to the same Work position',
+      (tester) async {
+    await _pumpDesktopHome(tester);
+    final layout = find.byType(DesktopHomeLayout);
+    final controller = HomeController.of(tester.element(layout));
+    controller.goTo(1);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final scroll = tester
+        .widget<ListView>(
+          find.byKey(const PageStorageKey<String>('desktop_continuous_scroll')),
+        )
+        .controller!;
+    final offsetBefore = scroll.offset;
+
+    unawaited(CaseStudyRouter.push(tester.element(layout), 'nathealth'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final study = find.byType(NatHealthCaseStudy);
+    expect(study, findsOneWidget);
+    Navigator.of(tester.element(study)).pop();
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(scroll.offset, closeTo(offsetBefore, 1));
+    expect(controller.pageIndex.value, 1);
+  });
+
+  testWidgets('rapid arrow presses scroll through the portfolio',
+      (tester) async {
     await _pumpDesktopHome(tester);
 
+    final scroll = tester
+        .widget<ListView>(
+          find.byKey(const PageStorageKey<String>('desktop_continuous_scroll')),
+        )
+        .controller!;
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 60));
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     for (int i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(_folioIndex(tester), 3);
+    expect(scroll.offset, greaterThan(0));
   });
 
   testWidgets('keyboard focus follows the visible page, not pre-built ones',
@@ -178,10 +274,10 @@ void main() {
     expect(focusInside<ProjectsPage>(), isFalse);
 
     await goTo(LogicalKeyboardKey.digit6);
-    expect(focusInside<ContactPage>(), isTrue);
+    expect(focusInside<ContactPage>(), isFalse);
 
     // Leaving the page must hand arrows back to section navigation.
-    await goTo(LogicalKeyboardKey.arrowUp);
+    await goTo(LogicalKeyboardKey.digit5);
     expect(_folioIndex(tester), 5);
   });
 }

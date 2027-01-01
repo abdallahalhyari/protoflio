@@ -39,7 +39,7 @@ class SkillsTileGrid extends StatelessWidget {
       final compact = !isDesktop &&
           box.maxWidth >= 280 &&
           MediaQuery.textScalerOf(context).scale(16) <= 18;
-      final paired = compact || (showGroupHeaders && box.maxWidth >= 540);
+      final paired = compact || (showGroupHeaders && box.maxWidth >= 420);
       Widget tile(Skill skill) {
         final active = skill.name == activeSkillName;
         final name = skillDisplayName(l10n, skill.name);
@@ -56,9 +56,9 @@ class SkillsTileGrid extends StatelessWidget {
                 duration: AppMedia.reduceMotion(context)
                     ? Duration.zero
                     : AppMotion.snap,
-                constraints: const BoxConstraints(minHeight: 52),
+                constraints: const BoxConstraints(minHeight: 50),
                 padding: EdgeInsets.symmetric(
-                    horizontal: compact ? AppSpacing.sm : AppSpacing.md,
+                    horizontal: compact ? AppSpacing.smd : AppSpacing.md,
                     vertical: AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: active
@@ -72,33 +72,32 @@ class SkillsTileGrid extends StatelessWidget {
                       color: focus
                           ? context.accentText
                           : active
-                              ? context.accentText.withValues(alpha: 0.52)
+                              ? context.accentText.withValues(alpha: 0.56)
                               : compact
                                   ? context.glassBorder
                                   : Colors.transparent),
                 ),
                 child: Row(children: [
-                  if (!compact) ...[
-                    Icon(skill.icon,
-                        size: 19,
-                        color:
-                            active ? context.accentText : context.sequenceLine),
-                    const SizedBox(width: AppSpacing.smd),
-                  ],
+                  Icon(
+                    skill.icon,
+                    size: compact ? 16 : 19,
+                    color: active ? context.accentText : context.sequenceLine,
+                  ),
+                  SizedBox(width: compact ? AppSpacing.sm : AppSpacing.smd),
                   Expanded(
                       child: Text(
                     name,
                     textDirection: textDirectionFor(context, name),
-                    textAlign: compact
-                        ? TextAlign.center
-                        : rtlAlignedStart(context, name),
+                    textAlign: rtlAlignedStart(context, name),
+                    maxLines: compact ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontSize: compact
-                            ? AppTypography.body
+                            ? AppTypography.caption
                             : AppTypography.listTitle,
                         fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                         color: active ? context.accentText : context.onSurface,
-                        height: 1.35),
+                        height: 1.3),
                   )),
                   if (!compact && (active || hover))
                     DirIcon(Icons.chevron_right_rounded,

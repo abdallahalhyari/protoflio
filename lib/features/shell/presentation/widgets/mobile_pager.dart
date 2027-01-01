@@ -7,7 +7,6 @@ import 'package:profile/shared/widgets/conditional_blur.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
-import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart'
     show TopNav;
 
@@ -119,12 +118,9 @@ class _MobilePagerContent extends StatelessWidget {
                             ),
                           ),
                         Text(
-                          // Isolated: under RTL "06 / 07" otherwise renders "07 / 06".
-                          ltrAlways(
-                            context,
-                            '${(page + 1).toString().padLeft(2, '0')} / '
-                            '${pageCount.toString().padLeft(2, '0')}',
-                          ),
+                          '${(page + 1).toString().padLeft(2, '0')} / '
+                          '${pageCount.toString().padLeft(2, '0')}',
+                          textDirection: TextDirection.ltr,
                           maxLines: 1,
                           style: TextStyle(
                             fontFamily: AppTypography.monoFont,

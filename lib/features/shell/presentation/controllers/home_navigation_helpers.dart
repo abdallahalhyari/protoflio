@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:profile/core/services/url_sync_service.dart';
-import 'package:profile/core/theme/tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists and restores the visitor's last visited portfolio section.
@@ -55,60 +54,8 @@ abstract final class HomeResumePersistence {
   }
 }
 
-/// Scrolls the active desktop page's inner vertical scrollable before turning
-/// pages via keyboard navigation.
-bool tryScrollActiveDesktopPage(
-  BuildContext context,
-  GlobalKey pageKey, {
-  required bool forward,
-  required double pageFraction,
-}) {
-  final rootCtx = pageKey.currentContext;
-  if (rootCtx == null || !rootCtx.mounted) return false;
-
-  ScrollableState? candidate;
-  void search(Element element) {
-    if (element is StatefulElement && element.state is ScrollableState) {
-      final state = element.state as ScrollableState;
-      final vertical = state.axisDirection == AxisDirection.down ||
-          state.axisDirection == AxisDirection.up;
-      final pos = state.position;
-      if (vertical && pos.hasContentDimensions && pos.maxScrollExtent > 2) {
-        final canMove = forward
-            ? pos.pixels < pos.maxScrollExtent - 2
-            : pos.pixels > pos.minScrollExtent + 2;
-        if (canMove) {
-          candidate = state;
-          return;
-        }
-      }
-    }
-    element.visitChildElements(search);
-  }
-
-  (rootCtx as Element).visitChildElements(search);
-  final scrollable = candidate;
-  if (scrollable == null) return false;
-
-  final pos = scrollable.position;
-  final step = pageFraction <= 0 ? 140.0 : pos.viewportDimension * pageFraction;
-  final target = (pos.pixels + (forward ? step : -step))
-      .clamp(pos.minScrollExtent, pos.maxScrollExtent);
-  if ((target - pos.pixels).abs() < 1) return false;
-  if (AppMedia.reduceMotion(context)) {
-    pos.jumpTo(target);
-  } else {
-    pos.animateTo(
-      target,
-      duration: AppMotion.xs,
-      curve: AppMotion.easeOutSnappy,
-    );
-  }
-  return true;
-}
-
-/// Finds the mobile section index crossing [focalPoint] in viewport space.
-int? findVisibleMobileSectionIndex(
+/// Finds the section index crossing [focalPoint] in viewport space.
+int? findVisibleSectionIndex(
   List<GlobalKey> sectionKeys, {
   double focalPoint = 180.0,
 }) {

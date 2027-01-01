@@ -51,9 +51,10 @@ void main() {
 
       expect(find.textContaining('Offline-first sync'), findsNothing);
       expect(find.textContaining('01 / 10'), findsOneWidget);
+      expect(find.textContaining('Clean architecture'), findsOneWidget);
       await tester.tap(find.text('Topic'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Clean architecture'), findsOneWidget);
+      expect(find.textContaining('Clean architecture'), findsNWidgets(2));
       expect(find.textContaining('Offline-first sync'), findsOneWidget);
 
       await tester.tap(find.textContaining('Offline-first sync'));
@@ -61,7 +62,7 @@ void main() {
 
       expect(selected, 1);
       expect(find.textContaining('02 / 10'), findsOneWidget);
-      expect(find.textContaining('Offline-first sync'), findsNothing);
+      expect(find.textContaining('Offline-first sync'), findsOneWidget);
       for (var i = 0; i < 2; i++) {
         await tester.tap(find.byTooltip('Previous topic'));
         await tester.pumpAndSettle();
@@ -338,7 +339,7 @@ void main() {
     });
 
     testWidgets(
-        'EngineeringPage auto-expands Interactive diagram on wide 1440px desktop and allows collapsing',
+        'EngineeringPage keeps the diagram collapsed until opened on wide desktop',
         (tester) async {
       tester.view.devicePixelRatio = 1.0;
       tester.view.physicalSize = const Size(1440, 900);
@@ -353,8 +354,11 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.byType(LayerStack), findsOneWidget);
+      expect(find.byType(LayerStack), findsNothing);
 
+      await tester.tap(find.text('Interactive diagram'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LayerStack), findsOneWidget);
       await tester.tap(find.text('Interactive diagram'));
       await tester.pumpAndSettle();
       expect(find.byType(LayerStack), findsNothing);

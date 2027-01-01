@@ -6,7 +6,6 @@ import 'package:profile/features/engineering/domain/entities/architecture_topic.
 import 'package:profile/features/engineering/presentation/utils/architecture_labels.dart';
 import 'package:profile/features/engineering/presentation/widgets/architecture_topic_rail.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/tactile_step_button.dart';
 
 /// A vertical topic list on desktop and a compact menu on narrow screens.
@@ -100,15 +99,13 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
     final total = topics.length;
     final safe = widget.selectedIndex.clamp(0, total - 1);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final pos = ltrAlways(
-      context,
-      '${(safe + 1).toString().padLeft(2, '0')} / '
-      '${total.toString().padLeft(2, '0')}',
-    );
+    final pos = '${(safe + 1).toString().padLeft(2, '0')} / '
+        '${total.toString().padLeft(2, '0')}';
     final l10n = AppLocalizations.of(context)!;
 
     final progress = Text(
       pos,
+      textDirection: TextDirection.ltr,
       style: TextStyle(
         fontSize: AppTypography.caption,
         fontWeight: FontWeight.w600,
@@ -203,7 +200,8 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
                 minimumSize: const Size(0, 44),
                 backgroundColor: context.tonalSurface,
                 foregroundColor: context.onSurface,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
                 side: BorderSide(
                   color: controller.isOpen
                       ? context.sequenceLine
@@ -216,12 +214,32 @@ class _ArchitectureTopicTabsState extends State<ArchitectureTopicTabs> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Wrap(
-                      spacing: AppSpacing.sm,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [Text(l10n.engineeringTopic), progress],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              l10n.engineeringTopic,
+                              style: TextStyle(
+                                color: context.mutedText,
+                                fontSize: AppTypography.caption,
+                              ),
+                            ),
+                            progress,
+                          ],
+                        ),
+                        Text(
+                          architectureTopicLabel(l10n, topics[safe].title),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ],
                     ),
                   ),
+                  const SizedBox(width: AppSpacing.xs),
                   Icon(
                     controller.isOpen
                         ? Icons.expand_less_rounded

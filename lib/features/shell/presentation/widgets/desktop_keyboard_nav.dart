@@ -138,10 +138,16 @@ class DesktopKeyboardNav extends StatelessWidget {
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.arrowDown) {
+      if (onTryScrollActivePage?.call(true, 0.12) ?? false) {
+        return KeyEventResult.handled;
+      }
       onNext();
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.arrowUp) {
+      if (onTryScrollActivePage?.call(false, 0.12) ?? false) {
+        return KeyEventResult.handled;
+      }
       onPrev();
       return KeyEventResult.handled;
     }

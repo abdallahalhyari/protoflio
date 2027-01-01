@@ -5,10 +5,9 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/controllers/home_navigation_helpers.dart';
-import 'package:profile/features/shell/presentation/controllers/home_resume_prompt.dart';
 import 'package:profile/features/shell/presentation/controllers/home_route_sync.dart';
 import 'package:profile/features/shell/presentation/controllers/home_shell_coordinator.dart';
-import 'package:profile/features/shell/presentation/controllers/mobile_scroll_coordinator.dart';
+import 'package:profile/features/shell/presentation/controllers/section_scroll_coordinator.dart';
 import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
 import 'package:profile/features/shell/presentation/widgets/command_palette_dialog.dart';
 import 'package:profile/features/shell/presentation/widgets/home_shell_scaffold.dart';
@@ -25,8 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
   static const int _pageCount = 6;
   static const int _mobilePageCount = 7;
 
-  late final PageController _controller;
-  late final MobileSectionScrollCoordinator _mobileScroll;
+  late final SectionScrollCoordinator _mobileScroll;
+  late final SectionScrollCoordinator _desktopScroll;
   late final HomeShellCoordinator _coordinator;
   final List<GlobalKey> _desktopPageKeys =
       List.generate(_pageCount, (_) => GlobalKey());
@@ -36,10 +35,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final FocusNode _focusNode = FocusNode();
   final ValueNotifier<int> _pageIndex = ValueNotifier<int>(0);
   bool? _lastDesktopLayout;
-  final ValueNotifier<bool> _isPageTransitioning = ValueNotifier<bool>(false);
-  final ValueNotifier<DateTime> _lastPageTurnCompletedAt =
-      ValueNotifier<DateTime>(DateTime.fromMillisecondsSinceEpoch(0));
-  int _turnId = 0;
 
   HomeController get _homeController => HomeController(
         pageIndex: _pageIndex,
@@ -65,16 +60,25 @@ class _HomeScreenState extends State<HomeScreen> {
       onScrollMobile: _scrollToMobileSection,
     )..start();
 
-    _controller = PageController(
-      initialPage: _pageIndex.value.clamp(0, _pageCount - 1),
+    _desktopScroll = SectionScrollCoordinator(
+      pageIndex: _pageIndex,
+      sectionKeys: _desktopPageKeys,
+      showScrollToTop: _showScrollToTop,
+      sectionCount: _pageCount,
+      contextOf: () => context,
+      isMounted: () => mounted,
+      focusKeyboardNav: _requestKeyboardFocusIfActive,
+      onScheduleSettle: _coordinator.scheduleSettle,
+      onCancelSettle: _coordinator.cancelSettle,
+      onRememberSection: (page) =>
+          HomeResumePersistence.rememberSection(page, mobileLayout: false),
     );
-    _controller.addListener(_onScroll);
 
-    _mobileScroll = MobileSectionScrollCoordinator(
+    _mobileScroll = SectionScrollCoordinator(
       pageIndex: _pageIndex,
       sectionKeys: _sectionKeys,
       showScrollToTop: _showScrollToTop,
-      mobilePageCount: _mobilePageCount,
+      sectionCount: _mobilePageCount,
       contextOf: () => context,
       isMounted: () => mounted,
       focusKeyboardNav: _requestKeyboardFocusIfActive,
@@ -95,49 +99,43 @@ class _HomeScreenState extends State<HomeScreen> {
       pageIndex: _pageIndex,
       desktopPageCount: _pageCount,
       mobilePageCount: _mobilePageCount,
-      pageController: _controller,
       isMounted: () => mounted,
-      onScheduleSettle: _coordinator.scheduleSettle,
+      onScrollDesktop: (index) =>
+          _desktopScroll.scrollTo(index, syncUrl: false),
       onScrollMobile: _scrollToMobileSection,
     );
-
     _coordinator.scheduleArtworkPrecache(context);
   }
 
-  bool _tryScrollActiveDesktopPage(bool forward, double pageFraction) {
-    if (!mounted || !AppBreakpoints.isDesktop(context)) return false;
-    final page = _pageIndex.value;
-    if (page < 0 || page >= _desktopPageKeys.length) return false;
-    return tryScrollActiveDesktopPage(
-      context,
-      _desktopPageKeys[page],
-      forward: forward,
-      pageFraction: pageFraction,
-    );
-  }
-
-  void _onScroll() {
-    if (!_controller.hasClients || _controller.positions.length != 1) return;
-    if (_isPageTransitioning.value) return;
-    final page = _controller.page?.round() ?? 0;
-    if (page != _pageIndex.value) {
-      _pageIndex.value = page;
-      SoundService.instance.playPageTurn();
-      _coordinator.scheduleSettle(page);
+  bool _tryScrollPortfolio(bool forward, double pageFraction) {
+    if (!mounted) return false;
+    final controller = AppBreakpoints.isDesktop(context)
+        ? _desktopScroll.controller
+        : _mobileScroll.controller;
+    if (!controller.hasClients) return false;
+    final position = controller.position;
+    final delta =
+        position.viewportDimension * pageFraction * (forward ? 1 : -1);
+    final target = (position.pixels + delta)
+        .clamp(position.minScrollExtent, position.maxScrollExtent);
+    if ((target - position.pixels).abs() < 1) return false;
+    if (AppMedia.reduceMotion(context)) {
+      controller.jumpTo(target);
+    } else {
+      controller.animateTo(target,
+          duration: AppMotion.sectionScroll, curve: AppMotion.standard);
     }
+    return true;
   }
 
   @override
   void dispose() {
     _coordinator.dispose();
-    _controller.removeListener(_onScroll);
-    _controller.dispose();
     _mobileScroll.dispose();
+    _desktopScroll.dispose();
     _showScrollToTop.dispose();
     _focusNode.dispose();
     _pageIndex.dispose();
-    _isPageTransitioning.dispose();
-    _lastPageTurnCompletedAt.dispose();
     super.dispose();
   }
 
@@ -151,33 +149,22 @@ class _HomeScreenState extends State<HomeScreen> {
   void _scrollToMobileSection(int index, {bool syncUrl = true}) =>
       _mobileScroll.scrollTo(index, syncUrl: syncUrl);
 
-  void _goTo(int page, {bool syncUrl = true, bool instant = false}) {
+  void _goTo(int page, {bool syncUrl = true}) {
     final target = page.clamp(0, _activePageCount - 1);
-    if (target == _pageIndex.value) return;
-    if (mounted && !AppBreakpoints.isDesktop(context)) {
+    if (mounted && AppBreakpoints.isDesktop(context)) {
+      _desktopScroll.scrollTo(target, syncUrl: syncUrl);
+    } else {
       _scrollToMobileSection(target, syncUrl: syncUrl);
-      return;
     }
-
-    _pageIndex.value = target;
-    _requestKeyboardFocusIfActive();
-    _coordinator.scheduleSettle(target, pushHistory: syncUrl);
-
-    runDesktopPageTurn(
-      context: context,
-      controller: _controller,
-      target: target,
-      instant: instant,
-      isPageTransitioning: _isPageTransitioning,
-      nextTurnId: () => ++_turnId,
-      isCurrentTurn: (turnId) => mounted && turnId == _turnId,
-      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
-    );
   }
 
-  void _next() => _goTo(_pageIndex.value + 1);
+  void _next() {
+    if (_pageIndex.value < _activePageCount - 1) _goTo(_pageIndex.value + 1);
+  }
 
-  void _prev() => _goTo(_pageIndex.value - 1);
+  void _prev() {
+    if (_pageIndex.value > 0) _goTo(_pageIndex.value - 1);
+  }
 
   Future<void> _downloadResume() async {
     if (!mounted) return;
@@ -210,19 +197,19 @@ class _HomeScreenState extends State<HomeScreen> {
       focusNode: _focusNode,
       pageCount: _pageCount,
       mobilePageCount: _mobilePageCount,
-      pageController: _controller,
       pageIndex: _pageIndex,
       desktopPageKeys: _desktopPageKeys,
       sectionKeys: _sectionKeys,
-      isPageTransitioning: _isPageTransitioning,
-      lastPageTurnCompletedAt: _lastPageTurnCompletedAt,
       mobileScrollController: _mobileScroll.controller,
+      desktopScrollController: _desktopScroll.controller,
+      onDesktopUserScroll: _desktopScroll.cancelJump,
+      onMobileUserScroll: _mobileScroll.cancelJump,
       onGoTo: _goTo,
       onNext: _next,
       onPrev: _prev,
       onShowHelp: _showShortcutHelp,
       onShowCommandPalette: _showCommandPalette,
-      onTryScrollActivePage: _tryScrollActiveDesktopPage,
+      onTryScrollActivePage: _tryScrollPortfolio,
       buildDesktopPage: _buildDesktopPage,
     );
   }
@@ -230,7 +217,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildDesktopPage(int index) => buildDesktopPortfolioPage(
         index: index,
         activePage: _pageIndex.value,
-        controller: _controller,
         onNext: _next,
         onGoTo: _goTo,
       );

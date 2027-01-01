@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/services/analytics_service.dart';
+import 'package:profile/core/services/sound_service.dart';
+import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_proof_links.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
 import 'package:profile/features/projects/presentation/widgets/work_tech_spec_strip.dart';
+import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/skills/domain/entities/skill.dart';
 import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
+import 'package:profile/features/skills/presentation/utils/skill_evidence_catalog.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
 import 'package:profile/shared/widgets/editorial_chip.dart';
+import 'package:profile/shared/widgets/proof_action_pill.dart';
 import 'package:profile/shared/widgets/tactile_step_button.dart';
 
-/// Evidence dossier plate displaying the currently selected skill's proof
-/// summary, case-study links, description, and technology tags.
+part 'skills_evidence_dossier_parts.dart';
+
+/// Evidence dossier plate displaying the currently selected skill's depth tier,
+/// impact summary, production proof links, interactive engineering blueprint
+/// jump, and localized deep-dive notes.
 class SkillsEvidenceDossier extends StatelessWidget {
   const SkillsEvidenceDossier({
     super.key,
@@ -36,15 +46,9 @@ class SkillsEvidenceDossier extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     final reduce = AppMedia.reduceMotion(context);
-    final title = skillDisplayName(l10n, skill.name);
-    final brief = skillBrief(l10n, skill.name);
-    final counter = ltrAlways(
-      context,
-      '${(index + 1).toString().padLeft(2, '0')} / '
-      '${total.toString().padLeft(2, '0')}',
-    );
+    final counter = '${(index + 1).toString().padLeft(2, '0')} / '
+        '${total.toString().padLeft(2, '0')}';
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.container),
@@ -56,47 +60,11 @@ class SkillsEvidenceDossier extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      skillCategoryLabel(l10n, skill.category),
-                      style: TextStyle(
-                        color: context.accentText,
-                        fontSize: AppTypography.label,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(counter,
-                        style: TextStyle(
-                          color: context.sequenceLine,
-                          fontFamily: AppTypography.monoFont,
-                          fontSize: AppTypography.caption,
-                          fontWeight: FontWeight.w600,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        )),
-                  ],
-                ),
-                if (onPrevious != null && onNext != null)
-                  Wrap(spacing: AppSpacing.sm, children: [
-                    TactileStepButton(
-                        tooltip: l10n.skillPrevious,
-                        icon: Icons.arrow_back_rounded,
-                        onPressed: onPrevious),
-                    TactileStepButton(
-                        tooltip: l10n.skillNext,
-                        icon: Icons.arrow_forward_rounded,
-                        onPressed: onNext),
-                  ]),
-              ],
+            _DossierHeaderRow(
+              skill: skill,
+              counter: counter,
+              onPrevious: onPrevious,
+              onNext: onNext,
             ),
             const SizedBox(height: AppSpacing.sm),
             AnimatedSwitcher(
@@ -110,88 +78,176 @@ class SkillsEvidenceDossier extends StatelessWidget {
                   if (current != null) current,
                 ],
               ),
-              child: Column(
+              child: _DossierBody(
                 key: ValueKey(skill.name),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Semantics(
-                    header: true,
-                    liveRegion: true,
-                    child: Text(
-                      title,
-                      textDirection: textDirectionFor(context, title),
-                      textAlign: rtlAlignedStart(context, title),
-                      style: TextStyle(
-                        fontFamily: AppTypography.headingFamily(rtl: rtl),
-                        fontSize: rtl
-                            ? AppTypography.heading
-                            : isDesktop
-                                ? AppTypography.display
-                                : AppTypography.projectTitle,
-                        color: context.onSurface,
-                        height: 1.16,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.smd),
-                  Text(brief ?? skill.description,
-                      style: TextStyle(
-                          color: context.onSurface,
-                          fontSize: AppTypography.lead,
-                          height: 1.55)),
-                  if (skill.tags.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.smd),
-                    WorkTechSpecStrip(tags: skill.tags, maxItems: 5),
-                  ],
-                  if (resolveCaseStudyProofs(skill.provenIn).isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    CaseStudyProofLinks(
-                        source: skill.provenIn, origin: 'skills_dossier'),
-                  ],
-                  if (brief != null || skill.tags.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    Divider(height: 1, color: context.divider),
-                    DetailDisclosure(
-                      label: l10n.skillsTools,
-                      initiallyExpanded:
-                          DetailDisclosure.autoExpandWide(context),
-                      leading: Icon(Icons.code_rounded,
-                          size: 18, color: context.sequenceLine),
-                      children: [
-                        if (brief != null)
-                          Text(skill.description,
-                              textDirection: TextDirection.ltr,
-                              style: TextStyle(
-                                  fontSize: AppTypography.body,
-                                  height: 1.55,
-                                  color: context.onSurface)),
-                        if (skill.tags.isNotEmpty) ...[
-                          const SizedBox(height: AppSpacing.smd),
-                          Wrap(spacing: 6, runSpacing: 6, children: [
-                            for (final tag in skill.tags)
-                              EditorialChip(
-                                  label: tag,
-                                  tone: ChipTone.neutral,
-                                  variant: ChipVariant.outline),
-                          ]),
-                        ],
-                        if (skill.provenIn.isNotEmpty &&
-                            resolveCaseStudyProofs(skill.provenIn).isEmpty) ...[
-                          const SizedBox(height: AppSpacing.smd),
-                          Text(skill.provenIn,
-                              textDirection: TextDirection.ltr,
-                              style: TextStyle(color: context.mutedText)),
-                        ],
-                      ],
-                    ),
-                  ],
-                ],
+                skill: skill,
+                isDesktop: isDesktop,
+                l10n: l10n,
               ),
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+class _DossierBody extends StatelessWidget {
+  const _DossierBody({
+    super.key,
+    required this.skill,
+    required this.isDesktop,
+    required this.l10n,
+  });
+
+  final Skill skill;
+  final bool isDesktop;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final title = skillDisplayName(l10n, skill.name);
+    final brief = skillBrief(l10n, skill.name);
+    final detail = skillLocalizedDetail(l10n, skill);
+    final summary = brief ?? detail;
+    final proofs = resolveCaseStudyProofs(skill.provenIn);
+    final blueprint = skillBlueprintFor(skill.name);
+    final contract = skillContractSnippet(skill.name);
+    final homeController = HomeController.maybeOf(context);
+    final canOpenBlueprint = blueprint != null && homeController != null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          header: true,
+          liveRegion: true,
+          child: Text(
+            title,
+            textDirection: textDirectionFor(context, title),
+            textAlign: rtlAlignedStart(context, title),
+            style: TextStyle(
+              fontFamily: AppTypography.headingFamily(rtl: rtl),
+              fontSize: rtl
+                  ? AppTypography.heading
+                  : isDesktop
+                      ? AppTypography.display
+                      : AppTypography.projectTitle,
+              color: context.onSurface,
+              height: 1.16,
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.smd),
+        Text(
+          summary,
+          textDirection: textDirectionFor(context, summary),
+          textAlign: rtlAlignedStart(context, summary),
+          style: TextStyle(
+            color: context.onSurface,
+            fontSize: AppTypography.lead,
+            height: 1.55,
+          ),
+        ),
+        if (skill.tags.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.smd),
+          WorkTechSpecStrip(tags: skill.tags, maxItems: 5),
+        ],
+        if (proofs.isNotEmpty ||
+            canOpenBlueprint ||
+            skill.provenIn.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.skillsProvenInLabel,
+            style: TextStyle(
+              color: context.mutedText,
+              fontSize: AppTypography.label,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs + 2),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs + 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (proofs.isNotEmpty)
+                CaseStudyProofLinks(
+                  source: skill.provenIn,
+                  origin: 'skills_dossier',
+                )
+              else if (skill.provenIn.isNotEmpty)
+                EditorialChip(
+                  label: skillLocalizedScope(l10n, skill.provenIn),
+                  icon: Icons.verified_rounded,
+                  tone: ChipTone.neutral,
+                  variant: ChipVariant.outline,
+                  dense: true,
+                ),
+              if (canOpenBlueprint)
+                ProofActionPill(
+                  key: ValueKey('skill_blueprint_${blueprint.topicIndex}'),
+                  icon: Icons.architecture_rounded,
+                  label: l10n.skillsViewBlueprint,
+                  semanticsLabel: l10n.skillsViewBlueprintSemantics(
+                      blueprint.localizedTitle(l10n)),
+                  tooltip: blueprint.localizedTitle(l10n),
+                  tone: ProofActionTone.neutral,
+                  onPressed: () =>
+                      _openBlueprint(homeController, blueprint.topicIndex),
+                ),
+            ],
+          ),
+        ],
+        if ((brief != null && detail.isNotEmpty) || contract != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          Divider(height: 1, color: context.divider),
+          DetailDisclosure(
+            label: l10n.skillsTools,
+            leading:
+                Icon(Icons.code_rounded, size: 18, color: context.sequenceLine),
+            children: [
+              if (brief != null && detail.isNotEmpty)
+                Text(
+                  detail,
+                  textDirection: textDirectionFor(context, detail),
+                  textAlign: rtlAlignedStart(context, detail),
+                  style: TextStyle(
+                    fontSize: AppTypography.body,
+                    height: 1.55,
+                    color: context.onSurface,
+                  ),
+                ),
+              if (contract != null) ...[
+                if (brief != null && detail.isNotEmpty)
+                  const SizedBox(height: AppSpacing.smd),
+                _SkillContractCallout(
+                  label: l10n.skillsContractLabel,
+                  pattern: contract,
+                ),
+              ],
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  void _openBlueprint(HomeController controller, int topicIndex) {
+    SoundService.instance.playClick();
+    final hash = EngineeringDeepLink.hashForIndex(topicIndex);
+    Analytics.event('skills_blueprint_open', params: {
+      'topic_index': topicIndex,
+      'hash': hash,
+    });
+    if (controller.pageIndex.value != 4) {
+      UrlSyncService.instance.pushHash(hash);
+    } else {
+      UrlSyncService.instance.updateHash(hash);
+    }
+    engineeringTopicRequest.value = topicIndex;
+    controller.goTo(4, syncUrl: false);
   }
 }

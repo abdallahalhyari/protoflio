@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
-import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/l10n/app_localizations.dart';
-import 'package:profile/shared/widgets/directional_icon.dart';
-import 'package:profile/shared/widgets/tactile_interaction.dart';
+import 'package:profile/shared/widgets/proof_action_pill.dart';
 
 /// Resolved case study destination derived from an employer or proof mention.
 @immutable
@@ -107,8 +105,9 @@ class CaseStudyProofLinks extends StatelessWidget {
       runSpacing: AppSpacing.xs + 2,
       children: [
         for (final target in targets)
-          _ProofPill(
+          ProofActionPill(
             key: ValueKey('proof_link_${origin}_${target.slug}'),
+            icon: Icons.menu_book_rounded,
             label: readLabelOnly && !multi
                 ? l10n.uiReadCaseStudy
                 : (useCaseStudyTitle
@@ -126,107 +125,6 @@ class CaseStudyProofLinks extends StatelessWidget {
             },
           ),
       ],
-    );
-  }
-}
-
-class _ProofPill extends StatelessWidget {
-  const _ProofPill({
-    super.key,
-    required this.label,
-    required this.semanticsLabel,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final String label;
-  final String semanticsLabel;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = context.isDarkMode;
-    final reduce = AppMedia.reduceMotion(context);
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final accent = context.accentText;
-
-    return Semantics(
-      button: true,
-      label: semanticsLabel,
-      child: Tooltip(
-        message: tooltip,
-        excludeFromSemantics: true,
-        waitDuration: AppMotion.tooltipWait,
-        child: TactileInkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(AppRadius.control),
-          builder: (context, hovered, focused) {
-            final active = hovered || focused;
-            return ExcludeSemantics(
-              child: AnimatedContainer(
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                constraints: const BoxConstraints(minHeight: 36),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: active
-                      ? accent.withValues(alpha: isDark ? 0.16 : 0.11)
-                      : accent.withValues(alpha: isDark ? 0.08 : 0.06),
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                  border: Border.all(
-                    color: focused
-                        ? Theme.of(context).colorScheme.primary
-                        : accent.withValues(
-                            alpha: active
-                                ? (isDark ? 0.62 : 0.52)
-                                : (isDark ? 0.30 : 0.24),
-                          ),
-                    width: focused ? 1.5 : 1.0,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.menu_book_rounded,
-                      size: 14,
-                      color: accent,
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: active ? accent : context.onSurface,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    AnimatedSlide(
-                      offset: active && !reduce
-                          ? Offset(isRtl ? -0.16 : 0.16, 0)
-                          : Offset.zero,
-                      duration: reduce ? Duration.zero : AppMotion.snap,
-                      curve: AppMotion.easeOutSnappy,
-                      child: DirIcon(
-                        Icons.arrow_forward_rounded,
-                        size: 14,
-                        color: accent,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      ),
     );
   }
 }

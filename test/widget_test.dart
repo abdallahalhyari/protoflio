@@ -98,8 +98,7 @@ void main() {
     await tester.binding.setSurfaceSize(null);
   });
 
-  testWidgets(
-      'HomeScreen desktop pointer scroll advances pages when not over inner scrollable',
+  testWidgets('HomeScreen desktop pointer scroll moves the continuous page',
       (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -115,7 +114,7 @@ void main() {
 
     expect(find.text('Alhyari'), findsWidgets);
 
-    // Send pointer scroll event downwards (dy: 150) to advance from Intro to Projects
+    // Send a wheel event over the portfolio.
     await tester.sendEventToBinding(
       const PointerScrollEvent(
         position: Offset(600, 450),
@@ -126,14 +125,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
 
-    // Now on Projects page
-    expect(_desktopPages(tester).page!.round(), 1);
+    // The shared scroll view has moved.
+    expect(_desktopScroll(tester).offset, greaterThan(0));
   });
 }
 
-/// The desktop page controller. Pages live in a custom Scrollable
-/// (all pages prebuilt) rather than a PageView, keyed 'desktop_pageview'.
-PageController _desktopPages(WidgetTester tester) => tester
-    .widget<Scrollable>(
-        find.byKey(const PageStorageKey<String>('desktop_pageview')))
-    .controller! as PageController;
+ScrollController _desktopScroll(WidgetTester tester) => tester
+    .widget<ListView>(
+        find.byKey(const PageStorageKey<String>('desktop_continuous_scroll')))
+    .controller!;

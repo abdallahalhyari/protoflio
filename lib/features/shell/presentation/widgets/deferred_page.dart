@@ -56,9 +56,8 @@ class _DeferredPageState extends State<DeferredPage>
   late bool _loaded = _resolvedLoaders.contains(widget.loader);
   Object? _loadError;
 
-  // Keep every section alive across page turns so revisits don't replay
-  // entrance animations; off-screen pages are already Offstage and
-  // ticker-muted by MagazinePageTransformer.
+  // Keep loaded sections alive so revisits don't replay entrance animations.
+  // DeferredMount mutes tickers in sections far from the current one.
   @override
   bool get wantKeepAlive => true;
 

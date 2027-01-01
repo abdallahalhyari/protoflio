@@ -83,8 +83,8 @@ class _SectionMastheadState extends State<SectionMasthead>
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final titleSize = widget.isDesktop
-        ? (MediaQuery.sizeOf(context).height >= 850 ? 60.0 : 50.0)
-        : 40.0;
+        ? (MediaQuery.sizeOf(context).height >= 850 ? 68.0 : 56.0)
+        : 42.0;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

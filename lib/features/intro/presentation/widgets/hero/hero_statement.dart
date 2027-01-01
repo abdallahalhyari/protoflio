@@ -86,55 +86,66 @@ class HeroStatement extends StatelessWidget {
           begin: 0.22,
           end: 0.86,
           rise: 0.06,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 540),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.introRoleLine,
-                    style: TextStyle(
-                      fontSize: isWide
-                          ? 26
-                          : size.width < 420
-                              ? 20
-                              : 24,
-                      letterSpacing: rtl ? 0 : -0.25,
-                      height: 1.28,
-                      fontWeight: FontWeight.w500,
-                      color: context.accentText,
-                    )),
-                SizedBox(height: short ? AppSpacing.smd : AppSpacing.md),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 540),
-                  child: Text(l.introSummary,
-                      style: TextStyle(
-                        fontSize: isWide ? 18 : AppTypography.listTitle,
-                        height: 1.56,
-                        color: context.onSurface,
-                      )),
-                ),
-                SizedBox(height: short ? AppSpacing.sm + 2 : AppSpacing.lg),
-                Row(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: BorderDirectional(
+                start: BorderSide(color: context.sequenceLine, width: 2),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 540),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5),
-                      child: PulsingDot(color: context.statusPositive),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(l.introAvailability,
+                    Text(l.introRoleLine,
+                        style: TextStyle(
+                          fontSize: isWide
+                              ? 26
+                              : size.width < 420
+                                  ? 20
+                                  : 24,
+                          letterSpacing: rtl ? 0 : -0.25,
+                          height: 1.28,
+                          fontWeight: FontWeight.w600,
+                          color: context.sequenceLine,
+                        )),
+                    SizedBox(height: short ? AppSpacing.smd : AppSpacing.md),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 540),
+                      child: Text(l.introSummary,
                           style: TextStyle(
-                            fontSize: isWide
-                                ? AppTypography.listTitle
-                                : AppTypography.body,
-                            height: 1.5,
-                            color: context.onSurface.withValues(alpha: 0.84),
+                            fontSize: isWide ? 18 : AppTypography.listTitle,
+                            height: 1.56,
+                            color: context.onSurface,
                           )),
+                    ),
+                    SizedBox(height: short ? AppSpacing.sm + 2 : AppSpacing.lg),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: PulsingDot(color: context.statusPositive),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Flexible(
+                          child: Text(l.introAvailability,
+                              style: TextStyle(
+                                fontSize: isWide
+                                    ? AppTypography.listTitle
+                                    : AppTypography.body,
+                                height: 1.5,
+                                color:
+                                    context.onSurface.withValues(alpha: 0.84),
+                              )),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

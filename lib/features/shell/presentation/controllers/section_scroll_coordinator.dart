@@ -6,15 +6,15 @@ import 'package:profile/features/shell/presentation/controllers/home_navigation_
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
 
-/// Coordinates the continuous mobile scroll feed: updates the active section
+/// Coordinates the continuous portfolio scroll feed: updates the active section
 /// indicator as the visitor scrolls, shows/hides the scroll-to-top pill, and
 /// animates targeted section jumps while waiting for lazy sections to settle.
-class MobileSectionScrollCoordinator {
-  MobileSectionScrollCoordinator({
+class SectionScrollCoordinator {
+  SectionScrollCoordinator({
     required this.pageIndex,
     required this.sectionKeys,
     required this.showScrollToTop,
-    required this.mobilePageCount,
+    required this.sectionCount,
     required this.contextOf,
     required this.isMounted,
     required this.focusKeyboardNav,
@@ -29,7 +29,7 @@ class MobileSectionScrollCoordinator {
   final ValueNotifier<int> pageIndex;
   final List<GlobalKey> sectionKeys;
   final ValueNotifier<bool> showScrollToTop;
-  final int mobilePageCount;
+  final int sectionCount;
   final BuildContext Function() contextOf;
   final bool Function() isMounted;
   final VoidCallback focusKeyboardNav;
@@ -37,7 +37,7 @@ class MobileSectionScrollCoordinator {
   final VoidCallback onCancelSettle;
   final Future<void> Function(int page) onRememberSection;
 
-  double _lastScrollSample = -1e9;
+  double _lastScrollSample = double.negativeInfinity;
   int _jumpId = 0;
   bool _jumpInFlight = false;
   bool _sweepScheduled = false;
@@ -59,7 +59,7 @@ class MobileSectionScrollCoordinator {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _sweepScheduled = false;
       if (isMounted() && !_jumpInFlight) {
-        final visibleIndex = findVisibleMobileSectionIndex(sectionKeys);
+        final visibleIndex = findVisibleSectionIndex(sectionKeys);
         if (visibleIndex != null && visibleIndex != pageIndex.value) {
           pageIndex.value = visibleIndex;
           onScheduleSettle(visibleIndex);
@@ -68,8 +68,23 @@ class MobileSectionScrollCoordinator {
     });
   }
 
+  /// Let direct user scrolling take over from an in-flight section jump.
+  void cancelJump() {
+    if (!_jumpInFlight) return;
+    _jumpId++;
+    _jumpInFlight = false;
+    onCancelSettle();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!isMounted() || _jumpInFlight) return;
+      final visible = findVisibleSectionIndex(sectionKeys);
+      if (visible == null) return;
+      pageIndex.value = visible;
+      onScheduleSettle(visible);
+    });
+  }
+
   void scrollTo(int index, {bool syncUrl = true}) {
-    final target = index.clamp(0, mobilePageCount - 1);
+    final target = index.clamp(0, sectionCount - 1);
     pageIndex.value = target;
     focusKeyboardNav();
     if (syncUrl) {
@@ -79,16 +94,19 @@ class MobileSectionScrollCoordinator {
       unawaited(onRememberSection(target));
     }
     if (target == 0 && controller.hasClients) {
+      final id = ++_jumpId;
+      _jumpInFlight = true;
       final context = contextOf();
-      if (AppMedia.reduceMotion(context)) {
-        controller.jumpTo(0);
-        return;
-      }
-      controller.animateTo(
-        0,
-        duration: AppMotion.sectionScroll,
-        curve: AppMotion.standard,
-      );
+      final move = AppMedia.reduceMotion(context)
+          ? Future<void>.sync(() => controller.jumpTo(0))
+          : controller.animateTo(
+              0,
+              duration: AppMotion.sectionScroll,
+              curve: AppMotion.standard,
+            );
+      move.whenComplete(() {
+        if (isMounted() && id == _jumpId) _jumpInFlight = false;
+      });
       return;
     }
     _animateSectionIntoView(target);
@@ -105,12 +123,20 @@ class MobileSectionScrollCoordinator {
             _animateSectionIntoView(target, retry: retry + 1, jumpId: id);
           }
         });
+      } else {
+        _finishJump(id);
       }
       return;
     }
-    if (!controller.hasClients) return;
+    if (!controller.hasClients) {
+      _finishJump(id);
+      return;
+    }
     final box = keyContext.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize || !box.attached) return;
+    if (box == null || !box.hasSize || !box.attached) {
+      _finishJump(id);
+      return;
+    }
 
     final context = contextOf();
     final currentOffset = controller.offset;
@@ -123,7 +149,7 @@ class MobileSectionScrollCoordinator {
     );
 
     if ((targetOffset - currentOffset).abs() < 4) {
-      if (id == _jumpId) _jumpInFlight = false;
+      _finishJump(id);
       return;
     }
 
@@ -154,9 +180,13 @@ class MobileSectionScrollCoordinator {
           }
         });
       } else {
-        _jumpInFlight = false;
+        _finishJump(id);
       }
     });
+  }
+
+  void _finishJump(int id) {
+    if (id == _jumpId) _jumpInFlight = false;
   }
 
   void dispose() {

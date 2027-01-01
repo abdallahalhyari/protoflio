@@ -92,8 +92,7 @@ void main() {
       expect(find.byType(RepaintBoundary), findsWidgets);
     });
 
-    testWidgets(
-        'Desktop wheel gesture advances page and respects directional reversal',
+    testWidgets('Desktop wheel gestures scroll the continuous portfolio',
         (tester) async {
       tester.view.physicalSize = const Size(1280, 800);
       tester.view.devicePixelRatio = 1.0;
@@ -107,10 +106,10 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 300));
 
-      final pages = _desktopPages(tester);
-      expect(pages.page!.round(), 0);
+      final pages = _desktopScroll(tester);
+      expect(pages.offset, 0);
 
-      // Scroll down partially (80px, below threshold 140px)
+      // A small wheel movement scrolls without a page snap.
       await tester.sendEventToBinding(
         const PointerScrollEvent(
           position: Offset(600, 400),
@@ -118,9 +117,9 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 50));
-      expect(pages.page!.round(), 0);
+      expect(pages.offset, greaterThan(0));
 
-      // Send a very large wheel event so it immediately turns
+      // A second wheel movement advances the same scroll position.
       await tester.sendEventToBinding(
         const PointerScrollEvent(
           position: Offset(600, 400),
@@ -128,18 +127,26 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 50));
-      // Give enough time to clear cooldown and execute jump
+      // Allow scroll physics and section tracking to settle.
       for (int i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(pages.page!.round(), 1);
+      expect(pages.offset, greaterThan(80));
+
+      final beforeReverse = pages.offset;
+      await tester.sendEventToBinding(
+        const PointerScrollEvent(
+          position: Offset(600, 400),
+          scrollDelta: Offset(0, -80),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(pages.offset, lessThan(beforeReverse));
     });
   });
 }
 
-/// The desktop page controller. Pages live in a custom Scrollable
-/// (all pages prebuilt) rather than a PageView, keyed 'desktop_pageview'.
-PageController _desktopPages(WidgetTester tester) => tester
-    .widget<Scrollable>(
-        find.byKey(const PageStorageKey<String>('desktop_pageview')))
-    .controller! as PageController;
+ScrollController _desktopScroll(WidgetTester tester) => tester
+    .widget<ListView>(
+        find.byKey(const PageStorageKey<String>('desktop_continuous_scroll')))
+    .controller!;

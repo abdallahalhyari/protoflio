@@ -1,11 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-/// Tells a desktop section whether it is the page currently on screen.
+/// Tells a desktop section whether it is currently on screen.
 ///
-/// The desktop pager pre-builds neighbouring pages and keeps visited ones
-/// alive, so "mounted" no longer means "visible". Sections that grab
-/// keyboard focus for their own shortcuts must key off this instead of
-/// `initState`, or an off-screen page steals the arrow keys.
+/// Sections can be mounted before they become visible. Components that claim
+/// keyboard focus use this state to avoid taking focus while off screen.
 class PageActivity extends InheritedWidget {
   const PageActivity({
     super.key,
@@ -15,7 +13,7 @@ class PageActivity extends InheritedWidget {
 
   final bool isActive;
 
-  /// `true` outside a pager (mobile continuous scroll, isolated tests), so
+  /// `true` outside the desktop portfolio (mobile and isolated tests), so
   /// standalone pages keep their existing behaviour.
   static bool isActiveOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<PageActivity>()?.isActive ??

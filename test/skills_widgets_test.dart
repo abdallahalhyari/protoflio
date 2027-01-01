@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:profile/l10n/app_localizations.dart';
-
+import 'package:profile/core/theme/app_theme.dart';
+import 'package:profile/features/engineering/presentation/engineering_navigation.dart';
+import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/skills/presentation/pages/skills_page.dart';
 import 'package:profile/features/skills/presentation/skills_navigation.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_spotlight_studio.dart';
-import 'package:profile/core/theme/app_theme.dart';
+import 'package:profile/l10n/app_localizations.dart';
+
 import 'helpers/test_data.dart';
 
-Widget _wrap(Widget child, [Size size = const Size(1200, 900)]) {
+Widget _wrap(Widget child,
+    [Size size = const Size(1200, 900), Locale locale = const Locale('en')]) {
   return MaterialApp(
+    locale: locale,
     theme: AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -95,7 +99,6 @@ void main() {
 
       expect(find.text('01 / 03'), findsOneWidget);
 
-      // Tap next button and tab into the studio so keyboard focus sits inside it.
       await tester.tap(find.byTooltip('Next skill'));
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
@@ -113,7 +116,7 @@ void main() {
     });
 
     testWidgets(
-        'Starts with six skills, with tools and the full list on request',
+        'Starts with six skills, reveals deep-dive + pattern, and switches all skills in one click',
         (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(1280, 900);
@@ -128,16 +131,16 @@ void main() {
       await tester.pumpAndSettle();
       final flutter = testSkills.firstWhere((s) => s.name == 'Flutter / Dart');
       expect(find.text('01 / 06'), findsOneWidget);
+      expect(find.text('Primary craft'), findsOneWidget);
       expect(find.text(flutter.description), findsNothing);
       await tester.tap(find.text('Tools and techniques'));
       await tester.pumpAndSettle();
       expect(find.text(flutter.description), findsOneWidget);
+      expect(find.text('Production pattern'), findsOneWidget);
       await tester.tap(find.byTooltip('Next skill'));
       await tester.pumpAndSettle();
       expect(find.text(flutter.description), findsNothing);
       expect(find.text('02 / 06'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('skill_groups')));
-      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('skill_group_ALL')));
       await tester.pumpAndSettle();
       expect(find.text('01 / ${testSkills.length}'), findsOneWidget);
@@ -145,6 +148,63 @@ void main() {
         expect(
             find.byKey(ValueKey('skill_tile_${skill.name}')), findsOneWidget);
       }
+    });
+
+    testWidgets(
+        'Dossier blueprint pill jumps to Engineering with matching topic index',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      engineeringTopicRequest.value = null;
+      addTearDown(() => engineeringTopicRequest.value = null);
+
+      int? navigatedPage;
+      final controller = HomeController(
+        pageIndex: ValueNotifier<int>(3),
+        showScrollToTop: ValueNotifier<bool>(false),
+        pageCount: 6,
+        goTo: (int page, {bool syncUrl = true}) => navigatedPage = page,
+        next: () {},
+        prev: () {},
+        scrollToMobileSection: (int _, {bool syncUrl = true}) {},
+        downloadResume: () async {},
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: HomeControllerScope(
+          controller: controller,
+          child: const Scaffold(body: SkillsPage()),
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('skill_blueprint_5')));
+      await tester.pumpAndSettle();
+      expect(engineeringTopicRequest.value, 5);
+      expect(navigatedPage, 4);
+    });
+
+    testWidgets('Evidence dossier displays localized deep-dive copy in Arabic',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+          _wrap(const SkillsPage(), const Size(1280, 900), const Locale('ar')));
+      await tester.pumpAndSettle();
+      final ar = await AppLocalizations.delegate.load(const Locale('ar'));
+      final disclosure = find.text(ar.skillsTools);
+      await tester.ensureVisible(disclosure);
+      await tester.pumpAndSettle();
+      await tester.tap(disclosure);
+      await tester.pumpAndSettle();
+      expect(find.text(ar.skillDetailFlutter), findsOneWidget);
     });
 
     testWidgets('SkillsPage consumes skillsCategoryRequest deep links',

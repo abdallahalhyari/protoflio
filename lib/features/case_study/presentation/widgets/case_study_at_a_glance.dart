@@ -59,6 +59,7 @@ class CaseStudyAtAGlance extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm, vertical: AppSpacing.sm),
       textStyle: const TextStyle(
+        fontFamily: AppTypography.bodyFont,
         fontSize: AppTypography.body,
         fontWeight: FontWeight.w600,
       ),

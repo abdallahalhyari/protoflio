@@ -2,13 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
 import 'package:profile/core/theme/tokens.dart';
 
-/// Full-viewport scrollable shell for desktop paged sections and continuous
-/// mobile feeds.
+/// Marks desktop sections that participate in the shared vertical page.
+class ContinuousDesktopScope extends InheritedWidget {
+  const ContinuousDesktopScope({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ContinuousDesktopScope>() !=
+      null;
+
+  @override
+  bool updateShouldNotify(ContinuousDesktopScope oldWidget) => false;
+}
+
+/// Centers section content and gives standalone sections their own scroll view.
 ///
-/// On desktop (`!isContinuousMobile`), [SingleChildScrollView] spans the full
-/// viewport width with the centered [maxWidth] column inside it — so mouse
-/// wheel scrolling works smoothly even in wide side margins on 1440px/4K
-/// monitors, and the scrollbar sits at the outer edge of the viewport.
+/// In a continuous portfolio, the parent owns vertical scrolling and the
+/// section retains its responsive padding and width.
 class ScrollableAppScreenShell extends StatelessWidget {
   final Widget child;
   final bool isContinuousMobile;
@@ -30,15 +39,16 @@ class ScrollableAppScreenShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cachedChild = RepaintBoundary(child: child);
+    final continuousDesktop = ContinuousDesktopScope.of(context);
     final vPad =
         verticalPadding ?? (isContinuousMobile ? AppSpacing.md : AppSpacing.lg);
 
     return AppScreenShell(
       maxWidth: maxWidth,
       verticalPadding: vPad,
-      reserveBottomNav: !isContinuousMobile,
+      reserveBottomNav: !isContinuousMobile && !continuousDesktop,
       reserveMobileTop: !isContinuousMobile,
-      scrollable: !isContinuousMobile,
+      scrollable: !isContinuousMobile && !continuousDesktop,
       centerVertically: centerVertically,
       child: cachedChild,
     );

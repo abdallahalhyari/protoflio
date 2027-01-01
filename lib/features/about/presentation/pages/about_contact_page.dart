@@ -47,7 +47,8 @@ class _AboutContactPageState extends State<AboutContactPage>
   FocusNode get pageFocusNode => _focusNode;
 
   @override
-  bool get shouldClaimFocus => !widget.isContinuousMobile;
+  bool get shouldClaimFocus =>
+      !widget.isContinuousMobile && !ContinuousDesktopScope.of(context);
 
   @override
   bool get wantKeepAlive => true;

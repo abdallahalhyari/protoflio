@@ -22,6 +22,7 @@ class ScrollToTopButton extends StatelessWidget {
       label: label,
       child: Tooltip(
         message: label,
+        excludeFromSemantics: true,
         child: TactileInkWell(
           onTap: () {
             SoundService.instance.playClick();
@@ -31,26 +32,28 @@ class ScrollToTopButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           builder: (context, hovered, focused) {
             final active = hovered || focused;
-            return AnimatedContainer(
-              duration: reduceMotion ? Duration.zero : AppMotion.snap,
-              curve: AppMotion.easeOutSnappy,
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color:
-                    context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: active
-                      ? context.sequenceLine.withValues(alpha: 0.75)
-                      : context.glassBorder,
+            return ExcludeSemantics(
+              child: AnimatedContainer(
+                duration: reduceMotion ? Duration.zero : AppMotion.snap,
+                curve: AppMotion.easeOutSnappy,
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color:
+                      context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: active
+                        ? context.sequenceLine.withValues(alpha: 0.75)
+                        : context.glassBorder,
+                  ),
+                  boxShadow: AppElevation.floating(isDark),
                 ),
-                boxShadow: AppElevation.floating(isDark),
-              ),
-              child: Icon(
-                Icons.keyboard_arrow_up_rounded,
-                color: active ? context.sequenceLine : context.onSurface,
-                size: 22,
+                child: Icon(
+                  Icons.keyboard_arrow_up_rounded,
+                  color: active ? context.sequenceLine : context.onSurface,
+                  size: 22,
+                ),
               ),
             );
           },

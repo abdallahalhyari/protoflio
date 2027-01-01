@@ -96,7 +96,6 @@ class ArchitectureDetails extends StatelessWidget {
         Divider(height: 1, color: context.divider),
         DetailDisclosure(
           label: l10n.engineeringDiagram,
-          initiallyExpanded: DetailDisclosure.autoExpandWide(context),
           leading: Icon(Icons.account_tree_rounded,
               size: 18, color: context.sequenceLine),
           children: [LayerStack(topic: topic, embedded: true)],

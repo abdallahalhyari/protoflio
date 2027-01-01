@@ -28,7 +28,7 @@ class CardHeroImage extends StatelessWidget {
 
     return SizedBox(
       height: isDesktop
-          ? 204
+          ? 168
           : (MediaQuery.sizeOf(context).width * .41).clamp(136.0, 234.0),
       width: double.infinity,
       child: Stack(

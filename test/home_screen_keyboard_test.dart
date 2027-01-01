@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:profile/features/shell/presentation/widgets/folio_bar.dart';
+import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
@@ -31,13 +31,13 @@ Widget _wrap() {
 
 /// The current 1-based page, as the folio counter used to show it.
 int? _folioIndex(WidgetTester tester) {
-  final bar = find.byType(FolioBar);
+  final bar = find.byType(DesktopHomeLayout);
   if (bar.evaluate().isEmpty) return null;
   return HomeController.of(tester.element(bar)).pageIndex.value + 1;
 }
 
 void main() {
-  testWidgets('desktop arrow-down advances to page 2', (tester) async {
+  testWidgets('desktop arrow-down scrolls the portfolio', (tester) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(1400, 900);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -49,11 +49,16 @@ void main() {
     }
     expect(_folioIndex(tester), 1);
 
+    final scroll = tester
+        .widget<ListView>(
+          find.byKey(const PageStorageKey<String>('desktop_continuous_scroll')),
+        )
+        .controller!;
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     for (int i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(_folioIndex(tester), 2);
+    expect(scroll.offset, greaterThan(0));
 
     // tearDown registered above resets view state
   });

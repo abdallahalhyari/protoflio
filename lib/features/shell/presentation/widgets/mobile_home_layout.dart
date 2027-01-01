@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -35,9 +36,11 @@ class MobileHomeLayout extends StatelessWidget {
     super.key,
     required this.scrollController,
     required this.sectionKeys,
+    this.onUserScroll,
   });
 
   final ScrollController scrollController;
+  final VoidCallback? onUserScroll;
   final List<GlobalKey> sectionKeys;
 
   static String _dividerLabel(List<String> labels, int index) {
@@ -54,89 +57,100 @@ class MobileHomeLayout extends StatelessWidget {
           child: Stack(
         children: [
           // Layer 1: Continuous scrollable column containing all 7 sections
-          ListView(
-            key: const PageStorageKey<String>('mobile_scrollview'),
-            controller: scrollController,
-            // Lay out all seven top-level slots so every section key has a
-            // position for menu/hash jumps. Far sections are 720px
-            // DeferredMount placeholders, so this stays cheap.
-            scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.only(
-              top: 60 + MediaQuery.paddingOf(context).top,
-              bottom: AppSpacing.md,
-            ),
-            children: [
-              RepaintBoundary(
-                child: KeyedSubtree(
-                  key: sectionKeys[0],
-                  child: IntroPage(
-                    onScrollDown: () => controller.scrollToMobileSection(1),
-                    onViewWork: () => controller.scrollToMobileSection(1),
-                    onContact: () => controller.scrollToMobileSection(6),
-                    isContinuousMobile: true,
+          NotificationListener<UserScrollNotification>(
+            onNotification: (notification) {
+              if (notification.depth == 0 &&
+                  notification.metrics.axis == Axis.vertical &&
+                  notification.direction != ScrollDirection.idle) {
+                onUserScroll?.call();
+              }
+              return false;
+            },
+            child: ListView(
+              key: const PageStorageKey<String>('mobile_scrollview'),
+              controller: scrollController,
+              // Lay out all seven top-level slots so every section key has a
+              // position for menu/hash jumps. Far sections are 720px
+              // DeferredMount placeholders, so this stays cheap.
+              scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.only(
+                top: 60 + MediaQuery.paddingOf(context).top,
+                bottom: AppSpacing.md,
+              ),
+              children: [
+                RepaintBoundary(
+                  child: KeyedSubtree(
+                    key: sectionKeys[0],
+                    child: IntroPage(
+                      onScrollDown: () => controller.scrollToMobileSection(1),
+                      onViewWork: () => controller.scrollToMobileSection(1),
+                      onContact: () => controller.scrollToMobileSection(6),
+                      isContinuousMobile: true,
+                    ),
                   ),
                 ),
-              ),
-              MobileSectionDivider(
-                  number: '02', title: _dividerLabel(labels, 1)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[1],
-                sectionIndex: 1,
-                // Below the fold on phones, so it stays out of the startup
-                // frames and builds on the reader's first scroll or once idle.
-                distance: 0,
-                mountWhenScrolled: true,
-                loader: projects_lib.loadLibrary,
-                builder: () =>
-                    projects_lib.ProjectsPage(isContinuousMobile: true),
-              ),
-              MobileSectionDivider(
-                  number: '03', title: _dividerLabel(labels, 2)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[2],
-                sectionIndex: 2,
-                loader: experience_lib.loadLibrary,
-                builder: () =>
-                    experience_lib.ExperiencePage(isContinuousMobile: true),
-              ),
-              MobileSectionDivider(
-                  number: '04', title: _dividerLabel(labels, 3)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[3],
-                sectionIndex: 3,
-                loader: skills_lib.loadLibrary,
-                builder: () => skills_lib.SkillsPage(isContinuousMobile: true),
-              ),
-              MobileSectionDivider(
-                  number: '05', title: _dividerLabel(labels, 4)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[4],
-                sectionIndex: 4,
-                loader: engineering_lib.loadLibrary,
-                builder: () =>
-                    engineering_lib.EngineeringPage(isContinuousMobile: true),
-              ),
-              MobileSectionDivider(
-                  number: '06', title: _dividerLabel(labels, 5)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[5],
-                sectionIndex: 5,
-                loader: about_lib.loadLibrary,
-                builder: () => about_lib.AboutPage(isContinuousMobile: true),
-              ),
-              MobileSectionDivider(
-                  number: '07', title: _dividerLabel(labels, 6)),
-              _MobileDeferredSection(
-                sectionKey: sectionKeys[6],
-                sectionIndex: 6,
-                loader: contact_lib.loadLibrary,
-                builder: () =>
-                    contact_lib.ContactPage(isContinuousMobile: true),
-              ),
-              const SizedBox(height: 16),
-              const MobileFooter(),
-            ],
+                MobileSectionDivider(
+                    number: '02', title: _dividerLabel(labels, 1)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[1],
+                  sectionIndex: 1,
+                  // Below the fold on phones, so it stays out of the startup
+                  // frames and builds on the reader's first scroll or once idle.
+                  distance: 0,
+                  mountWhenScrolled: true,
+                  loader: projects_lib.loadLibrary,
+                  builder: () =>
+                      projects_lib.ProjectsPage(isContinuousMobile: true),
+                ),
+                MobileSectionDivider(
+                    number: '03', title: _dividerLabel(labels, 2)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[2],
+                  sectionIndex: 2,
+                  loader: experience_lib.loadLibrary,
+                  builder: () =>
+                      experience_lib.ExperiencePage(isContinuousMobile: true),
+                ),
+                MobileSectionDivider(
+                    number: '04', title: _dividerLabel(labels, 3)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[3],
+                  sectionIndex: 3,
+                  loader: skills_lib.loadLibrary,
+                  builder: () =>
+                      skills_lib.SkillsPage(isContinuousMobile: true),
+                ),
+                MobileSectionDivider(
+                    number: '05', title: _dividerLabel(labels, 4)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[4],
+                  sectionIndex: 4,
+                  loader: engineering_lib.loadLibrary,
+                  builder: () =>
+                      engineering_lib.EngineeringPage(isContinuousMobile: true),
+                ),
+                MobileSectionDivider(
+                    number: '06', title: _dividerLabel(labels, 5)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[5],
+                  sectionIndex: 5,
+                  loader: about_lib.loadLibrary,
+                  builder: () => about_lib.AboutPage(isContinuousMobile: true),
+                ),
+                MobileSectionDivider(
+                    number: '07', title: _dividerLabel(labels, 6)),
+                _MobileDeferredSection(
+                  sectionKey: sectionKeys[6],
+                  sectionIndex: 6,
+                  loader: contact_lib.loadLibrary,
+                  builder: () =>
+                      contact_lib.ContactPage(isContinuousMobile: true),
+                ),
+                const SizedBox(height: 16),
+                const MobileFooter(),
+              ],
+            ),
           ),
 
           // Layer 2: Sticky MobileAppBar

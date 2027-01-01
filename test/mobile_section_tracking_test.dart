@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +11,7 @@ import 'package:profile/features/experience/domain/repositories/experience_repos
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
 import 'package:profile/features/shell/presentation/pages/home_screen.dart';
-import 'package:profile/features/shell/presentation/widgets/folio_bar.dart';
+import 'package:profile/features/shell/presentation/widgets/desktop_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_home_layout.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_section_divider.dart';
 import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
@@ -115,7 +116,7 @@ void main() {
     // A visit to #about earlier left a profile request behind; the user then
     // browsed to the combined About & Contact page, so the URL says contact.
     aboutTabRequest.value = AboutTabs.profile;
-    HomeController.of(tester.element(find.byType(FolioBar))).goTo(5);
+    HomeController.of(tester.element(find.byType(DesktopHomeLayout))).goTo(5);
     await _settle(tester);
     expect(titles.last, UrlSyncService.instance.titleForHash('contact'));
 
@@ -132,6 +133,59 @@ void main() {
           .titleForHash(UrlSyncService.instance.indexToHash(shown)),
       reason: 'the URL must name the section on screen after the switch',
     );
+  });
+
+  testWidgets('manual mobile scrolling interrupts a section jump',
+      (tester) async {
+    _setSize(tester, const Size(390, 844));
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(_wrapHome());
+    await _settle(tester);
+
+    final controller =
+        HomeController.of(tester.element(find.byType(MobileHomeLayout)));
+    controller.scrollToMobileSection(4);
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.drag(
+      find.byKey(const PageStorageKey<String>('mobile_scrollview')),
+      const Offset(0, 180),
+    );
+    await _settle(tester);
+    expect(controller.pageIndex.value, isNot(4));
+  });
+
+  testWidgets('horizontal scrolling does not interrupt a section jump',
+      (tester) async {
+    _setSize(tester, const Size(390, 844));
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(_wrapHome());
+    await _settle(tester);
+
+    final controller =
+        HomeController.of(tester.element(find.byType(MobileHomeLayout)));
+    controller.scrollToMobileSection(4);
+    await tester.pump(const Duration(milliseconds: 80));
+
+    final listContext = tester.element(
+      find.byKey(const PageStorageKey<String>('mobile_scrollview')),
+    );
+    UserScrollNotification(
+      metrics: FixedScrollMetrics(
+        minScrollExtent: 0,
+        maxScrollExtent: 200,
+        pixels: 20,
+        viewportDimension: 100,
+        axisDirection: AxisDirection.right,
+        devicePixelRatio: 1,
+      ),
+      context: listContext,
+      direction: ScrollDirection.forward,
+    ).dispatch(listContext);
+
+    await _settle(tester);
+    expect(controller.pageIndex.value, 4);
   });
 
   testWidgets('a link that lands mid-jump keeps its own URL', (tester) async {

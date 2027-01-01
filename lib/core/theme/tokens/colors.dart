@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 /// issuer ink, and the gold of a smart-card contact plate.
 ///
 /// Three hues only. Gold marks what can be tapped (the single accent),
-/// guilloche platinum & graphite draw secondary lines and diagrams, and signal
+/// sapphire draws secondary lines and diagrams, and signal
 /// red is for errors. Everything else is the ink ramp.
 class AppColors {
   AppColors._();
@@ -23,10 +23,10 @@ class AppColors {
 
   // Dark canvas: velvety warm obsidian with crisp elevation steps.
   static const Color ivory = Color(0xFFF8F6F1);
-  static const Color darkSurface = Color(0xFF0E0D0C);
-  static const Color darkSurfaceElevated = Color(0xFF2E2A26);
-  static const Color darkCard = Color(0xFF181614);
-  static const Color darkCardHover = Color(0xFF23201D);
+  static const Color darkSurface = Color(0xFF0D1117);
+  static const Color darkSurfaceElevated = Color(0xFF293548);
+  static const Color darkCard = Color(0xFF171D29);
+  static const Color darkCardHover = Color(0xFF202A3A);
 
   static const Color darkSupportingText = Color(0xFFD6D1C9);
   static const Color darkMetaText = Color(0xFFB7B1A7);
@@ -44,6 +44,11 @@ class AppColors {
   static const Color platinumLight = Color(0xFFD6D3CB);
   static const Color graphiteDeep = Color(0xFF45433E);
 
+  // Sapphire adds a cool accent to structural labels and navigation.
+  static const Color sapphire = Color(0xFF507CC3);
+  static const Color sapphireLight = Color(0xFF99BEFF);
+  static const Color sapphireDeep = Color(0xFF31568E);
+
   // Signal red — errors and destructive states only.
   static const Color signal = Color(0xFFC24432);
   static const Color signalLight = Color(0xFFEC9282); // on obsidian surfaces
@@ -53,7 +58,7 @@ class AppColors {
   static const Color darkNight = ink950;
 
   // Modal surface — opaque fill for full-screen dialogs.
-  static const Color darkModal = Color(0xFF141210);
+  static const Color darkModal = Color(0xFF121720);
 
   // Semantic status tokens. Aliases to the palette roles so a rebrand
   // cascades. Use these for indicators instead of raw accents.
@@ -66,6 +71,7 @@ class AppColors {
   /// text and icons in light mode.
   static Color toAccessibleLightText(Color color) {
     if (color == gold || color == goldSoft) return goldDeep;
+    if (color == sapphire || color == sapphireLight) return sapphireDeep;
     if (color == platinum || color == platinumLight) return graphiteDeep;
     if (color == signal || color == signalLight) return signalDeep;
     // Anything else is deepened just enough rather than passed through.

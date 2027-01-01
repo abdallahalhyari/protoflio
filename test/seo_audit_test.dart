@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/core/services/url_sync_service.dart';
+import 'package:profile/core/theme/tokens/colors.dart';
 
 void main() {
   group('SEO & URL Title Sync Audit Tests', () {
@@ -265,8 +266,10 @@ void main() {
       expect(manifest['name'], contains('Abdallah Alhyari'));
       expect(manifest['short_name'], 'Alhyari');
       expect(manifest['display'], 'standalone');
-      expect(manifest['theme_color'], '#0E0D0C');
-      expect(manifest['background_color'], '#0E0D0C');
+      final canvas =
+          '#${AppColors.darkSurface.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
+      expect(manifest['theme_color'], canvas);
+      expect(manifest['background_color'], canvas);
     });
 
     test('Manifest contains app shortcuts for quick deep-linking', () {

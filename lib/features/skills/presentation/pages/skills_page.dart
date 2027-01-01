@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
+import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_bloc.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_event.dart';
 import 'package:profile/features/skills/presentation/bloc/skills_filter_state.dart';
 import 'package:profile/features/skills/presentation/skills_navigation.dart';
-import 'package:profile/features/skills/domain/repositories/skill_repository.dart';
-import 'package:profile/shared/widgets/page_activity.dart';
-import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
-import 'package:profile/shared/widgets/staggered_entrance.dart';
+import 'package:profile/features/skills/presentation/utils/skill_category_labels.dart';
+import 'package:profile/features/skills/presentation/widgets/skills_domain_filter_bar.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_empty_state.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_spotlight_studio.dart';
+import 'package:profile/shared/widgets/page_activity.dart';
+import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart';
+import 'package:profile/shared/widgets/staggered_entrance.dart';
 
 class SkillsPage extends StatelessWidget {
   final bool isContinuousMobile;
@@ -56,6 +60,8 @@ class _SkillsPageView extends StatefulWidget {
 
 class _SkillsPageViewState extends State<_SkillsPageView>
     with AutomaticKeepAliveClientMixin {
+  bool _browseCore = true;
+
   @override
   bool get wantKeepAlive => true;
 
@@ -78,9 +84,25 @@ class _SkillsPageViewState extends State<_SkillsPageView>
     final requested = skillsCategoryRequest.value;
     if (requested == null || !mounted) return;
     skillsCategoryRequest.value = null;
-    context.read<SkillsFilterBloc>().add(SkillCategorySelected(requested));
+    final wantsCore = requested == SkillsDomainFilterBar.primary;
+    final category = wantsCore ? 'ALL' : requested;
+    setState(() => _browseCore = wantsCore);
+    context.read<SkillsFilterBloc>().add(SkillCategorySelected(category));
     UrlSyncService.instance
-        .updateHash(SkillsDeepLink.hashForCategory(requested));
+        .updateHash(SkillsDeepLink.hashForCategory(category));
+  }
+
+  void _selectGroup(String next) {
+    SoundService.instance.playSelection();
+    final wantsCore = next == SkillsDomainFilterBar.primary;
+    final category = wantsCore ? 'ALL' : next;
+    setState(() => _browseCore = wantsCore);
+    context.read<SkillsFilterBloc>().add(SkillCategorySelected(category));
+    final controller = HomeController.maybeOf(context);
+    if (controller != null && controller.pageIndex.value == 3) {
+      UrlSyncService.instance
+          .updateHash(SkillsDeepLink.hashForCategory(category));
+    }
   }
 
   @override
@@ -91,12 +113,28 @@ class _SkillsPageViewState extends State<_SkillsPageView>
     return BlocBuilder<SkillsFilterBloc, SkillsFilterState>(
       builder: (context, state) {
         final displayedSkills = state.filteredSkills;
+        final canHighlightCore = state.allSkills.length > coreSkillNames.length;
+        final showCoreOnly = canHighlightCore &&
+            _browseCore &&
+            !state.hasActiveFilter &&
+            state.selectedCategory == 'ALL';
+
+        final filterBar = SkillsDomainFilterBar(
+          group: showCoreOnly
+              ? SkillsDomainFilterBar.primary
+              : state.selectedCategory,
+          showCore: canHighlightCore,
+          counts: state.categoryCounts,
+          isDesktop: isDesktop && !widget.isContinuousMobile,
+          onSelect: _selectGroup,
+        );
 
         final Widget studio = displayedSkills.isEmpty
             ? SkillsEmptyState(
                 key: const ValueKey('skills_empty'),
                 query: state.searchQuery,
                 onShowAll: () {
+                  setState(() => _browseCore = false);
                   context
                       .read<SkillsFilterBloc>()
                       .add(const SkillsFilterReset());
@@ -109,20 +147,13 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                 totalCount: state.allSkills.length,
                 isDesktop: isDesktop,
                 isContinuousMobile: widget.isContinuousMobile,
-                onSelectCategory: (category) {
-                  context
-                      .read<SkillsFilterBloc>()
-                      .add(SkillCategorySelected(category));
-                  final controller = HomeController.maybeOf(context);
-                  if (controller != null && controller.pageIndex.value == 3) {
-                    UrlSyncService.instance
-                        .updateHash(SkillsDeepLink.hashForCategory(category));
-                  }
-                },
+                showFilterBar: false,
+                showCoreOnly: showCoreOnly,
+                onSelectCategory: _selectGroup,
               );
 
         return ScrollableAppScreenShell(
-          maxWidth: 1080,
+          maxWidth: kSectionMaxWidth,
           verticalPadding: AppSpacing.md,
           isContinuousMobile: widget.isContinuousMobile,
           child: Column(
@@ -134,7 +165,15 @@ class _SkillsPageViewState extends State<_SkillsPageView>
                 isVisible: widget.isContinuousMobile ||
                     PageActivity.isActiveOf(context),
                 delayMs: 50,
-                child: studio,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    filterBar,
+                    const SizedBox(height: AppSpacing.md),
+                    studio,
+                  ],
+                ),
               ),
             ],
           ),

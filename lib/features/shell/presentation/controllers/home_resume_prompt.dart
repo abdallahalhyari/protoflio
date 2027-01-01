@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/core/services/analytics_service.dart';
-import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
@@ -104,49 +102,4 @@ void dispatchSectionSettled({
       Directionality.of(context),
     ));
   }
-}
-
-/// Runs a desktop [PageController] jump or animated page transition to [target],
-/// pre-stepping adjacent neighbors cleanly on multi-page jumps.
-void runDesktopPageTurn({
-  required BuildContext context,
-  required PageController controller,
-  required int target,
-  required bool instant,
-  required ValueNotifier<bool> isPageTransitioning,
-  required int Function() nextTurnId,
-  required bool Function(int turnId) isCurrentTurn,
-  required ValueNotifier<DateTime> lastPageTurnCompletedAt,
-}) {
-  if (!controller.hasClients || controller.positions.length != 1) return;
-  final wasTransitioning = isPageTransitioning.value;
-  isPageTransitioning.value = true;
-  final current = controller.page?.round() ?? target;
-  if (!wasTransitioning && (target - current).abs() > 1) {
-    final preStep = target > current ? target - 1 : target + 1;
-    controller.jumpToPage(preStep);
-  }
-  SoundService.instance.playPageTurn();
-  final turnId = nextTurnId();
-  void settle() {
-    if (!isCurrentTurn(turnId)) return;
-    isPageTransitioning.value = false;
-    lastPageTurnCompletedAt.value = DateTime.now();
-  }
-
-  if (instant ||
-      HardwareKeyboard.instance.logicalKeysPressed.isNotEmpty ||
-      AppMedia.reduceMotion(context)) {
-    controller.jumpToPage(target);
-    settle();
-    return;
-  }
-  controller
-      .animateToPage(
-        target,
-        duration: AppMotion.pageTurn,
-        curve: AppMotion.easeOutSnappy,
-      )
-      .then((_) => settle())
-      .catchError((_) => settle());
 }

@@ -219,9 +219,9 @@ void main() {
     }
     expect(find.byIcon(Icons.link_rounded), findsNothing);
     expect(find.text('Directory'), findsNothing);
-    // The section on screen is marked in platinum.
+    // The section on screen uses the secondary accent.
     final work = tester.widget<Text>(find.text('Work'));
-    expect(work.style!.color, AppColors.platinumLight);
+    expect(work.style!.color, AppColors.sapphireLight);
 
     await tester.tap(find.text('Skills'));
     expect(selected, 3);

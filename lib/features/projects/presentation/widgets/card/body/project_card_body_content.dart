@@ -99,7 +99,7 @@ class CardBodyContent extends StatelessWidget {
       children: [
         if (alignGalleryHead)
           ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 168),
+            constraints: const BoxConstraints(minHeight: 148),
             child: titleBlock,
           )
         else

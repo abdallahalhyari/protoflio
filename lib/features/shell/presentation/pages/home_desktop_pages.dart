@@ -48,13 +48,12 @@ Future<void> warmDeferredDesktopLibraries() => Future.wait([
       contact_lib.loadLibrary(),
     ]);
 
-/// Builds the desktop `PageView` child for section [index], gating secondary
+/// Builds the desktop section [index], gating secondary
 /// sections behind [DeferredMount] + [DeferredPage] so cold `#home` startup
 /// avoids mounting off-screen heavy trees and downloading Work artwork eagerly.
 Widget buildDesktopPortfolioPage({
   required int index,
   required int activePage,
-  required PageController controller,
   required VoidCallback onNext,
   required void Function(int page) onGoTo,
 }) {
@@ -89,10 +88,7 @@ Widget buildDesktopPortfolioPage({
     case 2:
       return deferredSection(
         experience_lib.loadLibrary,
-        () => experience_lib.ExperiencePage(
-          controller: controller,
-          pageIndex: 2,
-        ),
+        () => experience_lib.ExperiencePage(),
       );
     case 3:
       return deferredSection(

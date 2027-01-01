@@ -98,9 +98,8 @@ bool? reconcileResponsivePortfolioLayout({
   required ValueNotifier<int> pageIndex,
   required int desktopPageCount,
   required int mobilePageCount,
-  required PageController pageController,
   required bool Function() isMounted,
-  required void Function(int page) onScheduleSettle,
+  required void Function(int page) onScrollDesktop,
   required void Function(int page) onScrollMobile,
 }) {
   final isDesktop = AppBreakpoints.isDesktop(context);
@@ -109,12 +108,10 @@ bool? reconcileResponsivePortfolioLayout({
     if (pageIndex.value >= desktopPageCount) {
       pageIndex.value = desktopPageCount - 1;
     }
-    if (previousDesktopLayout != null) {
+    if (previousDesktopLayout == false ||
+        (previousDesktopLayout == null && pageIndex.value > 0)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (isMounted() && pageController.hasClients) {
-          pageController.jumpToPage(pageIndex.value);
-          onScheduleSettle(pageIndex.value);
-        }
+        if (isMounted()) onScrollDesktop(pageIndex.value);
       });
     }
   } else {

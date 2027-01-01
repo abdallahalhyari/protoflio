@@ -85,7 +85,7 @@ class CaseStudyMasthead extends StatelessWidget {
                 style: TextStyle(
                   fontSize: AppTypography.caption,
                   fontWeight: FontWeight.w600,
-                  color: context.mutedText,
+                  color: context.sequenceLine,
                 ),
               ),
             ),

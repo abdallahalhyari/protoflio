@@ -280,19 +280,19 @@ abstract class AppLocalizations {
   /// No description provided for @keyboardHintArrows.
   ///
   /// In en, this message translates to:
-  /// **'Previous or next page'**
+  /// **'Scroll up or down'**
   String get keyboardHintArrows;
 
   /// No description provided for @keyboardHintHome.
   ///
   /// In en, this message translates to:
-  /// **'Home   First page'**
+  /// **'Home   First section'**
   String get keyboardHintHome;
 
   /// No description provided for @keyboardHintEnd.
   ///
   /// In en, this message translates to:
-  /// **'End   Last page'**
+  /// **'End   Last section'**
   String get keyboardHintEnd;
 
   /// No description provided for @closeTooltip.
@@ -1842,12 +1842,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback logs helped me find and fix stalls during live workouts.'**
   String get studyFaisOutcome3;
-
-  /// No description provided for @skillsBrowse.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse skills'**
-  String get skillsBrowse;
 
   /// No description provided for @archBriefMedia.
   ///
@@ -3858,6 +3852,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Built a WebView JavascriptInterface bridge running PeerJS local and remote video streams with native microphone and camera mute toggles.'**
   String get studyRaqibCh3S3Body;
+
+  /// No description provided for @skillTierPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary craft'**
+  String get skillTierPrimary;
+
+  /// No description provided for @skillTierProduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily production'**
+  String get skillTierProduction;
+
+  /// No description provided for @skillTierFoundations.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-stack foundations'**
+  String get skillTierFoundations;
+
+  /// No description provided for @skillsProvenInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified in production'**
+  String get skillsProvenInLabel;
+
+  /// No description provided for @skillsViewBlueprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture blueprint'**
+  String get skillsViewBlueprint;
+
+  /// Accessibility label for jumping from a skill dossier to an engineering blueprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open engineering blueprint for {topic}'**
+  String skillsViewBlueprintSemantics(String topic);
+
+  /// No description provided for @skillsContractLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Production pattern'**
+  String get skillsContractLabel;
+
+  /// No description provided for @skillDetailFlutter.
+  ///
+  /// In en, this message translates to:
+  /// **'Production Flutter and Dart across healthcare, wearable telemetry, e-learning, commerce and media apps: BLoC/Cubit state boundaries, GoRouter StatefulShellRoute navigation, custom painters (ECG & sleep hypnograms), platform channels, CI-enforced screen templates, and DevTools profiling.'**
+  String get skillDetailFlutter;
+
+  /// No description provided for @skillDetailBle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous BLE smart-ring discovery, pairing, connection-gate recovery, and real-time biometric streaming: live 30s ECG waveform capture & rhythm classification, TripleHealthRing readiness, stepped sleep hypnograms, 12-mode HR-zone/GPS workouts, and 2s single-writer batched SQLCipher ingestion.'**
+  String get skillDetailBle;
+
+  /// No description provided for @skillDetailAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Native Android in Kotlin and Java: NFC and smart-card access, background services with WorkManager, and the platform code that Flutter calls through channels.'**
+  String get skillDetailAndroid;
+
+  /// No description provided for @skillDetailQr.
+  ///
+  /// In en, this message translates to:
+  /// **'QR and 1D/2D barcode scanning and generation inside mobile workflows.'**
+  String get skillDetailQr;
+
+  /// No description provided for @skillDetailAlgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithms and data structures, applied to testing and optimising mobile code.'**
+  String get skillDetailAlgo;
+
+  /// No description provided for @skillDetailIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Swift basics and iOS platform channels for bridging Flutter to native iOS.'**
+  String get skillDetailIos;
+
+  /// No description provided for @skillDetailArch.
+  ///
+  /// In en, this message translates to:
+  /// **'MVVM and Clean Architecture with explicit BLoC-vs-Cubit policies, ordered modular dependency-injection graphs, written ADRs, and CI-enforced canonical screen templates that keep multi-app suites maintainable and testable.'**
+  String get skillDetailArch;
+
+  /// No description provided for @skillDetailOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted SQLCipher local persistence and background synchronization: single-writer 2s-batched wearable ingestion (ADR-0001) eliminating write races under high-frequency BLE streams, paired with WorkManager background jobs and exponential-backoff retries.'**
+  String get skillDetailOffline;
+
+  /// No description provided for @skillDetailDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'3-tier semantic token systems (ThemeExtension), canonical AppScreen templates with 4-state matrices (ADR-0003), WCAG AA / RTL / reduce-motion discipline, and automated CI guardrail tests blocking raw scaffolds or un-tokenized styles.'**
+  String get skillDetailDesign;
+
+  /// No description provided for @skillDetailGit.
+  ///
+  /// In en, this message translates to:
+  /// **'Git, GitHub and Bitbucket workflows with code review and testing before release.'**
+  String get skillDetailGit;
+
+  /// No description provided for @skillDetailSql.
+  ///
+  /// In en, this message translates to:
+  /// **'MySQL and SQL Server on the backend side of integrations, and SQLite for local storage in offline-first apps.'**
+  String get skillDetailSql;
+
+  /// No description provided for @skillDetailNfc.
+  ///
+  /// In en, this message translates to:
+  /// **'NFC integration and smart-card reading over ISO 7816 APDUs. Designed the NFCCardReader interface so multiple smart-card technologies sit behind one contract across clinical provider workflows.'**
+  String get skillDetailNfc;
+
+  /// No description provided for @skillDetailAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Token lifecycle: two-step JWT issuance, secure token storage and GUID-based device binding for sensitive patient data.'**
+  String get skillDetailAuth;
+
+  /// No description provided for @skillDetailCrypto.
+  ///
+  /// In en, this message translates to:
+  /// **'RSA, AES and PBKDF2 with careful key handling, alongside hardware-bound token storage for sensitive data.'**
+  String get skillDetailCrypto;
+
+  /// No description provided for @skillDetailApi.
+  ///
+  /// In en, this message translates to:
+  /// **'RESTful and SOAP service integration: typed data layers, request interceptors, retry policies and consistent error handling for enterprise backends.'**
+  String get skillDetailApi;
+
+  /// No description provided for @skillDetailFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase in production mobile apps.'**
+  String get skillDetailFirebase;
+
+  /// No description provided for @skillDetailCdn.
+  ///
+  /// In en, this message translates to:
+  /// **'AWS CloudFront for delivering app assets and media.'**
+  String get skillDetailCdn;
+
+  /// No description provided for @skillDetailHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthcare, wearable biometrics, and government smart-ID systems: ISO-7816 NFC smart-card claims, clinical provider modules (diagnosis, lab, radiology, pharmacy), continuous smart-ring ECG & vitals monitoring, and PDF/CSV/FHIR medical export.'**
+  String get skillDetailHealth;
+
+  /// No description provided for @skillDetailCommerce.
+  ///
+  /// In en, this message translates to:
+  /// **'Commerce, ERP and e-learning: bilingual Arabic/English ERP workflows (sales, inventory & vans, cheques, accounting, JoFotara e-invoicing), m-commerce checkout, and virtual-lab e-learning apps.'**
+  String get skillDetailCommerce;
+
+  /// No description provided for @skillDetailLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional English and native Arabic, working inside international teams.'**
+  String get skillDetailLanguage;
+
+  /// No description provided for @skillScopeCommerce.
+  ///
+  /// In en, this message translates to:
+  /// **'Enterprise and commerce apps'**
+  String get skillScopeCommerce;
+
+  /// No description provided for @skillScopeFoundations.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithms and mobile optimization'**
+  String get skillScopeFoundations;
+
+  /// No description provided for @skillScopeCrossPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-platform work'**
+  String get skillScopeCrossPlatform;
+
+  /// No description provided for @skillScopeBackends.
+  ///
+  /// In en, this message translates to:
+  /// **'Enterprise backends & SQLite'**
+  String get skillScopeBackends;
+
+  /// No description provided for @skillScopeFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Production apps'**
+  String get skillScopeFirebase;
+
+  /// No description provided for @skillScopeCdn.
+  ///
+  /// In en, this message translates to:
+  /// **'Media and asset delivery'**
+  String get skillScopeCdn;
+
+  /// No description provided for @skillScopeInternational.
+  ///
+  /// In en, this message translates to:
+  /// **'International teams'**
+  String get skillScopeInternational;
 }
 
 class _AppLocalizationsDelegate

@@ -102,7 +102,7 @@ class AppScreenShell extends StatelessWidget {
     // Keep the scrolling viewport above the animated Next control, even
     // when its label has been enlarged by the system text scale.
     final bottom = !reserveBottomNav
-        ? verticalPadding
+        ? (wide ? math.max(verticalPadding, AppSpacing.xxl) : verticalPadding)
         : wide
             ? math.max(verticalPadding,
                 44.0 + MediaQuery.textScalerOf(context).scale(16))

@@ -107,13 +107,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get keyboardHintDigits => '1–7   الانتقال إلى قسم';
 
   @override
-  String get keyboardHintArrows => 'الصفحة السابقة أو التالية';
+  String get keyboardHintArrows => 'التمرير لأعلى أو لأسفل';
 
   @override
-  String get keyboardHintHome => 'الصفحة الأولى';
+  String get keyboardHintHome => 'القسم الأول';
 
   @override
-  String get keyboardHintEnd => 'الصفحة الأخيرة';
+  String get keyboardHintEnd => 'القسم الأخير';
 
   @override
   String get closeTooltip => 'إغلاق';
@@ -1001,9 +1001,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studyFaisOutcome3 =>
       'ساعدتني سجلات التشغيل في تحديد أسباب توقّف البث أثناء التمارين المباشرة ومعالجتها.';
-
-  @override
-  String get skillsBrowse => 'تصفّح المهارات';
 
   @override
   String get archBriefMedia =>
@@ -2157,4 +2154,128 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studyRaqibCh3S3Body =>
       'بنيت جسر WebView JavascriptInterface لتشغيل بث فيديو PeerJS المحلي والبعيد مع أزرار كتم الميكروفون وإغلاق الكاميرا الأصلية.';
+
+  @override
+  String get skillTierPrimary => 'إتقان أساسي';
+
+  @override
+  String get skillTierProduction => 'استخدام إنتاجي يومي';
+
+  @override
+  String get skillTierFoundations => 'أسس متعددة المنصات';
+
+  @override
+  String get skillsProvenInLabel => 'مُثبت في الإنتاج';
+
+  @override
+  String get skillsViewBlueprint => 'المخطط المعماري';
+
+  @override
+  String skillsViewBlueprintSemantics(String topic) {
+    return 'افتح المخطط الهندسي التفاعلي لموضوع $topic';
+  }
+
+  @override
+  String get skillsContractLabel => 'النمط الهندسي';
+
+  @override
+  String get skillDetailFlutter =>
+      'تطوير Flutter وDart لإنتاج تطبيقات الرعاية الصحية والقياس الحيوي والتعليم الإلكتروني والتجارة والوسائط: فصل الحالة عبر BLoC/Cubit، والتنقل بـ GoRouter StatefulShellRoute، والرسوميات المخصّصة (مخططات القلب والنوم)، وقنوات المنصّة، وقوالب الشاشات المحميّة باختبارات CI، وتحليل الأداء عبر DevTools.';
+
+  @override
+  String get skillDetailBle =>
+      'اكتشاف خاتم البلوتوث الذكي وإقرانه واستعادة اتصاله وبث القراءات الحيوية لحظيًا: التقاط موجة تخطيط القلب لـ 30 ثانية وتصنيف الإيقاع، ومؤشرات الجاهزية، ومراحل النوم المتدرجة، و12 نمطًا للتمارين بنبض القلب وGPS، والكتابة المجمّعة كل ثانيتين إلى قاعدة SQLCipher عبر كاتب واحد.';
+
+  @override
+  String get skillDetailAndroid =>
+      'تطوير Android الأصلي بلغتي Kotlin وJava: قراءة NFC والبطاقات الذكية، ومهام الخلفية عبر WorkManager، والطبقة الأصلية التي يستدعيها Flutter عبر Platform Channels.';
+
+  @override
+  String get skillDetailQr =>
+      'مسح رموز QR والباركود الأحادي والثنائي وتوليدها داخل مسارات التطبيقات.';
+
+  @override
+  String get skillDetailAlgo =>
+      'تطبيق الخوارزميات وهياكل البيانات في فحص الأداء وتحسين شيفرة التطبيقات المحمولة.';
+
+  @override
+  String get skillDetailIos =>
+      'أساسيات Swift وقنوات Platform Channels على iOS لربط Flutter بقدرات النظام الأصلية.';
+
+  @override
+  String get skillDetailArch =>
+      'بنية MVVM وClean Architecture مع سياسات واضحة بين BLoC وCubit، وحقن اعتماديات مرتّب، وسجلات قرارات معمارية ADR، وقوالب شاشات موحّدة تُفرض في CI لضمان قابلية الاختبار والصيانة.';
+
+  @override
+  String get skillDetailOffline =>
+      'تخزين محلي مشفّر عبر SQLCipher ومزامنة في الخلفية: كتابة مجمّعة كل ثانيتين لبيانات الخاتم الذكي (ADR-0001) لمنع تعارض الكتابة تحت بث BLE السريع، مع مهام WorkManager وإعادة المحاولة بتأخير أسيّ.';
+
+  @override
+  String get skillDetailDesign =>
+      'نظام دلالي ثلاثي الطبقات عبر ThemeExtension، وقوالب AppScreen موحّدة بحالاتها الأربع (ADR-0003)، ودعم WCAG AA والاتجاه RTL وتقليل الحركة، مع اختبارات CI تمنع الأنماط غير المرمّزة.';
+
+  @override
+  String get skillDetailGit =>
+      'تنظيم العمل عبر Git وGitHub وBitbucket مع مراجعة الشيفرة والاختبار قبل كل إصدار.';
+
+  @override
+  String get skillDetailSql =>
+      'استخدام MySQL وSQL Server في تكاملات الخلفية، وSQLite للتخزين المحلي في التطبيقات العاملة دون اتصال.';
+
+  @override
+  String get skillDetailNfc =>
+      'تكامل NFC وقراءة البطاقات الذكية عبر أوامر ISO-7816 APDU، وتصميم واجهة NFCCardReader الموحدة لتشغيل تقنيات بطاقات مختلفة عبر عقد واحد في مسارات العيادات.';
+
+  @override
+  String get skillDetailAuth =>
+      'إدارة دورة حياة التوكن: إصدار JWT على خطوتين، والتخزين الآمن، وربط الجلسة بمعرّف الجهاز GUID لحماية سجلات المرضى.';
+
+  @override
+  String get skillDetailCrypto =>
+      'تطبيق RSA وAES وPBKDF2 مع إدارة دقيقة للمفاتيح وتخزين التوكن مرتبطًا بعتاد الجهاز لحماية البيانات الحساسة.';
+
+  @override
+  String get skillDetailApi =>
+      'تكامل خدمات REST وSOAP عبر طبقات بيانات مرمّزة، ومعترضات طلبات، وسياسات إعادة محاولة، ومعالجة أخطاء متسقة لأنظمة المؤسسات.';
+
+  @override
+  String get skillDetailFirebase =>
+      'توظيف خدمات Firebase في تطبيقات الإنتاج المنشورة للمستخدمين.';
+
+  @override
+  String get skillDetailCdn =>
+      'استخدام AWS CloudFront لتسليم أصول التطبيقات والوسائط بسرعة موثوقة.';
+
+  @override
+  String get skillDetailHealth =>
+      'أنظمة الرعاية الصحية والقياس الحيوي والهوية الذكية: مطالبات بطاقات NFC وفق ISO-7816، ووحدات العيادات والمختبرات والأشعة والصيدليات، ومراقبة القلب والحيويات من الخاتم الذكي، والتصدير بصيغ PDF وCSV وFHIR.';
+
+  @override
+  String get skillDetailCommerce =>
+      'أنظمة التجارة وERP والتعليم الإلكتروني: مسارات ERP ثنائية اللغة (المبيعات والمخزون والمركبات والشيكات والمحاسبة والفوترة الإلكترونية JoFotara)، والدفع الإلكتروني، وتطبيقات المختبرات الافتراضية.';
+
+  @override
+  String get skillDetailLanguage =>
+      'إجادة اللغة الإنجليزية مهنيًا واللغة العربية كلغة أم داخل فرق عمل دولية.';
+
+  @override
+  String get skillScopeCommerce => 'تطبيقات المؤسسات والتجارة';
+
+  @override
+  String get skillScopeFoundations => 'الخوارزميات وتحسين أداء الجوال';
+
+  @override
+  String get skillScopeCrossPlatform => 'التطوير متعدد المنصات';
+
+  @override
+  String get skillScopeBackends => 'خوادم المؤسسات وSQLite المحلي';
+
+  @override
+  String get skillScopeFirebase => 'تطبيقات إنتاجية';
+
+  @override
+  String get skillScopeCdn => 'توصيل الوسائط والأصول';
+
+  @override
+  String get skillScopeInternational => 'فرق عمل دولية';
 }

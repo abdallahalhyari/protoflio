@@ -108,13 +108,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get keyboardHintDigits => '1–7   přejít na sekci';
 
   @override
-  String get keyboardHintArrows => 'Předchozí nebo další stránka';
+  String get keyboardHintArrows => 'Posunout nahoru nebo dolů';
 
   @override
-  String get keyboardHintHome => 'První stránka';
+  String get keyboardHintHome => 'První sekce';
 
   @override
-  String get keyboardHintEnd => 'Poslední stránka';
+  String get keyboardHintEnd => 'Poslední sekce';
 
   @override
   String get closeTooltip => 'Zavřít';
@@ -1006,9 +1006,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get studyFaisOutcome3 =>
       'Díky záznamům přehrávání jsem odhalil a opravil výpadky při živých trénincích.';
-
-  @override
-  String get skillsBrowse => 'Procházet dovednosti';
 
   @override
   String get archBriefMedia =>
@@ -2170,4 +2167,128 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get studyRaqibCh3S3Body =>
       'V WebView přes JavascriptInterface běží lokální i vzdálený video stream PeerJS s nativním přepínáním ztlumení mikrofonu a kamery.';
+
+  @override
+  String get skillTierPrimary => 'Hlavní specializace';
+
+  @override
+  String get skillTierProduction => 'Denní produkční praxe';
+
+  @override
+  String get skillTierFoundations => 'Meziplatformní základy';
+
+  @override
+  String get skillsProvenInLabel => 'Ověřeno v produkci';
+
+  @override
+  String get skillsViewBlueprint => 'Architektura systému';
+
+  @override
+  String skillsViewBlueprintSemantics(String topic) {
+    return 'Otevřít interaktivní architektonický plán pro $topic';
+  }
+
+  @override
+  String get skillsContractLabel => 'Produkční vzor';
+
+  @override
+  String get skillDetailFlutter =>
+      'Produkční vývoj ve Flutteru a Dartu pro zdravotnictví, nositelnou elektroniku, e-learning, obchod a média: oddělení stavů v BLoC/Cubit, navigace GoRouter StatefulShellRoute, vlastní CustomPainter grafy (EKG a hypnogramy spánku), platform channels, šablony obrazovek vynucené v CI a profilování v DevTools.';
+
+  @override
+  String get skillDetailBle =>
+      'Průběžné vyhledávání a párování chytrého prstenu přes BLE, obnova spojení a živý sběr biometrických dat: 30s EKG křivka s klasifikací rytmu, skóre připravenosti, fáze spánku, 12 režimů cvičení s tepovou zónou a GPS a dávkový zápis jedním vláknem každé 2 s do SQLCipher.';
+
+  @override
+  String get skillDetailAndroid =>
+      'Nativní vývoj pro Android v Kotlinu a Javě: přístup k NFC a čipovým kartám, úlohy na pozadí přes WorkManager a nativní vrstva propojená s Flutterem.';
+
+  @override
+  String get skillDetailQr =>
+      'Snímání a generování QR kódů a 1D/2D čárových kódů v mobilních aplikacích.';
+
+  @override
+  String get skillDetailAlgo =>
+      'Aplikace algoritmů a datových struktur při testování a optimalizaci výkonu mobilních aplikací.';
+
+  @override
+  String get skillDetailIos =>
+      'Základy Swiftu a iOS platform channels pro napojení Flutteru na nativní funkce iOS.';
+
+  @override
+  String get skillDetailArch =>
+      'MVVM a Clean Architecture s jasnými pravidly pro BLoC vs. Cubit, uspořádanou injekcí závislostí, písemnými ADR záznamy a jednotnými šablonami obrazovek kontrolovanými v CI pro dlouhodobou udržitelnost a testovatelnost.';
+
+  @override
+  String get skillDetailOffline =>
+      'Šifrované lokální úložiště v SQLCipher a synchronizace na pozadí: dávkový zápis jedním vláknem každé 2 s pro data z prstenu (ADR-0001) eliminující kolize zápisu při rychlém BLE streamu, doplněný úlohami WorkManager a exponenciálním opakováním.';
+
+  @override
+  String get skillDetailDesign =>
+      'Třívrstvé sémantické tokeny (ThemeExtension), sjednocené šablony AppScreen se 4 stavy (ADR-0003), důraz na WCAG AA, RTL i omezení pohybu a automatické CI testy blokující netokenizované styly.';
+
+  @override
+  String get skillDetailGit =>
+      'Práce s Git, GitHub a Bitbucket včetně code review a testování před každým vydáním.';
+
+  @override
+  String get skillDetailSql =>
+      'Integrace s databázemi MySQL a SQL Server na straně serveru a lokální úložiště SQLite v offline aplikacích.';
+
+  @override
+  String get skillDetailNfc =>
+      'Integrace NFC a čtení čipových karet přes ISO-7816 APDU. Navrhl jsem rozhraní NFCCardReader tak, aby více typů karet fungovalo pod jedním kontraktem napříč klinickými provozy.';
+
+  @override
+  String get skillDetailAuth =>
+      'Životní cyklus tokenů: dvoukrokové vydání JWT, bezpečné uložení tokenů a navázání relace na GUID zařízení pro ochranu citlivých pacientských záznamů.';
+
+  @override
+  String get skillDetailCrypto =>
+      'Nasazení RSA, AES a PBKDF2 s pečlivou správou klíčů spolu s hardwarově vázaným úložištěm tokenů pro citlivá data.';
+
+  @override
+  String get skillDetailApi =>
+      'Integrace služeb REST a SOAP: typované datové vrstvy, síťové interceptory, strategie opakování a jednotné zpracování chyb pro podnikové systémy.';
+
+  @override
+  String get skillDetailFirebase =>
+      'Využití platformy Firebase v produkčních mobilních aplikacích.';
+
+  @override
+  String get skillDetailCdn =>
+      'Nasazení AWS CloudFront pro spolehlivé doručování mediálního obsahu a aplikačních zdrojů.';
+
+  @override
+  String get skillDetailHealth =>
+      'Systémy pro zdravotnictví, nositelnou biometrii a chytré občanské/zdravotní průkazy: nároky přes ISO-7816 NFC karty, moduly pro diagnózy, laboratoře, radiologii i lékárny, průběžné sledování EKG z prstenu a exporty PDF, CSV a FHIR.';
+
+  @override
+  String get skillDetailCommerce =>
+      'E-commerce, ERP a e-learning: dvojjazyčné arabsko-anglické ERP procesy (prodej, sklad a rozvoz, šeky, účetnictví, e-fakturace JoFotara), mobilní pokladny a virtuální výukové laboratoře.';
+
+  @override
+  String get skillDetailLanguage =>
+      'Profesionální angličtina a rodilá arabština při spolupráci v mezinárodních týmech.';
+
+  @override
+  String get skillScopeCommerce => 'Podnikové a obchodní aplikace';
+
+  @override
+  String get skillScopeFoundations => 'Algoritmy a mobilní optimalizace';
+
+  @override
+  String get skillScopeCrossPlatform => 'Multiplatformní vývoj';
+
+  @override
+  String get skillScopeBackends => 'Podnikové backendy a SQLite';
+
+  @override
+  String get skillScopeFirebase => 'Produkční aplikace';
+
+  @override
+  String get skillScopeCdn => 'Doručování médií a aktiv';
+
+  @override
+  String get skillScopeInternational => 'Mezinárodní týmy';
 }

@@ -18,13 +18,13 @@ class HomeShellScaffold extends StatelessWidget {
     required this.focusNode,
     required this.pageCount,
     required this.mobilePageCount,
-    required this.pageController,
     required this.pageIndex,
     required this.desktopPageKeys,
     required this.sectionKeys,
-    required this.isPageTransitioning,
-    required this.lastPageTurnCompletedAt,
     required this.mobileScrollController,
+    required this.desktopScrollController,
+    required this.onDesktopUserScroll,
+    required this.onMobileUserScroll,
     required this.onGoTo,
     required this.onNext,
     required this.onPrev,
@@ -39,14 +39,14 @@ class HomeShellScaffold extends StatelessWidget {
   final FocusNode focusNode;
   final int pageCount;
   final int mobilePageCount;
-  final PageController pageController;
   final ValueNotifier<int> pageIndex;
   final List<GlobalKey> desktopPageKeys;
   final List<GlobalKey> sectionKeys;
-  final ValueNotifier<bool> isPageTransitioning;
-  final ValueNotifier<DateTime> lastPageTurnCompletedAt;
   final ScrollController mobileScrollController;
-  final void Function(int page, {bool instant}) onGoTo;
+  final ScrollController desktopScrollController;
+  final VoidCallback onDesktopUserScroll;
+  final VoidCallback onMobileUserScroll;
+  final void Function(int page) onGoTo;
   final VoidCallback onNext;
   final VoidCallback onPrev;
   final VoidCallback onShowHelp;
@@ -76,29 +76,26 @@ class HomeShellScaffold extends StatelessWidget {
           child: DesktopKeyboardNav(
             focusNode: focusNode,
             pageCount: isDesktop ? pageCount : mobilePageCount,
-            onNext: () => onGoTo(pageIndex.value + 1, instant: true),
-            onPrev: () => onGoTo(pageIndex.value - 1, instant: true),
-            onGoTo: (page) => onGoTo(page, instant: true),
+            onNext: onNext,
+            onPrev: onPrev,
+            onGoTo: onGoTo,
             onShowHelp: onShowHelp,
             onShowCommandPalette: onShowCommandPalette,
             onTryScrollActivePage: onTryScrollActivePage,
             child: PageBackground(
               child: isDesktop
                   ? DesktopHomeLayout(
-                      controller: pageController,
+                      scrollController: desktopScrollController,
                       pageIndex: pageIndex,
                       pageCount: pageCount,
                       desktopPageKeys: desktopPageKeys,
-                      isPageTransitioning: isPageTransitioning,
-                      lastPageTurnCompletedAt: lastPageTurnCompletedAt,
-                      onNext: onNext,
-                      onPrev: onPrev,
+                      onUserScroll: onDesktopUserScroll,
                       buildDesktopPage: buildDesktopPage,
-                      onShowCommandPalette: onShowCommandPalette,
                     )
                   : MobileHomeLayout(
                       scrollController: mobileScrollController,
                       sectionKeys: sectionKeys,
+                      onUserScroll: onMobileUserScroll,
                     ),
             ),
           ),

@@ -108,13 +108,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keyboardHintDigits => '1–7   Jump to section';
 
   @override
-  String get keyboardHintArrows => 'Previous or next page';
+  String get keyboardHintArrows => 'Scroll up or down';
 
   @override
-  String get keyboardHintHome => 'Home   First page';
+  String get keyboardHintHome => 'Home   First section';
 
   @override
-  String get keyboardHintEnd => 'End   Last page';
+  String get keyboardHintEnd => 'End   Last section';
 
   @override
   String get closeTooltip => 'Close';
@@ -1004,9 +1004,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studyFaisOutcome3 =>
       'Playback logs helped me find and fix stalls during live workouts.';
-
-  @override
-  String get skillsBrowse => 'Browse skills';
 
   @override
   String get archBriefMedia =>
@@ -2164,4 +2161,127 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studyRaqibCh3S3Body =>
       'Built a WebView JavascriptInterface bridge running PeerJS local and remote video streams with native microphone and camera mute toggles.';
+
+  @override
+  String get skillTierPrimary => 'Primary craft';
+
+  @override
+  String get skillTierProduction => 'Daily production';
+
+  @override
+  String get skillTierFoundations => 'Cross-stack foundations';
+
+  @override
+  String get skillsProvenInLabel => 'Verified in production';
+
+  @override
+  String get skillsViewBlueprint => 'Architecture blueprint';
+
+  @override
+  String skillsViewBlueprintSemantics(String topic) {
+    return 'Open engineering blueprint for $topic';
+  }
+
+  @override
+  String get skillsContractLabel => 'Production pattern';
+
+  @override
+  String get skillDetailFlutter =>
+      'Production Flutter and Dart across healthcare, wearable telemetry, e-learning, commerce and media apps: BLoC/Cubit state boundaries, GoRouter StatefulShellRoute navigation, custom painters (ECG & sleep hypnograms), platform channels, CI-enforced screen templates, and DevTools profiling.';
+
+  @override
+  String get skillDetailBle =>
+      'Continuous BLE smart-ring discovery, pairing, connection-gate recovery, and real-time biometric streaming: live 30s ECG waveform capture & rhythm classification, TripleHealthRing readiness, stepped sleep hypnograms, 12-mode HR-zone/GPS workouts, and 2s single-writer batched SQLCipher ingestion.';
+
+  @override
+  String get skillDetailAndroid =>
+      'Native Android in Kotlin and Java: NFC and smart-card access, background services with WorkManager, and the platform code that Flutter calls through channels.';
+
+  @override
+  String get skillDetailQr =>
+      'QR and 1D/2D barcode scanning and generation inside mobile workflows.';
+
+  @override
+  String get skillDetailAlgo =>
+      'Algorithms and data structures, applied to testing and optimising mobile code.';
+
+  @override
+  String get skillDetailIos =>
+      'Swift basics and iOS platform channels for bridging Flutter to native iOS.';
+
+  @override
+  String get skillDetailArch =>
+      'MVVM and Clean Architecture with explicit BLoC-vs-Cubit policies, ordered modular dependency-injection graphs, written ADRs, and CI-enforced canonical screen templates that keep multi-app suites maintainable and testable.';
+
+  @override
+  String get skillDetailOffline =>
+      'Encrypted SQLCipher local persistence and background synchronization: single-writer 2s-batched wearable ingestion (ADR-0001) eliminating write races under high-frequency BLE streams, paired with WorkManager background jobs and exponential-backoff retries.';
+
+  @override
+  String get skillDetailDesign =>
+      '3-tier semantic token systems (ThemeExtension), canonical AppScreen templates with 4-state matrices (ADR-0003), WCAG AA / RTL / reduce-motion discipline, and automated CI guardrail tests blocking raw scaffolds or un-tokenized styles.';
+
+  @override
+  String get skillDetailGit =>
+      'Git, GitHub and Bitbucket workflows with code review and testing before release.';
+
+  @override
+  String get skillDetailSql =>
+      'MySQL and SQL Server on the backend side of integrations, and SQLite for local storage in offline-first apps.';
+
+  @override
+  String get skillDetailNfc =>
+      'NFC integration and smart-card reading over ISO 7816 APDUs. Designed the NFCCardReader interface so multiple smart-card technologies sit behind one contract across clinical provider workflows.';
+
+  @override
+  String get skillDetailAuth =>
+      'Token lifecycle: two-step JWT issuance, secure token storage and GUID-based device binding for sensitive patient data.';
+
+  @override
+  String get skillDetailCrypto =>
+      'RSA, AES and PBKDF2 with careful key handling, alongside hardware-bound token storage for sensitive data.';
+
+  @override
+  String get skillDetailApi =>
+      'RESTful and SOAP service integration: typed data layers, request interceptors, retry policies and consistent error handling for enterprise backends.';
+
+  @override
+  String get skillDetailFirebase => 'Firebase in production mobile apps.';
+
+  @override
+  String get skillDetailCdn =>
+      'AWS CloudFront for delivering app assets and media.';
+
+  @override
+  String get skillDetailHealth =>
+      'Healthcare, wearable biometrics, and government smart-ID systems: ISO-7816 NFC smart-card claims, clinical provider modules (diagnosis, lab, radiology, pharmacy), continuous smart-ring ECG & vitals monitoring, and PDF/CSV/FHIR medical export.';
+
+  @override
+  String get skillDetailCommerce =>
+      'Commerce, ERP and e-learning: bilingual Arabic/English ERP workflows (sales, inventory & vans, cheques, accounting, JoFotara e-invoicing), m-commerce checkout, and virtual-lab e-learning apps.';
+
+  @override
+  String get skillDetailLanguage =>
+      'Professional English and native Arabic, working inside international teams.';
+
+  @override
+  String get skillScopeCommerce => 'Enterprise and commerce apps';
+
+  @override
+  String get skillScopeFoundations => 'Algorithms and mobile optimization';
+
+  @override
+  String get skillScopeCrossPlatform => 'Cross-platform work';
+
+  @override
+  String get skillScopeBackends => 'Enterprise backends & SQLite';
+
+  @override
+  String get skillScopeFirebase => 'Production apps';
+
+  @override
+  String get skillScopeCdn => 'Media and asset delivery';
+
+  @override
+  String get skillScopeInternational => 'International teams';
 }
