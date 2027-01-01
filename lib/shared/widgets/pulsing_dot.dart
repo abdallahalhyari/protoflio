@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 class PulsingDot extends StatefulWidget {
@@ -48,7 +49,8 @@ class _PulsingDotState extends State<PulsingDot>
       return;
     }
     if (!_settled && !_c.isAnimating) {
-      if (WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
+      if (bootScreenShowsCover() ||
+          WidgetsBinding.instance.runtimeType.toString().contains('Test')) {
         _settled = true;
         _c.value = 0.28;
       } else {

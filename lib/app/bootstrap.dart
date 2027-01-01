@@ -49,8 +49,8 @@ Future<void> loadInitialData({
       context: ErrorDescription('Failed to load sound effects.'),
     ));
   });
+  unawaited(sound);
   await Future.wait([
-    sound,
     projectRepo.load(),
     experienceRepo.load(),
     skillRepo.load(),
@@ -96,6 +96,7 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
   bool _didMinimumSplashTimePass = false;
   bool _announcedReady = false;
   Timer? _minimumSplashTimer;
+  Timer? _readyTimer;
 
   @override
   void initState() {
@@ -107,6 +108,7 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
   @override
   void dispose() {
     _minimumSplashTimer?.cancel();
+    _readyTimer?.cancel();
     super.dispose();
   }
 
@@ -136,9 +138,10 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
     if (_announcedReady) return;
     _announcedReady = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      WidgetsBinding.instance
-        ..scheduleFrame()
-        ..addPostFrameCallback((_) => signalAppReady());
+      _readyTimer?.cancel();
+      _readyTimer = Timer(Duration.zero, () {
+        if (mounted) signalAppReady();
+      });
     });
   }
 

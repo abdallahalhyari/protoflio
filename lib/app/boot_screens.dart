@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile/core/services/boot_handoff.dart';
 import 'package:profile/core/theme/app_theme.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/signature_mark.dart';
@@ -14,6 +15,7 @@ class StartupLoadingScreen extends StatefulWidget {
 
 class _StartupLoadingScreenState extends State<StartupLoadingScreen>
     with SingleTickerProviderStateMixin {
+  late final bool _hiddenBehindHtmlCover = bootScreenShowsCover();
   late final AnimationController _controller;
   late final Animation<double> _fade;
   late final Animation<double> _scale;
@@ -33,7 +35,9 @@ class _StartupLoadingScreenState extends State<StartupLoadingScreen>
       parent: _controller,
       curve: AppMotion.spring,
     );
-    _controller.forward();
+    if (!_hiddenBehindHtmlCover) {
+      _controller.forward();
+    }
   }
 
   @override
@@ -44,6 +48,11 @@ class _StartupLoadingScreenState extends State<StartupLoadingScreen>
 
   @override
   Widget build(BuildContext context) {
+    // While #boot-loader in index.html covers the viewport, avoid painting
+    // an animated spinner underneath that burns cold-startup CanvasKit frames.
+    if (_hiddenBehindHtmlCover) {
+      return const ColoredBox(color: AppColors.darkSurface);
+    }
     final theme = AppTheme.dark();
     final accent = AppColors.gold;
     final panelBorder = AppColors.goldSoft.withValues(alpha: 0.24);

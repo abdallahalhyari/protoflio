@@ -52,7 +52,7 @@ class _IntroPageState extends State<IntroPage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (AppMedia.reduceMotion(context)) {
+    if (AppMedia.reduceMotion(context) || bootScreenShowsCover()) {
       _reveal.value = 1;
     } else if (_reveal.isDismissed) {
       _reveal.forward();
@@ -134,7 +134,7 @@ class _IntroPageState extends State<IntroPage>
                 statement,
                 SizedBox(
                     height: size.height < 800 ? AppSpacing.lg : AppSpacing.xl),
-                ProfileFacts(reveal: _reveal),
+                ProfileFacts(reveal: _coverReveal),
               ],
             ),
           );

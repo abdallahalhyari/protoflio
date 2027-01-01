@@ -20,6 +20,19 @@ if (hasWebGL && _flutter.supportsDart2Wasm &&
     _flutter.buildConfig.builds.some(build => build.renderer === 'skwasm')) {
   const hints = document.getElementById('skwasm-hints');
   if (hints) document.head.appendChild(hints.content);
+} else {
+  const isChromium = window.ImageDecoder && Intl.Segmenter && Intl.v8BreakIterator;
+  const ckBase = isChromium ? 'canvaskit/chromium/' : 'canvaskit/';
+  for (const [rel, href, asAttr] of [
+    ['preload', 'main.dart.js', 'script'],
+    ['modulepreload', `${ckBase}canvaskit.js`, ''],
+  ]) {
+    const link = document.createElement('link');
+    link.rel = rel;
+    link.href = href;
+    if (asAttr) link.as = asAttr;
+    document.head.appendChild(link);
+  }
 }
 
 _flutter.loader.load({

@@ -22,6 +22,7 @@ class RetryingAssetImage extends StatefulWidget {
     this.semanticLabel,
     this.excludeFromSemantics = false,
     this.gaplessPlayback = false,
+    this.fadeIn = true,
     this.maxRetries = 2,
   });
 
@@ -38,6 +39,7 @@ class RetryingAssetImage extends StatefulWidget {
   /// screen reader doesn't also stop on an unlabelled "image".
   final bool excludeFromSemantics;
   final bool gaplessPlayback;
+  final bool fadeIn;
   final int maxRetries;
 
   @override
@@ -86,7 +88,7 @@ class _RetryingAssetImageState extends State<RetryingAssetImage> {
         excludeFromSemantics: widget.excludeFromSemantics,
         gaplessPlayback: widget.gaplessPlayback,
         frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-          if (wasSynchronouslyLoaded || reduceMotion) {
+          if (!widget.fadeIn || wasSynchronouslyLoaded || reduceMotion) {
             return child;
           }
           return AnimatedOpacity(

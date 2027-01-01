@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/features/experience/domain/repositories/experience_repository.dart';
 import 'package:profile/features/projects/domain/repositories/project_repository.dart';
 import 'package:profile/features/shell/presentation/pages/home_desktop_pages.dart';
@@ -19,6 +20,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await Future.wait([
     warmDeferredDesktopLibraries(),
     warmDeferredMobileLibraries(),
+    CaseStudyRouter.warmDeferredStudies(),
   ]);
   await testMain();
 }

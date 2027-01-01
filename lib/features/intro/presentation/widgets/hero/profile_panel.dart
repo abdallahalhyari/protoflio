@@ -24,7 +24,7 @@ class ProfilePanel extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: radius,
         color: AppColors.portraitStock,
-        boxShadow: AppElevation.floating(isDark),
+        boxShadow: AppElevation.subtle(isDark),
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: radius,
@@ -42,6 +42,7 @@ class ProfilePanel extends StatelessWidget {
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
           filterQuality: FilterQuality.high,
+          fadeIn: false,
           semanticLabel: AppLocalizations.of(context)!.semanticPortrait,
         ),
       ),

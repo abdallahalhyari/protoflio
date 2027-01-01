@@ -3,11 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/url_sync_service.dart';
 import 'package:profile/core/theme/tokens.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart';
-import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart';
+import 'package:profile/features/case_study/presentation/pages/case_study_eskadenia.dart'
+    deferred as eskadenia_lib;
+import 'package:profile/features/case_study/presentation/pages/case_study_fais.dart'
+    deferred as fais_lib;
+import 'package:profile/features/case_study/presentation/pages/case_study_nathealth.dart'
+    deferred as nathealth_lib;
+import 'package:profile/features/case_study/presentation/pages/case_study_raqibjo.dart'
+    deferred as raqibjo_lib;
+import 'package:profile/features/case_study/presentation/pages/case_study_solutions.dart'
+    deferred as solutions_lib;
+
+class _DeferredStudyEntry {
+  const _DeferredStudyEntry({
+    required this.loader,
+    required this.builder,
+  });
+
+  final Future<void> Function() loader;
+  final WidgetBuilder builder;
+}
 
 /// URL slug ↔ case-study page mapping. Slugs live under `#work/<slug>`
 /// so recruiters can deep-link to a specific case study, and the
@@ -23,13 +38,39 @@ class CaseStudyRouter {
     'raqibjo': 'RaqibJo',
   };
 
-  static final Map<String, WidgetBuilder> _pages = {
-    'nathealth': (_) => const NatHealthCaseStudy(),
-    'eskadenia': (_) => const EskadeniaCaseStudy(),
-    'solutions': (_) => const SolutionsCaseStudy(),
-    'fais': (_) => const FaisCaseStudy(),
-    'raqibjo': (_) => const RaqibJoCaseStudy(),
+  static final Set<String> _loadedSlugs = {};
+
+  static final Map<String, _DeferredStudyEntry> _studies = {
+    'nathealth': _DeferredStudyEntry(
+      loader: nathealth_lib.loadLibrary,
+      builder: (_) => nathealth_lib.NatHealthCaseStudy(),
+    ),
+    'eskadenia': _DeferredStudyEntry(
+      loader: eskadenia_lib.loadLibrary,
+      builder: (_) => eskadenia_lib.EskadeniaCaseStudy(),
+    ),
+    'solutions': _DeferredStudyEntry(
+      loader: solutions_lib.loadLibrary,
+      builder: (_) => solutions_lib.SolutionsCaseStudy(),
+    ),
+    'fais': _DeferredStudyEntry(
+      loader: fais_lib.loadLibrary,
+      builder: (_) => fais_lib.FaisCaseStudy(),
+    ),
+    'raqibjo': _DeferredStudyEntry(
+      loader: raqibjo_lib.loadLibrary,
+      builder: (_) => raqibjo_lib.RaqibJoCaseStudy(),
+    ),
   };
+
+  /// Pre-resolves deferred case-study chunks once before widget tests run.
+  @visibleForTesting
+  static Future<void> warmDeferredStudies() async {
+    await Future.wait([
+      for (final entry in _studies.entries)
+        entry.value.loader().then((_) => _loadedSlugs.add(entry.key)),
+    ]);
+  }
 
   /// Slug for a project. Falls back to null when the company has no
   /// dedicated case study yet — caller keeps its existing modal path.
@@ -41,7 +82,7 @@ class CaseStudyRouter {
   }
 
   /// True when a slug has a dedicated case-study page registered.
-  static bool has(String slug) => _pages.containsKey(slug);
+  static bool has(String slug) => _studies.containsKey(slug);
 
   static String? _openSlug;
   static Route<void>? _openRoute;
@@ -76,6 +117,22 @@ class CaseStudyRouter {
     Navigator.of(context).maybePop();
   }
 
+  static Future<WidgetBuilder?> _resolveBuilder(
+    String slug, {
+    required bool showNatRing,
+  }) async {
+    final entry = _studies[slug];
+    if (entry == null) return null;
+    if (!_loadedSlugs.contains(slug)) {
+      await entry.loader();
+      _loadedSlugs.add(slug);
+    }
+    if (slug == 'nathealth' && showNatRing) {
+      return (_) => nathealth_lib.NatHealthCaseStudy(showNatRing: true);
+    }
+    return entry.builder;
+  }
+
   /// Push the case-study page for [slug] onto the root navigator.
   ///
   /// Gets its own browser-history entry (`#work/<slug>`), so Back closes it.
@@ -87,15 +144,16 @@ class CaseStudyRouter {
     bool fromUrl = false,
     bool showNatRing = false,
   }) async {
-    // The two product previews share the NatHealth article and canonical URL.
-    final WidgetBuilder? builder = slug == 'nathealth' && showNatRing
-        ? (_) => const NatHealthCaseStudy(showNatRing: true)
-        : _pages[slug];
-    // One case study at a time — a repeated hash event or double tap must
-    // not stack a second copy of the same page.
-    if (builder == null || _openSlug != null) return;
+    if (!_studies.containsKey(slug) || _openSlug != null) return;
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final WidgetBuilder? builder = _loadedSlugs.contains(slug)
+        ? (slug == 'nathealth' && showNatRing
+            ? (_) => nathealth_lib.NatHealthCaseStudy(showNatRing: true)
+            : _studies[slug]!.builder)
+        : await _resolveBuilder(slug, showNatRing: showNatRing);
+    if (builder == null || _openSlug != null || !navigator.mounted) return;
     if (!fromUrl) UrlSyncService.instance.pushHash('work/$slug');
-    await _present(Navigator.of(context, rootNavigator: true), slug, builder);
+    await _present(navigator, slug, builder);
   }
 
   /// Swap the open case study for [slug] (related-study links) in place,
@@ -106,14 +164,18 @@ class CaseStudyRouter {
     String slug, {
     bool showNatRing = false,
   }) async {
-    final WidgetBuilder? builder = slug == 'nathealth' && showNatRing
-        ? (_) => const NatHealthCaseStudy(showNatRing: true)
-        : _pages[slug];
+    if (!_studies.containsKey(slug)) return;
+    final navigator = Navigator.of(context, rootNavigator: true);
     final current = _openRoute;
-    if (builder == null || current == null || !current.isCurrent) return;
+    if (current == null || !current.isCurrent) return;
+    final WidgetBuilder? builder = _loadedSlugs.contains(slug)
+        ? (slug == 'nathealth' && showNatRing
+            ? (_) => nathealth_lib.NatHealthCaseStudy(showNatRing: true)
+            : _studies[slug]!.builder)
+        : await _resolveBuilder(slug, showNatRing: showNatRing);
+    if (builder == null || !current.isCurrent || !navigator.mounted) return;
     UrlSyncService.instance.updateHash('work/$slug');
-    await _present(Navigator.of(context, rootNavigator: true), slug, builder,
-        replacing: current);
+    await _present(navigator, slug, builder, replacing: current);
   }
 
   /// Close the open case study because the URL left `#work/<slug>`
