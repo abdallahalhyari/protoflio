@@ -95,7 +95,7 @@ class _CaseStudyReadingCompanionState extends State<CaseStudyReadingCompanion> {
     String? activeId;
     String? lastUnbuilt;
     var sawBuilt = false;
-    final threshold = widget.scrollController.position.viewportDimension * 0.45;
+    final threshold = widget.scrollController.position.viewportDimension * 0.72;
     for (final chapter in widget.chapters) {
       final box = chapter.key.currentContext?.findRenderObject();
       if (box is RenderBox && box.attached && box.hasSize) {

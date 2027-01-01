@@ -51,7 +51,6 @@ class RaqibJoCaseStudy extends StatelessWidget {
             ],
             company: 'Al-Hussein Bin Talal University',
             isDesktop: isDesktop,
-            heroFit: BoxFit.contain,
           ),
           StudySection(
             key: keys.problemKey,

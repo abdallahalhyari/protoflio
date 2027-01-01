@@ -181,9 +181,15 @@ class _EngineeringPageViewState extends State<_EngineeringPageView>
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(flex: 4, child: buildTopicSelector()),
+              Expanded(
+                flex: 4,
+                child: FocusTraversalGroup(child: buildTopicSelector()),
+              ),
               const SizedBox(width: AppSpacing.xl),
-              Expanded(flex: 7, child: view),
+              Expanded(
+                flex: 7,
+                child: FocusTraversalGroup(child: view),
+              ),
             ],
           )
         else ...[

@@ -58,7 +58,6 @@ class CredentialSheet extends StatelessWidget {
       );
       final holder = StaggeredEntrance(
         isVisible: entranceVisible,
-        delayMs: part == CredentialSheetPart.holder ? 0 : 90,
         child: CredentialHolderCard(
           isDesktop: isDesktop,
           availableWidth: holderWidth,
@@ -69,15 +68,13 @@ class CredentialSheet extends StatelessWidget {
       if (part == CredentialSheetPart.reach) return reach;
 
       if (wideDesktop) {
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(flex: 3, child: reach),
-              const SizedBox(width: AppSpacing.xl),
-              Expanded(flex: 2, child: holder),
-            ],
-          ),
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 3, child: reach),
+            const SizedBox(width: AppSpacing.xl),
+            Expanded(flex: 2, child: holder),
+          ],
         );
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

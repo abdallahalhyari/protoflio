@@ -22,6 +22,7 @@ import 'package:profile/features/case_study/presentation/widgets/header/case_stu
 import 'package:profile/features/case_study/presentation/widgets/case_study_layout.dart';
 import 'package:profile/features/case_study/presentation/pages/related_case_studies.dart';
 import 'package:profile/features/case_study/presentation/widgets/case_study_reading_companion.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_theme_toggle.dart';
 import 'package:profile/shared/widgets/conditional_blur.dart';
 
 part 'case_study_app_bar.dart';

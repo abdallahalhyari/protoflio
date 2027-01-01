@@ -130,7 +130,8 @@ class _ExperienceDesktopGridState extends State<ExperienceDesktopGrid> {
     if (timelineBox == null ||
         cardBox == null ||
         !timelineBox.hasSize ||
-        !cardBox.hasSize) {
+        !cardBox.hasSize ||
+        !timelineBox.attached) {
       return;
     }
     final maxTravel =
@@ -139,8 +140,12 @@ class _ExperienceDesktopGridState extends State<ExperienceDesktopGrid> {
       if (_stickyOffset.value != 0.0) _stickyOffset.value = 0.0;
       return;
     }
-    // Begin tracking once the top ExperienceHeader scrolls out under TopNav.
-    final nextOffset = (pos.pixels - 120.0).clamp(0.0, maxTravel);
+    // Pin below TopNav (~88px from viewport top) using the timeline's live
+    // screen coordinate so the card top-aligns when Experience enters and
+    // clamps cleanly at maxTravel without ever overlapping 03 Skills.
+    final timelineTopInViewport = timelineBox.localToGlobal(Offset.zero).dy;
+    final desired = 88.0 - timelineTopInViewport;
+    final nextOffset = desired.clamp(0.0, maxTravel);
     if ((nextOffset - _stickyOffset.value).abs() >= 0.5) {
       _stickyOffset.value = nextOffset;
     }
@@ -176,20 +181,30 @@ class _ExperienceDesktopGridState extends State<ExperienceDesktopGrid> {
         const SizedBox(width: AppSpacing.xl),
         Expanded(
           flex: 4,
-          child: ValueListenableBuilder<double>(
-            valueListenable: _stickyOffset,
-            builder: (context, dy, child) => Transform.translate(
-              offset: Offset(0, dy),
-              child: child,
-            ),
-            child: KeyedSubtree(
-              key: _sideCardKey,
-              child: StaggeredEntrance(
-                isVisible: widget.state.isVisible,
-                delayMs: 60,
-                child: CredentialsBentoCard(
-                  isVisible: widget.state.isVisible,
-                  isDesktop: true,
+          child: NotificationListener<SizeChangedLayoutNotification>(
+            onNotification: (_) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _updateSticky();
+              });
+              return false;
+            },
+            child: ValueListenableBuilder<double>(
+              valueListenable: _stickyOffset,
+              builder: (context, dy, child) => Padding(
+                padding: EdgeInsets.only(top: dy),
+                child: child,
+              ),
+              child: SizeChangedLayoutNotifier(
+                child: KeyedSubtree(
+                  key: _sideCardKey,
+                  child: StaggeredEntrance(
+                    isVisible: widget.state.isVisible,
+                    delayMs: 60,
+                    child: CredentialsBentoCard(
+                      isVisible: widget.state.isVisible,
+                      isDesktop: true,
+                    ),
+                  ),
                 ),
               ),
             ),

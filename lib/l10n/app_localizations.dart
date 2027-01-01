@@ -1552,7 +1552,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutRecommendation.
   ///
   /// In en, this message translates to:
-  /// **'“his work is always on top, and he welcomes any feedback and improvement.”'**
+  /// **'“His work is always on top, and he welcomes any feedback and improvement.”'**
   String get aboutRecommendation;
 
   /// No description provided for @aboutRecommendationSource.

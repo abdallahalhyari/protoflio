@@ -15,16 +15,19 @@ class WorkGallery extends StatelessWidget {
   const WorkGallery({
     super.key,
     required this.projects,
+    this.compact = false,
     this.revealVisible = true,
   });
 
   final List<Project> projects;
+  final bool compact;
   final bool revealVisible;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final gap = compact ? AppSpacing.md : AppSpacing.lg;
     Widget card(int index) => InteractiveProjectCard(
           key: ValueKey('work_gallery_card_$index'),
           project: projects[index],
@@ -35,7 +38,7 @@ class WorkGallery extends StatelessWidget {
         );
     final rows = <Widget>[];
     for (var i = 0; i < projects.length; i += 2) {
-      if (i > 0) rows.add(const SizedBox(height: AppSpacing.lg));
+      if (i > 0) rows.add(SizedBox(height: gap));
       final hasSecond = i + 1 < projects.length;
       final rowIndex = i ~/ 2;
       rows.add(
@@ -48,7 +51,7 @@ class WorkGallery extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: card(i)),
-                const SizedBox(width: AppSpacing.lg),
+                SizedBox(width: gap),
                 Expanded(
                     child: hasSecond ? card(i + 1) : const SizedBox.shrink()),
               ],
@@ -64,7 +67,7 @@ class WorkGallery extends StatelessWidget {
       children: [
         WorkSectionBand(label: loc.workBandClientEyebrow),
         ...rows,
-        const SizedBox(height: AppSpacing.xxl),
+        SizedBox(height: compact ? AppSpacing.xl : AppSpacing.xxl),
         WorkSectionBand(label: loc.workBandIndependentEyebrow),
         StaggeredEntrance(
           isVisible: revealVisible,
@@ -74,12 +77,12 @@ class WorkGallery extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Expanded(
-                  child: FeaturedDemoCard(isDesktop: true),
+                Expanded(
+                  child: FeaturedDemoCard(isDesktop: !compact),
                 ),
-                const SizedBox(width: AppSpacing.lg),
-                const Expanded(
-                  child: RaqibJoShowcaseCard(isDesktop: true),
+                SizedBox(width: gap),
+                Expanded(
+                  child: RaqibJoShowcaseCard(isDesktop: !compact),
                 ),
               ],
             ),

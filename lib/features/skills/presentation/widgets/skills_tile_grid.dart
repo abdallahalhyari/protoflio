@@ -8,7 +8,8 @@ import 'package:profile/shared/utils/bidi.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
-/// Responsive 1- or 2-column capability tile grid grouped by skill category.
+/// Responsive Bento tile grid (3 columns on desktop, 2 on compact/tablet)
+/// grouped cleanly by capability domain.
 class SkillsTileGrid extends StatelessWidget {
   const SkillsTileGrid({
     super.key,
@@ -25,6 +26,15 @@ class SkillsTileGrid extends StatelessWidget {
   final bool isDesktop;
   final ValueChanged<Skill> onSelect;
 
+  int _columnCount(double maxWidth, bool compact) {
+    if (isDesktop) {
+      if (maxWidth >= 880) return 3;
+      if (maxWidth >= 540) return 2;
+      return 1;
+    }
+    return compact ? 2 : 1;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -39,7 +49,9 @@ class SkillsTileGrid extends StatelessWidget {
       final compact = !isDesktop &&
           box.maxWidth >= 280 &&
           MediaQuery.textScalerOf(context).scale(16) <= 18;
-      final paired = compact || (showGroupHeaders && box.maxWidth >= 420);
+      final columns = _columnCount(box.maxWidth, compact);
+      final bentoCards = isDesktop && columns > 1;
+
       Widget tile(Skill skill) {
         final active = skill.name == activeSkillName;
         final name = skillDisplayName(l10n, skill.name);
@@ -56,7 +68,7 @@ class SkillsTileGrid extends StatelessWidget {
                 duration: AppMedia.reduceMotion(context)
                     ? Duration.zero
                     : AppMotion.snap,
-                constraints: const BoxConstraints(minHeight: 50),
+                constraints: BoxConstraints(minHeight: bentoCards ? 54 : 50),
                 padding: EdgeInsets.symmetric(
                     horizontal: compact ? AppSpacing.smd : AppSpacing.md,
                     vertical: AppSpacing.sm),
@@ -64,18 +76,20 @@ class SkillsTileGrid extends StatelessWidget {
                   color: active
                       ? context.cardGlass
                       : hover
-                          ? context.tonalSurface
-                          : Colors.transparent,
+                          ? context.cardGlassHover
+                          : (bentoCards || compact
+                              ? context.tonalSurface
+                              : Colors.transparent),
                   borderRadius: BorderRadius.circular(AppRadius.control),
                   border: Border.all(
                       width: 1.5,
                       color: focus
                           ? context.accentText
                           : active
-                              ? context.accentText.withValues(alpha: 0.56)
-                              : compact
+                              ? context.accentText.withValues(alpha: 0.62)
+                              : (bentoCards || compact
                                   ? context.glassBorder
-                                  : Colors.transparent),
+                                  : Colors.transparent)),
                 ),
                 child: Row(children: [
                   Icon(
@@ -89,7 +103,7 @@ class SkillsTileGrid extends StatelessWidget {
                     name,
                     textDirection: textDirectionFor(context, name),
                     textAlign: rtlAlignedStart(context, name),
-                    maxLines: compact ? 2 : 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontSize: compact
@@ -113,29 +127,29 @@ class SkillsTileGrid extends StatelessWidget {
         for (final group in grouped.entries) ...[
           if (showGroupHeaders)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.smd),
+              padding: const EdgeInsets.only(
+                  top: AppSpacing.smd, bottom: AppSpacing.xs + 2),
               child: Text(skillCategoryLabel(l10n, group.key),
                   style: TextStyle(
                       color: context.mutedText, fontWeight: FontWeight.w600)),
             ),
-          for (int i = 0; i < group.value.length; i += paired ? 2 : 1) ...[
+          for (int i = 0; i < group.value.length; i += columns) ...[
             if (i > 0)
-              Divider(
-                  height: AppSpacing.xs,
-                  color: compact ? Colors.transparent : context.divider),
-            if (!paired)
+              SizedBox(height: bentoCards || compact ? AppSpacing.sm : 2),
+            if (columns == 1)
               tile(group.value[i])
             else
               IntrinsicHeight(
                 child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(child: tile(group.value[i])),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                          child: i + 1 < group.value.length
-                              ? tile(group.value[i + 1])
-                              : const SizedBox.shrink()),
+                      for (int c = 0; c < columns; c++) ...[
+                        if (c > 0) const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                            child: i + c < group.value.length
+                                ? tile(group.value[i + c])
+                                : const SizedBox.shrink()),
+                      ],
                     ]),
               ),
           ],

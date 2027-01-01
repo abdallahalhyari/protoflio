@@ -128,7 +128,7 @@ class CaseStudyMasthead extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.container),
-        color: AppColors.darkNight,
+        color: context.tonalSurface,
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.container),

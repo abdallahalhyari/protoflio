@@ -139,16 +139,29 @@ class SectionScrollCoordinator {
     }
 
     final context = contextOf();
+    final isDesktop = AppBreakpoints.isDesktop(context);
     final currentOffset = controller.offset;
     final topInViewport = box.localToGlobal(Offset.zero).dy;
-    final barClearance =
-        MobileAppBar.kBarHeight + MediaQuery.paddingOf(context).top;
+    // Align the jumped desktop section immediately below the floating TopNav
+    // pill (~56px clearance, matching desktop section alignment contracts).
+    final barClearance = (isDesktop ? 56.0 : MobileAppBar.kBarHeight) +
+        MediaQuery.paddingOf(context).top;
     final targetOffset = (currentOffset + (topInViewport - barClearance)).clamp(
       controller.position.minScrollExtent,
       controller.position.maxScrollExtent,
     );
 
     if ((targetOffset - currentOffset).abs() < 4) {
+      if (retry < 6 && !StaggeredMount.isIdle) {
+        StaggeredMount.idle.then((_) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (isMounted()) {
+              _animateSectionIntoView(target, retry: retry + 1, jumpId: id);
+            }
+          });
+        });
+        return;
+      }
       _finishJump(id);
       return;
     }
@@ -173,7 +186,7 @@ class SectionScrollCoordinator {
         });
         return;
       }
-      if (retry < 3) {
+      if (retry < 8) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (isMounted()) {
             _animateSectionIntoView(target, retry: retry + 1, jumpId: id);

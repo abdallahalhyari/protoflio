@@ -13,6 +13,11 @@ class AppBarThemeToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    try {
+      context.read<ThemeBloc>();
+    } catch (_) {
+      return const SizedBox.shrink();
+    }
     return BlocBuilder<ThemeBloc, ThemeState>(
       buildWhen: (prev, curr) => prev.mode != curr.mode,
       builder: (_, themeState) {

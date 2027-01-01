@@ -117,7 +117,7 @@ class _DossierBody extends StatelessWidget {
     final homeController = HomeController.maybeOf(context);
     final canOpenBlueprint = blueprint != null && homeController != null;
 
-    return Column(
+    final overviewColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -155,10 +155,16 @@ class _DossierBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.smd),
           WorkTechSpecStrip(tags: skill.tags, maxItems: 5),
         ],
+      ],
+    );
+
+    final evidenceColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
         if (proofs.isNotEmpty ||
             canOpenBlueprint ||
             skill.provenIn.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
           Text(
             l10n.skillsProvenInLabel,
             style: TextStyle(
@@ -202,10 +208,14 @@ class _DossierBody extends StatelessWidget {
           ),
         ],
         if ((brief != null && detail.isNotEmpty) || contract != null) ...[
-          const SizedBox(height: AppSpacing.md),
+          if (proofs.isNotEmpty ||
+              canOpenBlueprint ||
+              skill.provenIn.isNotEmpty)
+            const SizedBox(height: AppSpacing.md),
           Divider(height: 1, color: context.divider),
           DetailDisclosure(
             label: l10n.skillsTools,
+            initiallyExpanded: DetailDisclosure.autoExpandWide(context),
             leading:
                 Icon(Icons.code_rounded, size: 18, color: context.sequenceLine),
             children: [
@@ -232,6 +242,33 @@ class _DossierBody extends StatelessWidget {
           ),
         ],
       ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wideSplit = isDesktop &&
+            constraints.maxWidth >= 820 &&
+            MediaQuery.textScalerOf(context).scale(16) <= 22;
+        if (!wideSplit) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              overviewColumn,
+              const SizedBox(height: AppSpacing.md),
+              evidenceColumn,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 6, child: overviewColumn),
+            const SizedBox(width: AppSpacing.xl),
+            Expanded(flex: 5, child: evidenceColumn),
+          ],
+        );
+      },
     );
   }
 

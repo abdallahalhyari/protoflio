@@ -8,8 +8,8 @@ import 'package:profile/features/skills/presentation/widgets/skills_domain_filte
 import 'package:profile/features/skills/presentation/widgets/skills_evidence_dossier.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_tile_grid.dart';
 
-/// Spotlight skills studio pairing a left capability list with an evidence
-/// dossier, plus an optional top category filter bar for standalone mounts.
+/// Bento capability studio pairing a top multi-column capability matrix with a
+/// full-width evidence dossier plate beneath it.
 class SkillsSpotlightStudio extends StatefulWidget {
   const SkillsSpotlightStudio({
     super.key,
@@ -136,31 +136,32 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth < 60) return const SizedBox.shrink();
-        final useSplit = widget.isDesktop &&
+        final bentoDesktop = widget.isDesktop &&
             !widget.isContinuousMobile &&
-            constraints.maxWidth >= 820 &&
+            constraints.maxWidth >= 760 &&
             MediaQuery.textScalerOf(context).scale(16) <= 22;
 
         final grid = SkillsTileGrid(
           skills: ordered,
           activeSkillName: activeSkill.name,
           showGroupHeaders: !featured && widget.selectedCategory == 'ALL',
-          isDesktop: useSplit,
+          isDesktop: bentoDesktop,
           onSelect: (skill) {
             _selectSkill(skill);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               final selected = _example.currentContext;
               if (selected == null || !selected.mounted) return;
               final box = selected.findRenderObject() as RenderBox?;
-              if (useSplit && box != null && box.hasSize) {
+              if (bentoDesktop && box != null && box.hasSize) {
                 final top = box.localToGlobal(Offset.zero).dy;
-                final bottom = top + box.size.height;
                 final viewportHeight = MediaQuery.sizeOf(selected).height;
-                if (top >= 84 && bottom <= viewportHeight) return;
+                // Keep the top Bento matrix stationary whenever the dossier
+                // header already sits comfortably within view.
+                if (top >= 72 && top <= viewportHeight - 140) return;
               }
               Scrollable.ensureVisible(selected,
-                  alignment: useSplit ? 0.14 : 0.0,
-                  alignmentPolicy: useSplit
+                  alignment: bentoDesktop ? 0.65 : 0.0,
+                  alignmentPolicy: bentoDesktop
                       ? ScrollPositionAlignmentPolicy.explicit
                       : ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
                   duration: AppMedia.reduceMotion(selected) || _instantSwitch
@@ -170,18 +171,14 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
             });
           },
         );
+
         final example = KeyedSubtree(key: _example, child: dossier);
-        final Widget content = useSplit
-            ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Expanded(flex: 5, child: grid),
-                const SizedBox(width: AppSpacing.xl),
-                Expanded(flex: 7, child: example),
-              ])
-            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                grid,
-                const SizedBox(height: AppSpacing.md),
-                example,
-              ]);
+        final content =
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          grid,
+          SizedBox(height: bentoDesktop ? AppSpacing.lg : AppSpacing.md),
+          example,
+        ]);
 
         return Focus(
           canRequestFocus: false,

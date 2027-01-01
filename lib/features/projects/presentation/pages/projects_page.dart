@@ -38,13 +38,16 @@ class _ProjectsPageState extends State<ProjectsPage>
   bool get wantKeepAlive => true;
 
   /// Below this content width the gallery falls back to a stacked column.
-  static const double _galleryMinWidth = 820;
+  static const double _galleryMinWidth = 660;
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
     final scheme = Theme.of(context).colorScheme;
     final isDesktop = AppBreakpoints.isDesktop(context);
+    final usesGallery = isDesktop ||
+        (MediaQuery.sizeOf(context).width >= 720 &&
+            MediaQuery.textScalerOf(context).scale(14) <= 21);
     final loc = AppLocalizations.of(context)!;
     final projects = context.read<ProjectRepository>().getProjects();
     final total = projects.length + 2;
@@ -55,7 +58,7 @@ class _ProjectsPageState extends State<ProjectsPage>
         SectionMasthead(
           chapter: isDesktop ? '01' : '02',
           title: loc.navWork,
-          subtitle: isDesktop
+          subtitle: usesGallery
               ? loc.workHeaderSubtitle
               : (projects.length > 1 ? loc.workSwipe : null),
           isDesktop: isDesktop,
@@ -64,14 +67,13 @@ class _ProjectsPageState extends State<ProjectsPage>
             height: isDesktop ? AppSpacing.sectionContent : AppSpacing.smd),
         LayoutBuilder(
           builder: (context, constraints) {
-            final useGallery = isDesktop &&
-                !widget.isContinuousMobile &&
-                constraints.maxWidth >= _galleryMinWidth &&
+            final useGallery = constraints.maxWidth >= _galleryMinWidth &&
                 MediaQuery.textScalerOf(context).scale(14) <= 21;
 
             if (useGallery) {
               return WorkGallery(
                 projects: projects,
+                compact: !isDesktop,
                 revealVisible: widget.isContinuousMobile ||
                     PageActivity.isActiveOf(context),
               );

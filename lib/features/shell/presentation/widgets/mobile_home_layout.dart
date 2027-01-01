@@ -23,7 +23,6 @@ import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart'
 import 'package:profile/features/shell/presentation/widgets/mobile_footer.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_nav_sheet.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_pager.dart';
-import 'package:profile/features/shell/presentation/widgets/mobile_progress_rail.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_section_divider.dart';
 import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart'
     show TopNav;
@@ -170,15 +169,6 @@ class MobileHomeLayout extends StatelessWidget {
               onLogoPressed: () => controller.scrollToMobileSection(0),
             ),
           ),
-
-          if (MediaQuery.sizeOf(context).width >= AppBreakpoints.mobile &&
-              MediaQuery.sizeOf(context).height >= 420)
-            const PositionedDirectional(
-              top: 60,
-              bottom: 0,
-              end: AppSpacing.sm + AppSpacing.xs,
-              child: Center(child: MobileProgressRail()),
-            ),
         ],
       )),
       // A browser can report a transient zero-sized viewport during resize.

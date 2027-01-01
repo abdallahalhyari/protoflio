@@ -815,7 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRecommendation =>
-      '“his work is always on top, and he welcomes any feedback and improvement.”';
+      '“His work is always on top, and he welcomes any feedback and improvement.”';
 
   @override
   String get aboutRecommendationSource => 'LinkedIn recommendation';
