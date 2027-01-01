@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/detail_disclosure.dart';
-import 'package:profile/features/case_study/presentation/widgets/case_study_prose.dart';
 
 /// One facet of a `TechnicalChapter`: the layer it sits in, what was done
 /// there and how.
@@ -43,28 +42,26 @@ class _TechnicalChapterState extends State<TechnicalChapter>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return EnglishContent(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: context.cardGlass,
-          border: Border.all(color: context.glassBorder),
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-          child: DetailDisclosure(
-            primary: true,
-            label: widget.title,
-            subtitle: widget.steps.map((step) => step.layer).join('  ·  '),
-            onExpandedChanged: (expanded) {
-              _expanded = expanded;
-              updateKeepAlive();
-            },
-            children: [
-              for (final step in widget.steps) TechStepEntry(step: step),
-            ],
-          ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.cardGlass,
+        border: Border.all(color: context.glassBorder),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        child: DetailDisclosure(
+          primary: true,
+          label: widget.title,
+          subtitle: widget.steps.map((step) => step.layer).join('  ·  '),
+          onExpandedChanged: (expanded) {
+            _expanded = expanded;
+            updateKeepAlive();
+          },
+          children: [
+            for (final step in widget.steps) TechStepEntry(step: step),
+          ],
         ),
       ),
     );

@@ -269,7 +269,7 @@ void main() {
         isNot(contains(
             'document.body.appendChild(bar);\n        reportInset();')),
       );
-      expect(indexHtml, contains('entry.borderBoxSize'));
+      expect(indexHtml, isNot(contains('--consent-height')));
       final firebase =
           jsonDecode(File('firebase.json').readAsStringSync()) as Map;
       final hosting = (firebase['hosting'] as List).first as Map;

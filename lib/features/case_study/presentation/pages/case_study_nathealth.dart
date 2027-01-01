@@ -31,9 +31,10 @@ class NatHealthCaseStudy extends StatelessWidget {
           showNatRing ? l10n.projectNameNatRing : l10n.projectNameNatHealth,
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = context.isDarkMode;
-        final claims =
-            _buildEHealthGateChapter(isDesktop: isDesktop, isDark: isDark);
-        final ring = _buildNatRingChapter(isDesktop: isDesktop, isDark: isDark);
+        final claims = _buildEHealthGateChapter(
+            l10n: l10n, isDesktop: isDesktop, isDark: isDark);
+        final ring = _buildNatRingChapter(
+            l10n: l10n, isDesktop: isDesktop, isDark: isDark);
         return [
           CaseStudyMasthead(
             chapter: '01',
@@ -73,40 +74,19 @@ class NatHealthCaseStudy extends StatelessWidget {
             linkedinUrl: 'https://www.linkedin.com/company/nathealth',
             isDesktop: isDesktop,
           ),
-          CaseStudyLanguageNote(l10n.studyEnglishNote),
-          const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.problemKey,
             title: l10n.studyProblem,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (showNatRing)
-                  const Prose(
-                    'NatRing had to draw a live 30-second ECG while saving '
-                    'readings from a Bluetooth ring. Writing each packet '
-                    'separately could interrupt the waveform.',
-                  )
-                else
-                  const Prose(
-                    'Before E-Health Gate, clinic and pharmacy staff retyped '
-                    'insurance details from paper vouchers. A patient could be '
-                    'waiting while the provider checked a prescription or '
-                    'requested approval for a test.',
-                  ),
+                Prose(showNatRing
+                    ? l10n.studyRingProblem1
+                    : l10n.studyNatProblem1),
                 const SizedBox(height: AppSpacing.md),
-                if (showNatRing)
-                  const Prose(
-                    'A Bluetooth connection can drop halfway through a reading. '
-                    'I needed to handle reconnection and encrypted storage '
-                    'without blocking the live display.',
-                  )
-                else
-                  const Prose(
-                    'The same card check had to work across diagnosis, lab, '
-                    'radiology and pharmacy screens on Android and iOS. Pulling '
-                    'a card away early could interrupt any of those checks.',
-                  ),
+                Prose(showNatRing
+                    ? l10n.studyRingProblem2
+                    : l10n.studyNatProblem2),
               ],
             ),
           ),
@@ -116,7 +96,6 @@ class NatHealthCaseStudy extends StatelessWidget {
             title: l10n.studyRole,
             child: Prose(
               showNatRing ? l10n.studyRingRoleBrief : l10n.studyNatRoleBrief,
-              localized: true,
             ),
           ),
           if (!showNatRing) ...[
@@ -124,7 +103,7 @@ class NatHealthCaseStudy extends StatelessWidget {
             DetailDisclosure(
               label: l10n.studyNatTicketsTitle,
               leading: const Icon(Icons.confirmation_number_rounded),
-              children: [Prose(l10n.studyNatTickets, localized: true)],
+              children: [Prose(l10n.studyNatTickets)],
             ),
           ],
           const SizedBox(height: AppSpacing.xxl),
@@ -144,7 +123,7 @@ class NatHealthCaseStudy extends StatelessWidget {
             children: showNatRing ? claims : ring,
           ),
           const SizedBox(height: AppSpacing.sm),
-          _backgroundSyncGovernanceChapter,
+          _buildBackgroundSyncGovernanceChapter(l10n),
           const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.outcomesKey,
@@ -173,7 +152,6 @@ class NatHealthCaseStudy extends StatelessWidget {
             title: l10n.studyLessons,
             child: Prose(
               showNatRing ? l10n.studyRingLesson : l10n.studyNatLesson,
-              localized: true,
               emphasis: true,
             ),
           ),

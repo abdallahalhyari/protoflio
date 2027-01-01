@@ -51,27 +51,15 @@ class SolutionsCaseStudy extends StatelessWidget {
             linkedinUrl: 'https://www.linkedin.com/company/solutionsnowit',
             isDesktop: isDesktop,
           ),
-          CaseStudyLanguageNote(l10n.studyEnglishNote),
-          const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.problemKey,
             title: l10n.studyProblem,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Prose(
-                  'A shopper presents a voucher at the register. The cashier '
-                  'needs to scan it and confirm it is valid, even when store '
-                  'reception is poor. Different merchants also need their own '
-                  'branding on phones and tablets.',
-                ),
-                SizedBox(height: AppSpacing.md),
-                Prose(
-                  'The second app had a different bottleneck. Capturing a story '
-                  'could freeze the preview on a mid-range phone. Uploading '
-                  'several high-resolution photos together could exhaust '
-                  'memory. Both apps had to launch on schedule.',
-                ),
+                Prose(l10n.studySolProblem1),
+                const SizedBox(height: AppSpacing.md),
+                Prose(l10n.studySolProblem2),
               ],
             ),
           ),
@@ -79,15 +67,10 @@ class SolutionsCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.roleKey,
             title: l10n.studyRole,
-            child: const BulletList(items: [
-              'I built barcode and QR scanning for vouchers and cached '
-                  'rewards in encrypted storage for use when coverage dropped.',
-              'I built the camera preview and flash controls, moved '
-                  'compression and metadata cleanup off the main thread, and '
-                  'added resumable uploads to S3.',
-              'I created shared Flutter controls and typed REST models. '
-                  'Merchants could change their branding without rebuilding the '
-                  'app.',
+            child: BulletList(items: [
+              l10n.studySolRole1,
+              l10n.studySolRole2,
+              l10n.studySolRole3,
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -98,93 +81,67 @@ class SolutionsCaseStudy extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const InteractivePipelineTrace(StudyExample.photo),
           const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'The camera sends raw frames through a platform channel. Background '
-            'isolates resize, watermark and encode images while the interface stays '
-            'responsive. In the loyalty app, only the widgets that use a changed brand '
-            'token need to rebuild.',
-          ),
+          Prose(l10n.studySolArchIntro),
           const SizedBox(height: AppSpacing.lg),
-          const TechnicalChapter(
-            title: 'Background isolate compression & camera pipeline',
+          TechnicalChapter(
+            title: l10n.studySolCh1Title,
             steps: [
               TechStep(
-                layer: 'Camera',
-                title: 'Hardware-accelerated camera',
-                body:
-                    'I connected the preview to the camera controller and added '
-                    'tap-to-focus, exposure lock and flash controls for '
-                    'low-light recording.',
+                layer: l10n.studySolCh1S1Layer,
+                title: l10n.studySolCh1S1Title,
+                body: l10n.studySolCh1S1Body,
               ),
               TechStep(
-                layer: 'Isolates',
-                title: 'Encoding in a background isolate',
-                body:
-                    'A Dart isolate corrects orientation, resizes the image and '
-                    'encodes it as JPEG. The camera screen stays responsive '
-                    'while that work runs.',
+                layer: l10n.studySolCh1S2Layer,
+                title: l10n.studySolCh1S2Title,
+                body: l10n.studySolCh1S2Body,
               ),
               TechStep(
-                layer: 'Upload',
-                title: 'Direct S3 multipart uploads',
-                body: 'The app uploads images directly to S3 in parts using '
-                    'presigned URLs. A dropped connection only interrupts the '
-                    'unfinished parts.',
+                layer: l10n.studySolCh1S3Layer,
+                title: l10n.studySolCh1S3Title,
+                body: l10n.studySolCh1S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'Multi-tenant design system & loyalty engine',
+          TechnicalChapter(
+            title: l10n.studySolCh2Title,
             steps: [
               TechStep(
-                layer: 'Tokens',
-                title: 'Per-tenant theme tokens',
-                body:
-                    'The merchant configuration supplies colors, type sizes and '
-                    'corner radii at runtime. Only components affected by a '
-                    'change need to rebuild.',
+                layer: l10n.studySolCh2S1Layer,
+                title: l10n.studySolCh2S1Title,
+                body: l10n.studySolCh2S1Body,
               ),
               TechStep(
-                layer: 'Barcode',
-                title: 'Barcode & QR scanning',
-                body:
-                    'The camera reads the voucher code and checks its checksum '
-                    'locally. Cashiers could scan and redeem a voucher in under '
-                    '300 milliseconds.',
+                layer: l10n.studySolCh2S2Layer,
+                title: l10n.studySolCh2S2Title,
+                body: l10n.studySolCh2S2Body,
               ),
               TechStep(
-                layer: 'Cache',
-                title: 'Offline coupon storage',
-                body: 'The app stores earned rewards and barcode tokens in '
-                    'encrypted local storage so redemption can continue when a '
-                    'store loses coverage.',
+                layer: l10n.studySolCh2S3Layer,
+                title: l10n.studySolCh2S3Title,
+                body: l10n.studySolCh2S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'Performance profiling & UI polish',
+          TechnicalChapter(
+            title: l10n.studySolCh3Title,
             steps: [
               TechStep(
-                layer: 'Raster',
-                title: 'Social feed virtualization',
-                body: 'I limited how many images the feed keeps in memory and '
-                    'built story cards as they entered the viewport.',
+                layer: l10n.studySolCh3S1Layer,
+                title: l10n.studySolCh3S1Title,
+                body: l10n.studySolCh3S1Body,
               ),
               TechStep(
-                layer: 'Animation',
-                title: 'Gesture feedback',
-                body:
-                    'Short animations and haptic feedback confirm when someone '
-                    'redeems a voucher, likes a story or flips a reward card.',
+                layer: l10n.studySolCh3S2Layer,
+                title: l10n.studySolCh3S2Title,
+                body: l10n.studySolCh3S2Body,
               ),
               TechStep(
-                layer: 'Governance',
-                title: 'Shared component library',
-                body: 'Both teams used the same buttons, inputs, sheets and '
-                    'notifications. We could ship a fix once and use it in both '
-                    'apps.',
+                layer: l10n.studySolCh3S3Layer,
+                title: l10n.studySolCh3S3Title,
+                body: l10n.studySolCh3S3Body,
               ),
             ],
           ),
@@ -207,7 +164,6 @@ class SolutionsCaseStudy extends StatelessWidget {
             title: l10n.studyLessons,
             child: Prose(
               l10n.studySolLesson,
-              localized: true,
               emphasis: true,
             ),
           ),

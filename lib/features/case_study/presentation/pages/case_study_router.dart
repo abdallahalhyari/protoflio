@@ -141,9 +141,8 @@ class CaseStudyRouter {
     final route = PageRouteBuilder<void>(
       transitionDuration: AppMotion.sm,
       reverseTransitionDuration: AppMotion.snap,
-      // The page follows the reader's direction: its frame and summaries
-      // are translated. The technical body is English and marks itself
-      // left-to-right (EnglishContent, in case_study_prose.dart).
+      // Follows the active locale direction; LTR node diagrams isolate
+      // themselves via `EnglishContent` in `case_study_prose.dart`.
       pageBuilder: (ctx, __, ___) => BlockSemantics(
         child: Builder(builder: builder),
       ),

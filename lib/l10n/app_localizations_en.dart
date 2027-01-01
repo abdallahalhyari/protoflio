@@ -801,9 +801,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studySeeOutcomes => 'All outcomes';
 
   @override
-  String get studyEnglishNote => '';
-
-  @override
   String get studyPresent => 'Present';
 
   @override
@@ -1543,4 +1540,628 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commandPaletteCategoryActions => 'Actions';
+
+  @override
+  String get studyNatProblem1 =>
+      'Before E-Health Gate, clinic and pharmacy staff retyped insurance details from paper vouchers. A patient could be waiting while the provider checked a prescription or requested approval for a test.';
+
+  @override
+  String get studyNatProblem2 =>
+      'The same card check had to work across diagnosis, lab, radiology and pharmacy screens on Android and iOS. Pulling a card away early could interrupt any of those checks.';
+
+  @override
+  String get studyRingProblem1 =>
+      'NatRing had to draw a live 30-second ECG while saving readings from a Bluetooth ring. Writing each packet separately could interrupt the waveform.';
+
+  @override
+  String get studyRingProblem2 =>
+      'A Bluetooth connection can drop halfway through a reading. I needed to handle reconnection and encrypted storage without blocking the live display.';
+
+  @override
+  String get studyNatArchIntro =>
+      'Kotlin and Swift pass card data to Flutter through platform channels. Device keys sign each claim before it travels over HTTPS. WorkManager handles background jobs, and startup checks verify that each module loads after its dependencies.';
+
+  @override
+  String get studyNatCh1Title => 'ISO-7816 APDU protocol';
+
+  @override
+  String get studyNatCh1S1Layer => 'Hardware';
+
+  @override
+  String get studyNatCh1S1Title => 'Raw APDU & E-Health Gate workflows';
+
+  @override
+  String get studyNatCh1S1Body =>
+      'I built NFCCardReader around three ISO-7816 commands. The reader selects the application, verifies the PIN and reads the data. Kotlin and Swift return the result to Flutter for prescriptions, lab tests, radiology, physiotherapy, pharmacy and claims.';
+
+  @override
+  String get studyNatCh1S2Layer => 'Security';
+
+  @override
+  String get studyNatCh1S2Title => 'Hardware-backed signing';
+
+  @override
+  String get studyNatCh1S2Body =>
+      'I kept private keys in Android Keystore or the iOS Secure Enclave. Each read produces a signed token tied to the device so the service can check where it came from.';
+
+  @override
+  String get studyNatCh1S3Layer => 'Resilience';
+
+  @override
+  String get studyNatCh1S3Title => 'Recovering from a card pulled away early';
+
+  @override
+  String get studyNatCh1S3Body =>
+      'If the card leaves the reader mid-command, the app times out, reconciles its state and retries the interrupted exchange.';
+
+  @override
+  String get studyRingArchIntro =>
+      'NatRing sends Bluetooth readings to TelemetryBloc for the live display. A single writer saves encrypted batches every two seconds so the ECG can keep moving while the phone writes to storage.';
+
+  @override
+  String get studyNatCh2Title => 'NatRing BLE telemetry & TelemetryBloc';
+
+  @override
+  String get studyNatCh2S1Layer => 'Ingestion';
+
+  @override
+  String get studyNatCh2S1Title => 'Single-writer batched SQLCipher (ADR-0001)';
+
+  @override
+  String get studyNatCh2S1Body =>
+      'VitalsIngestionService collects readings for two seconds. TelemetryMapper converts packets into measurements and a single writer commits each batch to SQLCipher. A build flag lets the team roll back the change.';
+
+  @override
+  String get studyNatCh2S2Layer => 'Biometrics';
+
+  @override
+  String get studyNatCh2S2Title =>
+      'Live 30s ECG, workouts & FHIR medical export';
+
+  @override
+  String get studyNatCh2S2Body =>
+      'The app checks signal quality during a 30-second ECG and handles sinus rhythm, AFib and unclassified results. It also tracks heart rate, oxygen saturation, HRV, sleep and 12 workout modes. Users can export data as PDF, CSV or FHIR.';
+
+  @override
+  String get studyNatCh2S3Layer => 'Consolidation';
+
+  @override
+  String get studyNatCh2S3Title => 'Phased telemetry unification (ADR-0004)';
+
+  @override
+  String get studyNatCh2S3Body =>
+      'On-demand measurements and continuous Bluetooth updates used separate code paths. I moved them into TelemetryBloc in stages so we could test each change independently.';
+
+  @override
+  String get studyNatCh3Title => 'Background sync & architecture governance';
+
+  @override
+  String get studyNatCh3S1Layer => 'Background Sync';
+
+  @override
+  String get studyNatCh3S1Title => 'Encrypted SQLCipher & WorkManager jobs';
+
+  @override
+  String get studyNatCh3S1Body =>
+      'SQLCipher encrypts local data with AES-256. WorkManager and BGTaskScheduler handle status checks, token refresh and scheduled sync. Failed jobs wait progressively longer between retries.';
+
+  @override
+  String get studyNatCh3S2Layer => 'Governance';
+
+  @override
+  String get studyNatCh3S2Title =>
+      'Glass-dark UI & canonical AppScreen templates (ADR-0003)';
+
+  @override
+  String get studyNatCh3S2Body =>
+      'I standardized screens on AppScreen templates and added CI checks. The dashboard uses the same components for readings, readiness and milestones. Startup checks enforce dependency order.';
+
+  @override
+  String get studyNatCh3S3Layer => 'A11y & Tests';
+
+  @override
+  String get studyNatCh3S3Title =>
+      'Reduce-motion ECG bloom & fake hardware tests (ADR-0002)';
+
+  @override
+  String get studyNatCh3S3Body =>
+      'I used a mock NFC channel to test interrupted reads. The ECG view respects reduced motion and limits repaints to the changing trace. AppLogger excludes personal data.';
+
+  @override
+  String get studyEskProblem1 =>
+      'A clinician opening a lab result and a university administrator checking a class list faced the same delay. Long lists stuttered as they scrolled. On older ward tablets, memory use could build up until the app crashed.';
+
+  @override
+  String get studyEskProblem2 =>
+      'In the existing Flutter apps, screens depended directly on database models. A change to a shared data format could break an unrelated screen. We needed to replace those dependencies while the apps stayed in use.';
+
+  @override
+  String get studyEskRole1 =>
+      'I led the Flutter refactor across hospital, clinic, laboratory, radiology and pharmacy screens, as well as school, university and training centre apps.';
+
+  @override
+  String get studyEskRole2 =>
+      'I used Flutter DevTools and Android Profiler to find memory growth and unnecessary redraws on ward tablets.';
+
+  @override
+  String get studyEskRole3 =>
+      'I moved one feature at a time into a separate package with a view model, typed API responses and a cache. Teams could keep releasing updates during the migration.';
+
+  @override
+  String get studyEskArchIntro =>
+      'Views listen to their view models through streams and ValueNotifiers. A repository handles each request, reading from the local cache or calling a REST service. A service locator lets tests swap in a fake repository without changing the screen.';
+
+  @override
+  String get studyEskCh1Title => 'Modular package extraction';
+
+  @override
+  String get studyEskCh1S1Layer => 'Audit';
+
+  @override
+  String get studyEskCh1S1Title => 'Mapping the dependencies';
+
+  @override
+  String get studyEskCh1S1Body =>
+      'I mapped circular dependencies and shared state before separating clinical features such as pharmacy and radiology from administrative screens.';
+
+  @override
+  String get studyEskCh1S2Layer => 'Decoupling';
+
+  @override
+  String get studyEskCh1S2Title => 'One package per feature';
+
+  @override
+  String get studyEskCh1S2Body =>
+      'Each feature became a Dart package with a small public interface. A shared package handled authentication, networking, styling and storage.';
+
+  @override
+  String get studyEskCh1S3Layer => 'Injection';
+
+  @override
+  String get studyEskCh1S3Title => 'Service locator & repositories';
+
+  @override
+  String get studyEskCh1S3Body =>
+      'I put the REST client behind a repository. Tests could substitute a fake repository and run a single feature without starting the entire app.';
+
+  @override
+  String get studyEskCh2Title => 'Rendering dense screens';
+
+  @override
+  String get studyEskCh2S1Layer => 'Viewport';
+
+  @override
+  String get studyEskCh2S1Title => 'Custom slivers & lazy loading';
+
+  @override
+  String get studyEskCh2S1Body =>
+      'I replaced nested lists with CustomScrollView and SliverList. A long roster, a set of lab results or a course catalogue builds rows as they enter the viewport.';
+
+  @override
+  String get studyEskCh2S2Layer => 'Cache';
+
+  @override
+  String get studyEskCh2S2Title => 'Two-level cache & duplicate queries';
+
+  @override
+  String get studyEskCh2S2Body =>
+      'The app checks a small in-memory cache first, then an indexed SQLite store. Repeat lookups for doctors, medicines and grades avoid an extra network request.';
+
+  @override
+  String get studyEskCh2S3Layer => 'Raster';
+
+  @override
+  String get studyEskCh2S3Title => 'Cheaper painting & clipping';
+
+  @override
+  String get studyEskCh2S3Body =>
+      'I removed unnecessary opacity and clipping layers. A RepaintBoundary keeps static headers out of the work needed for each scroll frame. Dense hospital tables maintained 60 FPS.';
+
+  @override
+  String get studyEskCh3Title => 'Error handling';
+
+  @override
+  String get studyEskCh3S1Layer => 'Network';
+
+  @override
+  String get studyEskCh3S1Title => 'Network interceptors';
+
+  @override
+  String get studyEskCh3S1Body =>
+      'I added timeouts, token refresh and retries with increasing delays to handle unreliable Wi-Fi on hospital wards.';
+
+  @override
+  String get studyEskCh3S2Layer => 'Validation';
+
+  @override
+  String get studyEskCh3S2Title => 'Typed API contracts';
+
+  @override
+  String get studyEskCh3S2Body =>
+      'Generated Dart models validate responses before they reach the screen. The repository can report an invalid field without the view failing during rendering.';
+
+  @override
+  String get studyEskCh3S3Layer => 'Diagnostics';
+
+  @override
+  String get studyEskCh3S3Title => 'Crash reporting & logging';
+
+  @override
+  String get studyEskCh3S3Body =>
+      'Crash reports include the sequence of events leading up to a failure. That gave us a way to investigate issues that appeared only after hours of use.';
+
+  @override
+  String get studySolProblem1 =>
+      'A shopper presents a voucher at the register. The cashier needs to scan it and confirm it is valid, even when store reception is poor. Different merchants also need their own branding on phones and tablets.';
+
+  @override
+  String get studySolProblem2 =>
+      'The second app had a different bottleneck. Capturing a story could freeze the preview on a mid-range phone. Uploading several high-resolution photos together could exhaust memory. Both apps had to launch on schedule.';
+
+  @override
+  String get studySolRole1 =>
+      'I built barcode and QR scanning for vouchers and cached rewards in encrypted storage for use when coverage dropped.';
+
+  @override
+  String get studySolRole2 =>
+      'I built the camera preview and flash controls, moved compression and metadata cleanup off the main thread, and added resumable uploads to S3.';
+
+  @override
+  String get studySolRole3 =>
+      'I created shared Flutter controls and typed REST models. Merchants could change their branding without rebuilding the app.';
+
+  @override
+  String get studySolArchIntro =>
+      'The camera sends raw frames through a platform channel. Background isolates resize, watermark and encode images while the interface stays responsive. In the loyalty app, only the widgets that use a changed brand token need to rebuild.';
+
+  @override
+  String get studySolCh1Title =>
+      'Background isolate compression & camera pipeline';
+
+  @override
+  String get studySolCh1S1Layer => 'Camera';
+
+  @override
+  String get studySolCh1S1Title => 'Hardware-accelerated camera';
+
+  @override
+  String get studySolCh1S1Body =>
+      'I connected the preview to the camera controller and added tap-to-focus, exposure lock and flash controls for low-light recording.';
+
+  @override
+  String get studySolCh1S2Layer => 'Isolates';
+
+  @override
+  String get studySolCh1S2Title => 'Encoding in a background isolate';
+
+  @override
+  String get studySolCh1S2Body =>
+      'A Dart isolate corrects orientation, resizes the image and encodes it as JPEG. The camera screen stays responsive while that work runs.';
+
+  @override
+  String get studySolCh1S3Layer => 'Upload';
+
+  @override
+  String get studySolCh1S3Title => 'Direct S3 multipart uploads';
+
+  @override
+  String get studySolCh1S3Body =>
+      'The app uploads images directly to S3 in parts using presigned URLs. A dropped connection only interrupts the unfinished parts.';
+
+  @override
+  String get studySolCh2Title => 'Multi-tenant design system & loyalty engine';
+
+  @override
+  String get studySolCh2S1Layer => 'Tokens';
+
+  @override
+  String get studySolCh2S1Title => 'Per-tenant theme tokens';
+
+  @override
+  String get studySolCh2S1Body =>
+      'The merchant configuration supplies colors, type sizes and corner radii at runtime. Only components affected by a change need to rebuild.';
+
+  @override
+  String get studySolCh2S2Layer => 'Barcode';
+
+  @override
+  String get studySolCh2S2Title => 'Barcode & QR scanning';
+
+  @override
+  String get studySolCh2S2Body =>
+      'The camera reads the voucher code and checks its checksum locally. Cashiers could scan and redeem a voucher in under 300 milliseconds.';
+
+  @override
+  String get studySolCh2S3Layer => 'Cache';
+
+  @override
+  String get studySolCh2S3Title => 'Offline coupon storage';
+
+  @override
+  String get studySolCh2S3Body =>
+      'The app stores earned rewards and barcode tokens in encrypted local storage so redemption can continue when a store loses coverage.';
+
+  @override
+  String get studySolCh3Title => 'Performance profiling & UI polish';
+
+  @override
+  String get studySolCh3S1Layer => 'Raster';
+
+  @override
+  String get studySolCh3S1Title => 'Social feed virtualization';
+
+  @override
+  String get studySolCh3S1Body =>
+      'I limited how many images the feed keeps in memory and built story cards as they entered the viewport.';
+
+  @override
+  String get studySolCh3S2Layer => 'Animation';
+
+  @override
+  String get studySolCh3S2Title => 'Gesture feedback';
+
+  @override
+  String get studySolCh3S2Body =>
+      'Short animations and haptic feedback confirm when someone redeems a voucher, likes a story or flips a reward card.';
+
+  @override
+  String get studySolCh3S3Layer => 'Governance';
+
+  @override
+  String get studySolCh3S3Title => 'Shared component library';
+
+  @override
+  String get studySolCh3S3Body =>
+      'Both teams used the same buttons, inputs, sheets and notifications. We could ship a fix once and use it in both apps.';
+
+  @override
+  String get studyFaisProblem1 =>
+      'At Future Advanced Internet Solutions (FuAIS), a shopper could pay successfully and lose the connection before the confirmation appeared. Retrying risked a second charge. Leaving the app could mean starting over.';
+
+  @override
+  String get studyFaisProblem2 =>
+      'For someone following a workout, locking the phone could stop the audio. A sudden drop in network speed could also stall the video mid-exercise.';
+
+  @override
+  String get studyFaisRole1 =>
+      'I connected Flutter and native Android checkout screens to the payment APIs. I saved each order locally and reused its payment key on retries.';
+
+  @override
+  String get studyFaisRole2 =>
+      'I built WebRTC streaming features for the fitness app, adapted buffering to network speed and used an Android foreground service for playback.';
+
+  @override
+  String get studyFaisRole3 =>
+      'I matched crash reports with server logs and playback timings to find failures that only appeared in production.';
+
+  @override
+  String get studyFaisArchIntro =>
+      'Checkout saves each state change in local SQL so an interrupted order can resume. For playback, Flutter talks to native Android audio and video APIs over platform channels. The buffer adapts as network speed changes.';
+
+  @override
+  String get studyFaisCh1Title => 'Transactional checkout funnel & idempotency';
+
+  @override
+  String get studyFaisCh1S1Layer => 'Integrity';
+
+  @override
+  String get studyFaisCh1S1Title => 'Client-generated idempotency keys';
+
+  @override
+  String get studyFaisCh1S1Body =>
+      'The app generates a UUID for each new payment. If the response times out, the retry carries the original UUID so the server can recognize the same payment.';
+
+  @override
+  String get studyFaisCh1S2Layer => 'State machine';
+
+  @override
+  String get studyFaisCh1S2Title => 'Predictable checkout navigation';
+
+  @override
+  String get studyFaisCh1S2Body =>
+      'I modeled cart, delivery, payment and confirmation as separate states. While a payment is pending, navigation cannot accidentally start another payment.';
+
+  @override
+  String get studyFaisCh1S3Layer => 'Persistence';
+
+  @override
+  String get studyFaisCh1S3Title => 'Orders staged locally first';
+
+  @override
+  String get studyFaisCh1S3Body =>
+      'The app saves the cart and order in SQLite before making a request. If Android stops the process, checkout can resume with the same order.';
+
+  @override
+  String get studyFaisCh2Title => 'Media streaming that keeps playing';
+
+  @override
+  String get studyFaisCh2S1Layer => 'Lifecycle';
+
+  @override
+  String get studyFaisCh2S1Title => 'Foreground service & audio focus';
+
+  @override
+  String get studyFaisCh2S1Body =>
+      'I used a foreground service, playback notification and audio-focus listener to keep audio playing when someone switched apps or locked the phone.';
+
+  @override
+  String get studyFaisCh2S2Layer => 'Buffering';
+
+  @override
+  String get studyFaisCh2S2Title => 'Adaptive buffering';
+
+  @override
+  String get studyFaisCh2S2Body =>
+      'The player estimates connection speed from recent transfers. It adjusts the audio and video buffers as throughput changes to avoid pauses.';
+
+  @override
+  String get studyFaisCh2S3Layer => 'Telemetry';
+
+  @override
+  String get studyFaisCh2S3Title => 'Playback quality telemetry';
+
+  @override
+  String get studyFaisCh2S3Body =>
+      'I tracked playback start time, bitrate and buffer underruns. Those measurements helped isolate network bottlenecks and tune content delivery.';
+
+  @override
+  String get studyFaisCh3Title => 'Data-driven triage & resolution';
+
+  @override
+  String get studyFaisCh3S1Layer => 'Monitoring';
+
+  @override
+  String get studyFaisCh3S1Title => 'Network interceptors';
+
+  @override
+  String get studyFaisCh3S1Body =>
+      'I recorded response times, payload sizes and status codes to find slow endpoints before customers reported them.';
+
+  @override
+  String get studyFaisCh3S2Layer => 'Triage';
+
+  @override
+  String get studyFaisCh3S2Title => 'Root-cause diagnosis';
+
+  @override
+  String get studyFaisCh3S2Body =>
+      'I matched crash reports with server logs to find cases where the app and older services interpreted the same response differently.';
+
+  @override
+  String get studyFaisCh3S3Layer => 'Efficiency';
+
+  @override
+  String get studyFaisCh3S3Title => 'Faster JSON parsing';
+
+  @override
+  String get studyFaisCh3S3Body =>
+      'I decoded catalogue fields only as the screen needed them. Large search results used less memory.';
+
+  @override
+  String get studyRaqibShareTitle => 'RaqibJo — Android Graduation Project';
+
+  @override
+  String get studyRaqibProblem1 =>
+      'For my Software Engineering graduation project at Al-Hussein Bin Talal University, I built RaqibJo around a family’s response to an alert. A parent needed to check the map, see whether a child had left a safe area and start a chat or video call in the same app.';
+
+  @override
+  String get studyRaqibProblem2 =>
+      'Location updates had to continue with the screen off. A foreground service with a persistent notification handled tracking, while the two devices needed to keep family membership, notification tokens, safety boundaries and messages in sync.';
+
+  @override
+  String get studyRaqibRole1 =>
+      'I built the native Android app in Java, from registration and family pairing to live location sharing.';
+
+  @override
+  String get studyRaqibRole2 =>
+      'I connected the foreground GPS service to Firebase and built the live map, adjustable safety radius and boundary checks in MapsActivity.';
+
+  @override
+  String get studyRaqibRole3 =>
+      'I added one-tap SOS alerts, family chat and audio and video calls with PeerJS and WebRTC.';
+
+  @override
+  String get studyRaqibArchIntro =>
+      'After email verification, Firestore stores each person’s role and family ID. Firebase Realtime Database keeps the map coordinates, safety radius, messaging tokens and family chat in sync.';
+
+  @override
+  String get studyRaqibCh1Title => 'Foreground GPS tracking & family pairing';
+
+  @override
+  String get studyRaqibCh1S1Layer => 'Auth & Roles';
+
+  @override
+  String get studyRaqibCh1S1Title => 'Parent-child account linking';
+
+  @override
+  String get studyRaqibCh1S1Body =>
+      'Registration splits accounts into parent and child roles backed by Firebase Authentication email verification and Firestore user documents indexed by a shared family parentid.';
+
+  @override
+  String get studyRaqibCh1S2Layer => 'Location';
+
+  @override
+  String get studyRaqibCh1S2Title => 'Persistent foreground service';
+
+  @override
+  String get studyRaqibCh1S2Body =>
+      'Started LocationServices on a dedicated Android NotificationChannel using FusedLocationProviderClient at high accuracy so active location updates survive background navigation.';
+
+  @override
+  String get studyRaqibCh1S3Layer => 'Realtime Sync';
+
+  @override
+  String get studyRaqibCh1S3Title => 'Scoped Realtime Database paths';
+
+  @override
+  String get studyRaqibCh1S3Body =>
+      'Published live child latitude and longitude nodes under the parent family subtree so guardian devices observing that group reflect movement as updates arrive.';
+
+  @override
+  String get studyRaqibCh2Title =>
+      'Google Maps perimeter & safety-radius alerts';
+
+  @override
+  String get studyRaqibCh2S1Layer => 'Visualization';
+
+  @override
+  String get studyRaqibCh2S1Title => 'Hybrid map & safety circle overlay';
+
+  @override
+  String get studyRaqibCh2S1Body =>
+      'Configured Google Maps with hybrid satellite imagery, per-member markers, and a red translucent Circle overlay dynamically sized from the parent\'s chosen kilometer perimeter.';
+
+  @override
+  String get studyRaqibCh2S2Layer => 'Controls';
+
+  @override
+  String get studyRaqibCh2S2Title => 'Role-gated perimeter configuration';
+
+  @override
+  String get studyRaqibCh2S2Body =>
+      'Restricted the perimeter radius selector in the UI to parent accounts and synchronized the chosen radius node across Firebase Realtime Database.';
+
+  @override
+  String get studyRaqibCh2S3Layer => 'Detection';
+
+  @override
+  String get studyRaqibCh2S3Title => 'Great-circle distance checks';
+
+  @override
+  String get studyRaqibCh2S3Body =>
+      'Evaluated surface distance in meters between parent and child coordinates against the active perimeter radius and dispatched high-priority notifications whenever a boundary breach occurred.';
+
+  @override
+  String get studyRaqibCh3Title =>
+      'One-tap SOS alerts, family chat & WebRTC calls';
+
+  @override
+  String get studyRaqibCh3S1Layer => 'SOS Trigger';
+
+  @override
+  String get studyRaqibCh3S1Title => 'Instant family push fan-out';
+
+  @override
+  String get studyRaqibCh3S1Body =>
+      'Help_Press resolves registered family FCM tokens under the parent node (excluding the sender) and dispatches high-priority Firebase Cloud Messaging alerts displayed immediately on guardian lock screens.';
+
+  @override
+  String get studyRaqibCh3S2Layer => 'Messaging';
+
+  @override
+  String get studyRaqibCh3S2Title => 'Family chat room & photo sharing';
+
+  @override
+  String get studyRaqibCh3S2Body =>
+      'Implemented group messaging inside ChatRoom using Firebase Realtime Database listeners, custom list adapters, Camera/Storage FileProvider image capture, and Firebase Storage uploads.';
+
+  @override
+  String get studyRaqibCh3S3Layer => 'Audio / Video';
+
+  @override
+  String get studyRaqibCh3S3Title => 'PeerJS WebRTC calling bridge';
+
+  @override
+  String get studyRaqibCh3S3Body =>
+      'Built a WebView JavascriptInterface bridge running PeerJS local and remote video streams with native microphone and camera mute toggles.';
 }

@@ -35,7 +35,7 @@ Future<List<String>> _open(
 }
 
 void main() {
-  testWidgets('Czech: frame and summary translated, English-content note',
+  testWidgets('Czech: frame, problem, role and chapters are translated',
       (tester) async {
     await _open(tester, const NatHealthCaseStudy(), const Locale('cs'),
         const Size(1280, 900));
@@ -44,15 +44,10 @@ void main() {
     expect(find.text('Co jsem vytvořil'), findsOneWidget);
     expect(find.textContaining('Na klinikách lze kartu okamžitě ověřit'),
         findsOneWidget);
-    // Lazy list: the note sits just below the first screen in Czech.
-    await tester.scrollUntilVisible(
-        find.text('Podrobný technický rozbor níže je v angličtině.'), 300,
-        scrollable: find.byType(Scrollable).first);
-    // Found by widget: the chapter dock carries the same label.
+    expect(find.byIcon(Icons.translate_rounded), findsNothing);
+    final l = AppLocalizations.of(tester.element(find.text('Výzva')))!;
     final problem = find
         .byWidgetPredicate((w) => w is ChapterHeading && w.title == 'Problém');
-    // Scrolled through the article's own position: a drag at its centre
-    // lands on the floating chapter dock.
     final article = tester.state<ScrollableState>(find.descendant(
         of: find.byType(CustomScrollView), matching: find.byType(Scrollable)));
     article.position.jumpTo(0);
@@ -62,24 +57,42 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(problem, findsOneWidget);
+    expect(find.text(l.studyNatProblem1), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(l.studyNatCh1Title), 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text(l.studyNatCh1Title));
+    await tester.tap(find.text(l.studyNatCh1Title));
+    await tester.pumpAndSettle();
+    expect(find.text(l.studyNatCh1S1Title), findsOneWidget);
   });
 
-  testWidgets('Arabic: right-to-left with translated frame', (tester) async {
+  testWidgets(
+      'Arabic: right-to-left with translated problem, role and chapters',
+      (tester) async {
     await _open(tester, const FaisCaseStudy(), const Locale('ar'),
         const Size(1280, 900));
     expect(find.text('التحدي'), findsOneWidget);
-    // Translated summary reads right-to-left; the English body stays
-    // left-to-right.
     expect(Directionality.of(tester.element(find.text('التحدي'))),
         TextDirection.rtl);
-    await tester.scrollUntilVisible(
-        find.text('التفاصيل التقنية أدناه باللغة الإنجليزية.'), 300,
+    expect(find.byIcon(Icons.translate_rounded), findsNothing);
+    final l = AppLocalizations.of(tester.element(find.text('التحدي')))!;
+    final problemBody = find.text(l.studyFaisProblem1);
+    await tester.scrollUntilVisible(problemBody, 300,
         scrollable: find.byType(Scrollable).first);
-    final englishBody =
-        find.textContaining('Future Advanced Internet Solutions (FuAIS)');
-    await tester.scrollUntilVisible(englishBody, 300,
+    expect(Directionality.of(tester.element(problemBody)), TextDirection.rtl);
+    final roleBullet = find.text(l.studyFaisRole1);
+    await tester.scrollUntilVisible(roleBullet, 300,
         scrollable: find.byType(Scrollable).first);
-    expect(Directionality.of(tester.element(englishBody)), TextDirection.ltr);
+    expect(Directionality.of(tester.element(roleBullet)), TextDirection.rtl);
+    final chapter = find.text(l.studyFaisCh1Title);
+    await tester.scrollUntilVisible(chapter, 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(chapter);
+    await tester.tap(chapter);
+    await tester.pumpAndSettle();
+    final stepTitle = find.text(l.studyFaisCh1S1Title);
+    expect(stepTitle, findsOneWidget);
+    expect(Directionality.of(tester.element(stepTitle)), TextDirection.rtl);
   });
 
   for (final locale in const [Locale('ar'), Locale('cs')]) {

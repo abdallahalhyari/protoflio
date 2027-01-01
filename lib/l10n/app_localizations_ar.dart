@@ -798,9 +798,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studySeeOutcomes => 'عرض كل النتائج';
 
   @override
-  String get studyEnglishNote => 'التفاصيل التقنية أدناه باللغة الإنجليزية.';
-
-  @override
   String get studyPresent => 'حتى الآن';
 
   @override
@@ -1538,4 +1535,626 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commandPaletteCategoryActions => 'الإجراءات';
+
+  @override
+  String get studyNatProblem1 =>
+      'قبل تطبيق E-Health Gate، كان موظفو العيادات والصيدليات يعيدون إدخال بيانات التأمين يدويًا من القسائم الورقية، بينما ينتظر المريض لحين التحقق من الوصفة الطبية أو طلب الموافقة على الفحص.';
+
+  @override
+  String get studyNatProblem2 =>
+      'كان لا بد من أن يعمل التحقق نفسه عبر شاشات التشخيص والمختبر والأشعة والصيدلية على Android وiOS، مع العلم أن سحب البطاقة قبل انتهاء القراءة قد يقطع أياً من هذه العمليات.';
+
+  @override
+  String get studyRingProblem1 =>
+      'تطلّب تطبيق NatRing رسم تخطيط قلب مباشر لمدة 30 ثانية بالتوازي مع حفظ القراءات القادمة من خاتم البلوتوث، إذ إن كتابة كل حزمة على حدة كانت تهدّد استقرار الموجة.';
+
+  @override
+  String get studyRingProblem2 =>
+      'قد ينقطع اتصال البلوتوث في منتصف القراءة، لذا احتجت إلى معالجة إعادة الاتصال والتخزين المشفّر دون تعطيل العرض المباشر.';
+
+  @override
+  String get studyNatArchIntro =>
+      'يمرّر Kotlin وSwift بيانات البطاقة إلى Flutter عبر قنوات المنصّة. وتوقّع مفاتيح الجهاز كل مطالبة قبل إرسالها عبر HTTPS، بينما يتولّى WorkManager مهام الخلفية وتتحقّق فحوصات البدء من تحميل كل وحدة بعد اعتمادياتها.';
+
+  @override
+  String get studyNatCh1Title => 'بروتوكول ISO-7816 APDU';
+
+  @override
+  String get studyNatCh1S1Layer => 'العتاد';
+
+  @override
+  String get studyNatCh1S1Title => 'أوامر APDU المباشرة ومسارات E-Health Gate';
+
+  @override
+  String get studyNatCh1S1Body =>
+      'بنيت NFCCardReader حول ثلاثة أوامر ISO-7816؛ حيث يختار القارئ التطبيق، ويتحقّق من رمز PIN، ثم يقرأ البيانات. ويعيد Kotlin وSwift النتيجة إلى Flutter في شاشات الوصفات والمختبر والأشعة والعلاج الطبيعي والصيدلية والمطالبات.';
+
+  @override
+  String get studyNatCh1S2Layer => 'الأمان';
+
+  @override
+  String get studyNatCh1S2Title => 'التوقيع المرتبط بعتاد الجهاز';
+
+  @override
+  String get studyNatCh1S2Body =>
+      'أبقيت المفاتيح الخاصة داخل Android Keystore أو iOS Secure Enclave. وتُنتج كل قراءة رمزًا موقّعًا مرتبطًا بالجهاز لتتحقّق الخدمة من مصدر المطالبة.';
+
+  @override
+  String get studyNatCh1S3Layer => 'الاعتمادية';
+
+  @override
+  String get studyNatCh1S3Title => 'المعالجة عند سحب البطاقة مبكرًا';
+
+  @override
+  String get studyNatCh1S3Body =>
+      'إذا أُبعدت البطاقة عن القارئ في منتصف الأمر، تنتهي مهلة الانتظار، ويُعيد التطبيق مزامنة حالته ثم يكرّر التبادل المنقطع.';
+
+  @override
+  String get studyRingArchIntro =>
+      'يرسل NatRing قراءات البلوتوث إلى TelemetryBloc للعرض المباشر، بينما يحفظ كاتب موحّد الدفعات المشفّرة كل ثانيتين ليبقى تخطيط القلب متحركًا أثناء الكتابة في التخزين.';
+
+  @override
+  String get studyNatCh2Title => 'القياس اللحظي في NatRing وتدفق TelemetryBloc';
+
+  @override
+  String get studyNatCh2S1Layer => 'الاستيعاب';
+
+  @override
+  String get studyNatCh2S1Title => 'تجميع الكتابة في SQLCipher (ADR-0001)';
+
+  @override
+  String get studyNatCh2S1Body =>
+      'يجمع VitalsIngestionService القراءات لمدة ثانيتين، ويحوّل TelemetryMapper الحزم إلى قياسات، ثم يلتزم كاتب منفرد بحفظ كل دفعة في SQLCipher. ويتيح علم بناء خاص التراجع عن التغيير بسرعة.';
+
+  @override
+  String get studyNatCh2S2Layer => 'المؤشرات الحيوية';
+
+  @override
+  String get studyNatCh2S2Title =>
+      'تخطيط قلب 30 ثانية والتمارين والتصدير الطبي FHIR';
+
+  @override
+  String get studyNatCh2S2Body =>
+      'يفحص التطبيق جودة الإشارة خلال تخطيط قلب مدته 30 ثانية ويميز بين النظم الجيبي والرجفان الأذيني والحالات غير المصنفة، كما يتابع نبض القلب وتشبع الأكسجين وتقلب النبض والنوم و12 نمط تمرين مع التصدير بصيغ PDF وCSV وFHIR.';
+
+  @override
+  String get studyNatCh2S3Layer => 'التوحيد';
+
+  @override
+  String get studyNatCh2S3Title => 'توحيد مسارات القياس على مراحل (ADR-0004)';
+
+  @override
+  String get studyNatCh2S3Body =>
+      'كانت القياسات عند الطلب والتحديثات المستمرة عبر البلوتوث تسلك مسارين منفصلين، فنقلتهما تدريجيًا إلى TelemetryBloc لنتمكن من اختبار كل خطوة على حدة.';
+
+  @override
+  String get studyNatCh3Title => 'المزامنة الخلفية وحوكمة البنية';
+
+  @override
+  String get studyNatCh3S1Layer => 'المزامنة الخلفية';
+
+  @override
+  String get studyNatCh3S1Title => 'تشفير SQLCipher ومهام WorkManager';
+
+  @override
+  String get studyNatCh3S1Body =>
+      'يشفّر SQLCipher البيانات المحلية بمعيار AES-256، بينما يتولى WorkManager وBGTaskScheduler فحوصات الحالة وتجديد الرموز والمزامنة المجدولة مع زيادة فواصل إعادة المحاولة عند الفشل.';
+
+  @override
+  String get studyNatCh3S2Layer => 'الحوكمة';
+
+  @override
+  String get studyNatCh3S2Title =>
+      'واجهة داكنة وقوالب AppScreen الموحّدة (ADR-0003)';
+
+  @override
+  String get studyNatCh3S2Body =>
+      'وحّدت الشاشات عبر قوالب AppScreen وأضفت فحوصات آلية في التكامل المستمر، وتعتمد لوحة المتابعة المكوّنات نفسها للقراءات والجاهزية والمراحل، مع فحص ترتيب الاعتماديات عند الإقلاع.';
+
+  @override
+  String get studyNatCh3S3Layer => 'إتاحة الوصول والاختبار';
+
+  @override
+  String get studyNatCh3S3Title =>
+      'تقليل الحركة في ECG واختبارات محاكاة العتاد (ADR-0002)';
+
+  @override
+  String get studyNatCh3S3Body =>
+      'استخدمت قناة NFC وهمية لاختبار انقطاع القراءة، كما يحترم عرض تخطيط القلب تفضيل تقليل الحركة ويحصر إعادة الرسم في مسار الموجة المتغير فقط، مع استبعاد AppLogger للبيانات الشخصية.';
+
+  @override
+  String get studyEskProblem1 =>
+      'واجه الطبيب الذي يفتح نتيجة مختبر ومشرف الجامعة الذي يراجع قائمة الطلبة التأخير نفسه؛ فقد كانت القوائم الطويلة تتقطّع عند التمرير، وعلى الأجهزة اللوحية القديمة في الأقسام كان استهلاك الذاكرة يتراكم حتى يتعطّل التطبيق.';
+
+  @override
+  String get studyEskProblem2 =>
+      'في تطبيقات Flutter القائمة، كانت الشاشات تعتمد مباشرةً على نماذج قاعدة البيانات، فكان أي تغيير في تنسيق بيانات مشترك قد يعطّل شاشة لا علاقة لها بالأمر. وكان علينا استبدال تلك الاعتماديات مع استمرار عمل التطبيقات في الميدان.';
+
+  @override
+  String get studyEskRole1 =>
+      'قدت إعادة هيكلة Flutter عبر شاشات المستشفيات والعيادات والمختبرات والأشعة والصيدليات، إضافةً إلى تطبيقات المدارس والجامعات ومراكز التدريب.';
+
+  @override
+  String get studyEskRole2 =>
+      'استخدمت Flutter DevTools وAndroid Profiler لاكتشاف تسرب الذاكرة وإعادة الرسم غير الضرورية على أجهزة الأقسام اللوحية.';
+
+  @override
+  String get studyEskRole3 =>
+      'نقلت كل ميزة تباعًا إلى حزمة مستقلة تضم نموذج عرض واستجابات API محددة الأنواع وذاكرة مؤقتة، مما أتاح للفرق الاستمرار في إطلاق التحديثات أثناء الترحيل.';
+
+  @override
+  String get studyEskArchIntro =>
+      'تستمع الواجهات إلى نماذج العرض عبر التدفقات وValueNotifiers. ويتولى المستودع كل طلب بالقراءة من الذاكرة المؤقتة المحلية أو استدعاء خدمة REST، كما يتيح محدد الخدمات استبدال المستودع بمحاكي في الاختبارات دون تعديل الشاشة.';
+
+  @override
+  String get studyEskCh1Title => 'استخراج الحزم المعيارية';
+
+  @override
+  String get studyEskCh1S1Layer => 'التدقيق';
+
+  @override
+  String get studyEskCh1S1Title => 'رسم خريطة الاعتماديات';
+
+  @override
+  String get studyEskCh1S1Body =>
+      'حدّدت الاعتماديات الدائرية والحالة المشتركة قبل فصل المزايا السريرية كالصيدلية والأشعة عن شاشات الإدارة.';
+
+  @override
+  String get studyEskCh1S2Layer => 'فك الارتباط';
+
+  @override
+  String get studyEskCh1S2Title => 'حزمة مستقلة لكل ميزة';
+
+  @override
+  String get studyEskCh1S2Body =>
+      'أصبحت كل ميزة حزمة Dart بواجهة عامة صغيرة، بينما تولّت حزمة مشتركة المصادقة والشبكة والتنسيق والتخزين.';
+
+  @override
+  String get studyEskCh1S3Layer => 'الحقن البرمجي';
+
+  @override
+  String get studyEskCh1S3Title => 'محدّد الخدمات والمستودعات';
+
+  @override
+  String get studyEskCh1S3Body =>
+      'وضعت عميل REST خلف طبقة مستودع، فتمكنت الاختبارات من تمرير مستودع وهمي وتشغيل ميزة واحدة دون إقلاع التطبيق كاملًا.';
+
+  @override
+  String get studyEskCh2Title => 'عرض الشاشات عالية الكثافة';
+
+  @override
+  String get studyEskCh2S1Layer => 'نطاق العرض';
+
+  @override
+  String get studyEskCh2S1Title => 'قوائم CustomScrollView والتحميل الكسول';
+
+  @override
+  String get studyEskCh2S1Body =>
+      'استبدلت القوائم المتداخلة بـ CustomScrollView وSliverList، لتُبنى صفوف الجداول أو نتائج المختبر أو المواد الدراسية عند دخولها نطاق الرؤية فقط.';
+
+  @override
+  String get studyEskCh2S2Layer => 'التخزين المؤقت';
+
+  @override
+  String get studyEskCh2S2Title => 'تخزين ثنائي المستوى ومنع تكرار الاستعلام';
+
+  @override
+  String get studyEskCh2S2Body =>
+      'يتحقق التطبيق أولًا من ذاكرة سريعة ثم من قاعدة SQLite مفهرسة، فتتجنّب عمليات البحث المتكررة للأطباء والأدوية والدرجات طلبًا إضافيًا عبر الشبكة.';
+
+  @override
+  String get studyEskCh2S3Layer => 'الرسم';
+
+  @override
+  String get studyEskCh2S3Title => 'تقليل كلفة الرسم والقص';
+
+  @override
+  String get studyEskCh2S3Body =>
+      'أزلت طبقات الشفافية والقص غير الضرورية، وعزلت الترويسات الثابتة عبر RepaintBoundary عن عمل كل إطار تمرير، فحافظت الجداول الطبية الكثيفة على 60 إطارًا في الثانية.';
+
+  @override
+  String get studyEskCh3Title => 'معالجة الأخطاء';
+
+  @override
+  String get studyEskCh3S1Layer => 'الشبكة';
+
+  @override
+  String get studyEskCh3S1Title => 'معترضات الشبكة';
+
+  @override
+  String get studyEskCh3S1Body =>
+      'أضفت مهل انتظار وتجديدًا للرموز وإعادة محاولة بفواصل متزايدة للتعامل مع ضعف تغطية Wi-Fi في أجنحة المستشفيات.';
+
+  @override
+  String get studyEskCh3S2Layer => 'التحقق';
+
+  @override
+  String get studyEskCh3S2Title => 'عقود API محددة الأنواع';
+
+  @override
+  String get studyEskCh3S2Body =>
+      'تتحقق نماذج Dart المولّدة من صحة الاستجابات قبل وصولها إلى الشاشة، فيتمكّن المستودع من الإبلاغ عن أي حقل غير صالح دون فشل الواجهة أثناء العرض.';
+
+  @override
+  String get studyEskCh3S3Layer => 'التشخيص';
+
+  @override
+  String get studyEskCh3S3Title => 'تقارير الأعطال والسجلات';
+
+  @override
+  String get studyEskCh3S3Body =>
+      'تضمّن تقارير الأعطال تسلسل الأحداث التي سبقت الفشل، مما أتاح تتبع مشكلات لا تظهر إلا بعد ساعات من التشغيل المتواصل.';
+
+  @override
+  String get studySolProblem1 =>
+      'يقدّم المتسوق قسيمة عند الصندوق، ويحتاج المحاسب إلى مسحها والتحقق من صلاحيتها حتى مع ضعف التغطية في المتجر، كما يحتاج كل تاجر إلى هويته البصرية الخاصة على الهواتف والأجهزة اللوحية.';
+
+  @override
+  String get studySolProblem2 =>
+      'واجه التطبيق الثاني عنق زجاجة مختلفًا؛ إذ قد يتجمّد عرض الكاميرا أثناء تصوير قصة على الهواتف المتوسطة، وقد يستنفد رفع عدة صور عالية الدقة الذاكرة، ومع ذلك كان على التطبيقين الإطلاق في موعدهما.';
+
+  @override
+  String get studySolRole1 =>
+      'طوّرت مسح الباركود ورموز QR للقسائم مع حفظ المكافآت في تخزين محلي مشفّر لاستخدامها عند انقطاع الاتصال.';
+
+  @override
+  String get studySolRole2 =>
+      'بنيت معاينة الكاميرا وضوابط الفلاش، ونقلت ضغط الصور وتنظيف البيانات الوصفية خارج الخيط الرئيسي، وأضفت الرفع القابل للاستئناف نحو S3.';
+
+  @override
+  String get studySolRole3 =>
+      'أنشأت عناصر Flutter مشتركة ونماذج REST محددة الأنواع، ليتمكن التجار من تغيير الهوية البصرية دون إعادة بناء التطبيق.';
+
+  @override
+  String get studySolArchIntro =>
+      'ترسل الكاميرا الإطارات الخام عبر قناة المنصة، وتتولّى عُزَل الخلفية تحجيم الصور وإضافة العلامة المائية وترميزها بينما تبقى الواجهة سريعة الاستجابة. وفي تطبيق الولاء لا يُعاد بناء إلا العناصر المرتبطة برمز الهوية المتغيّر.';
+
+  @override
+  String get studySolCh1Title => 'ضغط الصور في الخلفية ومسار الكاميرا';
+
+  @override
+  String get studySolCh1S1Layer => 'الكاميرا';
+
+  @override
+  String get studySolCh1S1Title => 'معاينة كاميرا مسرّعة بالعتاد';
+
+  @override
+  String get studySolCh1S1Body =>
+      'ربطت المعاينة بمتحكم الكاميرا وأضفت التركيز باللمس وقفل التعرض والتحكم بالفلاش للتصوير في الإضاءة المنخفضة.';
+
+  @override
+  String get studySolCh1S2Layer => 'العُزَل';
+
+  @override
+  String get studySolCh1S2Title => 'الترميز داخل Dart isolate';
+
+  @override
+  String get studySolCh1S2Body =>
+      'تصحّح عزلة Dart في الخلفية اتجاه الصورة وتغيّر أبعادها وترمّزها بصيغة JPEG، بينما تظل شاشة الكاميرا سلسة أثناء التنفيذ.';
+
+  @override
+  String get studySolCh1S3Layer => 'الرفع';
+
+  @override
+  String get studySolCh1S3Title => 'رفع مباشر مجزّأ إلى S3';
+
+  @override
+  String get studySolCh1S3Body =>
+      'يرفع التطبيق الصور مباشرةً إلى S3 على أجزاء عبر روابط موقّعة مسبقًا، فلا يضيع عند انقطاع الشبكة سوى الجزء غير المكتمل.';
+
+  @override
+  String get studySolCh2Title => 'نظام التصميم المتعدد والولاء التجاري';
+
+  @override
+  String get studySolCh2S1Layer => 'الرموز';
+
+  @override
+  String get studySolCh2S1Title => 'سمات مرنة لكل تاجر وقت التشغيل';
+
+  @override
+  String get studySolCh2S1Body =>
+      'توفّر إعدادات التاجر الألوان وأحجام الخطوط وانحناءات الحواف وقت التشغيل، فتُحدّث المكوّنات المتأثرة فقط عند تبديل الهوية.';
+
+  @override
+  String get studySolCh2S2Layer => 'الباركود';
+
+  @override
+  String get studySolCh2S2Title => 'مسح الباركود ورموز QR';
+
+  @override
+  String get studySolCh2S2Body =>
+      'تقرأ الكاميرا رمز القسيمة وتتحقّق من مجموع التدقيق محليًا، ليتمكّن المحاسب من مسح القسيمة واستبدالها في أقل من 300 ملّي ثانية.';
+
+  @override
+  String get studySolCh2S3Layer => 'التخزين';
+
+  @override
+  String get studySolCh2S3Title => 'حفظ القسائم للعمل دون اتصال';
+
+  @override
+  String get studySolCh2S3Body =>
+      'يحفظ التطبيق المكافآت المكتسبة ورموز الباركود في تخزين محلي مشفّر لتستمر عملية الاستبدال عند انقطاع الشبكة داخل المتجر.';
+
+  @override
+  String get studySolCh3Title => 'تحسين الأداء وصقل الواجهة';
+
+  @override
+  String get studySolCh3S1Layer => 'الرسم';
+
+  @override
+  String get studySolCh3S1Title => 'تحسين ذاكرة خلاصة القصص';
+
+  @override
+  String get studySolCh3S1Body =>
+      'حدّدت عدد الصور المحتفظ بها في الذاكرة ضمن الخلاصة وبنيت بطاقات القصص عند اقترابها من مجال الرؤية فقط.';
+
+  @override
+  String get studySolCh3S2Layer => 'الحركة';
+
+  @override
+  String get studySolCh3S2Title => 'استجابة الإيماءات';
+
+  @override
+  String get studySolCh3S2Body =>
+      'تؤكّد الحركات الموجزة والاهتزاز اللمسي لحظة استبدال القسيمة أو الإعجاب بقصة أو قلب بطاقة المكافآت.';
+
+  @override
+  String get studySolCh3S3Layer => 'الحوكمة';
+
+  @override
+  String get studySolCh3S3Title => 'مكتبة مكوّنات مشتركة';
+
+  @override
+  String get studySolCh3S3Body =>
+      'اعتمد الفريقان الأزرار والحقول واللوائح والتنبيهات نفسها، مما مكّننا من شحن أي إصلاح مرة واحدة للجميع.';
+
+  @override
+  String get studyFaisProblem1 =>
+      'في شركة Future Advanced Internet Solutions (FuAIS)، كان المتسوّق قد يُتم الدفع بنجاح ثم يفقد الاتصال قبل ظهور شاشة التأكيد، مما يجعل إعادة المحاولة معرّضة لخصم ثانٍ أو إضاعة الطلب عند مغادرة التطبيق.';
+
+  @override
+  String get studyFaisProblem2 =>
+      'أما أثناء متابعة التمارين، فكان قفل الهاتف قد يوقف الصوت، كما قد يؤدي هبوط سرعة الشبكة المفاجئ إلى تعثّر الفيديو في منتصف التمرين.';
+
+  @override
+  String get studyFaisRole1 =>
+      'ربطت شاشات الدفع في Flutter وAndroid الأصلي بواجهات الدفع البرمجية، وحفظت كل طلب محليًا مع إعادة استخدام مفتاح الدفع نفسه عند المحاولات اللاحقة.';
+
+  @override
+  String get studyFaisRole2 =>
+      'طوّرت مزايا بث WebRTC لتطبيق اللياقة البدنية، مع تكييف التخزين المؤقت حسب سرعة الاتصال واستخدام خدمة خلفية على Android لاستمرار الصوت.';
+
+  @override
+  String get studyFaisRole3 =>
+      'طابقت تقارير الأعطال مع سجلات الخادم وتوقيتات التشغيل لكشف حالات الفشل التي لا تظهر إلا في بيئة الإنتاج.';
+
+  @override
+  String get studyFaisArchIntro =>
+      'يحفظ مسار الدفع كل انتقال حالة في SQL محلي لتتمكن الطلبات المتوقفة من الاستئناف، بينما يتواصل Flutter في البث مع واجهات الصوت والفيديو الأصلية على Android ويتكيّف المخزن المؤقت مع تغيّر سرعة الشبكة.';
+
+  @override
+  String get studyFaisCh1Title => 'مسار الدفع ومفاتيح منع التكرار';
+
+  @override
+  String get studyFaisCh1S1Layer => 'النزاهة';
+
+  @override
+  String get studyFaisCh1S1Title => 'مفاتيح عدم التكرار المولّدة على الجهاز';
+
+  @override
+  String get studyFaisCh1S1Body =>
+      'يولّد التطبيق معرّف UUID لكل دفعة جديدة، وإذا انتهت مهلة الاستجابة تحمل إعادة المحاولة المعرّف الأصلي نفسه ليتعرّف الخادم على العملية.';
+
+  @override
+  String get studyFaisCh1S2Layer => 'آلة الحالة';
+
+  @override
+  String get studyFaisCh1S2Title => 'توجيه متوقّع لمراحل الشراء';
+
+  @override
+  String get studyFaisCh1S2Body =>
+      'نمذجت السلة والتوصيل والدفع والتأكيد كحالات منفصلة، فلا يمكن أثناء انتظار الدفع بدء عملية شراء ثانية بالخطأ.';
+
+  @override
+  String get studyFaisCh1S3Layer => 'الثبات';
+
+  @override
+  String get studyFaisCh1S3Title => 'حفظ الطلبات محليًا أولًا';
+
+  @override
+  String get studyFaisCh1S3Body =>
+      'يخزّن التطبيق السلة والطلب في SQLite قبل إرسال الطلب، فإذا أوقف نظام Android العملية يستطيع الدفع متابعة الطلب نفسه.';
+
+  @override
+  String get studyFaisCh2Title => 'بث الوسائط دون توقّف';
+
+  @override
+  String get studyFaisCh2S1Layer => 'دورة الحياة';
+
+  @override
+  String get studyFaisCh2S1Title => 'خدمة الواجهة الأمامية والتركيز الصوتي';
+
+  @override
+  String get studyFaisCh2S1Body =>
+      'استخدمت خدمة واجهة أمامية وإشعار تشغيل ومستمعًا لتركيز الصوت لإبقاء البث شغالًا عند تبديل التطبيق أو قفل الشاشة.';
+
+  @override
+  String get studyFaisCh2S2Layer => 'التخزين المؤقت';
+
+  @override
+  String get studyFaisCh2S2Title => 'مخزن مؤقت متكيّف';
+
+  @override
+  String get studyFaisCh2S2Body =>
+      'يقدّر المشغّل سرعة الاتصال من التحميلات الحديثة، ويضبط سعة المخزن للصوت والفيديو مع تغيّر السرعة لتجنب التقطّع.';
+
+  @override
+  String get studyFaisCh2S3Layer => 'القياس';
+
+  @override
+  String get studyFaisCh2S3Title => 'رصد جودة التشغيل';
+
+  @override
+  String get studyFaisCh2S3Body =>
+      'تتبّعت زمن بدء التشغيل ومعدل البت ونفاد المخزن المؤقت، وساعدت هذه القياسات في عزل اختناقات الشبكة وضبط تسليم المحتوى.';
+
+  @override
+  String get studyFaisCh3Title => 'الفرز والتحليل المبني على البيانات';
+
+  @override
+  String get studyFaisCh3S1Layer => 'المراقبة';
+
+  @override
+  String get studyFaisCh3S1Title => 'معترضات الشبكة';
+
+  @override
+  String get studyFaisCh3S1Body =>
+      'سجّلت أزمنة الاستجابة وأحجام الحمولة ورموز الحالة لاكتشاف نقاط النهاية البطيئة قبل أن يبلّغ العملاء عنها.';
+
+  @override
+  String get studyFaisCh3S2Layer => 'التشخيص';
+
+  @override
+  String get studyFaisCh3S2Title => 'تحديد السبب الجذري';
+
+  @override
+  String get studyFaisCh3S2Body =>
+      'طابقت تقارير الأعطال مع سجلات الخادم لرصد الحالات التي فسّر فيها التطبيق والخدمات الأقدم الاستجابة نفسها بشكل مختلف.';
+
+  @override
+  String get studyFaisCh3S3Layer => 'الكفاءة';
+
+  @override
+  String get studyFaisCh3S3Title => 'تحليل أسرع لبيانات JSON';
+
+  @override
+  String get studyFaisCh3S3Body =>
+      'فككت حقول الدليل البرمجي بحسب ما تحتاجه الشاشة فعليًا، فانخفض استهلاك الذاكرة في نتائج البحث الكبيرة.';
+
+  @override
+  String get studyRaqibShareTitle => 'RaqibJo — مشروع تخرّج Android';
+
+  @override
+  String get studyRaqibProblem1 =>
+      'في مشروع تخرّجي بهندسة البرمجيات في جامعة الحسين بن طلال، صمّمت تطبيق RaqibJo حول استجابة العائلة للتنبيهات؛ ليتمكن الأهل من فحص الخريطة ومعرفة خروج الطفل عن النطاق الآمن وبدء محادثة أو مكالمة فيديو داخل التطبيق نفسه.';
+
+  @override
+  String get studyRaqibProblem2 =>
+      'كان لا بد من استمرار تحديث الموقع حتى عند إطفاء الشاشة عبر خدمة خلفية بإشعار دائم، مع مزامنة عضوية العائلة ورموز الإشعارات وحدود الأمان والرسائل بين الجهازين.';
+
+  @override
+  String get studyRaqibRole1 =>
+      'طوّرت تطبيق Android الأصلي بلغة Java بالكامل، بدءًا من التسجيل وربط العائلة وصولًا إلى مشاركة الموقع المباشر.';
+
+  @override
+  String get studyRaqibRole2 =>
+      'ربطت خدمة GPS الخلفية بـ Firebase، وبنيت الخريطة الحية ونطاق الأمان القابل للتعديل وفحص الحدود داخل MapsActivity.';
+
+  @override
+  String get studyRaqibRole3 =>
+      'أضفت تنبيهات استغاثة SOS بلمسة واحدة ومحادثات العائلة والمكالمات الصوتية والمرئية باستخدام PeerJS وWebRTC.';
+
+  @override
+  String get studyRaqibArchIntro =>
+      'بعد التحقق من البريد الإلكتروني، يحفظ Firestore دور كل فرد ومعرّف العائلة، بينما يحافظ Firebase Realtime Database على مزامنة الإحداثيات ونصف قطر الأمان ورموز الإشعارات ومحادثة العائلة.';
+
+  @override
+  String get studyRaqibCh1Title => 'تتبّع GPS في الواجهة الأمامية وربط العائلة';
+
+  @override
+  String get studyRaqibCh1S1Layer => 'الهوية والأدوار';
+
+  @override
+  String get studyRaqibCh1S1Title => 'ربط حسابات الأهل والأبناء';
+
+  @override
+  String get studyRaqibCh1S1Body =>
+      'يقسّم التسجيل الحسابات إلى دور ولي الأمر ودور الطفل مع التحقق البريدي عبر Firebase Authentication وربط المستندات في Firestore عبر معرّف العائلة المشترك parentid.';
+
+  @override
+  String get studyRaqibCh1S2Layer => 'الموقع';
+
+  @override
+  String get studyRaqibCh1S2Title => 'خدمة موقع دائمة في الخلفية';
+
+  @override
+  String get studyRaqibCh1S2Body =>
+      'شغّلت LocationServices على قناة NotificationChannel مخصّصة باستخدام FusedLocationProviderClient بدقة عالية لضمان استمرار التحديثات أثناء التنقل في الخلفية.';
+
+  @override
+  String get studyRaqibCh1S3Layer => 'المزامنة الحية';
+
+  @override
+  String get studyRaqibCh1S3Title => 'مسارات محدّدة في Realtime Database';
+
+  @override
+  String get studyRaqibCh1S3Body =>
+      'تُنشر إحداثيات الطفل الحية ضمن شجرة العائلة التابعة لولي الأمر لتعكس أجهزة الأهل الحركة فور وصول التحديثات.';
+
+  @override
+  String get studyRaqibCh2Title => 'خرائط Google ونطاق الأمان والتنبيهات';
+
+  @override
+  String get studyRaqibCh2S1Layer => 'العرض الخرائطي';
+
+  @override
+  String get studyRaqibCh2S1Title => 'خريطة هجينة ودائرة أمان مرئية';
+
+  @override
+  String get studyRaqibCh2S1Body =>
+      'أعددت خرائط Google بالعرض القمري الهجين وعلامات لكل فرد، مع دائرة حمراء نصف شفافة يتغيّر حجمها ديناميكيًا وفق نصف القطر بالكيلومترات.';
+
+  @override
+  String get studyRaqibCh2S2Layer => 'التحكّم';
+
+  @override
+  String get studyRaqibCh2S2Title => 'ضبط النطاق لحسابات الأهل فقط';
+
+  @override
+  String get studyRaqibCh2S2Body =>
+      'قصرت عنصر اختيار نصف قطر الأمان في الواجهة على حسابات الأهل مع مزامنة القيمة المختارة عبر Firebase Realtime Database.';
+
+  @override
+  String get studyRaqibCh2S3Layer => 'الرصد';
+
+  @override
+  String get studyRaqibCh2S3Title => 'حساب المسافة السطحية عبر الحدود';
+
+  @override
+  String get studyRaqibCh2S3Body =>
+      'تُقاس المسافة السطحية بالمتر بين إحداثيات الأهل والطفل مقارنةً بنصف القطر المفعّل مع إرسال إشعار فوري عالي الأولوية عند تجاوز الحدود.';
+
+  @override
+  String get studyRaqibCh3Title =>
+      'تنبيهات SOS ومحادثة العائلة ومكالمات WebRTC';
+
+  @override
+  String get studyRaqibCh3S1Layer => 'نداء الاستغاثة';
+
+  @override
+  String get studyRaqibCh3S1Title => 'إرسال فوري لإشعارات العائلة';
+
+  @override
+  String get studyRaqibCh3S1Body =>
+      'يجلب Help_Press رموز FCM المسجّلة للعائلة تحت عقدة ولي الأمر (باستثناء المرسل) ويرسل إشعارات Firebase Cloud Messaging عالية الأولوية تظهر فورًا على شاشات القفل.';
+
+  @override
+  String get studyRaqibCh3S2Layer => 'المراسلة';
+
+  @override
+  String get studyRaqibCh3S2Title => 'غرفة محادثة العائلة ومشاركة الصور';
+
+  @override
+  String get studyRaqibCh3S2Body =>
+      'نفّذت المراسلة الجماعية في ChatRoom عبر مستمعي Firebase Realtime Database ومحوّلات قوائم مخصّصة والتقاط الصور عبر FileProvider ورفعها إلى Firebase Storage.';
+
+  @override
+  String get studyRaqibCh3S3Layer => 'الصوت والفيديو';
+
+  @override
+  String get studyRaqibCh3S3Title => 'جسر مكالمات PeerJS عبر WebRTC';
+
+  @override
+  String get studyRaqibCh3S3Body =>
+      'بنيت جسر WebView JavascriptInterface لتشغيل بث فيديو PeerJS المحلي والبعيد مع أزرار كتم الميكروفون وإغلاق الكاميرا الأصلية.';
 }

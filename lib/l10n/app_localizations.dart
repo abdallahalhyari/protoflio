@@ -1525,12 +1525,6 @@ abstract class AppLocalizations {
   /// **'All outcomes'**
   String get studySeeOutcomes;
 
-  /// Shown above the English technical chapters in other locales; empty in English.
-  ///
-  /// In en, this message translates to:
-  /// **''**
-  String get studyEnglishNote;
-
   /// No description provided for @studyPresent.
   ///
   /// In en, this message translates to:
@@ -2778,6 +2772,1092 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Actions'**
   String get commandPaletteCategoryActions;
+
+  /// No description provided for @studyNatProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'Before E-Health Gate, clinic and pharmacy staff retyped insurance details from paper vouchers. A patient could be waiting while the provider checked a prescription or requested approval for a test.'**
+  String get studyNatProblem1;
+
+  /// No description provided for @studyNatProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'The same card check had to work across diagnosis, lab, radiology and pharmacy screens on Android and iOS. Pulling a card away early could interrupt any of those checks.'**
+  String get studyNatProblem2;
+
+  /// No description provided for @studyRingProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing had to draw a live 30-second ECG while saving readings from a Bluetooth ring. Writing each packet separately could interrupt the waveform.'**
+  String get studyRingProblem1;
+
+  /// No description provided for @studyRingProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'A Bluetooth connection can drop halfway through a reading. I needed to handle reconnection and encrypted storage without blocking the live display.'**
+  String get studyRingProblem2;
+
+  /// No description provided for @studyNatArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Kotlin and Swift pass card data to Flutter through platform channels. Device keys sign each claim before it travels over HTTPS. WorkManager handles background jobs, and startup checks verify that each module loads after its dependencies.'**
+  String get studyNatArchIntro;
+
+  /// No description provided for @studyNatCh1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO-7816 APDU protocol'**
+  String get studyNatCh1Title;
+
+  /// No description provided for @studyNatCh1S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get studyNatCh1S1Layer;
+
+  /// No description provided for @studyNatCh1S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw APDU & E-Health Gate workflows'**
+  String get studyNatCh1S1Title;
+
+  /// No description provided for @studyNatCh1S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I built NFCCardReader around three ISO-7816 commands. The reader selects the application, verifies the PIN and reads the data. Kotlin and Swift return the result to Flutter for prescriptions, lab tests, radiology, physiotherapy, pharmacy and claims.'**
+  String get studyNatCh1S1Body;
+
+  /// No description provided for @studyNatCh1S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get studyNatCh1S2Layer;
+
+  /// No description provided for @studyNatCh1S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware-backed signing'**
+  String get studyNatCh1S2Title;
+
+  /// No description provided for @studyNatCh1S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I kept private keys in Android Keystore or the iOS Secure Enclave. Each read produces a signed token tied to the device so the service can check where it came from.'**
+  String get studyNatCh1S2Body;
+
+  /// No description provided for @studyNatCh1S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Resilience'**
+  String get studyNatCh1S3Layer;
+
+  /// No description provided for @studyNatCh1S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovering from a card pulled away early'**
+  String get studyNatCh1S3Title;
+
+  /// No description provided for @studyNatCh1S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If the card leaves the reader mid-command, the app times out, reconciles its state and retries the interrupted exchange.'**
+  String get studyNatCh1S3Body;
+
+  /// No description provided for @studyRingArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing sends Bluetooth readings to TelemetryBloc for the live display. A single writer saves encrypted batches every two seconds so the ECG can keep moving while the phone writes to storage.'**
+  String get studyRingArchIntro;
+
+  /// No description provided for @studyNatCh2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'NatRing BLE telemetry & TelemetryBloc'**
+  String get studyNatCh2Title;
+
+  /// No description provided for @studyNatCh2S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingestion'**
+  String get studyNatCh2S1Layer;
+
+  /// No description provided for @studyNatCh2S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Single-writer batched SQLCipher (ADR-0001)'**
+  String get studyNatCh2S1Title;
+
+  /// No description provided for @studyNatCh2S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'VitalsIngestionService collects readings for two seconds. TelemetryMapper converts packets into measurements and a single writer commits each batch to SQLCipher. A build flag lets the team roll back the change.'**
+  String get studyNatCh2S1Body;
+
+  /// No description provided for @studyNatCh2S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics'**
+  String get studyNatCh2S2Layer;
+
+  /// No description provided for @studyNatCh2S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Live 30s ECG, workouts & FHIR medical export'**
+  String get studyNatCh2S2Title;
+
+  /// No description provided for @studyNatCh2S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app checks signal quality during a 30-second ECG and handles sinus rhythm, AFib and unclassified results. It also tracks heart rate, oxygen saturation, HRV, sleep and 12 workout modes. Users can export data as PDF, CSV or FHIR.'**
+  String get studyNatCh2S2Body;
+
+  /// No description provided for @studyNatCh2S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Consolidation'**
+  String get studyNatCh2S3Layer;
+
+  /// No description provided for @studyNatCh2S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Phased telemetry unification (ADR-0004)'**
+  String get studyNatCh2S3Title;
+
+  /// No description provided for @studyNatCh2S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On-demand measurements and continuous Bluetooth updates used separate code paths. I moved them into TelemetryBloc in stages so we could test each change independently.'**
+  String get studyNatCh2S3Body;
+
+  /// No description provided for @studyNatCh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Background sync & architecture governance'**
+  String get studyNatCh3Title;
+
+  /// No description provided for @studyNatCh3S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Background Sync'**
+  String get studyNatCh3S1Layer;
+
+  /// No description provided for @studyNatCh3S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted SQLCipher & WorkManager jobs'**
+  String get studyNatCh3S1Title;
+
+  /// No description provided for @studyNatCh3S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'SQLCipher encrypts local data with AES-256. WorkManager and BGTaskScheduler handle status checks, token refresh and scheduled sync. Failed jobs wait progressively longer between retries.'**
+  String get studyNatCh3S1Body;
+
+  /// No description provided for @studyNatCh3S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Governance'**
+  String get studyNatCh3S2Layer;
+
+  /// No description provided for @studyNatCh3S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass-dark UI & canonical AppScreen templates (ADR-0003)'**
+  String get studyNatCh3S2Title;
+
+  /// No description provided for @studyNatCh3S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I standardized screens on AppScreen templates and added CI checks. The dashboard uses the same components for readings, readiness and milestones. Startup checks enforce dependency order.'**
+  String get studyNatCh3S2Body;
+
+  /// No description provided for @studyNatCh3S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'A11y & Tests'**
+  String get studyNatCh3S3Layer;
+
+  /// No description provided for @studyNatCh3S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce-motion ECG bloom & fake hardware tests (ADR-0002)'**
+  String get studyNatCh3S3Title;
+
+  /// No description provided for @studyNatCh3S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I used a mock NFC channel to test interrupted reads. The ECG view respects reduced motion and limits repaints to the changing trace. AppLogger excludes personal data.'**
+  String get studyNatCh3S3Body;
+
+  /// No description provided for @studyEskProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'A clinician opening a lab result and a university administrator checking a class list faced the same delay. Long lists stuttered as they scrolled. On older ward tablets, memory use could build up until the app crashed.'**
+  String get studyEskProblem1;
+
+  /// No description provided for @studyEskProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'In the existing Flutter apps, screens depended directly on database models. A change to a shared data format could break an unrelated screen. We needed to replace those dependencies while the apps stayed in use.'**
+  String get studyEskProblem2;
+
+  /// No description provided for @studyEskRole1.
+  ///
+  /// In en, this message translates to:
+  /// **'I led the Flutter refactor across hospital, clinic, laboratory, radiology and pharmacy screens, as well as school, university and training centre apps.'**
+  String get studyEskRole1;
+
+  /// No description provided for @studyEskRole2.
+  ///
+  /// In en, this message translates to:
+  /// **'I used Flutter DevTools and Android Profiler to find memory growth and unnecessary redraws on ward tablets.'**
+  String get studyEskRole2;
+
+  /// No description provided for @studyEskRole3.
+  ///
+  /// In en, this message translates to:
+  /// **'I moved one feature at a time into a separate package with a view model, typed API responses and a cache. Teams could keep releasing updates during the migration.'**
+  String get studyEskRole3;
+
+  /// No description provided for @studyEskArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Views listen to their view models through streams and ValueNotifiers. A repository handles each request, reading from the local cache or calling a REST service. A service locator lets tests swap in a fake repository without changing the screen.'**
+  String get studyEskArchIntro;
+
+  /// No description provided for @studyEskCh1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Modular package extraction'**
+  String get studyEskCh1Title;
+
+  /// No description provided for @studyEskCh1S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit'**
+  String get studyEskCh1S1Layer;
+
+  /// No description provided for @studyEskCh1S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapping the dependencies'**
+  String get studyEskCh1S1Title;
+
+  /// No description provided for @studyEskCh1S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I mapped circular dependencies and shared state before separating clinical features such as pharmacy and radiology from administrative screens.'**
+  String get studyEskCh1S1Body;
+
+  /// No description provided for @studyEskCh1S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Decoupling'**
+  String get studyEskCh1S2Layer;
+
+  /// No description provided for @studyEskCh1S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One package per feature'**
+  String get studyEskCh1S2Title;
+
+  /// No description provided for @studyEskCh1S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Each feature became a Dart package with a small public interface. A shared package handled authentication, networking, styling and storage.'**
+  String get studyEskCh1S2Body;
+
+  /// No description provided for @studyEskCh1S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection'**
+  String get studyEskCh1S3Layer;
+
+  /// No description provided for @studyEskCh1S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Service locator & repositories'**
+  String get studyEskCh1S3Title;
+
+  /// No description provided for @studyEskCh1S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I put the REST client behind a repository. Tests could substitute a fake repository and run a single feature without starting the entire app.'**
+  String get studyEskCh1S3Body;
+
+  /// No description provided for @studyEskCh2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rendering dense screens'**
+  String get studyEskCh2Title;
+
+  /// No description provided for @studyEskCh2S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewport'**
+  String get studyEskCh2S1Layer;
+
+  /// No description provided for @studyEskCh2S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom slivers & lazy loading'**
+  String get studyEskCh2S1Title;
+
+  /// No description provided for @studyEskCh2S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I replaced nested lists with CustomScrollView and SliverList. A long roster, a set of lab results or a course catalogue builds rows as they enter the viewport.'**
+  String get studyEskCh2S1Body;
+
+  /// No description provided for @studyEskCh2S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache'**
+  String get studyEskCh2S2Layer;
+
+  /// No description provided for @studyEskCh2S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-level cache & duplicate queries'**
+  String get studyEskCh2S2Title;
+
+  /// No description provided for @studyEskCh2S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app checks a small in-memory cache first, then an indexed SQLite store. Repeat lookups for doctors, medicines and grades avoid an extra network request.'**
+  String get studyEskCh2S2Body;
+
+  /// No description provided for @studyEskCh2S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Raster'**
+  String get studyEskCh2S3Layer;
+
+  /// No description provided for @studyEskCh2S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheaper painting & clipping'**
+  String get studyEskCh2S3Title;
+
+  /// No description provided for @studyEskCh2S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I removed unnecessary opacity and clipping layers. A RepaintBoundary keeps static headers out of the work needed for each scroll frame. Dense hospital tables maintained 60 FPS.'**
+  String get studyEskCh2S3Body;
+
+  /// No description provided for @studyEskCh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Error handling'**
+  String get studyEskCh3Title;
+
+  /// No description provided for @studyEskCh3S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get studyEskCh3S1Layer;
+
+  /// No description provided for @studyEskCh3S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Network interceptors'**
+  String get studyEskCh3S1Title;
+
+  /// No description provided for @studyEskCh3S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I added timeouts, token refresh and retries with increasing delays to handle unreliable Wi-Fi on hospital wards.'**
+  String get studyEskCh3S1Body;
+
+  /// No description provided for @studyEskCh3S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation'**
+  String get studyEskCh3S2Layer;
+
+  /// No description provided for @studyEskCh3S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed API contracts'**
+  String get studyEskCh3S2Title;
+
+  /// No description provided for @studyEskCh3S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated Dart models validate responses before they reach the screen. The repository can report an invalid field without the view failing during rendering.'**
+  String get studyEskCh3S2Body;
+
+  /// No description provided for @studyEskCh3S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get studyEskCh3S3Layer;
+
+  /// No description provided for @studyEskCh3S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reporting & logging'**
+  String get studyEskCh3S3Title;
+
+  /// No description provided for @studyEskCh3S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports include the sequence of events leading up to a failure. That gave us a way to investigate issues that appeared only after hours of use.'**
+  String get studyEskCh3S3Body;
+
+  /// No description provided for @studySolProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'A shopper presents a voucher at the register. The cashier needs to scan it and confirm it is valid, even when store reception is poor. Different merchants also need their own branding on phones and tablets.'**
+  String get studySolProblem1;
+
+  /// No description provided for @studySolProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'The second app had a different bottleneck. Capturing a story could freeze the preview on a mid-range phone. Uploading several high-resolution photos together could exhaust memory. Both apps had to launch on schedule.'**
+  String get studySolProblem2;
+
+  /// No description provided for @studySolRole1.
+  ///
+  /// In en, this message translates to:
+  /// **'I built barcode and QR scanning for vouchers and cached rewards in encrypted storage for use when coverage dropped.'**
+  String get studySolRole1;
+
+  /// No description provided for @studySolRole2.
+  ///
+  /// In en, this message translates to:
+  /// **'I built the camera preview and flash controls, moved compression and metadata cleanup off the main thread, and added resumable uploads to S3.'**
+  String get studySolRole2;
+
+  /// No description provided for @studySolRole3.
+  ///
+  /// In en, this message translates to:
+  /// **'I created shared Flutter controls and typed REST models. Merchants could change their branding without rebuilding the app.'**
+  String get studySolRole3;
+
+  /// No description provided for @studySolArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera sends raw frames through a platform channel. Background isolates resize, watermark and encode images while the interface stays responsive. In the loyalty app, only the widgets that use a changed brand token need to rebuild.'**
+  String get studySolArchIntro;
+
+  /// No description provided for @studySolCh1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Background isolate compression & camera pipeline'**
+  String get studySolCh1Title;
+
+  /// No description provided for @studySolCh1S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get studySolCh1S1Layer;
+
+  /// No description provided for @studySolCh1S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware-accelerated camera'**
+  String get studySolCh1S1Title;
+
+  /// No description provided for @studySolCh1S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I connected the preview to the camera controller and added tap-to-focus, exposure lock and flash controls for low-light recording.'**
+  String get studySolCh1S1Body;
+
+  /// No description provided for @studySolCh1S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolates'**
+  String get studySolCh1S2Layer;
+
+  /// No description provided for @studySolCh1S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoding in a background isolate'**
+  String get studySolCh1S2Title;
+
+  /// No description provided for @studySolCh1S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A Dart isolate corrects orientation, resizes the image and encodes it as JPEG. The camera screen stays responsive while that work runs.'**
+  String get studySolCh1S2Body;
+
+  /// No description provided for @studySolCh1S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get studySolCh1S3Layer;
+
+  /// No description provided for @studySolCh1S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct S3 multipart uploads'**
+  String get studySolCh1S3Title;
+
+  /// No description provided for @studySolCh1S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app uploads images directly to S3 in parts using presigned URLs. A dropped connection only interrupts the unfinished parts.'**
+  String get studySolCh1S3Body;
+
+  /// No description provided for @studySolCh2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-tenant design system & loyalty engine'**
+  String get studySolCh2Title;
+
+  /// No description provided for @studySolCh2S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens'**
+  String get studySolCh2S1Layer;
+
+  /// No description provided for @studySolCh2S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Per-tenant theme tokens'**
+  String get studySolCh2S1Title;
+
+  /// No description provided for @studySolCh2S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The merchant configuration supplies colors, type sizes and corner radii at runtime. Only components affected by a change need to rebuild.'**
+  String get studySolCh2S1Body;
+
+  /// No description provided for @studySolCh2S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get studySolCh2S2Layer;
+
+  /// No description provided for @studySolCh2S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode & QR scanning'**
+  String get studySolCh2S2Title;
+
+  /// No description provided for @studySolCh2S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera reads the voucher code and checks its checksum locally. Cashiers could scan and redeem a voucher in under 300 milliseconds.'**
+  String get studySolCh2S2Body;
+
+  /// No description provided for @studySolCh2S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache'**
+  String get studySolCh2S3Layer;
+
+  /// No description provided for @studySolCh2S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline coupon storage'**
+  String get studySolCh2S3Title;
+
+  /// No description provided for @studySolCh2S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app stores earned rewards and barcode tokens in encrypted local storage so redemption can continue when a store loses coverage.'**
+  String get studySolCh2S3Body;
+
+  /// No description provided for @studySolCh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance profiling & UI polish'**
+  String get studySolCh3Title;
+
+  /// No description provided for @studySolCh3S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Raster'**
+  String get studySolCh3S1Layer;
+
+  /// No description provided for @studySolCh3S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Social feed virtualization'**
+  String get studySolCh3S1Title;
+
+  /// No description provided for @studySolCh3S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I limited how many images the feed keeps in memory and built story cards as they entered the viewport.'**
+  String get studySolCh3S1Body;
+
+  /// No description provided for @studySolCh3S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Animation'**
+  String get studySolCh3S2Layer;
+
+  /// No description provided for @studySolCh3S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Gesture feedback'**
+  String get studySolCh3S2Title;
+
+  /// No description provided for @studySolCh3S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Short animations and haptic feedback confirm when someone redeems a voucher, likes a story or flips a reward card.'**
+  String get studySolCh3S2Body;
+
+  /// No description provided for @studySolCh3S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Governance'**
+  String get studySolCh3S3Layer;
+
+  /// No description provided for @studySolCh3S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared component library'**
+  String get studySolCh3S3Title;
+
+  /// No description provided for @studySolCh3S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Both teams used the same buttons, inputs, sheets and notifications. We could ship a fix once and use it in both apps.'**
+  String get studySolCh3S3Body;
+
+  /// No description provided for @studyFaisProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'At Future Advanced Internet Solutions (FuAIS), a shopper could pay successfully and lose the connection before the confirmation appeared. Retrying risked a second charge. Leaving the app could mean starting over.'**
+  String get studyFaisProblem1;
+
+  /// No description provided for @studyFaisProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'For someone following a workout, locking the phone could stop the audio. A sudden drop in network speed could also stall the video mid-exercise.'**
+  String get studyFaisProblem2;
+
+  /// No description provided for @studyFaisRole1.
+  ///
+  /// In en, this message translates to:
+  /// **'I connected Flutter and native Android checkout screens to the payment APIs. I saved each order locally and reused its payment key on retries.'**
+  String get studyFaisRole1;
+
+  /// No description provided for @studyFaisRole2.
+  ///
+  /// In en, this message translates to:
+  /// **'I built WebRTC streaming features for the fitness app, adapted buffering to network speed and used an Android foreground service for playback.'**
+  String get studyFaisRole2;
+
+  /// No description provided for @studyFaisRole3.
+  ///
+  /// In en, this message translates to:
+  /// **'I matched crash reports with server logs and playback timings to find failures that only appeared in production.'**
+  String get studyFaisRole3;
+
+  /// No description provided for @studyFaisArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout saves each state change in local SQL so an interrupted order can resume. For playback, Flutter talks to native Android audio and video APIs over platform channels. The buffer adapts as network speed changes.'**
+  String get studyFaisArchIntro;
+
+  /// No description provided for @studyFaisCh1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactional checkout funnel & idempotency'**
+  String get studyFaisCh1Title;
+
+  /// No description provided for @studyFaisCh1S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrity'**
+  String get studyFaisCh1S1Layer;
+
+  /// No description provided for @studyFaisCh1S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Client-generated idempotency keys'**
+  String get studyFaisCh1S1Title;
+
+  /// No description provided for @studyFaisCh1S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app generates a UUID for each new payment. If the response times out, the retry carries the original UUID so the server can recognize the same payment.'**
+  String get studyFaisCh1S1Body;
+
+  /// No description provided for @studyFaisCh1S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'State machine'**
+  String get studyFaisCh1S2Layer;
+
+  /// No description provided for @studyFaisCh1S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictable checkout navigation'**
+  String get studyFaisCh1S2Title;
+
+  /// No description provided for @studyFaisCh1S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I modeled cart, delivery, payment and confirmation as separate states. While a payment is pending, navigation cannot accidentally start another payment.'**
+  String get studyFaisCh1S2Body;
+
+  /// No description provided for @studyFaisCh1S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Persistence'**
+  String get studyFaisCh1S3Layer;
+
+  /// No description provided for @studyFaisCh1S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders staged locally first'**
+  String get studyFaisCh1S3Title;
+
+  /// No description provided for @studyFaisCh1S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app saves the cart and order in SQLite before making a request. If Android stops the process, checkout can resume with the same order.'**
+  String get studyFaisCh1S3Body;
+
+  /// No description provided for @studyFaisCh2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Media streaming that keeps playing'**
+  String get studyFaisCh2Title;
+
+  /// No description provided for @studyFaisCh2S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifecycle'**
+  String get studyFaisCh2S1Layer;
+
+  /// No description provided for @studyFaisCh2S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreground service & audio focus'**
+  String get studyFaisCh2S1Title;
+
+  /// No description provided for @studyFaisCh2S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I used a foreground service, playback notification and audio-focus listener to keep audio playing when someone switched apps or locked the phone.'**
+  String get studyFaisCh2S1Body;
+
+  /// No description provided for @studyFaisCh2S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering'**
+  String get studyFaisCh2S2Layer;
+
+  /// No description provided for @studyFaisCh2S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive buffering'**
+  String get studyFaisCh2S2Title;
+
+  /// No description provided for @studyFaisCh2S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The player estimates connection speed from recent transfers. It adjusts the audio and video buffers as throughput changes to avoid pauses.'**
+  String get studyFaisCh2S2Body;
+
+  /// No description provided for @studyFaisCh2S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry'**
+  String get studyFaisCh2S3Layer;
+
+  /// No description provided for @studyFaisCh2S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback quality telemetry'**
+  String get studyFaisCh2S3Title;
+
+  /// No description provided for @studyFaisCh2S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I tracked playback start time, bitrate and buffer underruns. Those measurements helped isolate network bottlenecks and tune content delivery.'**
+  String get studyFaisCh2S3Body;
+
+  /// No description provided for @studyFaisCh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Data-driven triage & resolution'**
+  String get studyFaisCh3Title;
+
+  /// No description provided for @studyFaisCh3S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring'**
+  String get studyFaisCh3S1Layer;
+
+  /// No description provided for @studyFaisCh3S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Network interceptors'**
+  String get studyFaisCh3S1Title;
+
+  /// No description provided for @studyFaisCh3S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I recorded response times, payload sizes and status codes to find slow endpoints before customers reported them.'**
+  String get studyFaisCh3S1Body;
+
+  /// No description provided for @studyFaisCh3S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Triage'**
+  String get studyFaisCh3S2Layer;
+
+  /// No description provided for @studyFaisCh3S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Root-cause diagnosis'**
+  String get studyFaisCh3S2Title;
+
+  /// No description provided for @studyFaisCh3S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I matched crash reports with server logs to find cases where the app and older services interpreted the same response differently.'**
+  String get studyFaisCh3S2Body;
+
+  /// No description provided for @studyFaisCh3S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Efficiency'**
+  String get studyFaisCh3S3Layer;
+
+  /// No description provided for @studyFaisCh3S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster JSON parsing'**
+  String get studyFaisCh3S3Title;
+
+  /// No description provided for @studyFaisCh3S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'I decoded catalogue fields only as the screen needed them. Large search results used less memory.'**
+  String get studyFaisCh3S3Body;
+
+  /// No description provided for @studyRaqibShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RaqibJo — Android Graduation Project'**
+  String get studyRaqibShareTitle;
+
+  /// No description provided for @studyRaqibProblem1.
+  ///
+  /// In en, this message translates to:
+  /// **'For my Software Engineering graduation project at Al-Hussein Bin Talal University, I built RaqibJo around a family’s response to an alert. A parent needed to check the map, see whether a child had left a safe area and start a chat or video call in the same app.'**
+  String get studyRaqibProblem1;
+
+  /// No description provided for @studyRaqibProblem2.
+  ///
+  /// In en, this message translates to:
+  /// **'Location updates had to continue with the screen off. A foreground service with a persistent notification handled tracking, while the two devices needed to keep family membership, notification tokens, safety boundaries and messages in sync.'**
+  String get studyRaqibProblem2;
+
+  /// No description provided for @studyRaqibRole1.
+  ///
+  /// In en, this message translates to:
+  /// **'I built the native Android app in Java, from registration and family pairing to live location sharing.'**
+  String get studyRaqibRole1;
+
+  /// No description provided for @studyRaqibRole2.
+  ///
+  /// In en, this message translates to:
+  /// **'I connected the foreground GPS service to Firebase and built the live map, adjustable safety radius and boundary checks in MapsActivity.'**
+  String get studyRaqibRole2;
+
+  /// No description provided for @studyRaqibRole3.
+  ///
+  /// In en, this message translates to:
+  /// **'I added one-tap SOS alerts, family chat and audio and video calls with PeerJS and WebRTC.'**
+  String get studyRaqibRole3;
+
+  /// No description provided for @studyRaqibArchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'After email verification, Firestore stores each person’s role and family ID. Firebase Realtime Database keeps the map coordinates, safety radius, messaging tokens and family chat in sync.'**
+  String get studyRaqibArchIntro;
+
+  /// No description provided for @studyRaqibCh1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreground GPS tracking & family pairing'**
+  String get studyRaqibCh1Title;
+
+  /// No description provided for @studyRaqibCh1S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth & Roles'**
+  String get studyRaqibCh1S1Layer;
+
+  /// No description provided for @studyRaqibCh1S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent-child account linking'**
+  String get studyRaqibCh1S1Title;
+
+  /// No description provided for @studyRaqibCh1S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration splits accounts into parent and child roles backed by Firebase Authentication email verification and Firestore user documents indexed by a shared family parentid.'**
+  String get studyRaqibCh1S1Body;
+
+  /// No description provided for @studyRaqibCh1S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get studyRaqibCh1S2Layer;
+
+  /// No description provided for @studyRaqibCh1S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Persistent foreground service'**
+  String get studyRaqibCh1S2Title;
+
+  /// No description provided for @studyRaqibCh1S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Started LocationServices on a dedicated Android NotificationChannel using FusedLocationProviderClient at high accuracy so active location updates survive background navigation.'**
+  String get studyRaqibCh1S2Body;
+
+  /// No description provided for @studyRaqibCh1S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime Sync'**
+  String get studyRaqibCh1S3Layer;
+
+  /// No description provided for @studyRaqibCh1S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoped Realtime Database paths'**
+  String get studyRaqibCh1S3Title;
+
+  /// No description provided for @studyRaqibCh1S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Published live child latitude and longitude nodes under the parent family subtree so guardian devices observing that group reflect movement as updates arrive.'**
+  String get studyRaqibCh1S3Body;
+
+  /// No description provided for @studyRaqibCh2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps perimeter & safety-radius alerts'**
+  String get studyRaqibCh2Title;
+
+  /// No description provided for @studyRaqibCh2S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Visualization'**
+  String get studyRaqibCh2S1Layer;
+
+  /// No description provided for @studyRaqibCh2S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid map & safety circle overlay'**
+  String get studyRaqibCh2S1Title;
+
+  /// No description provided for @studyRaqibCh2S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Configured Google Maps with hybrid satellite imagery, per-member markers, and a red translucent Circle overlay dynamically sized from the parent\'s chosen kilometer perimeter.'**
+  String get studyRaqibCh2S1Body;
+
+  /// No description provided for @studyRaqibCh2S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls'**
+  String get studyRaqibCh2S2Layer;
+
+  /// No description provided for @studyRaqibCh2S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Role-gated perimeter configuration'**
+  String get studyRaqibCh2S2Title;
+
+  /// No description provided for @studyRaqibCh2S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted the perimeter radius selector in the UI to parent accounts and synchronized the chosen radius node across Firebase Realtime Database.'**
+  String get studyRaqibCh2S2Body;
+
+  /// No description provided for @studyRaqibCh2S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection'**
+  String get studyRaqibCh2S3Layer;
+
+  /// No description provided for @studyRaqibCh2S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Great-circle distance checks'**
+  String get studyRaqibCh2S3Title;
+
+  /// No description provided for @studyRaqibCh2S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluated surface distance in meters between parent and child coordinates against the active perimeter radius and dispatched high-priority notifications whenever a boundary breach occurred.'**
+  String get studyRaqibCh2S3Body;
+
+  /// No description provided for @studyRaqibCh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One-tap SOS alerts, family chat & WebRTC calls'**
+  String get studyRaqibCh3Title;
+
+  /// No description provided for @studyRaqibCh3S1Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS Trigger'**
+  String get studyRaqibCh3S1Layer;
+
+  /// No description provided for @studyRaqibCh3S1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant family push fan-out'**
+  String get studyRaqibCh3S1Title;
+
+  /// No description provided for @studyRaqibCh3S1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Help_Press resolves registered family FCM tokens under the parent node (excluding the sender) and dispatches high-priority Firebase Cloud Messaging alerts displayed immediately on guardian lock screens.'**
+  String get studyRaqibCh3S1Body;
+
+  /// No description provided for @studyRaqibCh3S2Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Messaging'**
+  String get studyRaqibCh3S2Layer;
+
+  /// No description provided for @studyRaqibCh3S2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Family chat room & photo sharing'**
+  String get studyRaqibCh3S2Title;
+
+  /// No description provided for @studyRaqibCh3S2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Implemented group messaging inside ChatRoom using Firebase Realtime Database listeners, custom list adapters, Camera/Storage FileProvider image capture, and Firebase Storage uploads.'**
+  String get studyRaqibCh3S2Body;
+
+  /// No description provided for @studyRaqibCh3S3Layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio / Video'**
+  String get studyRaqibCh3S3Layer;
+
+  /// No description provided for @studyRaqibCh3S3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'PeerJS WebRTC calling bridge'**
+  String get studyRaqibCh3S3Title;
+
+  /// No description provided for @studyRaqibCh3S3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Built a WebView JavascriptInterface bridge running PeerJS local and remote video streams with native microphone and camera mute toggles.'**
+  String get studyRaqibCh3S3Body;
 }
 
 class _AppLocalizationsDelegate

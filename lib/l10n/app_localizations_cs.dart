@@ -803,10 +803,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studySeeOutcomes => 'Zobrazit všechny výsledky';
 
   @override
-  String get studyEnglishNote =>
-      'Podrobný technický rozbor níže je v angličtině.';
-
-  @override
   String get studyPresent => 'Současnost';
 
   @override
@@ -1548,4 +1544,630 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get commandPaletteCategoryActions => 'Akce';
+
+  @override
+  String get studyNatProblem1 =>
+      'Před E-Health Gate přepisoval personál klinik a lékáren údaje o pojištění ručně z papírových poukazů. Pacient tak musel čekat, než pracovník ověřil recept nebo požádal o schválení vyšetření.';
+
+  @override
+  String get studyNatProblem2 =>
+      'Stejné ověření karty muselo fungovat na obrazovkách diagnóz, laboratoře, radiologie i lékárny na Androidu i iOS. Předčasné oddálení karty mohlo kteroukoli z těchto kontrol přerušit.';
+
+  @override
+  String get studyRingProblem1 =>
+      'NatRing musel vykreslovat živé 30sekundové EKG a zároveň ukládat hodnoty z Bluetooth prstenu. Zápis každého paketu zvlášť mohl narušit plynulost křivky.';
+
+  @override
+  String get studyRingProblem2 =>
+      'Bluetooth spojení se může uprostřed měření přerušit. Bylo třeba vyřešit automatické znovupřipojení a šifrované ukládání bez zpomalení živého náhledu.';
+
+  @override
+  String get studyNatArchIntro =>
+      'Kotlin a Swift předávají data karty do Flutteru přes platform channels. Klíče zařízení podepíší každý požadavek před odesláním přes HTTPS, WorkManager zajišťuje úlohy na pozadí a kontroly při spuštění ověřují pořadí načítání závislých modulů.';
+
+  @override
+  String get studyNatCh1Title => 'Protokol ISO-7816 APDU';
+
+  @override
+  String get studyNatCh1S1Layer => 'Hardware';
+
+  @override
+  String get studyNatCh1S1Title => 'Nízkoúrovňové APDU a procesy E-Health Gate';
+
+  @override
+  String get studyNatCh1S1Body =>
+      'NFCCardReader jsem postavil kolem tří příkazů ISO-7816: vybere aplikaci na kartě, ověří PIN a přečte data. Kotlin a Swift vracejí výsledek do Flutteru pro recepty, laboratorní testy, radiologii, fyzioterapii, lékárny a pojistné nároky.';
+
+  @override
+  String get studyNatCh1S2Layer => 'Bezpečnost';
+
+  @override
+  String get studyNatCh1S2Title => 'Hardwarově vázané podepisování';
+
+  @override
+  String get studyNatCh1S2Body =>
+      'Privátní klíče zůstávají v Android Keystore nebo iOS Secure Enclave. Každé čtení vygeneruje podepsaný token vázaný na zařízení, takže server může ověřit původ žádosti.';
+
+  @override
+  String get studyNatCh1S3Layer => 'Odolnost';
+
+  @override
+  String get studyNatCh1S3Title => 'Obnova při předčasném oddálení karty';
+
+  @override
+  String get studyNatCh1S3Body =>
+      'Když uživatel kartu během příkazu oddálí, aplikace po vypršení limitu srovná svůj stav a přerušenou výměnu zopakuje.';
+
+  @override
+  String get studyRingArchIntro =>
+      'NatRing posílá naměřená data z Bluetooth do TelemetryBloc pro živé zobrazení. Jediný zapisovač ukládá šifrované dávky každé dvě sekundy, aby křivka EKG plynula i během zápisu na disk.';
+
+  @override
+  String get studyNatCh2Title => 'Telemetrie NatRing BLE a TelemetryBloc';
+
+  @override
+  String get studyNatCh2S1Layer => 'Zpracování dat';
+
+  @override
+  String get studyNatCh2S1Title =>
+      'Dávkový zápis do SQLCipher jedním zapisovačem (ADR-0001)';
+
+  @override
+  String get studyNatCh2S1Body =>
+      'VitalsIngestionService sbírá naměřená data po dobu dvou sekund, TelemetryMapper převádí pakety na metriky a jediný zapisovač uloží dávku do SQLCipher. Příznak sestavení umožňuje změnu bezpečně vrátit.';
+
+  @override
+  String get studyNatCh2S2Layer => 'Biometrie';
+
+  @override
+  String get studyNatCh2S2Title => 'Živé 30s EKG, tréninky a export do FHIR';
+
+  @override
+  String get studyNatCh2S2Body =>
+      'Během 30sekundového EKG aplikace vyhodnocuje kvalitu signálu a rozlišuje sinusový rytmus, fibrilaci síní i nezařazené záznamy. Sleduje také tep, SpO2, HRV, spánek a 12 režimů cvičení s exportem do PDF, CSV a FHIR.';
+
+  @override
+  String get studyNatCh2S3Layer => 'Sjednocení';
+
+  @override
+  String get studyNatCh2S3Title => 'Postupné sjednocení telemetrie (ADR-0004)';
+
+  @override
+  String get studyNatCh2S3Body =>
+      'Jednorázová měření a průběžná data z Bluetooth měla oddělené cesty. Převedl jsem je postupně do TelemetryBloc, aby šla každá úprava testovat samostatně.';
+
+  @override
+  String get studyNatCh3Title =>
+      'Synchronizace na pozadí a správa architektury';
+
+  @override
+  String get studyNatCh3S1Layer => 'Synchronizace';
+
+  @override
+  String get studyNatCh3S1Title => 'Šifrovaný SQLCipher a úlohy WorkManager';
+
+  @override
+  String get studyNatCh3S1Body =>
+      'SQLCipher šifruje lokální data pomocí AES-256. WorkManager a BGTaskScheduler řeší kontroly stavu, obnovu tokenů a plánovanou synchronizaci s postupným prodlužováním prodlev mezi opakováními.';
+
+  @override
+  String get studyNatCh3S2Layer => 'Standardy';
+
+  @override
+  String get studyNatCh3S2Title =>
+      'Tmavé UI a jednotné šablony AppScreen (ADR-0003)';
+
+  @override
+  String get studyNatCh3S2Body =>
+      'Sjednotil jsem obrazovky na šablony AppScreen a přidal automatické kontroly do CI. Přehled používá stejné komponenty pro měření, připravenost i milníky a startovací kontroly hlídají pořadí závislostí.';
+
+  @override
+  String get studyNatCh3S3Layer => 'Přístupnost a testy';
+
+  @override
+  String get studyNatCh3S3Title =>
+      'Redukce pohybu u EKG a testy s náhradním hardwarem (ADR-0002)';
+
+  @override
+  String get studyNatCh3S3Body =>
+      'Přerušované čtení jsem testoval přes maketu NFC kanálu. Zobrazení EKG respektuje omezený pohyb a překresluje jen měnící se stopu. AppLogger neukládá osobní údaje.';
+
+  @override
+  String get studyEskProblem1 =>
+      'Lékař otevírající laboratorní výsledek i univerzitní referent procházející seznam studentů naráželi na stejné zpomalení. Dlouhé seznamy se při posouvání zadrhávaly a na starších odděleních paměť na tabletech narůstala až k pádu aplikace.';
+
+  @override
+  String get studyEskProblem2 =>
+      'Ve stávajících Flutter aplikacích závisely obrazovky přímo na databázových modelech. Změna sdíleného formátu dat mohla rozbít nesouvisející obrazovku. Závislosti jsme museli nahradit za plného provozu.';
+
+  @override
+  String get studyEskRole1 =>
+      'Vedl jsem refaktoring ve Flutteru napříč obrazovkami pro nemocnice, kliniky, laboratoře, radiologii a lékárny i v aplikacích pro školy, univerzity a školicí centra.';
+
+  @override
+  String get studyEskRole2 =>
+      'Pomocí Flutter DevTools a Android Profileru jsem na nemocničních tabletech dohledával nárůsty paměti a zbytečné překreslování.';
+
+  @override
+  String get studyEskRole3 =>
+      'Postupně jsem každou funkci vyčlenil do samostatného balíčku s view modelem, typovanými odpověďmi API a mezipamětí, takže týmy mohly dál vydávat aktualizace.';
+
+  @override
+  String get studyEskArchIntro =>
+      'Obrazovky sledují své view modely přes streamy a ValueNotifiery. Repozitář obsluhuje požadavky z místní mezipaměti nebo přes REST službu a service locator dovoluje v testech podvrhnout falešný repozitář bez úprav UI.';
+
+  @override
+  String get studyEskCh1Title => 'Vyčlenění modulárních balíčků';
+
+  @override
+  String get studyEskCh1S1Layer => 'Audit';
+
+  @override
+  String get studyEskCh1S1Title => 'Zmapování závislostí';
+
+  @override
+  String get studyEskCh1S1Body =>
+      'Před oddělením klinických modulů, jako je lékárna či radiologie, od administrativy jsem zmapoval cyklické závislosti a sdílený stav.';
+
+  @override
+  String get studyEskCh1S2Layer => 'Oddělení';
+
+  @override
+  String get studyEskCh1S2Title => 'Jeden balíček pro jednu funkci';
+
+  @override
+  String get studyEskCh1S2Body =>
+      'Každá funkce získala vlastní Dart balíček s malým veřejným rozhraním, zatímco sdílený balíček zajišťoval přihlášení, síť, stylování a úložiště.';
+
+  @override
+  String get studyEskCh1S3Layer => 'Injektáž';
+
+  @override
+  String get studyEskCh1S3Title => 'Service locator a repozitáře';
+
+  @override
+  String get studyEskCh1S3Body =>
+      'REST klienta jsem ukryl za repozitář, takže testy mohly nahradit síť falešným repozitářem a spustit funkci bez startu celé aplikace.';
+
+  @override
+  String get studyEskCh2Title => 'Vykreslování hustých obrazovek';
+
+  @override
+  String get studyEskCh2S1Layer => 'Výřez obrazovky';
+
+  @override
+  String get studyEskCh2S1Title => 'Vlastní slivery a postupné načítání';
+
+  @override
+  String get studyEskCh2S1Body =>
+      'Vnořené seznamy jsem nahradil za CustomScrollView a SliverList. Dlouhé rozpisy, laboratorní výsledky i katalogy předmětů vytvářejí řádky až při vstupu do zobrazení.';
+
+  @override
+  String get studyEskCh2S2Layer => 'Mezipaměť';
+
+  @override
+  String get studyEskCh2S2Title =>
+      'Dvouúrovňová cache a prevence duplicitních dotazů';
+
+  @override
+  String get studyEskCh2S2Body =>
+      'Aplikace nejprve zkontroluje rychlou paměť a poté indexované SQLite. Opakované dotazy na lékaře, léky nebo známky se obejdou bez dalšího síťového požadavku.';
+
+  @override
+  String get studyEskCh2S3Layer => 'Rasterizace';
+
+  @override
+  String get studyEskCh2S3Title => 'Levnější vykreslování a ořez';
+
+  @override
+  String get studyEskCh2S3Body =>
+      'Odstranil jsem nadbytečné vrstvy průhlednosti a ořezu. RepaintBoundary odděluje statická záhlaví od každého posunu, takže husté nemocniční tabulky udržely 60 FPS.';
+
+  @override
+  String get studyEskCh3Title => 'Zpracování chyb';
+
+  @override
+  String get studyEskCh3S1Layer => 'Síť';
+
+  @override
+  String get studyEskCh3S1Title => 'Síťové interceptory';
+
+  @override
+  String get studyEskCh3S1Body =>
+      'Přidal jsem časové limity, obnovu tokenů a opakované pokusy s rostoucí prodlevou pro nestabilní Wi-Fi na nemocničních odděleních.';
+
+  @override
+  String get studyEskCh3S2Layer => 'Validace';
+
+  @override
+  String get studyEskCh3S2Title => 'Typované API kontrakty';
+
+  @override
+  String get studyEskCh3S2Body =>
+      'Vygenerované modely v Dartu kontrolují odpovědi dříve, než dorazí k UI. Repozitář může nahlásit neplatné pole, aniž by selhalo vykreslení obrazovky.';
+
+  @override
+  String get studyEskCh3S3Layer => 'Diagnostika';
+
+  @override
+  String get studyEskCh3S3Title => 'Hlášení pádů a logování';
+
+  @override
+  String get studyEskCh3S3Body =>
+      'Hlášení pádů obsahují sled událostí před chybou, což pomohlo odhalit potíže projevující se až po hodinách používání.';
+
+  @override
+  String get studySolProblem1 =>
+      'Zákazník předloží u pokladny poukaz a pokladní ho musí naskenovat i při slabém signálu v obchodě. Jednotliví obchodníci navíc potřebují vlastní vizuální styl na telefonech i tabletech.';
+
+  @override
+  String get studySolProblem2 =>
+      'Druhá aplikace měla jiné úzké hrdlo: pořízení příběhu mohlo na středně výkonných telefonech zamrazit náhled a nahrávání více velkých fotek najednou vyčerpávalo paměť. Obě aplikace ale musely vyjít v termínu.';
+
+  @override
+  String get studySolRole1 =>
+      'Vytvořil jsem čtení čárových i QR kódů pro poukázky a ukládal získané odměny do šifrované mezipaměti pro případ výpadku signálu.';
+
+  @override
+  String get studySolRole2 =>
+      'Připravil jsem náhled kamery a ovládání blesku, přesunul kompresi i čištění metadat mimo hlavní vlákno a přidal navazující upload na S3.';
+
+  @override
+  String get studySolRole3 =>
+      'Vytvořil jsem sdílené prvky ve Flutteru a typované REST modely, aby obchodníci mohli měnit vzhled bez nového sestavení aplikace.';
+
+  @override
+  String get studySolArchIntro =>
+      'Kamera posílá surové snímky přes platform channel. Izoláty na pozadí upraví velikost, vodoznak a zakódují obrázek bez zasekávání rozhraní. Ve věrnostní aplikaci se při změně motivu přestaví jen dotčené widgety.';
+
+  @override
+  String get studySolCh1Title =>
+      'Komprese v izolátu na pozadí a práce s kamerou';
+
+  @override
+  String get studySolCh1S1Layer => 'Kamera';
+
+  @override
+  String get studySolCh1S1Title => 'Hardwarově akcelerovaná kamera';
+
+  @override
+  String get studySolCh1S1Body =>
+      'Propojil jsem náhled s ovladačem kamery a přidal ostření klepnutím, zámek expozice a blesk pro horší světelné podmínky.';
+
+  @override
+  String get studySolCh1S2Layer => 'Izoláty';
+
+  @override
+  String get studySolCh1S2Title => 'Kódování v izolátu na pozadí';
+
+  @override
+  String get studySolCh1S2Body =>
+      'Dart izolát upraví orientaci, zmenší snímek a zakóduje ho do JPEG, zatímco obrazovka kamery zůstává plynulá.';
+
+  @override
+  String get studySolCh1S3Layer => 'Nahrávání';
+
+  @override
+  String get studySolCh1S3Title => 'Přímé vícedílné nahrávání na S3';
+
+  @override
+  String get studySolCh1S3Body =>
+      'Aplikace nahrává snímky po částech přímo do S3 pomocí předem podepsaných URL. Výpadek spojení tak přeruší jen nedokončené části.';
+
+  @override
+  String get studySolCh2Title =>
+      'Systém designu pro více značek a věrnostní logika';
+
+  @override
+  String get studySolCh2S1Layer => 'Tokeny';
+
+  @override
+  String get studySolCh2S1Title => 'Motivy pro jednotlivé obchodníky za běhu';
+
+  @override
+  String get studySolCh2S1Body =>
+      'Konfigurace obchodníka dodává barvy, velikosti písma i zaoblení za běhu a překreslí pouze dotčené komponenty.';
+
+  @override
+  String get studySolCh2S2Layer => 'Čtečka kódů';
+
+  @override
+  String get studySolCh2S2Title => 'Skenování čárových a QR kódů';
+
+  @override
+  String get studySolCh2S2Body =>
+      'Kamera přečte kód poukázky a místně ověří jeho kontrolní součet. Pokladní mohli poukaz uplatnit pod 300 milisekund.';
+
+  @override
+  String get studySolCh2S3Layer => 'Mezipaměť';
+
+  @override
+  String get studySolCh2S3Title => 'Offline uložení kupónů';
+
+  @override
+  String get studySolCh2S3Body =>
+      'Aplikace ukládá odměny a kódy v šifrovaném úložišti, aby šly uplatnit i při ztrátě signálu v prodejně.';
+
+  @override
+  String get studySolCh3Title => 'Profilování výkonu a doladění rozhraní';
+
+  @override
+  String get studySolCh3S1Layer => 'Vykreslování';
+
+  @override
+  String get studySolCh3S1Title => 'Virtualizace sociálního feedu';
+
+  @override
+  String get studySolCh3S1Body =>
+      'Omezil jsem počet obrázků držených v paměti a karty příběhů stavěl až při vstupu do výřezu obrazovky.';
+
+  @override
+  String get studySolCh3S2Layer => 'Animace';
+
+  @override
+  String get studySolCh3S2Title => 'Odezva na gesta';
+
+  @override
+  String get studySolCh3S2Body =>
+      'Krátké animace a haptická odezva potvrzují uplatnění poukazu, lajk příběhu nebo otočení věrnostní karty.';
+
+  @override
+  String get studySolCh3S3Layer => 'Sdílení';
+
+  @override
+  String get studySolCh3S3Title => 'Společná knihovna komponent';
+
+  @override
+  String get studySolCh3S3Body =>
+      'Oba týmy používaly stejná tlačítka, vstupy, spodní listy i notifikace, takže každá oprava pomohla oběma aplikacím.';
+
+  @override
+  String get studyFaisProblem1 =>
+      'Ve Future Advanced Internet Solutions (FuAIS) mohl nakupující úspěšně zaplatit a ztratit spojení dřív, než dorazilo potvrzení. Opakování hrozilo dvojí platbou a odchod z aplikace ztrátou objednávky.';
+
+  @override
+  String get studyFaisProblem2 =>
+      'Při sledování tréninku mohlo zamčení telefonu zastavit zvuk a náhlý pokles rychlosti sítě zaseknout video uprostřed cvičení.';
+
+  @override
+  String get studyFaisRole1 =>
+      'Propojil jsem nákupní obrazovky ve Flutteru a nativním Androidu s platebními API, každou objednávku uložil lokálně a při opakování znovu použil původní klíč platby.';
+
+  @override
+  String get studyFaisRole2 =>
+      'Vyvinul jsem WebRTC streamování pro fitness aplikaci, přizpůsobil buffer rychlosti sítě a zajistil přehrávání pomocí Android foreground služby.';
+
+  @override
+  String get studyFaisRole3 =>
+      'Propojoval jsem hlášení pádů se záznamy ze serveru a časy přehrávání, abych odhalil chyby projevující se až v produkci.';
+
+  @override
+  String get studyFaisArchIntro =>
+      'Pokladna ukládá každý přechod stavu do lokální SQL databáze, aby šla přerušená objednávka dokončit. U přehrávání komunikuje Flutter s nativním zvukem a videem Androidu a buffer se průběžně přizpůsobuje rychlosti sítě.';
+
+  @override
+  String get studyFaisCh1Title => 'Transakční nákupní proces a idempotence';
+
+  @override
+  String get studyFaisCh1S1Layer => 'Integrita';
+
+  @override
+  String get studyFaisCh1S1Title => 'Klíč idempotence generovaný na klientu';
+
+  @override
+  String get studyFaisCh1S1Body =>
+      'Aplikace pro každou novou platbu vytvoří UUID. Při vypršení času odešle opakovaný pokus stejné UUID, aby server rozpoznal tentýž požadavek.';
+
+  @override
+  String get studyFaisCh1S2Layer => 'Stavový automat';
+
+  @override
+  String get studyFaisCh1S2Title => 'Předvídatelná navigace v pokladně';
+
+  @override
+  String get studyFaisCh1S2Body =>
+      'Košík, doručení, platbu i potvrzení jsem oddělil do jasných stavů, takže během čekání na platbu nejde omylem spustit další platbu.';
+
+  @override
+  String get studyFaisCh1S3Layer => 'Uložení';
+
+  @override
+  String get studyFaisCh1S3Title => 'Objednávka nejprve uložená lokálně';
+
+  @override
+  String get studyFaisCh1S3Body =>
+      'Před odesláním požadavku aplikace uloží košík a objednávku do SQLite, takže i po ukončení procesu Androidem může navázat.';
+
+  @override
+  String get studyFaisCh2Title => 'Streamování médií bez výpadků';
+
+  @override
+  String get studyFaisCh2S1Layer => 'Životní cyklus';
+
+  @override
+  String get studyFaisCh2S1Title => 'Foreground služba a audio fokus';
+
+  @override
+  String get studyFaisCh2S1Body =>
+      'Pomocí foreground služby, notifikace přehrávače a posluchače audio fokusu hraje zvuk i při přepnutí aplikace nebo zamčení obrazovky.';
+
+  @override
+  String get studyFaisCh2S2Layer => 'Vyrovnávací paměť';
+
+  @override
+  String get studyFaisCh2S2Title => 'Adaptivní bufferování';
+
+  @override
+  String get studyFaisCh2S2Body =>
+      'Přehrávač odhaduje rychlost z posledních přenosů a upravuje velikost bufferu zvuku i videa, aby nedocházelo k výpadkům.';
+
+  @override
+  String get studyFaisCh2S3Layer => 'Telemetrie';
+
+  @override
+  String get studyFaisCh2S3Title => 'Sledování kvality přehrávání';
+
+  @override
+  String get studyFaisCh2S3Body =>
+      'Měřil jsem čas spuštění, datový tok i prázdné buffery, což pomohlo izolovat úzká místa v síti a doladit doručování obsahu.';
+
+  @override
+  String get studyFaisCh3Title => 'Diagnostika založená na datech';
+
+  @override
+  String get studyFaisCh3S1Layer => 'Monitoring';
+
+  @override
+  String get studyFaisCh3S1Title => 'Síťové interceptory';
+
+  @override
+  String get studyFaisCh3S1Body =>
+      'Zaznamenával jsem odezvu, velikost dat a stavové kódy k odhalení pomalých koncových bodů dříve, než si jich všimli uživatelé.';
+
+  @override
+  String get studyFaisCh3S2Layer => 'Analýza';
+
+  @override
+  String get studyFaisCh3S2Title => 'Dohledání hlavní příčiny';
+
+  @override
+  String get studyFaisCh3S2Body =>
+      'Porovnával jsem pády se záznamy ze serveru a odhalil případy, kdy si aplikace a starší služby vykládaly stejnou odpověď odlišně.';
+
+  @override
+  String get studyFaisCh3S3Layer => 'Efektivita';
+
+  @override
+  String get studyFaisCh3S3Title => 'Rychlejší zpracování JSON';
+
+  @override
+  String get studyFaisCh3S3Body =>
+      'Z katalogu jsem parsoval jen pole potřebná pro aktuální obrazovku, čímž klesla paměťová náročnost rozsáhlého vyhledávání.';
+
+  @override
+  String get studyRaqibShareTitle =>
+      'RaqibJo — absolventský projekt pro Android';
+
+  @override
+  String get studyRaqibProblem1 =>
+      'Ve své bakalářské práci ze softwarového inženýrství na Univerzitě Al-Hussein Bin Talal jsem RaqibJo postavil kolem reakce rodiny na výstrahu. Rodič potřeboval zkontrolovat mapu, poznat opuštění bezpečné zóny a v téže aplikaci zahájit chat nebo videohovor.';
+
+  @override
+  String get studyRaqibProblem2 =>
+      'Aktualizace polohy musely běžet i při vypnutém displeji pomocí služby na popředí s trvalým oznámením, zatímco obě zařízení udržovala v souladu členství v rodině, notifikační tokeny, bezpečné zóny a zprávy.';
+
+  @override
+  String get studyRaqibRole1 =>
+      'Celou nativní aplikaci pro Android jsem napsal v Javě, od registrace a propojení rodiny až po živé sdílení polohy.';
+
+  @override
+  String get studyRaqibRole2 =>
+      'Propojil jsem službu GPS na popředí s Firebase a v MapsActivity vytvořil živou mapu, nastavitelný poloměr a kontrolu opuštění zóny.';
+
+  @override
+  String get studyRaqibRole3 =>
+      'Přidal jsem jednodotykové SOS upozornění, rodinný chat a hlasové i videohovory přes PeerJS a WebRTC.';
+
+  @override
+  String get studyRaqibArchIntro =>
+      'Po ověření e-mailu ukládá Firestore roli uživatele a ID rodiny. Firebase Realtime Database pak průběžně synchronizuje souřadnice na mapě, bezpečný poloměr, tokeny oznámení a rodinný chat.';
+
+  @override
+  String get studyRaqibCh1Title => 'GPS sledování na popředí a párování rodiny';
+
+  @override
+  String get studyRaqibCh1S1Layer => 'Účty a role';
+
+  @override
+  String get studyRaqibCh1S1Title => 'Propojení účtů rodiče a dítěte';
+
+  @override
+  String get studyRaqibCh1S1Body =>
+      'Registrace dělí účty na roli rodiče a dítěte s e-mailovým ověřením přes Firebase Authentication a dokumenty ve Firestore indexovanými pod společným rodinným klíčem parentid.';
+
+  @override
+  String get studyRaqibCh1S2Layer => 'Poloha';
+
+  @override
+  String get studyRaqibCh1S2Title => 'Trvalá služba na popředí';
+
+  @override
+  String get studyRaqibCh1S2Body =>
+      'LocationServices běží na vlastním NotificationChannel přes FusedLocationProviderClient s vysokou přesností, takže sledování pokračuje i na pozadí.';
+
+  @override
+  String get studyRaqibCh1S3Layer => 'Živá synchronizace';
+
+  @override
+  String get studyRaqibCh1S3Title => 'Vymezené cesty v Realtime Database';
+
+  @override
+  String get studyRaqibCh1S3Body =>
+      'Aktuální zeměpisná šířka a délka dítěte se zapisují pod větev rodičovské rodiny, aby zařízení rodičů okamžitě viděla pohyb.';
+
+  @override
+  String get studyRaqibCh2Title => 'Perimetr na Google Mapách a hlídání zóny';
+
+  @override
+  String get studyRaqibCh2S1Layer => 'Vizualizace';
+
+  @override
+  String get studyRaqibCh2S1Title => 'Hybridní mapa a vrstva bezpečného kruhu';
+
+  @override
+  String get studyRaqibCh2S1Body =>
+      'Google Mapy kombinují hybridní satelitní podklad, značky členů rodiny a červenou poloprůhlednou kružnici, jejíž poloměr v kilometrech volí rodič.';
+
+  @override
+  String get studyRaqibCh2S2Layer => 'Oprávnění';
+
+  @override
+  String get studyRaqibCh2S2Title => 'Nastavení poloměru jen pro rodiče';
+
+  @override
+  String get studyRaqibCh2S2Body =>
+      'Výběr bezpečného poloměru je v rozhraní omezen na rodičovské účty a zvolená hodnota se synchronizuje přes Firebase Realtime Database.';
+
+  @override
+  String get studyRaqibCh2S3Layer => 'Detekce';
+
+  @override
+  String get studyRaqibCh2S3Title => 'Výpočet povrchové vzdálenosti';
+
+  @override
+  String get studyRaqibCh2S3Body =>
+      'Mezi souřadnicemi rodiče a dítěte se počítá vzdálenost v metrech vůči zvolenému poloměru a při překročení hranice odejde urgentní oznámení.';
+
+  @override
+  String get studyRaqibCh3Title => 'SOS tlačítko, rodinný chat a hovory WebRTC';
+
+  @override
+  String get studyRaqibCh3S1Layer => 'Spouštěč SOS';
+
+  @override
+  String get studyRaqibCh3S1Title => 'Okamžité rozeslání oznámení rodině';
+
+  @override
+  String get studyRaqibCh3S1Body =>
+      'Help_Press dohledá registrované FCM tokeny rodiny pod uzlem rodiče (mimo odesílatele) a rozešle prioritní push oznámení Firebase Cloud Messaging přímo na zamčené obrazovky.';
+
+  @override
+  String get studyRaqibCh3S2Layer => 'Zprávy';
+
+  @override
+  String get studyRaqibCh3S2Title => 'Rodinný chat a posílání fotek';
+
+  @override
+  String get studyRaqibCh3S2Body =>
+      'Skupinová konverzace v ChatRoom využívá posluchače Firebase Realtime Database, vlastní adaptéry, focení přes FileProvider a ukládání snímků do Firebase Storage.';
+
+  @override
+  String get studyRaqibCh3S3Layer => 'Audio / Video';
+
+  @override
+  String get studyRaqibCh3S3Title => 'Hovorový most PeerJS WebRTC';
+
+  @override
+  String get studyRaqibCh3S3Body =>
+      'V WebView přes JavascriptInterface běží lokální i vzdálený video stream PeerJS s nativním přepínáním ztlumení mikrofonu a kamery.';
 }

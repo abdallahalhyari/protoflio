@@ -52,6 +52,8 @@ class AppMotion {
       Duration(milliseconds: 300); // standard tooltip delay
   static const Duration idleMount =
       Duration(milliseconds: 4000); // off-screen sections build after intro
+  static const Duration idleDesktopMount =
+      Duration(milliseconds: 7000); // wait past initial desktop quiet window
 
   // Scroll reveal animation tokens
   static const Duration scrollReveal = Duration(milliseconds: 280);

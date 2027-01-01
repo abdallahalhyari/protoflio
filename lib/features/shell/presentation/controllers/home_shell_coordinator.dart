@@ -92,7 +92,7 @@ class HomeShellCoordinator {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!isMounted()) return;
       _idlePrefetchTimer?.cancel();
-      _idlePrefetchTimer = Timer(AppMotion.idleMount, () {
+      _idlePrefetchTimer = Timer(AppMotion.idleDesktopMount, () {
         if (!isMounted()) return;
         unawaited(prefetchPortfolioSections(
           currentPage: pageIndex.value,

@@ -66,7 +66,7 @@ Widget buildDesktopPortfolioPage({
         sectionIndex: index,
         placeholderHeight: 720,
         distance: 0,
-        mountWhenIdleAfter: AppMotion.idleMount,
+        mountWhenIdleAfter: AppMotion.idleDesktopMount,
         child: DeferredPage(
           mountPriority: (index - activePage).abs(),
           loader: loader,

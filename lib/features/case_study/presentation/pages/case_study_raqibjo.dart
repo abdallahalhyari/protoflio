@@ -18,7 +18,7 @@ class RaqibJoCaseStudy extends StatelessWidget {
     return CaseStudyScaffold(
       slug: 'raqibjo',
       appBarTitle: l10n.studyCaseStudy('RaqibJo'),
-      shareTitle: 'RaqibJo — Android Graduation Project',
+      shareTitle: l10n.studyRaqibShareTitle,
       sliversBuilder: (context, keys, isDesktop) {
         final isDark = context.isDarkMode;
         return [
@@ -53,27 +53,15 @@ class RaqibJoCaseStudy extends StatelessWidget {
             isDesktop: isDesktop,
             heroFit: BoxFit.contain,
           ),
-          CaseStudyLanguageNote(l10n.studyEnglishNote),
-          const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.problemKey,
             title: l10n.studyProblem,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Prose(
-                  'For my Software Engineering graduation project at Al-Hussein Bin Talal '
-                  'University, I built RaqibJo around a family’s response to an alert. A '
-                  'parent needed to check the map, see whether a child had left a safe '
-                  'area and start a chat or video call in the same app.',
-                ),
-                SizedBox(height: AppSpacing.md),
-                Prose(
-                  'Location updates had to continue with the screen off. A foreground '
-                  'service with a persistent notification handled tracking, while the two '
-                  'devices needed to keep family membership, notification tokens, safety '
-                  'boundaries and messages in sync.',
-                ),
+                Prose(l10n.studyRaqibProblem1),
+                const SizedBox(height: AppSpacing.md),
+                Prose(l10n.studyRaqibProblem2),
               ],
             ),
           ),
@@ -81,13 +69,10 @@ class RaqibJoCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.roleKey,
             title: l10n.studyRole,
-            child: const BulletList(items: [
-              'I built the native Android app in Java, from registration and family '
-                  'pairing to live location sharing.',
-              'I connected the foreground GPS service to Firebase and built the live map,'
-                  ' adjustable safety radius and boundary checks in MapsActivity.',
-              'I added one-tap SOS alerts, family chat and audio and video calls with '
-                  'PeerJS and WebRTC.',
+            child: BulletList(items: [
+              l10n.studyRaqibRole1,
+              l10n.studyRaqibRole2,
+              l10n.studyRaqibRole3,
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -106,80 +91,67 @@ class RaqibJoCaseStudy extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           RaqibJoSafetyDemo(key: keys.demoKey),
           const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'After email verification, Firestore stores each person’s role and family '
-            'ID. Firebase Realtime Database keeps the map coordinates, safety radius, '
-            'messaging tokens and family chat in sync.',
-          ),
+          Prose(l10n.studyRaqibArchIntro),
           const SizedBox(height: AppSpacing.lg),
-          const TechnicalChapter(
-            title: 'Foreground GPS tracking & family pairing',
+          TechnicalChapter(
+            title: l10n.studyRaqibCh1Title,
             steps: [
               TechStep(
-                layer: 'Auth & Roles',
-                title: 'Parent-child account linking',
-                body:
-                    'Registration splits accounts into parent and child roles backed by Firebase Authentication email verification and Firestore user documents indexed by a shared family parentid.',
+                layer: l10n.studyRaqibCh1S1Layer,
+                title: l10n.studyRaqibCh1S1Title,
+                body: l10n.studyRaqibCh1S1Body,
               ),
               TechStep(
-                layer: 'Location',
-                title: 'Persistent foreground service',
-                body:
-                    'Started LocationServices on a dedicated Android NotificationChannel using FusedLocationProviderClient at high accuracy so active location updates survive background navigation.',
+                layer: l10n.studyRaqibCh1S2Layer,
+                title: l10n.studyRaqibCh1S2Title,
+                body: l10n.studyRaqibCh1S2Body,
               ),
               TechStep(
-                layer: 'Realtime Sync',
-                title: 'Scoped Realtime Database paths',
-                body:
-                    'Published live child latitude and longitude nodes under the parent family subtree so guardian devices observing that group reflect movement as updates arrive.',
+                layer: l10n.studyRaqibCh1S3Layer,
+                title: l10n.studyRaqibCh1S3Title,
+                body: l10n.studyRaqibCh1S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'Google Maps perimeter & safety-radius alerts',
+          TechnicalChapter(
+            title: l10n.studyRaqibCh2Title,
             steps: [
               TechStep(
-                layer: 'Visualization',
-                title: 'Hybrid map & safety circle overlay',
-                body:
-                    'Configured Google Maps with hybrid satellite imagery, per-member markers, and a red translucent Circle overlay dynamically sized from the parent\'s chosen kilometer perimeter.',
+                layer: l10n.studyRaqibCh2S1Layer,
+                title: l10n.studyRaqibCh2S1Title,
+                body: l10n.studyRaqibCh2S1Body,
               ),
               TechStep(
-                layer: 'Controls',
-                title: 'Role-gated perimeter configuration',
-                body:
-                    'Restricted the perimeter radius selector in the UI to parent accounts and synchronized the chosen radius node across Firebase Realtime Database.',
+                layer: l10n.studyRaqibCh2S2Layer,
+                title: l10n.studyRaqibCh2S2Title,
+                body: l10n.studyRaqibCh2S2Body,
               ),
               TechStep(
-                layer: 'Detection',
-                title: 'Great-circle distance checks',
-                body:
-                    'Evaluated surface distance in meters between parent and child coordinates against the active perimeter radius and dispatched high-priority notifications whenever a boundary breach occurred.',
+                layer: l10n.studyRaqibCh2S3Layer,
+                title: l10n.studyRaqibCh2S3Title,
+                body: l10n.studyRaqibCh2S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'One-tap SOS alerts, family chat & WebRTC calls',
+          TechnicalChapter(
+            title: l10n.studyRaqibCh3Title,
             steps: [
               TechStep(
-                layer: 'SOS Trigger',
-                title: 'Instant family push fan-out',
-                body:
-                    'Help_Press resolves registered family FCM tokens under the parent node (excluding the sender) and dispatches high-priority Firebase Cloud Messaging alerts displayed immediately on guardian lock screens.',
+                layer: l10n.studyRaqibCh3S1Layer,
+                title: l10n.studyRaqibCh3S1Title,
+                body: l10n.studyRaqibCh3S1Body,
               ),
               TechStep(
-                layer: 'Messaging',
-                title: 'Family chat room & photo sharing',
-                body:
-                    'Implemented group messaging inside ChatRoom using Firebase Realtime Database listeners, custom list adapters, Camera/Storage FileProvider image capture, and Firebase Storage uploads.',
+                layer: l10n.studyRaqibCh3S2Layer,
+                title: l10n.studyRaqibCh3S2Title,
+                body: l10n.studyRaqibCh3S2Body,
               ),
               TechStep(
-                layer: 'Audio / Video',
-                title: 'PeerJS WebRTC calling bridge',
-                body:
-                    'Built a WebView JavascriptInterface bridge running PeerJS local and remote video streams with native microphone and camera mute toggles.',
+                layer: l10n.studyRaqibCh3S3Layer,
+                title: l10n.studyRaqibCh3S3Title,
+                body: l10n.studyRaqibCh3S3Body,
               ),
             ],
           ),
@@ -201,7 +173,6 @@ class RaqibJoCaseStudy extends StatelessWidget {
             title: l10n.studyLessons,
             child: Prose(
               l10n.studyRaqibLesson,
-              localized: true,
               emphasis: true,
             ),
           ),

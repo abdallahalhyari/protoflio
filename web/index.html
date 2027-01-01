@@ -342,7 +342,7 @@
       overflow: auto;
       font-family: 'ReadexPro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       /* Desktop: AppScreenShell's top nav reserve plus its padding. */
-      padding: 88px 0 calc(60px + var(--consent-height, 0px));
+      padding: 88px 0 60px;
       box-sizing: border-box;
     }
     #boot-loader.light {
@@ -1031,7 +1031,7 @@
           save(v);
           observer.disconnect();
           bar.remove();
-          applyInset(0);
+          applyInset();
           if (v === 'granted') loadGtag();
           // The clicked button took focus; removing it drops focus to
           // <body>, where the app's arrow/number-key navigation can't
@@ -1039,18 +1039,10 @@
           var view = document.querySelector('flutter-view');
           if (view) { try { view.focus({ preventScroll: true }); } catch(_) {} }
         });
-        function applyInset(px) {
-          document.documentElement.style.setProperty('--consent-height', px + 'px');
+        function applyInset() {
           window.dispatchEvent(new Event('portfolio-consent-resize'));
         }
-        var observer = new ResizeObserver(function(entries) {
-          var entry = entries && entries[0];
-          if (!entry) return;
-          var h = (entry.borderBoxSize && entry.borderBoxSize[0])
-            ? Math.round(entry.borderBoxSize[0].blockSize)
-            : bar.offsetHeight;
-          applyInset(h);
-        });
+        var observer = new ResizeObserver(applyInset);
         document.body.appendChild(bar);
         observer.observe(bar, { box: 'border-box' });
       }

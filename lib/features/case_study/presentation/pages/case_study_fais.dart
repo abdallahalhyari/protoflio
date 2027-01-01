@@ -49,26 +49,15 @@ class FaisCaseStudy extends StatelessWidget {
             linkedinUrl: 'https://www.linkedin.com/company/futureadvnced',
             isDesktop: isDesktop,
           ),
-          CaseStudyLanguageNote(l10n.studyEnglishNote),
-          const SizedBox(height: AppSpacing.xxl),
           StudySection(
             key: keys.problemKey,
             title: l10n.studyProblem,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Prose(
-                  'At Future Advanced Internet Solutions (FuAIS), a shopper '
-                  'could pay successfully and lose the connection before the '
-                  'confirmation appeared. Retrying risked a second charge. '
-                  'Leaving the app could mean starting over.',
-                ),
-                SizedBox(height: AppSpacing.md),
-                Prose(
-                  'For someone following a workout, locking the phone could '
-                  'stop the audio. A sudden drop in network speed could also '
-                  'stall the video mid-exercise.',
-                ),
+                Prose(l10n.studyFaisProblem1),
+                const SizedBox(height: AppSpacing.md),
+                Prose(l10n.studyFaisProblem2),
               ],
             ),
           ),
@@ -76,15 +65,10 @@ class FaisCaseStudy extends StatelessWidget {
           StudySection(
             key: keys.roleKey,
             title: l10n.studyRole,
-            child: const BulletList(items: [
-              'I connected Flutter and native Android checkout screens to '
-                  'the payment APIs. I saved each order locally and reused its '
-                  'payment key on retries.',
-              'I built WebRTC streaming features for the fitness app, '
-                  'adapted buffering to network speed and used an Android '
-                  'foreground service for playback.',
-              'I matched crash reports with server logs and playback '
-                  'timings to find failures that only appeared in production.',
+            child: BulletList(items: [
+              l10n.studyFaisRole1,
+              l10n.studyFaisRole2,
+              l10n.studyFaisRole3,
             ]),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -95,90 +79,67 @@ class FaisCaseStudy extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const InteractivePipelineTrace(StudyExample.order),
           const SizedBox(height: AppSpacing.md),
-          const Prose(
-            'Checkout saves each state change in local SQL so an interrupted order can '
-            'resume. For playback, Flutter talks to native Android audio and video APIs'
-            ' over platform channels. The buffer adapts as network speed changes.',
-          ),
+          Prose(l10n.studyFaisArchIntro),
           const SizedBox(height: AppSpacing.lg),
-          const TechnicalChapter(
-            title: 'Transactional checkout funnel & idempotency',
+          TechnicalChapter(
+            title: l10n.studyFaisCh1Title,
             steps: [
               TechStep(
-                layer: 'Integrity',
-                title: 'Client-generated idempotency keys',
-                body: 'The app generates a UUID for each new payment. If the '
-                    'response times out, the retry carries the original UUID so '
-                    'the server can recognize the same payment.',
+                layer: l10n.studyFaisCh1S1Layer,
+                title: l10n.studyFaisCh1S1Title,
+                body: l10n.studyFaisCh1S1Body,
               ),
               TechStep(
-                layer: 'State machine',
-                title: 'Predictable checkout navigation',
-                body: 'I modeled cart, delivery, payment and confirmation as '
-                    'separate states. While a payment is pending, navigation '
-                    'cannot accidentally start another payment.',
+                layer: l10n.studyFaisCh1S2Layer,
+                title: l10n.studyFaisCh1S2Title,
+                body: l10n.studyFaisCh1S2Body,
               ),
               TechStep(
-                layer: 'Persistence',
-                title: 'Orders staged locally first',
-                body:
-                    'The app saves the cart and order in SQLite before making a '
-                    'request. If Android stops the process, checkout can resume '
-                    'with the same order.',
+                layer: l10n.studyFaisCh1S3Layer,
+                title: l10n.studyFaisCh1S3Title,
+                body: l10n.studyFaisCh1S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'Media streaming that keeps playing',
+          TechnicalChapter(
+            title: l10n.studyFaisCh2Title,
             steps: [
               TechStep(
-                layer: 'Lifecycle',
-                title: 'Foreground service & audio focus',
-                body: 'I used a foreground service, playback notification and '
-                    'audio-focus listener to keep audio playing when someone '
-                    'switched apps or locked the phone.',
+                layer: l10n.studyFaisCh2S1Layer,
+                title: l10n.studyFaisCh2S1Title,
+                body: l10n.studyFaisCh2S1Body,
               ),
               TechStep(
-                layer: 'Buffering',
-                title: 'Adaptive buffering',
-                body: 'The player estimates connection speed from recent '
-                    'transfers. It adjusts the audio and video buffers as '
-                    'throughput changes to avoid pauses.',
+                layer: l10n.studyFaisCh2S2Layer,
+                title: l10n.studyFaisCh2S2Title,
+                body: l10n.studyFaisCh2S2Body,
               ),
               TechStep(
-                layer: 'Telemetry',
-                title: 'Playback quality telemetry',
-                body: 'I tracked playback start time, bitrate and buffer '
-                    'underruns. Those measurements helped isolate network '
-                    'bottlenecks and tune content delivery.',
+                layer: l10n.studyFaisCh2S3Layer,
+                title: l10n.studyFaisCh2S3Title,
+                body: l10n.studyFaisCh2S3Body,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const TechnicalChapter(
-            title: 'Data-driven triage & resolution',
+          TechnicalChapter(
+            title: l10n.studyFaisCh3Title,
             steps: [
               TechStep(
-                layer: 'Monitoring',
-                title: 'Network interceptors',
-                body:
-                    'I recorded response times, payload sizes and status codes '
-                    'to find slow endpoints before customers reported them.',
+                layer: l10n.studyFaisCh3S1Layer,
+                title: l10n.studyFaisCh3S1Title,
+                body: l10n.studyFaisCh3S1Body,
               ),
               TechStep(
-                layer: 'Triage',
-                title: 'Root-cause diagnosis',
-                body: 'I matched crash reports with server logs to find cases '
-                    'where the app and older services interpreted the same '
-                    'response differently.',
+                layer: l10n.studyFaisCh3S2Layer,
+                title: l10n.studyFaisCh3S2Title,
+                body: l10n.studyFaisCh3S2Body,
               ),
               TechStep(
-                layer: 'Efficiency',
-                title: 'Faster JSON parsing',
-                body:
-                    'I decoded catalogue fields only as the screen needed them. '
-                    'Large search results used less memory.',
+                layer: l10n.studyFaisCh3S3Layer,
+                title: l10n.studyFaisCh3S3Title,
+                body: l10n.studyFaisCh3S3Body,
               ),
             ],
           ),
@@ -200,7 +161,6 @@ class FaisCaseStudy extends StatelessWidget {
             title: l10n.studyLessons,
             child: Prose(
               l10n.studyFaisLesson,
-              localized: true,
               emphasis: true,
             ),
           ),

@@ -86,17 +86,15 @@ class ChapterHeading extends StatelessWidget {
 
 /// Body prose, wider line-height for long reads.
 class Prose extends StatelessWidget {
-  const Prose(this.text,
-      {super.key, this.emphasis = false, this.localized = false});
+  const Prose(this.text, {super.key, this.emphasis = false});
   final bool emphasis;
-  final bool localized;
 
   final String text;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final paragraph = Align(
+    return Align(
       alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 760),
@@ -110,7 +108,6 @@ class Prose extends StatelessWidget {
         ),
       ),
     );
-    return localized ? paragraph : EnglishContent(child: paragraph);
   }
 }
 
@@ -122,78 +119,40 @@ class BulletList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return EnglishContent(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (i, t) in items.indexed) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.smd),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 12,
-                  height: 1.5,
-                  margin: const EdgeInsets.only(top: 10, right: 12),
-                  color: context.accentText.withValues(alpha: 0.78),
-                ),
-                Expanded(
-                  child: Text(
-                    t,
-                    style: TextStyle(
-                      fontSize: AppTypography.lead,
-                      height: 1.58,
-                      color: scheme.onSurface.withValues(alpha: 0.9),
-                    ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, t) in items.indexed) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.smd),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 12,
+                height: 1.5,
+                margin: const EdgeInsetsDirectional.only(top: 10, end: 12),
+                color: context.accentText.withValues(alpha: 0.78),
+              ),
+              Expanded(
+                child: Text(
+                  t,
+                  style: TextStyle(
+                    fontSize: AppTypography.lead,
+                    height: 1.58,
+                    color: scheme.onSurface.withValues(alpha: 0.9),
                   ),
                 ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// One quiet line telling Czech and Arabic readers that the technical
-/// chapters that follow are in English (only the reading frame and the
-/// summaries are translated). Renders nothing when [text] is empty, which
-/// is the English locale's value.
-class CaseStudyLanguageNote extends StatelessWidget {
-  const CaseStudyLanguageNote(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    if (text.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: Row(
-        children: [
-          Icon(Icons.translate_rounded, size: 16, color: context.mutedText),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: AppTypography.body,
-                fontStyle: FontStyle.italic,
-                color: context.mutedText,
               ),
-            ),
+            ],
           ),
         ],
-      ),
+      ],
     );
   }
 }
 
-/// The case studies' technical body is English, while the page follows the
-/// reader's direction (Arabic lays the frame and summaries out right to
-/// left). English blocks stay left to right so their sentences, punctuation
-/// and alignment read correctly.
+/// Marks left-to-right node diagrams so arrow and identifier flows remain
+/// spatially ordered inside RTL layouts.
 class EnglishContent extends StatelessWidget {
   const EnglishContent({super.key, required this.child});
 
