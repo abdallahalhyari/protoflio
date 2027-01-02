@@ -3,6 +3,7 @@ import 'package:profile/core/services/analytics_service.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/features/case_study/presentation/pages/case_study_router.dart';
 import 'package:profile/l10n/app_localizations.dart';
+import 'package:profile/shared/utils/career_facts.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 
 import 'package:profile/core/theme/surface_tone.dart';
@@ -67,6 +68,8 @@ class CredentialsBentoCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        _CareerSnapshotLedger(l10n: l10n),
+                        const SizedBox(height: AppSpacing.md),
                         _BentoSectionSubhead(text: l10n.sectionEducation),
                         for (var i = 0; i < education.length; i++)
                           _BentoCredentialRow(
@@ -121,6 +124,59 @@ class CredentialsBentoCard extends StatelessWidget {
         icon: Icons.workspace_premium_rounded,
         iconColor: context.accentText,
         isLast: isLast,
+      ),
+    );
+  }
+}
+
+class _CareerSnapshotLedger extends StatelessWidget {
+  const _CareerSnapshotLedger({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final facts = [
+      (
+        Icons.timeline_rounded,
+        l10n.aboutExperienceValue(CareerFacts.yearsOfExperience()),
+      ),
+      (Icons.location_on_rounded, l10n.coverBrno),
+      (Icons.language_rounded, l10n.heroFactLanguagesValue),
+    ];
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.smd),
+      decoration: BoxDecoration(
+        color: context.tonalSurface,
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        border: Border.all(color: context.glassBorder),
+      ),
+      child: Wrap(
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.xs + 2,
+        children: [
+          for (final fact in facts)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(fact.$1, size: 15, color: context.sequenceLine),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    fact.$2,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontSize: AppTypography.caption,
+                      fontWeight: FontWeight.w600,
+                      color: context.onSurface,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }

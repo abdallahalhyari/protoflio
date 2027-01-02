@@ -41,6 +41,10 @@ class WorkGallery extends StatelessWidget {
       if (i > 0) rows.add(SizedBox(height: gap));
       final hasSecond = i + 1 < projects.length;
       final rowIndex = i ~/ 2;
+      // Asymmetric editorial split on wide desktop breaks uniform 2×2 grid
+      // monotony while keeping each row side-by-side and equal-height.
+      final firstFlex = compact ? 1 : (rowIndex.isEven ? 7 : 5);
+      final secondFlex = compact ? 1 : (rowIndex.isEven ? 5 : 7);
       rows.add(
         StaggeredEntrance(
           isVisible: revealVisible,
@@ -50,10 +54,12 @@ class WorkGallery extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: card(i)),
+                Expanded(flex: firstFlex, child: card(i)),
                 SizedBox(width: gap),
                 Expanded(
-                    child: hasSecond ? card(i + 1) : const SizedBox.shrink()),
+                  flex: secondFlex,
+                  child: hasSecond ? card(i + 1) : const SizedBox.shrink(),
+                ),
               ],
             ),
           ),
