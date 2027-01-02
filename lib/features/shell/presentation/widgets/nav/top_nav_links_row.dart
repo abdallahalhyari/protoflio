@@ -82,7 +82,6 @@ class _TopNavCluster extends StatelessWidget {
                                   dense: denseLinks,
                                   showIndicator: rect == null,
                                   onTap: () {
-                                    if (i == current) return;
                                     HapticFeedback.selectionClick();
                                     SoundService.instance.playSelection();
                                     HomeController.of(context).goTo(i);

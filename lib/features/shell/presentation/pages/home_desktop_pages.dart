@@ -11,6 +11,7 @@ import 'package:profile/features/projects/presentation/pages/projects_page.dart'
     deferred as projects_lib;
 import 'package:profile/features/shell/presentation/widgets/deferred_mount.dart';
 import 'package:profile/features/shell/presentation/widgets/deferred_page.dart';
+import 'package:profile/features/shell/presentation/widgets/mobile_footer.dart';
 import 'package:profile/features/skills/presentation/pages/skills_page.dart'
     deferred as skills_lib;
 
@@ -64,7 +65,8 @@ Widget buildDesktopPortfolioPage({
       DeferredMount(
         sectionIndex: index,
         placeholderHeight: 720,
-        distance: 0,
+        distance: 1,
+        mountWhenScrolled: true,
         mountWhenIdleAfter: AppMotion.idleDesktopMount,
         child: DeferredPage(
           mountPriority: (index - activePage).abs(),
@@ -101,9 +103,18 @@ Widget buildDesktopPortfolioPage({
         () => engineering_lib.EngineeringPage(),
       );
     case 5:
-      return deferredSection(
-        contact_lib.loadLibrary,
-        () => contact_lib.ContactPage(),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          deferredSection(
+            contact_lib.loadLibrary,
+            () => contact_lib.ContactPage(),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.xl),
+            child: MobileFooter(),
+          ),
+        ],
       );
     default:
       return const SizedBox.shrink();

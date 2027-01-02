@@ -163,6 +163,7 @@ class _SkillsPageViewState extends State<_SkillsPageView>
               const SizedBox(height: AppSpacing.sectionContent),
               StaggeredEntrance(
                 isVisible: widget.isContinuousMobile ||
+                    ContinuousDesktopScope.of(context) ||
                     PageActivity.isActiveOf(context),
                 delayMs: 50,
                 child: Column(

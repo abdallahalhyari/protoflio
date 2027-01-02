@@ -54,13 +54,26 @@ class SkillsDomainFilterBar extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final pills = [
       for (final option in _buildOptions(l))
-        _DomainFilterPill(
-          key: ValueKey('skill_group_${option.key}'),
-          option: option,
-          selected: option.key == group,
-          onTap: () {
-            if (option.key != group) onSelect(option.key);
-          },
+        Builder(
+          builder: (pillContext) => _DomainFilterPill(
+            key: ValueKey('skill_group_${option.key}'),
+            option: option,
+            selected: option.key == group,
+            onTap: () {
+              if (option.key != group) onSelect(option.key);
+              if (!isDesktop) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!pillContext.mounted) return;
+                  Scrollable.ensureVisible(
+                    pillContext,
+                    alignment: 0.5,
+                    duration: AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                  );
+                });
+              }
+            },
+          ),
         ),
     ];
 

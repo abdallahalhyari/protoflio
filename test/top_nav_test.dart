@@ -171,7 +171,8 @@ void main() {
     expect(goToArg, 5);
   });
 
-  testWidgets('TopNav swallows tap on the already-active nav item',
+  testWidgets(
+      'TopNav goTo is invoked when re-tapping the active nav item to scroll to top',
       (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -187,10 +188,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    // items.first == active section 0 — guard should prevent goTo call.
+    // Tapping the active nav item triggers goTo(0) to return to the section top.
     await tester.tap(find.byType(NavItem).first);
     await tester.pumpAndSettle();
-    expect(goToArg, isNull);
+    expect(goToArg, 0);
   });
 
   testWidgets('phone menu lists sections by number and opens the one tapped',

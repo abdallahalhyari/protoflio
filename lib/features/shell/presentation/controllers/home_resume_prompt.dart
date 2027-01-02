@@ -31,7 +31,10 @@ Future<void> offerHomeResume({
     return;
   }
   await Future<void>.delayed(AppMotion.ambient);
-  if (!context.mounted || pageIndex.value != 0 || CaseStudyRouter.hasOpen) {
+  if (!context.mounted ||
+      consentInset.value > 0 ||
+      pageIndex.value != 0 ||
+      CaseStudyRouter.hasOpen) {
     return;
   }
   final labels = TopNav.getLabels(context);

@@ -4,6 +4,8 @@ import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 
 import 'package:profile/shared/widgets/page_activity.dart';
+import 'package:profile/shared/widgets/scrollable_screen_shell.dart'
+    show ContinuousDesktopScope;
 import 'package:profile/shared/widgets/viewport_ticker_gate.dart';
 
 /// A section title with an optional editorial chapter index and subtitle.
@@ -37,11 +39,12 @@ class _SectionMastheadState extends State<SectionMasthead>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _active = PageActivity.isActiveOf(context);
+    _active =
+        PageActivity.isActiveOf(context) || ContinuousDesktopScope.of(context);
     // The desktop pager prebuilds pages outside the viewport. Their
     // activity changes without scrolling the inner section.
-    if (widget.isDesktop) _inView = true;
-    if (AppMedia.reduceMotion(context)) {
+    if (widget.isDesktop || ContinuousDesktopScope.of(context)) _inView = true;
+    if (AppMedia.reduceMotion(context) || ContinuousDesktopScope.of(context)) {
       _entrance.value = 1;
     } else if (_inView && _active && _entrance.isDismissed) {
       _entrance.forward();

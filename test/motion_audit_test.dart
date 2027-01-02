@@ -364,7 +364,7 @@ void main() {
 
       // Tap next — MobilePager calls HomeController.scrollToMobileSection
       // and reactively re-renders off controller.pageIndex.
-      final nextButton = find.byTooltip('Next section');
+      final nextButton = find.bySemanticsLabel('Next section');
       expect(nextButton, findsOneWidget);
       await tester.tap(nextButton);
       await tester.pumpAndSettle();
@@ -372,7 +372,7 @@ void main() {
       expect(controller.pageIndex.value, 2);
 
       // Tap previous — should round-trip back to the original page.
-      final prevButton = find.byTooltip('Previous section');
+      final prevButton = find.bySemanticsLabel('Previous section');
       expect(prevButton, findsOneWidget);
       await tester.tap(prevButton);
       await tester.pumpAndSettle();

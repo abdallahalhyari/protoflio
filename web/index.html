@@ -330,7 +330,7 @@
       --boot-ink: #F8F6F1;
       --boot-muted: rgba(255, 255, 255, 0.80);
       --boot-accent: #E7C078;
-      --boot-role: #F2D291;
+      --boot-role: #99BEFF;
       --boot-on-accent: #000000;
       --boot-line: #99BEFF;
       --boot-ghost: rgba(255, 255, 255, 0.24);
@@ -341,8 +341,8 @@
       z-index: 9999;
       overflow: auto;
       font-family: 'ReadexPro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      /* Desktop: AppScreenShell's top nav reserve plus its padding. */
-      padding: 88px 0 60px;
+      /* Desktop: match DesktopHomeLayout TopNav (68px) framing. */
+      padding: 68px 0 0;
       box-sizing: border-box;
     }
     #boot-loader.light {
@@ -350,14 +350,14 @@
       --boot-ink: #111827;
       --boot-muted: #4B4842;
       --boot-accent: #825517;
-      --boot-role: #825517;
+      --boot-role: #31568E;
       --boot-on-accent: #FFFFFF;
       --boot-line: #31568E;
       --boot-ghost: #8C877E;
     }
     .boot-cover {
-      width: 100%; max-width: 1280px; margin: auto;
-      padding-inline: 48px; box-sizing: border-box;
+      width: 100%; max-width: 1280px; margin: 0 auto;
+      padding: 24px 48px 48px; box-sizing: border-box;
       display: grid; grid-template-columns: minmax(0,53fr) minmax(0,47fr); grid-template-rows: auto auto;
       gap: 32px; align-items: center;
     }
@@ -373,7 +373,11 @@
       letter-spacing: 0;
     }
     .boot-name span { display: block; }
-    .boot-info { grid-column: 1; align-self: start; }
+    .boot-info {
+      grid-column: 1; align-self: start;
+      border-inline-start: 2px solid var(--boot-line);
+      padding-inline-start: 16px;
+    }
     .boot-photo {
       grid-column: 2; grid-row: 1 / span 2; justify-self: end;
       width: min(100%, clamp(300px, 54vh, 500px)); aspect-ratio: 1.05;
@@ -383,7 +387,7 @@
       position: relative; margin-bottom: 44px;
     }
     #boot-loader.light .boot-photo {
-      border-color: rgba(20, 19, 17, 0.08);
+      border-color: rgba(20, 19, 17, 0.16);
     }
     .boot-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     @keyframes portrait-settle {
@@ -429,7 +433,7 @@
     }
     @media (max-width: 899px), (max-aspect-ratio: 1/1) {
       #boot-loader { padding: calc(76px + clamp(0px, 24vh - 172.8px, 56px) + env(safe-area-inset-top)) 0 24px; }
-      .boot-cover { grid-template-columns: minmax(0,58fr) minmax(0,42fr); margin-block: 0; padding-inline: 24px 32px; column-gap: 12px; }
+      .boot-cover { grid-template-columns: minmax(0,58fr) minmax(0,42fr); margin-block: 0; padding: 0 32px 0 24px; column-gap: 12px; }
       .boot-photo { grid-row: 1; margin: 0; aspect-ratio: .88; border-radius: 10px; }
       .boot-name { --name-size: clamp(42px,15.2vw,100px); align-self: center; }
       .boot-info { grid-column: 1 / -1; }
@@ -827,22 +831,45 @@
       }
     }
 
-    function dismissBootLoader() {
-      var l = document.getElementById('boot-loader');
-      // Never composite HTML text over Flutter's independently laid-out copy.
-      if (l) l.remove();
-      scheduleServiceWorker();
+    var _firstFramePainted = false;
+    var _appReportedReady = false;
+    var _bootDismissed = false;
+    function finishDismissBootLoader() {
+      if (_bootDismissed) return;
+      _bootDismissed = true;
+      var removeNow = function () {
+        var l = document.getElementById('boot-loader');
+        // Never composite HTML text over Flutter's independently laid-out copy.
+        if (l) l.remove();
+        window.dispatchEvent(new Event('portfolio-boot-dismissed'));
+        scheduleServiceWorker();
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(removeNow);
+      } else {
+        removeNow();
+      }
     }
 
-    // Swap only after the real cover has painted.
+    function dismissBootLoader() {
+      _appReportedReady = true;
+      if (_firstFramePainted) finishDismissBootLoader();
+    }
+
+    // Swap only after the real cover has painted AND flutter-first-frame fired.
     window.portfolioReady = dismissBootLoader;
 
     // Safety net: if the app never reports in, don't keep visitors behind
     // the boot screen once Flutter is up.
     window.addEventListener('flutter-first-frame', function () {
+      _firstFramePainted = true;
       var l = document.getElementById('boot-loader');
       if (l) l.classList.add('settled');
-      setTimeout(dismissBootLoader, 6000);
+      if (_appReportedReady) {
+        finishDismissBootLoader();
+      } else {
+        setTimeout(finishDismissBootLoader, 4000);
+      }
     });
 
     // The sr-only copy below serves crawlers, print, and screen readers
@@ -1051,7 +1078,19 @@
         loadGtag();
       } else if (!choice) {
         if (navigator.globalPrivacyControl) { save('denied'); }
-        else { showBanner(); }
+        else {
+          var showOnce = function () {
+            if (!document.getElementById('consent-banner') && !read()) showBanner();
+          };
+          if (document.getElementById('boot-loader')) {
+            window.addEventListener('portfolio-boot-dismissed', function () {
+              setTimeout(showOnce, 450);
+            }, {once: true});
+            setTimeout(showOnce, 5000);
+          } else {
+            showOnce();
+          }
+        }
       }
       // Lets a settings/footer link reopen the choice later.
       window.resetAnalyticsConsent = function(){

@@ -31,7 +31,7 @@ class ProfilePanel extends StatelessWidget {
         border: Border.all(
           color: isDark
               ? AppColors.goldSoft.withValues(alpha: 0.20)
-              : AppColors.ink900.withValues(alpha: 0.08),
+              : AppColors.ink900.withValues(alpha: 0.16),
         ),
       ),
       clipBehavior: Clip.antiAlias,

@@ -40,11 +40,9 @@ class CredentialSheet extends StatelessWidget {
           constraints.maxWidth >= 760 &&
           MediaQuery.textScalerOf(context).scale(16) <= 22;
       final reachWidth = wideDesktop
-          ? (constraints.maxWidth - AppSpacing.xl) * (3 / 5)
+          ? (constraints.maxWidth - AppSpacing.xl) / 2
           : constraints.maxWidth;
-      final holderWidth = wideDesktop
-          ? (constraints.maxWidth - AppSpacing.xl) * (2 / 5)
-          : constraints.maxWidth;
+      final holderWidth = reachWidth;
       final reach = CredentialReachCard(
         isDesktop: isDesktop,
         availableWidth: reachWidth,
@@ -71,9 +69,9 @@ class CredentialSheet extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(flex: 3, child: reach),
+            Expanded(child: reach),
             const SizedBox(width: AppSpacing.xl),
-            Expanded(flex: 2, child: holder),
+            Expanded(child: holder),
           ],
         );
       }

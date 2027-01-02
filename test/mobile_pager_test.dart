@@ -72,8 +72,12 @@ void main() {
     await tester.pumpWidget(_host(_stub(pageIndex: pageIndex)));
     await tester.pumpAndSettle();
 
-    final prevButton = find.byTooltip('Previous section');
-    expect(prevButton, findsOneWidget);
+    final prevFinder = find.byWidgetPredicate(
+      (w) => w is Semantics && w.properties.label == 'Previous section',
+    );
+    expect(prevFinder, findsOneWidget);
+    expect(tester.widget<Semantics>(prevFinder).properties.enabled, isFalse);
+    expect(find.byTooltip('Previous section'), findsNothing);
     expect(pageIndex.value, 0);
   });
 
@@ -83,8 +87,12 @@ void main() {
     await tester.pumpWidget(_host(_stub(pageIndex: pageIndex)));
     await tester.pumpAndSettle();
 
-    final nextButton = find.byTooltip('Next section');
-    expect(nextButton, findsOneWidget);
+    final nextFinder = find.byWidgetPredicate(
+      (w) => w is Semantics && w.properties.label == 'Next section',
+    );
+    expect(nextFinder, findsOneWidget);
+    expect(tester.widget<Semantics>(nextFinder).properties.enabled, isFalse);
+    expect(find.byTooltip('Next section'), findsNothing);
     expect(pageIndex.value, 6);
   });
 }

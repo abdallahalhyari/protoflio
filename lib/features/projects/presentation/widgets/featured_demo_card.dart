@@ -239,36 +239,41 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
         badgeLabel: loc.workLiveDemoBadge,
         badgeTone: context.adaptiveAccentText(context.statusPositive),
         hoverScale: 1.015,
-        previewAspectRatio: 1280 / 498,
         onTap: widget.onOpenDemo,
-        artwork: Stack(
-          fit: StackFit.expand,
-          children: [
-            const RetryingAssetImage(
-              'assets/images/projects/mizan_en.webp',
-              fit: BoxFit.contain,
-              cacheWidth: 960,
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.high,
-              excludeFromSemantics: true,
-            ),
-            AnimatedOpacity(
-              key: const Key('preview_ar_layer'),
-              opacity: arabic ? 1 : 0,
-              duration: instant ? Duration.zero : AppMotion.chipHover,
-              curve: AppMotion.easeOutSnappy,
-              child: arabic || _arabic != null
-                  ? const RetryingAssetImage(
-                      'assets/images/projects/mizan_ar.webp',
-                      fit: BoxFit.contain,
-                      cacheWidth: 960,
-                      gaplessPlayback: true,
-                      filterQuality: FilterQuality.high,
-                      excludeFromSemantics: true,
-                    )
-                  : const SizedBox.shrink(),
-            ),
-          ],
+        artwork: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const RetryingAssetImage(
+                'assets/images/projects/mizan_en.webp',
+                fit: BoxFit.contain,
+                cacheWidth: 960,
+                gaplessPlayback: true,
+                filterQuality: FilterQuality.high,
+                excludeFromSemantics: true,
+              ),
+              AnimatedOpacity(
+                key: const Key('preview_ar_layer'),
+                opacity: arabic ? 1 : 0,
+                duration: instant ? Duration.zero : AppMotion.chipHover,
+                curve: AppMotion.easeOutSnappy,
+                child: arabic || _arabic != null
+                    ? const RetryingAssetImage(
+                        'assets/images/projects/mizan_ar.webp',
+                        fit: BoxFit.contain,
+                        cacheWidth: 960,
+                        gaplessPlayback: true,
+                        filterQuality: FilterQuality.high,
+                        excludeFromSemantics: true,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
         ),
       ),
     ]);

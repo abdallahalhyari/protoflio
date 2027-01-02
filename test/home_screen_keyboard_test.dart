@@ -8,6 +8,7 @@ import 'package:profile/core/bloc/locale/locale_bloc.dart';
 import 'package:profile/core/bloc/theme/theme_bloc.dart';
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/features/shell/presentation/pages/home_screen.dart';
+import 'package:profile/features/shell/presentation/widgets/portfolio_nav.dart';
 
 Widget _wrap() {
   return MultiBlocProvider(
@@ -144,7 +145,10 @@ void main() {
     }
     expect(_folioIndex(tester), 1);
 
-    final workNav = find.text('Work');
+    final workNav = find.descendant(
+      of: find.byType(TopNav),
+      matching: find.text('Work'),
+    );
     expect(workNav, findsOneWidget);
     Focus.of(tester.element(workNav)).requestFocus();
     await tester.pump();

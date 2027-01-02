@@ -152,18 +152,17 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
               final selected = _example.currentContext;
               if (selected == null || !selected.mounted) return;
               final box = selected.findRenderObject() as RenderBox?;
-              if (bentoDesktop && box != null && box.hasSize) {
+              if (box != null && box.hasSize) {
                 final top = box.localToGlobal(Offset.zero).dy;
                 final viewportHeight = MediaQuery.sizeOf(selected).height;
-                // Keep the top Bento matrix stationary whenever the dossier
-                // header already sits comfortably within view.
-                if (top >= 72 && top <= viewportHeight - 140) return;
+                // Only scroll when the Evidence Dossier is scrolled off-screen
+                // above or below the viewport (e.g. clicking lower All-20 tiles).
+                if (top >= 68 && top <= viewportHeight - 140) return;
               }
               Scrollable.ensureVisible(selected,
-                  alignment: bentoDesktop ? 0.65 : 0.0,
-                  alignmentPolicy: bentoDesktop
-                      ? ScrollPositionAlignmentPolicy.explicit
-                      : ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+                  alignment: 0.08,
+                  alignmentPolicy:
+                      ScrollPositionAlignmentPolicy.keepVisibleAtStart,
                   duration: AppMedia.reduceMotion(selected) || _instantSwitch
                       ? Duration.zero
                       : AppMotion.snap,
@@ -173,11 +172,14 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
         );
 
         final example = KeyedSubtree(key: _example, child: dossier);
+        // Pin the Evidence Dossier above the Bento grid on both desktop and
+        // mobile so expanding to All (20) or collapsing to Core (6) grows
+        // downward cleanly without burying the active inspector off-screen.
         final content =
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          grid,
-          SizedBox(height: bentoDesktop ? AppSpacing.lg : AppSpacing.md),
           example,
+          SizedBox(height: bentoDesktop ? AppSpacing.lg : AppSpacing.md),
+          grid,
         ]);
 
         return Focus(

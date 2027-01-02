@@ -162,45 +162,53 @@ class _CaseStudyScaffoldState extends State<CaseStudyScaffold> {
 
     final chapters = _keys.buildStandardChapters(AppLocalizations.of(context)!);
 
-    return Focus(
-      focusNode: _focusNode,
-      autofocus: true,
-      onKeyEvent: (_, event) => _handleKeyEvent(event),
-      child: Scaffold(
-        extendBody: true,
-        backgroundColor: Colors.transparent,
-        bottomNavigationBar: ValueListenableBuilder<double>(
-          valueListenable: _consentInset,
-          builder: (context, height, _) => SizedBox(height: height),
-        ),
-        body: PageBackground(
-          child: CaseStudyReadingCompanion(
-            scrollController: _scrollController,
-            chapters: chapters,
-            child: CustomScrollView(
-              controller: _scrollController,
-              slivers: [
-                _CaseStudySliverAppBar(
-                  slug: widget.slug,
-                  appBarTitle: widget.appBarTitle,
-                  shareTitle: widget.shareTitle,
-                  isDesktop: isDesktop,
-                  onBack: _handleBack,
-                  onOpenPalette: _openCommandPalette,
-                ),
-                SliverPadding(
-                  // Leave the final project links clear of the reading dock.
-                  padding: EdgeInsets.fromLTRB(
-                    hPad,
-                    AppSpacing.xl,
-                    hPad,
-                    AppSpacing.xl + 88 + MediaQuery.paddingOf(context).bottom,
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.escape): _handleBack,
+      },
+      child: Focus(
+        focusNode: _focusNode,
+        autofocus: true,
+        onKeyEvent: (_, event) => _handleKeyEvent(event),
+        child: Scaffold(
+          extendBody: true,
+          backgroundColor: Colors.transparent,
+          bottomNavigationBar: ValueListenableBuilder<double>(
+            valueListenable: _consentInset,
+            builder: (context, height, _) => SizedBox(height: height),
+          ),
+          body: PageBackground(
+            child: CaseStudyReadingCompanion(
+              scrollController: _scrollController,
+              chapters: chapters,
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  _CaseStudySliverAppBar(
+                    slug: widget.slug,
+                    appBarTitle: widget.appBarTitle,
+                    shareTitle: widget.shareTitle,
+                    isDesktop: isDesktop,
+                    onBack: _handleBack,
+                    onOpenPalette: _openCommandPalette,
                   ),
-                  sliver: SliverList.list(
-                    children: widget.sliversBuilder(context, _keys, isDesktop),
+                  SliverPadding(
+                    // Leave the final project links clear of the reading dock.
+                    padding: EdgeInsets.fromLTRB(
+                      hPad,
+                      AppSpacing.xl,
+                      hPad,
+                      AppSpacing.xl +
+                          104 +
+                          MediaQuery.paddingOf(context).bottom,
+                    ),
+                    sliver: SliverList.list(
+                      children:
+                          widget.sliversBuilder(context, _keys, isDesktop),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

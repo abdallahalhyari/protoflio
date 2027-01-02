@@ -133,8 +133,9 @@ class _AboutContactPageState extends State<AboutContactPage>
             _ => CredentialSheetPart.full,
           };
 
-    final entranceVisible =
-        widget.isContinuousMobile || PageActivity.isActiveOf(context);
+    final entranceVisible = widget.isContinuousMobile ||
+        ContinuousDesktopScope.of(context) ||
+        PageActivity.isActiveOf(context);
 
     return Focus(
       focusNode: _focusNode,

@@ -66,7 +66,7 @@ class EditorialChip extends StatelessWidget {
         fg = tint;
       case ChipVariant.outline:
         if (tone == ChipTone.neutral && onTap == null) {
-          bg = context.tonalSurface;
+          bg = isDark ? context.tonalSurface : context.cardGlass;
           border = context.glassBorder;
           fg = context.mutedText;
         } else {

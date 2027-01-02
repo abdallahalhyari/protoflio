@@ -155,16 +155,10 @@ class _DossierBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.smd),
           WorkTechSpecStrip(tags: skill.tags, maxItems: 5),
         ],
-      ],
-    );
-
-    final evidenceColumn = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
         if (proofs.isNotEmpty ||
             canOpenBlueprint ||
             skill.provenIn.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
           Text(
             l10n.skillsProvenInLabel,
             style: TextStyle(
@@ -207,11 +201,16 @@ class _DossierBody extends StatelessWidget {
             ],
           ),
         ],
-        if ((brief != null && detail.isNotEmpty) || contract != null) ...[
-          if (proofs.isNotEmpty ||
-              canOpenBlueprint ||
-              skill.provenIn.isNotEmpty)
-            const SizedBox(height: AppSpacing.md),
+      ],
+    );
+
+    final hasDeepDive =
+        (brief != null && detail.isNotEmpty) || contract != null;
+    final evidenceColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (hasDeepDive) ...[
           Divider(height: 1, color: context.divider),
           DetailDisclosure(
             label: l10n.skillsTools,
@@ -247,6 +246,7 @@ class _DossierBody extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wideSplit = isDesktop &&
+            hasDeepDive &&
             constraints.maxWidth >= 820 &&
             MediaQuery.textScalerOf(context).scale(16) <= 22;
         if (!wideSplit) {
@@ -255,8 +255,10 @@ class _DossierBody extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               overviewColumn,
-              const SizedBox(height: AppSpacing.md),
-              evidenceColumn,
+              if (hasDeepDive) ...[
+                const SizedBox(height: AppSpacing.md),
+                evidenceColumn,
+              ],
             ],
           );
         }

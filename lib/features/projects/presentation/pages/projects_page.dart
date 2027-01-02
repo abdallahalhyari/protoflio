@@ -75,6 +75,7 @@ class _ProjectsPageState extends State<ProjectsPage>
                 projects: projects,
                 compact: !isDesktop,
                 revealVisible: widget.isContinuousMobile ||
+                    ContinuousDesktopScope.of(context) ||
                     PageActivity.isActiveOf(context),
               );
             }

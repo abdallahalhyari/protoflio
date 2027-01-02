@@ -89,11 +89,11 @@ class MobileHomeLayout extends StatelessWidget {
                     ),
                   ),
                 ),
-                MobileSectionDivider(
-                    number: '02', title: _dividerLabel(labels, 1)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[1],
                   sectionIndex: 1,
+                  number: '02',
+                  title: _dividerLabel(labels, 1),
                   // Below the fold on phones, so it stays out of the startup
                   // frames and builds on the reader's first scroll or once idle.
                   distance: 0,
@@ -102,52 +102,55 @@ class MobileHomeLayout extends StatelessWidget {
                   builder: () =>
                       projects_lib.ProjectsPage(isContinuousMobile: true),
                 ),
-                MobileSectionDivider(
-                    number: '03', title: _dividerLabel(labels, 2)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[2],
                   sectionIndex: 2,
+                  number: '03',
+                  title: _dividerLabel(labels, 2),
                   loader: experience_lib.loadLibrary,
                   builder: () =>
                       experience_lib.ExperiencePage(isContinuousMobile: true),
                 ),
-                MobileSectionDivider(
-                    number: '04', title: _dividerLabel(labels, 3)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[3],
                   sectionIndex: 3,
+                  number: '04',
+                  title: _dividerLabel(labels, 3),
                   loader: skills_lib.loadLibrary,
                   builder: () =>
                       skills_lib.SkillsPage(isContinuousMobile: true),
                 ),
-                MobileSectionDivider(
-                    number: '05', title: _dividerLabel(labels, 4)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[4],
                   sectionIndex: 4,
+                  number: '05',
+                  title: _dividerLabel(labels, 4),
                   loader: engineering_lib.loadLibrary,
                   builder: () =>
                       engineering_lib.EngineeringPage(isContinuousMobile: true),
                 ),
-                MobileSectionDivider(
-                    number: '06', title: _dividerLabel(labels, 5)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[5],
                   sectionIndex: 5,
+                  number: '06',
+                  title: _dividerLabel(labels, 5),
                   loader: about_lib.loadLibrary,
                   builder: () => about_lib.AboutPage(isContinuousMobile: true),
                 ),
-                MobileSectionDivider(
-                    number: '07', title: _dividerLabel(labels, 6)),
                 _MobileDeferredSection(
                   sectionKey: sectionKeys[6],
                   sectionIndex: 6,
+                  number: '07',
+                  title: _dividerLabel(labels, 6),
                   loader: contact_lib.loadLibrary,
                   builder: () =>
                       contact_lib.ContactPage(isContinuousMobile: true),
                 ),
                 const SizedBox(height: 16),
                 const MobileFooter(),
+                // Bottom clearance keeps section 07 ("Contact") masthead below
+                // MobileAppBar and keeps footer copy clear of MobilePager.
+                const SizedBox(height: 152),
               ],
             ),
           ),
@@ -215,6 +218,8 @@ class _MobileDeferredSection extends StatelessWidget {
   const _MobileDeferredSection({
     required this.sectionKey,
     required this.sectionIndex,
+    required this.number,
+    required this.title,
     required this.loader,
     required this.builder,
     this.distance = 1,
@@ -223,6 +228,8 @@ class _MobileDeferredSection extends StatelessWidget {
 
   final GlobalKey sectionKey;
   final int sectionIndex;
+  final String number;
+  final String title;
   final Future<void> Function() loader;
   final Widget Function() builder;
   final int distance;
@@ -232,19 +239,25 @@ class _MobileDeferredSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return KeyedSubtree(
       key: sectionKey,
-      child: DeferredMount(
-        sectionIndex: sectionIndex,
-        placeholderHeight: 720,
-        distance: distance,
-        mountWhenScrolled: mountWhenScrolled,
-        mountWhenIdleAfter: AppMotion.idleMount,
-        child: RepaintBoundary(
-          child: DeferredPage(
-            mountPriority: sectionIndex,
-            loader: loader,
-            builder: builder,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MobileSectionDivider(number: number, title: title),
+          DeferredMount(
+            sectionIndex: sectionIndex,
+            placeholderHeight: 720,
+            distance: distance,
+            mountWhenScrolled: mountWhenScrolled,
+            mountWhenIdleAfter: AppMotion.idleMount,
+            child: RepaintBoundary(
+              child: DeferredPage(
+                mountPriority: sectionIndex,
+                loader: loader,
+                builder: builder,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

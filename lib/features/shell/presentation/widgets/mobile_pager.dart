@@ -172,39 +172,37 @@ class _PagerArrowButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = onTap != null;
 
-    return Semantics(
-      button: true,
+    final control = TactilePressWrapper(
       enabled: enabled,
-      label: label,
-      child: Tooltip(
-        message: label,
-        child: TactilePressWrapper(
-          enabled: enabled,
-          pressedScale: 0.96,
-          releaseDuration: AppMotion.snap,
-          child: InkResponse(
-            radius: 22,
-            onTap: onTap,
-            child: SizedBox.square(
-              dimension: 44,
-              child: Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: enabled
-                        ? color.withValues(alpha: .09)
-                        : Colors.transparent,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: DirIcon(icon, size: 22, color: color),
-                  ),
-                ),
+      pressedScale: 0.96,
+      releaseDuration: AppMotion.snap,
+      child: InkResponse(
+        radius: 22,
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: 44,
+          child: Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color:
+                    enabled ? color.withValues(alpha: .09) : Colors.transparent,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: DirIcon(icon, size: 22, color: color),
               ),
             ),
           ),
         ),
       ),
+    );
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: control,
     );
   }
 }
