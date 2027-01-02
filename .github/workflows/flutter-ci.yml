@@ -51,6 +51,7 @@ jobs:
         with:
           name: web-build
           path: build/web
+          include-hidden-files: true
           retention-days: 7
 
   deploy-preview:

@@ -11,6 +11,7 @@
       ],
       "ignore": [
         "firebase.json",
+        ".last_build_id",
         ".DS_Store",
         "**/.DS_Store",
         ".git",
