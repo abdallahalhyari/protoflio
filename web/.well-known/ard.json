@@ -1,39 +1,75 @@
 {
-  "schema_version": "0.1.0",
-  "name": "Abdallah Alhyari — Senior Mobile Engineer Portfolio",
-  "description": "Senior Flutter and Android engineer specializing in ISO-7816 NFC smart-card workflows, BLE wearable biometric pipelines, and offline-first enterprise mobile systems.",
-  "url": "https://alhyari.web.app/",
-  "llms_txt": "https://alhyari.web.app/llms.txt",
-  "contact": {
-    "email": "mailto:alhyariabdallh@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/abdallah-alhyari-95b915201/",
-    "github": "https://github.com/abdallahalhyari"
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Abdallah Alhyari — Senior Mobile Engineer Portfolio",
+    "identifier": "alhyari.web.app"
   },
-  "resources": [
+  "entries": [
     {
-      "name": "Curriculum Vitae",
+      "identifier": "urn:air:alhyari.web.app:docs:llms-txt",
+      "displayName": "Portfolio Overview (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://alhyari.web.app/llms.txt",
+      "description": "Concise Markdown index of Abdallah Alhyari's Senior Flutter and Android engineering portfolio, shipped case studies, and interactive architecture demos.",
+      "representativeQueries": [
+        "Who is Abdallah Alhyari and what mobile systems has he built?",
+        "Where are the portfolio case studies and technical highlights?"
+      ]
+    },
+    {
+      "identifier": "urn:air:alhyari.web.app:docs:cv",
+      "displayName": "Curriculum Vitae (PDF)",
       "type": "application/pdf",
-      "url": "https://alhyari.web.app/cv.pdf"
+      "url": "https://alhyari.web.app/cv.pdf",
+      "description": "Printable executive resume detailing 4+ years of production Flutter, Kotlin, BLE, NFC, and enterprise ERP engineering experience.",
+      "representativeQueries": [
+        "Download Abdallah Alhyari's CV or resume",
+        "Summarize Abdallah Alhyari's work experience and education"
+      ]
     },
     {
-      "name": "Sitemap",
+      "identifier": "urn:air:alhyari.web.app:case-study:nathealth",
+      "displayName": "NatHealth Insurance Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/nathealth/",
+      "description": "Production healthcare insurance app serving 600K+ insured members across multi-role policy and claims workflows.",
+      "representativeQueries": [
+        "How was the NatHealth healthcare insurance app architected?",
+        "What scale and outcomes did NatHealth achieve?"
+      ]
+    },
+    {
+      "identifier": "urn:air:alhyari.web.app:case-study:eskadenia",
+      "displayName": "ESKADENIA Clinical & Campus Apps Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/eskadenia/",
+      "description": "Hospital patient and multi-campus university mobile systems serving 35K+ students across 12+ campuses.",
+      "representativeQueries": [
+        "What hospital and university mobile platforms did ESKADENIA ship?",
+        "How were multi-tenant campus apps structured?"
+      ]
+    },
+    {
+      "identifier": "urn:air:alhyari.web.app:case-study:raqibjo",
+      "displayName": "RaqibJo NFC Fleet Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/raqibjo/",
+      "description": "Native Android ISO-7816 NFC patrol verification and offline-first perimeter field telemetry system.",
+      "representativeQueries": [
+        "How does RaqibJo handle ISO-7816 NFC smart-card verification?",
+        "How does offline patrol sync recover on unreliable networks?"
+      ]
+    },
+    {
+      "identifier": "urn:air:alhyari.web.app:discovery:sitemap",
+      "displayName": "Portfolio Sitemap",
       "type": "application/xml",
-      "url": "https://alhyari.web.app/sitemap.xml"
-    },
-    {
-      "name": "NatHealth Case Study",
-      "type": "text/html",
-      "url": "https://alhyari.web.app/work/nathealth/"
-    },
-    {
-      "name": "ESKADENIA Case Study",
-      "type": "text/html",
-      "url": "https://alhyari.web.app/work/eskadenia/"
-    },
-    {
-      "name": "RaqibJo Case Study",
-      "type": "text/html",
-      "url": "https://alhyari.web.app/work/raqibjo/"
+      "url": "https://alhyari.web.app/sitemap.xml",
+      "description": "XML index of canonical portfolio sections and project case study routes.",
+      "representativeQueries": [
+        "List all indexable routes on alhyari.web.app",
+        "Find canonical URLs for Abdallah Alhyari case studies"
+      ]
     }
   ]
 }
