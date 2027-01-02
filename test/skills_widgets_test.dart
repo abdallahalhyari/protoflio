@@ -103,7 +103,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('02 / 03'), findsOneWidget);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      Focus.of(tester.element(find.descendant(
+        of: find.byKey(ValueKey('skill_tile_${subset[1].name}')),
+        matching: find.byType(AnimatedContainer),
+      ))).requestFocus();
       await tester.pumpAndSettle();
 
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -229,6 +232,30 @@ void main() {
       expect(skillsCategoryRequest.value, isNull);
       expect(find.byKey(const ValueKey('skill_tile_NFC & Smart Cards')),
           findsNothing);
+    });
+
+    testWidgets(
+        'Arrow keys on focused domain filter bar do not hijack active skill',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(_wrap(const SkillsPage()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('01 / 06'), findsOneWidget);
+      final allPill = find.byKey(const ValueKey('skill_group_ALL'));
+      Focus.of(tester.element(find.descendant(
+        of: allPill,
+        matching: find.byType(AnimatedContainer),
+      ))).requestFocus();
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(find.text('01 / 06'), findsOneWidget);
     });
   });
 }

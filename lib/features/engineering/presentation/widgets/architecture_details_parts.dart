@@ -115,7 +115,7 @@ class _SampleCodeButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.control),
       builder: (context, hovered, focused) {
         return Container(
-          constraints: const BoxConstraints(minHeight: 44),
+          constraints: const BoxConstraints(minHeight: 48),
           decoration: BoxDecoration(
             color: hovered ? context.tonalSurfaceHover : context.tonalSurface,
             borderRadius: BorderRadius.circular(AppRadius.control),

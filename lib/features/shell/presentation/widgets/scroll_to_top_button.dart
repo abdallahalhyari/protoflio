@@ -36,8 +36,8 @@ class ScrollToTopButton extends StatelessWidget {
               child: AnimatedContainer(
                 duration: reduceMotion ? Duration.zero : AppMotion.snap,
                 curve: AppMotion.easeOutSnappy,
-                width: 44,
-                height: 44,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
                   color:
                       context.cardGlass.withValues(alpha: isDark ? 0.90 : 0.95),

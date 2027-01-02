@@ -205,7 +205,7 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
                   duration: reduce ? Duration.zero : AppMotion.snap,
                   curve: AppMotion.easeOutSnappy,
                   decoration: BoxDecoration(
-                    color: AppColors.darkNight,
+                    color: AppColors.darkSurface,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   foregroundDecoration: BoxDecoration(

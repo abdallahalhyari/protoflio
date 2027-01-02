@@ -11,7 +11,7 @@ class AppSurfaceTheme {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.container),
         side: BorderSide(color: borderColor),
       ),
     );

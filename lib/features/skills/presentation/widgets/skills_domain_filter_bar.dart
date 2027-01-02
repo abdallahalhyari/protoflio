@@ -64,8 +64,13 @@ class SkillsDomainFilterBar extends StatelessWidget {
               if (!isDesktop) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!pillContext.mounted) return;
-                  Scrollable.ensureVisible(
-                    pillContext,
+                  final renderObject = pillContext.findRenderObject();
+                  final scrollable = Scrollable.maybeOf(pillContext);
+                  if (renderObject == null || scrollable == null) return;
+                  // Scroll only the horizontal filter bar so tapping a chip
+                  // never nudges the ancestor vertical page viewport.
+                  scrollable.position.ensureVisible(
+                    renderObject,
                     alignment: 0.5,
                     duration: AppMedia.reduceMotion(pillContext)
                         ? Duration.zero
@@ -148,7 +153,7 @@ class _DomainFilterPill extends StatelessWidget {
             child: AnimatedContainer(
               duration: reduce ? Duration.zero : AppMotion.snap,
               curve: AppMotion.easeOutSnappy,
-              constraints: const BoxConstraints(minHeight: 44),
+              constraints: const BoxConstraints(minHeight: 48),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.smd,
                 vertical: 7,

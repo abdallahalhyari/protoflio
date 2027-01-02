@@ -95,4 +95,38 @@ void main() {
     expect(find.byTooltip('Next section'), findsNothing);
     expect(pageIndex.value, 6);
   });
+
+  testWidgets('MobilePager fits 320px at 2x textScale and sets liveRegion',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final pageIndex = ValueNotifier<int>(1);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.dark(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: HomeControllerScope(
+        controller: _stub(pageIndex: pageIndex),
+        child: const MediaQuery(
+          data: MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(2.0),
+          ),
+          child: Scaffold(body: Center(child: MobilePager())),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is Semantics && w.properties.liveRegion == true,
+      ),
+      findsOneWidget,
+    );
+  });
 }

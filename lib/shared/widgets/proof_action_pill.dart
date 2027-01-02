@@ -74,51 +74,58 @@ class ProofActionPill extends StatelessWidget {
             }
 
             return ExcludeSemantics(
-              child: AnimatedContainer(
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                constraints: const BoxConstraints(minHeight: 36),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                  border: Border.all(
-                    color: border,
-                    width: focused ? 1.5 : 1.0,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(icon, size: 14, color: iconColor),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Center(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: AnimatedContainer(
+                    duration: reduce ? Duration.zero : AppMotion.snap,
+                    curve: AppMotion.easeOutSnappy,
+                    constraints: const BoxConstraints(minHeight: 36),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      color: bg,
+                      borderRadius: BorderRadius.circular(AppRadius.control),
+                      border: Border.all(
+                        color: border,
+                        width: focused ? 1.5 : 1.0,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(icon, size: 14, color: iconColor),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w700,
+                              color: textColor,
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 4),
+                        AnimatedSlide(
+                          offset: active && !reduce
+                              ? Offset(isRtl ? -0.16 : 0.16, 0)
+                              : Offset.zero,
+                          duration: reduce ? Duration.zero : AppMotion.snap,
+                          curve: AppMotion.easeOutSnappy,
+                          child: DirIcon(
+                            Icons.arrow_forward_rounded,
+                            size: 14,
+                            color: iconColor,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 4),
-                    AnimatedSlide(
-                      offset: active && !reduce
-                          ? Offset(isRtl ? -0.16 : 0.16, 0)
-                          : Offset.zero,
-                      duration: reduce ? Duration.zero : AppMotion.snap,
-                      curve: AppMotion.easeOutSnappy,
-                      child: DirIcon(
-                        Icons.arrow_forward_rounded,
-                        size: 14,
-                        color: iconColor,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             );

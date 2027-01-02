@@ -22,11 +22,12 @@ class _LayerTraceFlowButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final scheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final startLabel = reverse ? 'L$stepCount' : 'L1';
     final endLabel = reverse ? 'L1' : 'L$stepCount';
     final semanticsLabel = reverse
-        ? 'Trace recovery L$stepCount to L1'
-        : 'Trace layers L1 to L$stepCount';
+        ? l10n.engTraceRecoverySemantics(stepCount)
+        : l10n.engTraceLayersSemantics(stepCount);
 
     return Semantics(
       button: true,
@@ -37,7 +38,7 @@ class _LayerTraceFlowButton extends StatelessWidget {
         builder: (context, hovered, focused) {
           final active = isTracing || hovered;
           return Container(
-            constraints: const BoxConstraints(minHeight: 40),
+            constraints: const BoxConstraints(minHeight: 44),
             decoration: BoxDecoration(
               color: line.withValues(
                 alpha: active ? (isDark ? 0.18 : 0.13) : (isDark ? 0.10 : 0.07),

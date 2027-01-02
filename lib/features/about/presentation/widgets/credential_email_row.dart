@@ -72,7 +72,13 @@ class CredentialEmailRow extends StatelessWidget {
 
     if (compact) {
       return Row(children: [
-        Flexible(child: address),
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: address,
+          ),
+        ),
         const SizedBox(width: AppSpacing.sm),
         TactilePressWrapper(
           child: IconButton(

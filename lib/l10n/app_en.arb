@@ -808,5 +808,21 @@
   "skillScopeBackends": "Enterprise backends & SQLite",
   "skillScopeFirebase": "Production apps",
   "skillScopeCdn": "Media and asset delivery",
-  "skillScopeInternational": "International teams"
+  "skillScopeInternational": "International teams",
+  "engTraceLayersSemantics": "Trace layers L1 to L{count}",
+  "@engTraceLayersSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engTraceRecoverySemantics": "Trace recovery L{count} to L1",
+  "@engTraceRecoverySemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -666,5 +666,7 @@
   "skillScopeBackends": "Podnikové backendy a SQLite",
   "skillScopeFirebase": "Produkční aplikace",
   "skillScopeCdn": "Doručování médií a aktiv",
-  "skillScopeInternational": "Mezinárodní týmy"
+  "skillScopeInternational": "Mezinárodní týmy",
+  "engTraceLayersSemantics": "Sledovat vrstvy L1 až L{count}",
+  "engTraceRecoverySemantics": "Sledovat obnovu L{count} až L1"
 }

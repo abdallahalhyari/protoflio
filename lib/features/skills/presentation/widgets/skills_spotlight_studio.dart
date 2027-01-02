@@ -175,14 +175,9 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
         // Pin the Evidence Dossier above the Bento grid on both desktop and
         // mobile so expanding to All (20) or collapsing to Core (6) grows
         // downward cleanly without burying the active inspector off-screen.
-        final content =
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          example,
-          SizedBox(height: bentoDesktop ? AppSpacing.lg : AppSpacing.md),
-          grid,
-        ]);
-
-        return Focus(
+        // Scope Left/Right skill stepping to the dossier + tile grid so
+        // horizontal filter pills retain native arrow navigation.
+        final content = Focus(
           canRequestFocus: false,
           onKeyEvent: (_, event) {
             if (event is! KeyDownEvent) return KeyEventResult.ignored;
@@ -202,18 +197,25 @@ class _SkillsSpotlightStudioState extends State<SkillsSpotlightStudio> {
             }
             return KeyEventResult.ignored;
           },
-          child: selector == null
-              ? content
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    selector,
-                    const SizedBox(height: AppSpacing.md),
-                    content,
-                  ],
-                ),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            example,
+            SizedBox(height: bentoDesktop ? AppSpacing.lg : AppSpacing.md),
+            grid,
+          ]),
         );
+
+        return selector == null
+            ? content
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  selector,
+                  const SizedBox(height: AppSpacing.md),
+                  content,
+                ],
+              );
       },
     );
   }

@@ -2284,4 +2284,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillScopeInternational => 'International teams';
+
+  @override
+  String engTraceLayersSemantics(int count) {
+    return 'Trace layers L1 to L$count';
+  }
+
+  @override
+  String engTraceRecoverySemantics(int count) {
+    return 'Trace recovery L$count to L1';
+  }
 }

@@ -25,7 +25,7 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.35,
+        maxScaleFactor: 2.0,
         child: Builder(builder: _buildBar),
       );
 
@@ -39,7 +39,9 @@ class MobileAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: ConditionalBlur(
         sigma: 18,
         child: Container(
-          height: 60 + MediaQuery.paddingOf(context).top,
+          constraints: BoxConstraints(
+            minHeight: kBarHeight + MediaQuery.paddingOf(context).top,
+          ),
           padding: EdgeInsets.only(
             top: MediaQuery.paddingOf(context).top,
             left: ultraTight ? AppSpacing.sm : AppSpacing.md,

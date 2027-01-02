@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:profile/l10n/app_localizations.dart';
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -22,9 +23,9 @@ ButtonStyle _dockStyle(BuildContext context, {bool selected = false}) {
   return TextButton.styleFrom(
     animationDuration:
         AppMedia.reduceMotion(context) ? Duration.zero : AppMotion.snap,
-    minimumSize: const Size(44, 44),
+    minimumSize: const Size(48, 48),
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    tapTargetSize: MaterialTapTargetSize.padded,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.control - 2),
     ),
@@ -34,6 +35,15 @@ ButtonStyle _dockStyle(BuildContext context, {bool selected = false}) {
     backgroundColor:
         selected ? accent.withValues(alpha: .14) : Colors.transparent,
   ).copyWith(
+    overlayColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.hovered)) {
+        return accent.withValues(alpha: 0.08);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return Colors.transparent;
+      }
+      return null;
+    }),
     side: WidgetStateProperty.resolveWith((states) => BorderSide(
           color: states.contains(WidgetState.focused)
               ? accent
@@ -144,7 +154,12 @@ class CompanionChapterPill extends StatelessWidget {
         child: TextButton(
           key: Key('case_study_chapter_${chapter.id}'),
           style: _dockStyle(context, selected: isActive),
-          onPressed: onTap,
+          onPressed: () {
+            if (HardwareKeyboard.instance.logicalKeysPressed.isEmpty) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            }
+            onTap();
+          },
           child: Text(chapter.label,
               semanticsLabel: loc.studyChapter(chapter.label)),
         ),
@@ -168,20 +183,31 @@ class CompanionBackToTopPill extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     return Tooltip(
       message: loc.studyBackToTop,
+      excludeFromSemantics: true,
       waitDuration: AppMotion.tooltipWait,
       child: TextButton(
         key: const Key('case_study_back_to_top'),
-        onPressed: onTap,
+        onPressed: () {
+          if (HardwareKeyboard.instance.logicalKeysPressed.isEmpty) {
+            FocusManager.instance.primaryFocus?.unfocus();
+          }
+          onTap();
+        },
         style: _dockStyle(context),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.arrow_upward_rounded, size: 18),
-            if (!isCompact) ...[
-              const SizedBox(width: AppSpacing.xs),
-              Text(loc.studyTop),
-            ],
-          ],
+        child: Semantics(
+          label: loc.studyBackToTop,
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.arrow_upward_rounded, size: 18),
+                if (!isCompact) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  Text(loc.studyTop),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

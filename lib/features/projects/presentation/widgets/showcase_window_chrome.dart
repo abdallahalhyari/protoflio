@@ -134,7 +134,7 @@ class WindowPreviewCanvas extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: AppColors.darkNight),
+            const ColoredBox(color: AppColors.darkSurface),
             AnimatedScale(
               scale: !reduceMotion && hovered ? hoverScale : 1.0,
               duration: reduceMotion ? Duration.zero : AppMotion.chipHover,

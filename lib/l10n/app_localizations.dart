@@ -4056,6 +4056,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'International teams'**
   String get skillScopeInternational;
+
+  /// No description provided for @engTraceLayersSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace layers L1 to L{count}'**
+  String engTraceLayersSemantics(int count);
+
+  /// No description provided for @engTraceRecoverySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace recovery L{count} to L1'**
+  String engTraceRecoverySemantics(int count);
 }
 
 class _AppLocalizationsDelegate

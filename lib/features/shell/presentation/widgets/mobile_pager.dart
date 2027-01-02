@@ -45,7 +45,7 @@ class _MobilePagerContent extends StatelessWidget {
     final canNext = page < pageCount - 1;
     final reduce = AppMedia.reduceMotion(context);
 
-    final radius = BorderRadius.circular(AppRadius.container);
+    final radius = BorderRadius.circular(AppRadius.pill);
 
     return Material(
       color: Colors.transparent,
@@ -158,7 +158,7 @@ class _MobilePagerContent extends StatelessWidget {
   }
 }
 
-class _PagerArrowButton extends StatelessWidget {
+class _PagerArrowButton extends StatefulWidget {
   const _PagerArrowButton({
     required this.icon,
     required this.label,
@@ -172,30 +172,42 @@ class _PagerArrowButton extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
+  State<_PagerArrowButton> createState() => _PagerArrowButtonState();
+}
+
+class _PagerArrowButtonState extends State<_PagerArrowButton> {
+  bool _focused = false;
+
+  @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
+    final enabled = widget.onTap != null;
 
     final control = TactilePressWrapper(
       enabled: enabled,
       pressedScale: 0.96,
       releaseDuration: AppMotion.snap,
       child: InkResponse(
-        radius: 22,
+        radius: 24,
         focusColor: context.accentText.withValues(alpha: 0.16),
         hoverColor: context.accentText.withValues(alpha: 0.08),
-        onTap: onTap,
+        onFocusChange: (f) => setState(() => _focused = f),
+        onTap: widget.onTap,
         child: SizedBox.square(
-          dimension: 44,
+          dimension: 48,
           child: Center(
             child: DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color:
-                    enabled ? color.withValues(alpha: .09) : Colors.transparent,
+                color: enabled
+                    ? widget.color.withValues(alpha: .09)
+                    : Colors.transparent,
+                border: _focused && enabled
+                    ? Border.all(color: context.accentText, width: 1.5)
+                    : null,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(6),
-                child: DirIcon(icon, size: 22, color: color),
+                child: DirIcon(widget.icon, size: 22, color: widget.color),
               ),
             ),
           ),
@@ -206,7 +218,7 @@ class _PagerArrowButton extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: enabled,
-      label: label,
+      label: widget.label,
       child: control,
     );
   }

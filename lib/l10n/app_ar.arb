@@ -666,5 +666,7 @@
   "skillScopeBackends": "خوادم المؤسسات وSQLite المحلي",
   "skillScopeFirebase": "تطبيقات إنتاجية",
   "skillScopeCdn": "توصيل الوسائط والأصول",
-  "skillScopeInternational": "فرق عمل دولية"
+  "skillScopeInternational": "فرق عمل دولية",
+  "engTraceLayersSemantics": "تتبّع الطبقات من L1 إلى L{count}",
+  "engTraceRecoverySemantics": "تتبّع الاسترداد من L{count} إلى L1"
 }

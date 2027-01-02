@@ -2291,4 +2291,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get skillScopeInternational => 'Mezinárodní týmy';
+
+  @override
+  String engTraceLayersSemantics(int count) {
+    return 'Sledovat vrstvy L1 až L$count';
+  }
+
+  @override
+  String engTraceRecoverySemantics(int count) {
+    return 'Sledovat obnovu L$count až L1';
+  }
 }

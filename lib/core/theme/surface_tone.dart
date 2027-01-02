@@ -106,9 +106,7 @@ extension SurfaceTone on BuildContext {
           : null,
       boxShadow: active
           ? AppElevation.lifted(isDarkMode)
-          : (isDarkMode
-              ? AppElevation.floating(true)
-              : AppElevation.subtle(false)),
+          : AppElevation.subtle(isDarkMode),
     );
   }
 

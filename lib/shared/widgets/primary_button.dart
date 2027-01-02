@@ -204,7 +204,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                 reduceMotion: reduceMotion,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                      minHeight: widget.size == PrimaryButtonSize.sm ? 40 : 44),
+                      minHeight: widget.size == PrimaryButtonSize.sm ? 44 : 48),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: dims.hPad,

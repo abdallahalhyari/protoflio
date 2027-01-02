@@ -91,7 +91,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('WorkManager pipeline'), findsNothing);
-    await tester.tap(find.text('Interactive diagram'));
+    final diagramToggle = find.text('Interactive diagram');
+    await tester.ensureVisible(diagramToggle);
+    await tester.pumpAndSettle();
+    await tester.tap(diagramToggle);
     await tester.pumpAndSettle();
     expect(find.textContaining('WorkManager pipeline'), findsOneWidget);
 

@@ -98,7 +98,7 @@ class _CaseStudySliverAppBar extends StatelessWidget {
       ),
       actions: [
         CaseStudySwitcher(currentSlug: slug),
-        if (MediaQuery.sizeOf(context).width >= 420) const AppBarThemeToggle(),
+        const AppBarThemeToggle(),
         IconButton(
           key: const Key('case_study_palette_btn'),
           icon: const Icon(Icons.search_rounded),

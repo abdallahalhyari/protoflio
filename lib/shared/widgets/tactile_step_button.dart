@@ -4,7 +4,7 @@ import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/shared/widgets/directional_icon.dart';
 import 'package:profile/shared/widgets/tactile_interaction.dart';
 
-/// Shared 44x44 bordered step button with hover tint, focus ring, press scale,
+/// Shared 48x48 bordered step button with hover tint, focus ring, press scale,
 /// and subtle directional arrow nudge used by dossier and topic rail controls.
 class TactileStepButton extends StatelessWidget {
   const TactileStepButton({
@@ -49,8 +49,8 @@ class TactileStepButton extends StatelessWidget {
             color: hovered ? context.accentText : context.onSurface,
           );
           return Container(
-            width: 44,
-            height: 44,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
               color: hovered ? context.tonalSurfaceHover : context.tonalSurface,
               borderRadius: BorderRadius.circular(AppRadius.control),

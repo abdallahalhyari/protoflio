@@ -71,14 +71,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static final AppPalette light = AppPalette(
     cardSurface: AppColors.cardStock,
-    cardSurfaceHover: Color.alphaBlend(
-        AppColors.gold.withValues(alpha: AppAlpha.hover), AppColors.cardStock),
+    cardSurfaceHover: AppColors.ink50,
     modalSurface: AppColors.cardStock,
     tonalSurface: AppColors.ink100,
     tonalSurfaceHover: AppColors.ink200,
     border: AppColors.ink200,
     borderStrong: AppColors.ink300,
-    divider: AppColors.ink200.withValues(alpha: 0.72),
+    divider: AppColors.ink200,
     onSurface: AppColors.ink900,
     mutedText: AppColors.ink600,
     subtleText: AppColors.ink500,

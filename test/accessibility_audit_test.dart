@@ -20,9 +20,12 @@ import 'package:profile/features/intro/presentation/widgets/intro_cta_row.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_app_bar.dart';
 import 'package:profile/features/shell/presentation/widgets/mobile_nav_sheet.dart';
 import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_audio_toggle.dart';
+import 'package:profile/features/shell/presentation/widgets/app_bar/app_bar_language_toggle.dart';
+import 'package:profile/features/shell/presentation/widgets/scroll_to_top_button.dart';
 import 'package:profile/core/services/sound_service.dart';
 import 'package:profile/features/projects/presentation/widgets/pipeline_topology_diagram.dart';
 import 'package:profile/shared/widgets/screen_shell.dart';
+import 'package:profile/shared/widgets/tactile_step_button.dart';
 import 'package:profile/features/skills/presentation/widgets/skills_header.dart';
 import 'package:profile/core/theme/app_theme.dart';
 
@@ -425,6 +428,37 @@ void main() {
         (w) => w is Semantics && w.container,
       );
       expect(shellFinder, findsWidgets);
+    });
+
+    testWidgets('Touch controls satisfy minimum interactive tap dimensions',
+        (tester) async {
+      await tester.pumpWidget(_wrapWithHarness(
+        child: Wrap(
+          spacing: 12,
+          children: [
+            TactileStepButton(
+              tooltip: 'Next item',
+              icon: Icons.arrow_forward_rounded,
+              onPressed: () {},
+            ),
+            ScrollToTopButton(onPressed: () {}),
+            const AppBarLanguageToggle(),
+          ],
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      final stepSize = tester.getSize(find.byType(TactileStepButton));
+      expect(stepSize.width, greaterThanOrEqualTo(48));
+      expect(stepSize.height, greaterThanOrEqualTo(48));
+
+      final topSize = tester.getSize(find.byType(ScrollToTopButton));
+      expect(topSize.width, greaterThanOrEqualTo(48));
+      expect(topSize.height, greaterThanOrEqualTo(48));
+
+      final langSize = tester.getSize(find.byType(AppBarLanguageToggle));
+      expect(langSize.width, greaterThanOrEqualTo(44));
+      expect(langSize.height, greaterThanOrEqualTo(44));
     });
   });
 }

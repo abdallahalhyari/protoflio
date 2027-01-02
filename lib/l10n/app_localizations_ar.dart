@@ -2278,4 +2278,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skillScopeInternational => 'فرق عمل دولية';
+
+  @override
+  String engTraceLayersSemantics(int count) {
+    return 'تتبّع الطبقات من L1 إلى L$count';
+  }
+
+  @override
+  String engTraceRecoverySemantics(int count) {
+    return 'تتبّع الاسترداد من L$count إلى L1';
+  }
 }
