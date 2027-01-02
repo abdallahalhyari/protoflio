@@ -126,6 +126,7 @@ class _ProjectsPageState extends State<ProjectsPage>
                         minHeight: 2,
                         backgroundColor: context.divider,
                         semanticsLabel: loc.navWork,
+                        semanticsValue: '${(((i + 1) / total) * 100).round()}%',
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),

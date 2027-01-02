@@ -16,12 +16,14 @@ class SectionMasthead extends StatefulWidget {
     this.subtitle,
     this.chapter,
     required this.isDesktop,
+    this.headingLevel = 2,
   });
 
   final String title;
   final String? subtitle;
   final String? chapter;
   final bool isDesktop;
+  final int headingLevel;
 
   @override
   State<SectionMasthead> createState() => _SectionMastheadState();
@@ -127,6 +129,7 @@ class _SectionMastheadState extends State<SectionMasthead>
             0.04,
             Semantics(
               header: true,
+              headingLevel: widget.headingLevel,
               child: Text(
                 widget.title,
                 style: TextStyle(

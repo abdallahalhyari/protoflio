@@ -24,6 +24,7 @@ class _Subhead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Semantics(
         header: true,
+        headingLevel: 3,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

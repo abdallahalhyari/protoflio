@@ -12,6 +12,7 @@ class _BentoSectionSubhead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 14),
       child: Semantics(
         header: true,
+        headingLevel: 3,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

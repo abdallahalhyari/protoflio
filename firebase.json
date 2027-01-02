@@ -11,7 +11,12 @@
       ],
       "ignore": [
         "firebase.json",
-        "**/.*",
+        ".DS_Store",
+        "**/.DS_Store",
+        ".git",
+        "**/.git/**",
+        ".github",
+        "**/.github/**",
         "**/node_modules/**",
         "**/flutter.js.map",
         "flutter_service_worker.js",
@@ -52,6 +57,28 @@
             {
               "key": "Cross-Origin-Opener-Policy",
               "value": "same-origin"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'"
+            }
+          ]
+        },
+        {
+          "source": "@(favicon.svg|favicon.png|icons/**)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=2592000, stale-while-revalidate=31536000"
+            }
+          ]
+        },
+        {
+          "source": "@(llms.txt|.well-known/**)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
             }
           ]
         },

@@ -35,45 +35,49 @@ class MobileFooter extends StatelessWidget {
           ),
         );
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-      child: Column(
-        children: [
-          Divider(height: 1, color: context.divider),
-          const SizedBox(height: AppSpacing.xl),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              colophonRule(),
-              const SizedBox(width: AppSpacing.md),
-              const SignatureMark(),
-              const SizedBox(width: AppSpacing.md),
-              colophonRule(),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          wordmark,
-          const SizedBox(height: 8),
-          Text(
-            l.introRoleLine,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: context.accentText,
-              fontSize: AppTypography.body,
-              fontWeight: FontWeight.w600,
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+        child: Column(
+          children: [
+            Divider(height: 1, color: context.divider),
+            const SizedBox(height: AppSpacing.xl),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                colophonRule(),
+                const SizedBox(width: AppSpacing.md),
+                const SignatureMark(),
+                const SizedBox(width: AppSpacing.md),
+                colophonRule(),
+              ],
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l.footerRightsReserved,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: context.subtleText,
-              fontSize: AppTypography.caption,
-              fontWeight: FontWeight.w500,
+            const SizedBox(height: AppSpacing.md),
+            wordmark,
+            const SizedBox(height: 8),
+            Text(
+              l.introRoleLine,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: context.accentText,
+                fontSize: AppTypography.body,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              l.footerRightsReserved,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: context.subtleText,
+                fontSize: AppTypography.caption,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

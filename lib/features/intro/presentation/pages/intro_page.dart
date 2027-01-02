@@ -84,6 +84,7 @@ class _IntroPageState extends State<IntroPage>
         // actions below and be read out as one long button.
         Semantics(
           container: true,
+          explicitChildNodes: true,
           child: HeroStatement(
             portrait: isWide ? null : profile,
             size: size,

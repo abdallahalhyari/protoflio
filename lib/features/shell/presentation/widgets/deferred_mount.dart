@@ -60,7 +60,18 @@ class _DeferredMountState extends State<DeferredMount>
 
   void _onScroll() {
     final position = _watchedPosition;
-    if (position != null && position.pixels > 0) _mountNow();
+    if (position == null || position.pixels <= 0) return;
+    final currentPage = HomeController.maybeOf(context)?.pageIndex.value ?? 0;
+    if (widget.sectionIndex <= currentPage + 1) {
+      _mountNow();
+      return;
+    }
+    _unwatchScroll();
+    if (mounted && !_mounted) {
+      // Spread distant section builds one frame at a time via StaggeredMount
+      // so the very first wheel or keyboard jump stays well under the INP budget.
+      StaggeredMount.request(widget.sectionIndex, _mountNow);
+    }
   }
 
   void _unwatchScroll() {

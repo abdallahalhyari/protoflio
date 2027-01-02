@@ -131,6 +131,7 @@ class SkillsTileGrid extends StatelessWidget {
                   top: AppSpacing.smd, bottom: AppSpacing.xs + 2),
               child: Semantics(
                 header: true,
+                headingLevel: 3,
                 child: Text(skillCategoryLabel(l10n, group.key),
                     style: TextStyle(
                         color: context.mutedText, fontWeight: FontWeight.w600)),

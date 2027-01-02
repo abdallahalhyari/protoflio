@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show SemanticsRole;
 import 'package:flutter/services.dart';
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/services/sound_service.dart';
@@ -135,6 +136,7 @@ class _TopNavState extends State<TopNav> {
     return Semantics(
       container: true,
       explicitChildNodes: true,
+      role: SemanticsRole.navigation,
       label: l10n.sectionNavigationLabel,
       child: Padding(
         padding: const EdgeInsets.only(top: 12),

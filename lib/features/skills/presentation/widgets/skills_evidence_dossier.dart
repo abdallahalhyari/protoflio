@@ -123,6 +123,7 @@ class _DossierBody extends StatelessWidget {
       children: [
         Semantics(
           header: true,
+          headingLevel: 3,
           liveRegion: true,
           child: Text(
             title,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show OrdinalSortKey, ScrollDirection;
+import 'package:flutter/rendering.dart'
+    show OrdinalSortKey, ScrollDirection, SemanticsRole;
 
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -61,6 +62,9 @@ class MobileHomeLayout extends StatelessWidget {
             FocusTraversalOrder(
               order: const NumericFocusOrder(1),
               child: Semantics(
+                role: SemanticsRole.main,
+                container: true,
+                explicitChildNodes: true,
                 sortKey: const OrdinalSortKey(1),
                 child: NotificationListener<UserScrollNotification>(
                   onNotification: (notification) {

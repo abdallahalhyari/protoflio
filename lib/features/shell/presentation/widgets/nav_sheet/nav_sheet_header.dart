@@ -18,6 +18,7 @@ class SheetHeader extends StatelessWidget {
           Flexible(
               child: Semantics(
             header: true,
+            headingLevel: 2,
             child: Text(
               AppLocalizations.of(context)!.uiPortfolioSections,
               style: TextStyle(

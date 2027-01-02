@@ -60,6 +60,7 @@ class RaqibJoShowcaseCard extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Semantics(
                   header: true,
+                  headingLevel: 3,
                   child: Text(
                     loc.raqibTitle,
                     style: TextStyle(

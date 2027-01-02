@@ -64,6 +64,7 @@ class ChapterHeading extends StatelessWidget {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final heading = Semantics(
       header: true,
+      headingLevel: 2,
       child: Text(
         title,
         style: TextStyle(

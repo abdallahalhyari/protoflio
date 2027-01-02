@@ -1,0 +1,23 @@
+# Abdallah Alhyari — Senior Flutter & Android Engineer
+
+> Portfolio of Abdallah Alhyari, a Senior Mobile Engineer building secure enterprise Flutter and Android applications, ISO-7816 NFC smart-card workflows, BLE wearable biometric systems, and offline-first healthcare platforms.
+
+- Location: Amman, Jordan (relocating / on-site available in Brno, Czech Republic from February 2027; available immediately for remote & contract work)
+- Email: mailto:alhyariabdallh@gmail.com
+- CV (PDF): https://alhyari.web.app/cv.pdf
+- GitHub: https://github.com/abdallahalhyari
+- LinkedIn: https://www.linkedin.com/in/abdallah-alhyari-95b915201/
+
+## Case Studies
+
+- [NatHealth Mobile Suite](https://alhyari.web.app/work/nathealth/): Healthcare suite covering ISO-7816 NFC smart-card verification, NatRing continuous BLE telemetry (live 30s ECG, SQLCipher batched writes), and Compliance System insurer ticket tracking.
+- [ESKADENIA Healthcare & E-Learning](https://alhyari.web.app/work/eskadenia/): Offline-capable clinical record search and high-FPS hospital tables built in Flutter.
+- [Solutions Now IT](https://alhyari.web.app/work/solutions/): Cross-platform loyalty voucher scanning and ephemeral media apps on iOS and Android.
+- [Future Advanced Internet Solutions](https://alhyari.web.app/work/fais/): Resilient m-commerce checkout recovery and background audio playback clients.
+- [RaqibJo Family Safety](https://alhyari.web.app/work/raqibjo/): Native Android geofencing, live GPS foreground service, SOS alerting, and WebRTC calls.
+
+## Interactive Demos & Architecture
+
+- [Mizan ERP Live Demo](https://abdallahalhyari.github.io/jordan-erp-demo/): Bilingual Arabic/English Flutter Web ERP demo (`Owner`, `Accountant`, `Sales Rep`, JoFotara invoicing).
+- [Engineering Blueprints](https://alhyari.web.app/#engineering): Interactive layer architecture topologies covering Clean Architecture, Offline-First SQLCipher sync, BLE Telemetry, and APDU NFC.
+- [Skills & Production Matrix](https://alhyari.web.app/#stack): Evidence-linked index of 20 production technologies across Flutter/Dart, Kotlin/Java, BLE, NFC, Cryptography, and CI governance.

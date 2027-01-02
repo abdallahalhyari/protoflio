@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart' show ScrollDirection, SemanticsRole;
 import 'package:profile/core/theme/surface_tone.dart';
 import 'package:profile/core/theme/tokens.dart';
 import 'package:profile/features/shell/presentation/controllers/home_controller.dart';
@@ -34,38 +34,44 @@ class DesktopHomeLayout extends StatelessWidget {
       children: [
         Positioned.fill(
           top: 68 + MediaQuery.paddingOf(context).top,
-          child: ContinuousDesktopScope(
-            child: NotificationListener<UserScrollNotification>(
-              onNotification: (notification) {
-                if (notification.depth == 0 &&
-                    notification.metrics.axis == Axis.vertical &&
-                    notification.direction != ScrollDirection.idle) {
-                  onUserScroll();
-                }
-                return false;
-              },
-              child: ListView.builder(
-                key: const PageStorageKey<String>('desktop_continuous_scroll'),
-                controller: scrollController,
-                itemCount: pageCount,
-                scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-                itemBuilder: (context, index) => DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: index == 0
-                        ? null
-                        : Border(top: BorderSide(color: context.divider)),
-                  ),
-                  child: ValueListenableBuilder<int>(
-                    valueListenable: pageIndex,
-                    builder: (context, active, child) => PageActivity(
-                      isActive: active == index,
-                      child: child!,
+          child: Semantics(
+            role: SemanticsRole.main,
+            container: true,
+            explicitChildNodes: true,
+            child: ContinuousDesktopScope(
+              child: NotificationListener<UserScrollNotification>(
+                onNotification: (notification) {
+                  if (notification.depth == 0 &&
+                      notification.metrics.axis == Axis.vertical &&
+                      notification.direction != ScrollDirection.idle) {
+                    onUserScroll();
+                  }
+                  return false;
+                },
+                child: ListView.builder(
+                  key:
+                      const PageStorageKey<String>('desktop_continuous_scroll'),
+                  controller: scrollController,
+                  itemCount: pageCount,
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
+                  itemBuilder: (context, index) => DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: index == 0
+                          ? null
+                          : Border(top: BorderSide(color: context.divider)),
                     ),
-                    child: RepaintBoundary(
-                      key: ValueKey('desktop_page_repaint_$index'),
-                      child: KeyedSubtree(
-                        key: desktopPageKeys[index],
-                        child: buildDesktopPage(index),
+                    child: ValueListenableBuilder<int>(
+                      valueListenable: pageIndex,
+                      builder: (context, active, child) => PageActivity(
+                        isActive: active == index,
+                        child: child!,
+                      ),
+                      child: RepaintBoundary(
+                        key: ValueKey('desktop_page_repaint_$index'),
+                        child: KeyedSubtree(
+                          key: desktopPageKeys[index],
+                          child: buildDesktopPage(index),
+                        ),
                       ),
                     ),
                   ),

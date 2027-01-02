@@ -66,7 +66,7 @@ class CardBodyContent extends StatelessWidget {
             letterSpacing: 0,
             height: rtl ? 1.22 : 1.14,
           ),
-          child: Semantics(header: true, child: Text(name)),
+          child: Semantics(header: true, headingLevel: 3, child: Text(name)),
         ),
         if (isNatHealth) ...[
           const SizedBox(height: AppSpacing.xs),

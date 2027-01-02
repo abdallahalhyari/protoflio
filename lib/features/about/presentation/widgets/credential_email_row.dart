@@ -52,13 +52,16 @@ class CredentialEmailRow extends StatelessWidget {
         : availableWidth < 330
             ? AppTypography.lead
             : AppTypography.title;
-    final address = SelectableText(
-      ltrAlways(context, ProfileLinks.email),
-      style: TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.2,
-        color: context.onSurface,
+    final address = Semantics(
+      label: '${l.contactCopyAddressBtn}: ${ProfileLinks.email}',
+      child: SelectableText(
+        ltrAlways(context, ProfileLinks.email),
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.2,
+          color: context.onSurface,
+        ),
       ),
     );
     final borderSide = BorderSide(

@@ -60,6 +60,7 @@ class CredentialHolderCard extends StatelessWidget {
                   children: [
                     Semantics(
                       header: true,
+                      headingLevel: 3,
                       child: Text(
                         '${l10n.cardGivenName} ${l10n.cardSurname}',
                         style: TextStyle(

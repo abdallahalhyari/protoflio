@@ -87,6 +87,7 @@ class CredentialReachCard extends StatelessWidget {
                     Expanded(
                       child: Semantics(
                         header: true,
+                        headingLevel: 3,
                         child: Text(
                           l10n.contactHeaderTitle,
                           style: TextStyle(

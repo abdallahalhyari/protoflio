@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "name": "Abdallah Alhyari — Senior Mobile Engineer Portfolio",
+  "description": "Senior Flutter and Android engineer specializing in ISO-7816 NFC smart-card workflows, BLE wearable biometric pipelines, and offline-first enterprise mobile systems.",
+  "url": "https://alhyari.web.app/",
+  "llms_txt": "https://alhyari.web.app/llms.txt",
+  "contact": {
+    "email": "mailto:alhyariabdallh@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abdallah-alhyari-95b915201/",
+    "github": "https://github.com/abdallahalhyari"
+  },
+  "resources": [
+    {
+      "name": "Curriculum Vitae",
+      "type": "application/pdf",
+      "url": "https://alhyari.web.app/cv.pdf"
+    },
+    {
+      "name": "Sitemap",
+      "type": "application/xml",
+      "url": "https://alhyari.web.app/sitemap.xml"
+    },
+    {
+      "name": "NatHealth Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/nathealth/"
+    },
+    {
+      "name": "ESKADENIA Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/eskadenia/"
+    },
+    {
+      "name": "RaqibJo Case Study",
+      "type": "text/html",
+      "url": "https://alhyari.web.app/work/raqibjo/"
+    }
+  ]
+}

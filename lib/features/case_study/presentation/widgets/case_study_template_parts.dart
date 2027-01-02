@@ -94,6 +94,7 @@ class CaseStudyMasthead extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Semantics(
           header: true,
+          headingLevel: 1,
           child: Text(
             title,
             textDirection: textDirectionFor(context, title),
