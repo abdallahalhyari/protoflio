@@ -58,16 +58,19 @@ class CredentialHolderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '${l10n.cardGivenName} ${l10n.cardSurname}',
-                      style: TextStyle(
-                        fontFamily: AppTypography.headingFamily(rtl: rtl),
-                        fontSize:
-                            rtl ? AppTypography.title : AppTypography.heading,
-                        fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
-                        letterSpacing: 0,
-                        height: 1.15,
-                        color: context.onSurface,
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        '${l10n.cardGivenName} ${l10n.cardSurname}',
+                        style: TextStyle(
+                          fontFamily: AppTypography.headingFamily(rtl: rtl),
+                          fontSize:
+                              rtl ? AppTypography.title : AppTypography.heading,
+                          fontWeight: rtl ? FontWeight.w600 : FontWeight.w400,
+                          letterSpacing: 0,
+                          height: 1.15,
+                          color: context.onSurface,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 4),

@@ -162,55 +162,60 @@ class _TopicStageFlowPreview extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.control),
         border: Border.all(color: context.glassBorder),
       ),
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (var i = 0; i < topic.diagramSteps.length; i++) ...[
-              if (i > 0)
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 14,
-                  color: context.mutedText,
-                ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: context.cardGlass,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                  border: Border.all(color: context.glassBorder),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      topic.diagramSteps[i].icon,
-                      size: 14,
-                      color: context.accentText,
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        topic.diagramSteps[i].layer,
-                        softWrap: true,
-                        style: TextStyle(
-                          fontSize: AppTypography.label,
-                          fontWeight: FontWeight.w600,
-                          color: context.onSurface,
+      child: Semantics(
+        container: true,
+        label: topic.diagramSteps.map((s) => s.layer).join(' to '),
+        excludeSemantics: true,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (var i = 0; i < topic.diagramSteps.length; i++) ...[
+                if (i > 0)
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 14,
+                    color: context.mutedText,
+                  ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.cardGlass,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    border: Border.all(color: context.glassBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        topic.diagramSteps[i].icon,
+                        size: 14,
+                        color: context.accentText,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          topic.diagramSteps[i].layer,
+                          softWrap: true,
+                          style: TextStyle(
+                            fontSize: AppTypography.label,
+                            fontWeight: FontWeight.w600,
+                            color: context.onSurface,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

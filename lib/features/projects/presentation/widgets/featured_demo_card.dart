@@ -180,7 +180,7 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
                 borderRadius: BorderRadius.circular(AppRadius.control - 2),
               ),
               minimumSize: const Size(0, 44),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              tapTargetSize: MaterialTapTargetSize.padded,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               backgroundColor:
                   selected ? context.cardGlass : Colors.transparent,
@@ -239,6 +239,9 @@ class _DashboardPreviewState extends State<_DashboardPreview> {
         badgeLabel: loc.workLiveDemoBadge,
         badgeTone: context.adaptiveAccentText(context.statusPositive),
         hoverScale: 1.015,
+        stackLargeMobileChrome:
+            MediaQuery.sizeOf(context).width < AppBreakpoints.tablet &&
+                MediaQuery.textScalerOf(context).scale(16) > 22,
         onTap: widget.onOpenDemo,
         artwork: Padding(
           padding: const EdgeInsets.symmetric(

@@ -99,7 +99,7 @@ class WindowChromeBar extends StatelessWidget {
               children: [
                 Expanded(child: hostGroup),
                 const SizedBox(width: AppSpacing.sm),
-                badge,
+                Flexible(child: badge),
               ],
             ),
     );

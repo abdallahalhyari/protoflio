@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart' show OrdinalSortKey, ScrollDirection;
 
 import 'package:profile/core/services/cv_service.dart';
 import 'package:profile/core/theme/tokens.dart';
@@ -51,166 +51,191 @@ class MobileHomeLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = HomeController.of(context);
     final labels = TopNav.getLabels(context);
-    return Column(children: [
-      Expanded(
-          child: Stack(
-        children: [
-          // Layer 1: Continuous scrollable column containing all 7 sections
-          NotificationListener<UserScrollNotification>(
-            onNotification: (notification) {
-              if (notification.depth == 0 &&
-                  notification.metrics.axis == Axis.vertical &&
-                  notification.direction != ScrollDirection.idle) {
-                onUserScroll?.call();
-              }
-              return false;
-            },
-            child: ListView(
-              key: const PageStorageKey<String>('mobile_scrollview'),
-              controller: scrollController,
-              // Lay out all seven top-level slots so every section key has a
-              // position for menu/hash jumps. Far sections are 720px
-              // DeferredMount placeholders, so this stays cheap.
-              scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.only(
-                top: 60 + MediaQuery.paddingOf(context).top,
-                bottom: AppSpacing.md,
-              ),
-              children: [
-                RepaintBoundary(
-                  child: KeyedSubtree(
-                    key: sectionKeys[0],
-                    child: IntroPage(
-                      onScrollDown: () => controller.scrollToMobileSection(1),
-                      onViewWork: () => controller.scrollToMobileSection(1),
-                      onContact: () => controller.scrollToMobileSection(6),
-                      isContinuousMobile: true,
+    return FocusTraversalGroup(
+      policy: OrderedTraversalPolicy(),
+      child: Column(children: [
+        Expanded(
+            child: Stack(
+          children: [
+            // Layer 1: Continuous scrollable column containing all 7 sections
+            FocusTraversalOrder(
+              order: const NumericFocusOrder(1),
+              child: Semantics(
+                sortKey: const OrdinalSortKey(1),
+                child: NotificationListener<UserScrollNotification>(
+                  onNotification: (notification) {
+                    if (notification.depth == 0 &&
+                        notification.metrics.axis == Axis.vertical &&
+                        notification.direction != ScrollDirection.idle) {
+                      onUserScroll?.call();
+                    }
+                    return false;
+                  },
+                  child: ListView(
+                    key: const PageStorageKey<String>('mobile_scrollview'),
+                    controller: scrollController,
+                    // Lay out all seven top-level slots so every section key has a
+                    // position for menu/hash jumps. Far sections are 720px
+                    // DeferredMount placeholders, so this stays cheap.
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(
+                      top: 60 + MediaQuery.paddingOf(context).top,
+                      bottom: AppSpacing.md,
                     ),
+                    children: [
+                      RepaintBoundary(
+                        child: KeyedSubtree(
+                          key: sectionKeys[0],
+                          child: IntroPage(
+                            onScrollDown: () =>
+                                controller.scrollToMobileSection(1),
+                            onViewWork: () =>
+                                controller.scrollToMobileSection(1),
+                            onContact: () =>
+                                controller.scrollToMobileSection(6),
+                            isContinuousMobile: true,
+                          ),
+                        ),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[1],
+                        sectionIndex: 1,
+                        number: '02',
+                        title: _dividerLabel(labels, 1),
+                        // Below the fold on phones, so it stays out of the startup
+                        // frames and builds on the reader's first scroll or once idle.
+                        distance: 0,
+                        mountWhenScrolled: true,
+                        loader: projects_lib.loadLibrary,
+                        builder: () =>
+                            projects_lib.ProjectsPage(isContinuousMobile: true),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[2],
+                        sectionIndex: 2,
+                        number: '03',
+                        title: _dividerLabel(labels, 2),
+                        loader: experience_lib.loadLibrary,
+                        builder: () => experience_lib.ExperiencePage(
+                            isContinuousMobile: true),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[3],
+                        sectionIndex: 3,
+                        number: '04',
+                        title: _dividerLabel(labels, 3),
+                        loader: skills_lib.loadLibrary,
+                        builder: () =>
+                            skills_lib.SkillsPage(isContinuousMobile: true),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[4],
+                        sectionIndex: 4,
+                        number: '05',
+                        title: _dividerLabel(labels, 4),
+                        loader: engineering_lib.loadLibrary,
+                        builder: () => engineering_lib.EngineeringPage(
+                            isContinuousMobile: true),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[5],
+                        sectionIndex: 5,
+                        number: '06',
+                        title: _dividerLabel(labels, 5),
+                        loader: about_lib.loadLibrary,
+                        builder: () =>
+                            about_lib.AboutPage(isContinuousMobile: true),
+                      ),
+                      _MobileDeferredSection(
+                        sectionKey: sectionKeys[6],
+                        sectionIndex: 6,
+                        number: '07',
+                        title: _dividerLabel(labels, 6),
+                        loader: contact_lib.loadLibrary,
+                        builder: () =>
+                            contact_lib.ContactPage(isContinuousMobile: true),
+                      ),
+                      const SizedBox(height: 16),
+                      const MobileFooter(),
+                      // Bottom clearance keeps section 07 ("Contact") masthead below
+                      // MobileAppBar and keeps footer copy clear of MobilePager.
+                      const SizedBox(height: 152),
+                    ],
                   ),
                 ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[1],
-                  sectionIndex: 1,
-                  number: '02',
-                  title: _dividerLabel(labels, 1),
-                  // Below the fold on phones, so it stays out of the startup
-                  // frames and builds on the reader's first scroll or once idle.
-                  distance: 0,
-                  mountWhenScrolled: true,
-                  loader: projects_lib.loadLibrary,
-                  builder: () =>
-                      projects_lib.ProjectsPage(isContinuousMobile: true),
-                ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[2],
-                  sectionIndex: 2,
-                  number: '03',
-                  title: _dividerLabel(labels, 2),
-                  loader: experience_lib.loadLibrary,
-                  builder: () =>
-                      experience_lib.ExperiencePage(isContinuousMobile: true),
-                ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[3],
-                  sectionIndex: 3,
-                  number: '04',
-                  title: _dividerLabel(labels, 3),
-                  loader: skills_lib.loadLibrary,
-                  builder: () =>
-                      skills_lib.SkillsPage(isContinuousMobile: true),
-                ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[4],
-                  sectionIndex: 4,
-                  number: '05',
-                  title: _dividerLabel(labels, 4),
-                  loader: engineering_lib.loadLibrary,
-                  builder: () =>
-                      engineering_lib.EngineeringPage(isContinuousMobile: true),
-                ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[5],
-                  sectionIndex: 5,
-                  number: '06',
-                  title: _dividerLabel(labels, 5),
-                  loader: about_lib.loadLibrary,
-                  builder: () => about_lib.AboutPage(isContinuousMobile: true),
-                ),
-                _MobileDeferredSection(
-                  sectionKey: sectionKeys[6],
-                  sectionIndex: 6,
-                  number: '07',
-                  title: _dividerLabel(labels, 6),
-                  loader: contact_lib.loadLibrary,
-                  builder: () =>
-                      contact_lib.ContactPage(isContinuousMobile: true),
-                ),
-                const SizedBox(height: 16),
-                const MobileFooter(),
-                // Bottom clearance keeps section 07 ("Contact") masthead below
-                // MobileAppBar and keeps footer copy clear of MobilePager.
-                const SizedBox(height: 152),
-              ],
+              ),
             ),
-          ),
 
-          // Layer 2: Sticky MobileAppBar
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: MobileAppBar(
-              onMenuPressed: () {
-                MobileNavSheet.show(
-                  context,
-                  activeIndex: controller.pageIndex.value,
-                  onSelectSection: controller.scrollToMobileSection,
-                  onDownloadResume: () => CvService.open(context),
-                );
-              },
-              onLogoPressed: () => controller.scrollToMobileSection(0),
-            ),
-          ),
-        ],
-      )),
-      // A browser can report a transient zero-sized viewport during resize.
-      if (MediaQuery.sizeOf(context).height >= 180 &&
-          MediaQuery.sizeOf(context).width >= 240)
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.sm,
-              AppSpacing.xs + 2,
-              AppSpacing.sm,
-              AppSpacing.sm + AppSpacing.xs,
-            ),
-            child: Row(children: [
-              const SizedBox(width: 48),
-              const Expanded(child: Center(child: MobilePager())),
-              SizedBox(
-                  width: 48,
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: controller.showScrollToTop,
-                    builder: (context, show, _) {
-                      if (!show) return const SizedBox.shrink();
-                      return Center(
-                          child: ScrollToTopButton(
-                        onPressed: () => AppMedia.reduceMotion(context)
-                            ? scrollController.jumpTo(0)
-                            : scrollController.animateTo(
-                                0,
-                                duration: AppMotion.sectionScroll,
-                                curve: AppMotion.easeOutSnappy,
-                              ),
-                      ));
+            // Layer 2: Sticky MobileAppBar
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: FocusTraversalOrder(
+                order: const NumericFocusOrder(0),
+                child: Semantics(
+                  sortKey: const OrdinalSortKey(0),
+                  child: MobileAppBar(
+                    onMenuPressed: () {
+                      MobileNavSheet.show(
+                        context,
+                        activeIndex: controller.pageIndex.value,
+                        onSelectSection: controller.scrollToMobileSection,
+                        onDownloadResume: () => CvService.open(context),
+                      );
                     },
-                  )),
-            ]),
+                    onLogoPressed: () => controller.scrollToMobileSection(0),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        )),
+        // A browser can report a transient zero-sized viewport during resize.
+        if (MediaQuery.sizeOf(context).height >= 180 &&
+            MediaQuery.sizeOf(context).width >= 240)
+          FocusTraversalOrder(
+            order: const NumericFocusOrder(2),
+            child: Semantics(
+              sortKey: const OrdinalSortKey(2),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.sm,
+                    AppSpacing.xs + 2,
+                    AppSpacing.sm,
+                    AppSpacing.sm + AppSpacing.xs,
+                  ),
+                  child: Row(children: [
+                    const SizedBox(width: 48),
+                    const Expanded(child: Center(child: MobilePager())),
+                    SizedBox(
+                        width: 48,
+                        child: ValueListenableBuilder<bool>(
+                          valueListenable: controller.showScrollToTop,
+                          builder: (context, show, _) {
+                            if (!show) return const SizedBox.shrink();
+                            return Center(
+                                child: ScrollToTopButton(
+                              onPressed: () => AppMedia.reduceMotion(context)
+                                  ? scrollController.jumpTo(0)
+                                  : scrollController.animateTo(
+                                      0,
+                                      duration: AppMotion.sectionScroll,
+                                      curve: AppMotion.easeOutSnappy,
+                                    ),
+                            ));
+                          },
+                        )),
+                  ]),
+                ),
+              ),
+            ),
           ),
-        ),
-    ]);
+      ]),
+    );
   }
 }
 

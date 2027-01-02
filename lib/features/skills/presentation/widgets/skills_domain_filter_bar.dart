@@ -67,7 +67,9 @@ class SkillsDomainFilterBar extends StatelessWidget {
                   Scrollable.ensureVisible(
                     pillContext,
                     alignment: 0.5,
-                    duration: AppMotion.snap,
+                    duration: AppMedia.reduceMotion(pillContext)
+                        ? Duration.zero
+                        : AppMotion.snap,
                     curve: AppMotion.easeOutSnappy,
                   );
                 });

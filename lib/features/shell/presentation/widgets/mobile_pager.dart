@@ -58,7 +58,7 @@ class _MobilePagerContent extends StatelessWidget {
           sigma: 14,
           borderRadius: radius,
           child: Container(
-            constraints: const BoxConstraints.tightFor(width: 240),
+            constraints: const BoxConstraints(maxWidth: 240),
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
             decoration: BoxDecoration(
               color: context.cardGlass.withValues(alpha: isDark ? 0.88 : 0.94),
@@ -82,54 +82,57 @@ class _MobilePagerContent extends StatelessWidget {
                 ),
                 const SizedBox(width: 2),
                 Expanded(
-                  child: AnimatedSwitcher(
-                    duration: reduce ? Duration.zero : AppMotion.micro,
-                    switchInCurve: AppMotion.easeOutSnappy,
-                    switchOutCurve: AppMotion.easeOutSnappy,
-                    layoutBuilder: (currentChild, _) =>
-                        currentChild ?? const SizedBox.shrink(),
-                    transitionBuilder: (child, animation) => FadeTransition(
-                      opacity: animation,
-                      child: reduce
-                          ? child
-                          : SlideTransition(
-                              position: Tween<Offset>(
-                                begin: const Offset(0, 0.14),
-                                end: Offset.zero,
-                              ).animate(animation),
-                              child: child,
+                  child: Semantics(
+                    liveRegion: true,
+                    child: AnimatedSwitcher(
+                      duration: reduce ? Duration.zero : AppMotion.micro,
+                      switchInCurve: AppMotion.easeOutSnappy,
+                      switchOutCurve: AppMotion.easeOutSnappy,
+                      layoutBuilder: (currentChild, _) =>
+                          currentChild ?? const SizedBox.shrink(),
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: reduce
+                            ? child
+                            : SlideTransition(
+                                position: Tween<Offset>(
+                                  begin: const Offset(0, 0.14),
+                                  end: Offset.zero,
+                                ).animate(animation),
+                                child: child,
+                              ),
+                      ),
+                      child: Wrap(
+                        key: ValueKey<int>(page),
+                        spacing: AppSpacing.sm,
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (page < sections.length)
+                            Text(
+                              sections[page],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: AppTypography.body,
+                                color: context.onSurface,
+                              ),
                             ),
-                    ),
-                    child: Wrap(
-                      key: ValueKey<int>(page),
-                      spacing: AppSpacing.sm,
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        if (page < sections.length)
                           Text(
-                            sections[page],
+                            '${(page + 1).toString().padLeft(2, '0')} / '
+                            '${pageCount.toString().padLeft(2, '0')}',
+                            textDirection: TextDirection.ltr,
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: AppTypography.body,
-                              color: context.onSurface,
+                              fontFamily: AppTypography.monoFont,
+                              fontSize: AppTypography.label,
+                              fontWeight: FontWeight.w600,
+                              color: context.accentText,
                             ),
                           ),
-                        Text(
-                          '${(page + 1).toString().padLeft(2, '0')} / '
-                          '${pageCount.toString().padLeft(2, '0')}',
-                          textDirection: TextDirection.ltr,
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontFamily: AppTypography.monoFont,
-                            fontSize: AppTypography.label,
-                            fontWeight: FontWeight.w600,
-                            color: context.accentText,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -178,6 +181,8 @@ class _PagerArrowButton extends StatelessWidget {
       releaseDuration: AppMotion.snap,
       child: InkResponse(
         radius: 22,
+        focusColor: context.accentText.withValues(alpha: 0.16),
+        hoverColor: context.accentText.withValues(alpha: 0.08),
         onTap: onTap,
         child: SizedBox.square(
           dimension: 44,

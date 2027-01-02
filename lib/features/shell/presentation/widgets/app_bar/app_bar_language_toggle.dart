@@ -33,24 +33,30 @@ class AppBarLanguageToggle extends StatelessWidget {
                 context.read<LocaleBloc>().add(const NextLocaleRequested());
               },
               child: ExcludeSemantics(
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : AppColors.ink100,
-                    borderRadius: BorderRadius.circular(AppRadius.chip),
-                    border: Border.all(
-                      color: context.divider,
-                    ),
-                  ),
-                  child: Text(
-                    code,
-                    style: TextStyle(
-                      color: context.onSurface,
-                      fontSize: AppTypography.label,
-                      fontWeight: FontWeight.w800,
+                child: ConstrainedBox(
+                  constraints:
+                      const BoxConstraints(minWidth: 44, minHeight: 44),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 7, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.08)
+                            : AppColors.ink100,
+                        borderRadius: BorderRadius.circular(AppRadius.chip),
+                        border: Border.all(
+                          color: context.divider,
+                        ),
+                      ),
+                      child: Text(
+                        code,
+                        style: TextStyle(
+                          color: context.onSurface,
+                          fontSize: AppTypography.label,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                   ),
                 ),

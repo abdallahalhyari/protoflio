@@ -188,7 +188,6 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
       child: Semantics(
         button: true,
         label: widget.semanticsLabel,
-        excludeSemantics: true,
         child: TactilePressWrapper(
           pressedScale: 0.99,
           cursor: SystemMouseCursors.click,
@@ -201,42 +200,44 @@ class _ShowcaseWindowFrameState extends State<ShowcaseWindowFrame> {
               onTap: widget.onTap,
               onFocusChange: (f) => setState(() => _focused = f),
               borderRadius: BorderRadius.circular(AppRadius.control),
-              child: AnimatedContainer(
-                duration: reduce ? Duration.zero : AppMotion.snap,
-                curve: AppMotion.easeOutSnappy,
-                decoration: BoxDecoration(
-                  color: AppColors.darkNight,
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                ),
-                foregroundDecoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                  border: Border.all(
-                    color: active
-                        ? context.accentText
-                            .withValues(alpha: isDark ? 0.52 : 0.45)
-                        : context.glassBorderStrong,
-                    width: active ? 1.5 : 1.0,
+              child: ExcludeSemantics(
+                child: AnimatedContainer(
+                  duration: reduce ? Duration.zero : AppMotion.snap,
+                  curve: AppMotion.easeOutSnappy,
+                  decoration: BoxDecoration(
+                    color: AppColors.darkNight,
+                    borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    WindowChromeBar(
-                      hostLabel: widget.hostLabel,
-                      badgeLabel: widget.badgeLabel,
-                      badgeTone: widget.badgeTone,
-                      stackLargeMobileChrome: widget.stackLargeMobileChrome,
+                  foregroundDecoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadius.control),
+                    border: Border.all(
+                      color: active
+                          ? context.accentText
+                              .withValues(alpha: isDark ? 0.52 : 0.45)
+                          : context.glassBorderStrong,
+                      width: active ? 1.5 : 1.0,
                     ),
-                    WindowPreviewCanvas(
-                      artwork: widget.artwork,
-                      hoverScale: widget.hoverScale,
-                      aspectRatio: widget.previewAspectRatio,
-                      hovered: _hovered,
-                      active: active,
-                      reduceMotion: reduce,
-                    ),
-                  ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WindowChromeBar(
+                        hostLabel: widget.hostLabel,
+                        badgeLabel: widget.badgeLabel,
+                        badgeTone: widget.badgeTone,
+                        stackLargeMobileChrome: widget.stackLargeMobileChrome,
+                      ),
+                      WindowPreviewCanvas(
+                        artwork: widget.artwork,
+                        hoverScale: widget.hoverScale,
+                        aspectRatio: widget.previewAspectRatio,
+                        hovered: _hovered,
+                        active: active,
+                        reduceMotion: reduce,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

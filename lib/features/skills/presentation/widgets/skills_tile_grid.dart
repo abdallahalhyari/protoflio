@@ -129,9 +129,12 @@ class SkillsTileGrid extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(
                   top: AppSpacing.smd, bottom: AppSpacing.xs + 2),
-              child: Text(skillCategoryLabel(l10n, group.key),
-                  style: TextStyle(
-                      color: context.mutedText, fontWeight: FontWeight.w600)),
+              child: Semantics(
+                header: true,
+                child: Text(skillCategoryLabel(l10n, group.key),
+                    style: TextStyle(
+                        color: context.mutedText, fontWeight: FontWeight.w600)),
+              ),
             ),
           for (int i = 0; i < group.value.length; i += columns) ...[
             if (i > 0)
